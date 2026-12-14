@@ -1,0 +1,44 @@
+name: Corregir un dato o una fuente
+description: Solicita una revisión de una cifra, un enlace o un canal de atención de Miracalle.
+title: "[Datos] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Este formulario es público.** Para solicitar un servicio municipal, usa los [canales oficiales](https://miracalle.mx/guias). Para informar de una vulnerabilidad, usa el [canal privado](https://github.com/miracalle/miracalle/security/advisories/new).
+  - type: input
+    id: pagina
+    attributes:
+      label: Página o vista de Miracalle
+      description: Copia el enlace del mapa o indica la pantalla de la app, el municipio y el indicador.
+      placeholder: https://miracalle.mx/servicios
+    validations:
+      required: true
+  - type: textarea
+    id: diferencia
+    attributes:
+      label: ¿Qué dato o enlace debemos revisar?
+      description: Indica qué aparece, qué esperabas encontrar y cómo lo comprobaste.
+    validations:
+      required: true
+  - type: input
+    id: fuente
+    attributes:
+      label: Publicación original
+      description: Incluye el enlace público o el nombre de la institución, el documento y la tabla. Si el enlace dejó de funcionar, anótalo aquí.
+    validations:
+      required: true
+  - type: input
+    id: fecha
+    attributes:
+      label: Periodo del dato y fecha de publicación
+      description: Distingue el periodo observado de la fecha en que se publicó. Si falta una fecha, indica que se desconoce.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacidad
+    attributes:
+      label: Privacidad
+      options:
+        - label: Omití nombres de particulares, fotos, domicilios, datos de contacto y folios personales.
+          required: true

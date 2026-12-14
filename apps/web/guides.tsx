@@ -2,7 +2,7 @@ import {channels,water,notice,byId,ensu,locatel,email,archiveNote,sourceNote} fr
 import refs from "@miracalle/contracts/references.json";
 import {safety} from "@miracalle/contracts/reports.ts";
 import {privatePrivacy,privateTerms} from "@miracalle/contracts/policy.ts";
-import {privacyPage,termsPage,help,methods,compare,suac,guides,serviceGrid,guidePages,archive,toluca,rain,type PageInfo} from "./site";
+import {privacyPage,termsPage,help,correctionForm,methods,compare,suac,guides,serviceGrid,guidePages,archive,toluca,rain,type PageInfo} from "./site";
 import {Header,Official,ReadMore} from "./components";
 
 const official=[channels.cdmx,channels.toluca,channels.guadalajara,channels.monterrey];
@@ -122,21 +122,21 @@ export function Methods(){
       <p>El análisis de <a href={toluca.path}>Toluca</a> distingue pagos reportados y estado actual. El de <a href={rain.path}>Monterrey</a> contrasta dos modelos meteorológicos con los avisos de baches y deja visibles los datos faltantes.</p>
       <h2>Qué revisamos en los reportes</h2>
       <p>Los reportes vecinales todavía no se publican. Cuando se habiliten, con autorización del autor, OpenAI evaluará la pertinencia del texto y la foto, indicios de datos personales, contenido dañino y manipulación. Ante duda no se publica. Una revisión automática puede fallar y no acredita el hecho, la ubicación ni una respuesta oficial.</p>
-      <p>Los antecedentes del catálogo se revisaron el 13 de diciembre de 2026. Para correcciones, consulta el <a href="/ayuda">estado del canal de soporte</a>.</p>
+      <p>Los antecedentes del catálogo se revisaron el 13 de diciembre de 2026. Para correcciones, consulta el <a href="/ayuda">centro de ayuda</a>.</p>
     </article></>;
 }
 export function Info({page}:{page:PageInfo}){
   const isPrivacy=page===privacyPage;
   return <><Header page={page} tag={page===help?"Soporte":"Información de Miracalle"} lead={false}/>
     <article className="prose">
-      {page===help?<><p className="lead">El correo de soporte {email} está en proceso de activación. Los reportes vecinales aún no están habilitados. Para solicitar un servicio, consulta los canales oficiales.</p>
+      {page===help?<><p className="lead">Para recibir ayuda con la app o los mapas, escribe a <a href={"mailto:"+email}>{email}</a>. Para solicitar un servicio municipal, consulta los <a href="/guias">canales oficiales</a>. Los reportes vecinales aún no están habilitados.</p>
         <h2>¿Cómo leo el mapa?</h2><p>Selecciona el tema y la zona. En el Censo 2020, los porcentajes describen manzanas. En el mapa de 2024 describen luminarias con inventario completo. En la ENSU, expresan lo que percibieron los adultos. Los mapas de reportes cuentan solicitudes registradas. Elige Copiar enlace a esta vista si quieres conservar la selección.</p><ReadMore page={methods}/>
         <h2>¿Puedo usar el mapa sin internet?</h2><p>Abre <a href="/app">Instalar y guardar mapas</a> y toca Guardar mapas. Vuelve al mismo lugar para actualizar o eliminar la copia.</p>
-        <h2>¿Cómo pido una corrección?</h2><p>Cuando el buzón esté activo, envíanos la URL, el dato o canal que cambió y, si la tienes, la fuente original. Evita incluir folios o información personal.</p>
+        <h2>¿Cómo pido una corrección?</h2><p>Indica la página, la fuente original y el periodo del dato. Puedes escribirnos por correo o <a href={correctionForm}>pedir una revisión en GitHub</a>. El formulario de GitHub es público. Omite folios, fotos, domicilios e información personal.</p>
         <h2>¿Dónde se guardan los borradores?</h2><p>En la app, abre Actividad en el mismo dispositivo. Puedes editar el borrador, compartir el texto si está completo o eliminar la copia local. La web no almacena tus borradores.</p>
         <h2>¿Llega al municipio?</h2><p>No hay envío automático. Necesitas acudir al canal oficial y conservar su folio.</p><ReadMore page={guides}/></>:
         <><p>Actualización del 14 de diciembre de 2026.</p>
-          {isPrivacy&&<><p>Contacto de Miracalle · {email} (<a href="/ayuda">en activación</a>). Los envíos de reportes no están habilitados.</p>
+          {isPrivacy&&<><p>Para consultas sobre privacidad o el ejercicio de tus derechos, escribe a <a href={"mailto:"+email}>{email}</a>. Los envíos de reportes no están habilitados.</p>
             {process.env.MIRACALLE_PUBLISHER&&process.env.MIRACALLE_ADDRESS&&<p>Responsable del tratamiento · {process.env.MIRACALLE_PUBLISHER}, {process.env.MIRACALLE_ADDRESS}.</p>}
             <h2>Navegación web</h2><p>El servidor recibe la dirección IP, la ruta solicitada y datos técnicos del navegador para entregar la página y proteger el servicio. Este sitio no incorpora publicidad ni seguimiento de las zonas que eliges en el comparador. Los enlaces externos se rigen por las políticas de cada sitio.</p>
             <h2>Mapas sin conexión</h2><p>Si decides <a href="/app">guardar mapas</a>, el navegador descarga páginas y recursos públicos en tu dispositivo. La copia no contiene tus búsquedas ni tus selecciones. Puedes eliminarla en esa misma página con Borrar copia o al borrar los datos del sitio.</p></>}

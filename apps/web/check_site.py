@@ -15,6 +15,8 @@ from xml.etree.ElementTree import fromstring
 from urllib.parse import urlsplit
 
 ORIGIN = "https://miracalle.mx"
+ORGANIZATION = "https://github.com/miracalle"
+REPOSITORY = ORGANIZATION + "/miracalle"
 base = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://127.0.0.1:3214"
 if base not in (ORIGIN, "http://127.0.0.1:3214"):
     raise ValueError(base)
@@ -109,6 +111,17 @@ def check(path):
     assert (page.meta["og:image:width"],page.meta["og:image:height"]) == ("1200","630"), path
     assert any(n.get("url") == ORIGIN + path for n in page.graph), path
     assert path == "/" or any(n["@type"] == "BreadcrumbList" for n in page.graph), path
+    editor, = [n for n in page.graph if n.get("@id") == ORIGIN + "/#editor"]
+    assert editor["@type"] == "Organization" and ORGANIZATION in editor["sameAs"], path
+    assert editor["contactPoint"]["email"] == "soporte@miracalle.mx", path
+    assert f'href="{REPOSITORY}"' in data, path
+    if path in ("/ayuda", "/privacidad"):
+        assert 'href="mailto:soporte@miracalle.mx"' in data and "en activación" not in data, path
+    if path in ("/ayuda", "/datos"):
+        assert f'href="{REPOSITORY}/issues/new?template=corregir-datos.yml"' in data, path
+    if path == "/datos":
+        for suffix in ("/tree/main/apps/ingest", "/blob/main/packages/contracts/references.json"):
+            assert f'href="{REPOSITORY}{suffix}"' in data
     assert "localhost:3214" not in data, path
     return page
 

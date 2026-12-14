@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Solicitar un servicio municipal
+    url: https://miracalle.mx/guias
+    about: Encuentra el canal oficial para baches, alumbrado, agua y otros servicios.
+  - name: Avisar en privado sobre una vulnerabilidad
+    url: https://github.com/miracalle/miracalle/security/advisories/new
+    about: Comparte los detalles solo con el equipo responsable del repositorio.
