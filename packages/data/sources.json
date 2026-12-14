@@ -1,0 +1,32 @@
+{
+  "revision": "2026-12-13",
+  "locatel": {
+    "fuente": "Agencia Digital de Innovación Pública de la Ciudad de México. Solicitudes *0311, archivo histórico.",
+    "catalogo": "https://datos.cdmx.gob.mx/dataset/0311",
+    "licencia": "https://creativecommons.org/licenses/by/4.0/",
+    "cobertura_archivo": ["2019-06-01", "2022-12-31"],
+    "transformacion": "Selección de ocho temas. Conteos por mes y alcaldía y por año y colonia con al menos diez folios por grupo. Sin registros individuales.",
+    "archivos": {
+      "locatel.csv": ["https://archivo.datos.cdmx.gob.mx/suac/locatel0311-completa.csv", "a9289656cecdae9c670754dbcb60f4bd6f500da34bbd053fd6de1aa4dce11598"]
+    }
+  },
+  "ensu": {
+    "fuente": "INEGI. Encuesta Nacional de Seguridad Pública Urbana (ENSU), septiembre de 2026. Tabulados básicos, cuadro 9.5.",
+    "catalogo": "https://www.inegi.org.mx/programas/ensu/",
+    "licencia": "https://www.inegi.org.mx/inegi/terminos.html",
+    "periodo": "2026-09",
+    "transformacion": "Diez temas de servicios por área urbana. Unión con intervalos al 90 % y coeficientes de variación, unificación de La Laguna y redondeo. Elaboración de Miracalle.",
+    "archivos": {
+      "ensu.zip": ["https://www.inegi.org.mx/contenidos/programas/ensu/tabulados/ensu_tabulados_basicos_septiembre_2026_estimacion_xlsx.zip", "b8441c6de2c540d30b38e11287b0cd4729952667ec13387b3e819a65556f4eb1"],
+      "ci.zip": ["https://www.inegi.org.mx/contenidos/programas/ensu/tabulados/2026/ensu_tabulados_basicos_septiembre_2026_intervalos_xlsx.zip", "df51632d9c142972efdae7859f8f1046509f812db715724153da15cee9286a84"],
+      "cv.zip": ["https://www.inegi.org.mx/contenidos/programas/ensu/tabulados/2026/ensu_tabulados_basicos_septiembre_2026_coeficiente_xlsx.zip", "878e84d71a23ffdc375735945c6bcd555a0bee960f57e26a043c848dc08b4c7c"]
+    }
+  },
+  "alcaldias": {
+    "fuente": "INEGI. Catálogo Único de Claves Geoestadísticas, entidad 09.",
+    "catalogo": "https://www.inegi.org.mx/servicios/catalogounico/",
+    "consulta": "https://gaia.inegi.org.mx/wscatgeo/v2/mgem/09",
+    "licencia": "https://www.inegi.org.mx/inegi/terminos.html",
+    "transformacion": "Sólo cvegeo y nomgeo. Las claves se asignan por coincidencia exacta de nombre normalizado."
+  }
+}

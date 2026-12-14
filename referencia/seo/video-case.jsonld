@@ -1,0 +1,17 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://example.org/reportes/inundacion-paso-ejemplo-toluca-f5m9",
+  "name": "Video de la inundación en el paso Ejemplo de Toluca",
+  "inLanguage": "es-MX",
+  "mainEntity": {
+    "@type": "VideoObject",
+    "name": "Video de la inundación en el paso Ejemplo de Toluca",
+    "description": "Video ficticio de una inundación recurrente en el paso peatonal.",
+    "uploadDate": "2026-11-04T14:15:00-06:00",
+    "thumbnailUrl": "https://example.org/media/f5m9-portada.webp",
+    "contentUrl": "https://example.org/media/f5m9.mp4",
+    "inLanguage": "es-MX",
+    "transcript": "El agua cubre el paso."
+  }
+}

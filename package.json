@@ -1,0 +1,38 @@
+{
+  "name": "@miracalle/root",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "bun@1.4.4",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "seed": "python3 apps/ingest/seed.py",
+    "data:prepare": "python3 apps/ingest/prepare.py",
+    "test:data": "python3 apps/ingest/test_seed.py",
+    "test:seo": "uv run --no-project apps/web/test_discovery.py",
+    "data:surveys": "python3 apps/ingest/surveys.py",
+    "verify:surveys": "python3 apps/ingest/surveys.py --verify",
+    "data:crawl": "python3 apps/ingest/sources.py",
+    "data:services": "python3 apps/ingest/services.py",
+    "data:service-maps": "uv run --no-project apps/ingest/urban_atlas.py --services",
+    "verify:services": "python3 apps/ingest/services.py --verify && uv run --no-project apps/ingest/urban_atlas.py --services --verify",
+    "test:services": "python3 apps/ingest/test_services.py",
+    "data:urban": "python3 apps/ingest/urban.py",
+    "data:boundaries": "uv run --no-project apps/ingest/urban_atlas.py",
+    "verify:urban": "python3 apps/ingest/urban.py --verify && uv run --no-project apps/ingest/urban_atlas.py --verify",
+    "test:urban": "python3 apps/ingest/test_urban.py",
+    "test:sources": "python3 apps/ingest/test_sources.py",
+    "test:maps": "uv run --no-project apps/ingest/test_maps.py",
+    "verify:grid": "uv run --no-project apps/ingest/grid.py --verify",
+    "check": "bun run typecheck && bun run test:app && bun run test:data && bun run test:sources && bun run test:urban && bun run test:services && bun run test:seo && python3 referencia/verify_pilots.py && python3 referencia/verify_observations.py && uv run --no-project referencia/verify.py",
+    "catalog": "python3 apps/ingest/public_catalog.py",
+    "api": "bun run --cwd apps/api start",
+    "web": "bun run --cwd apps/web dev",
+    "build:web": "bun run --cwd apps/web build",
+    "mobile": "bun run --cwd apps/mobile start",
+    "typecheck": "bun run --cwd apps/api typecheck && bun run --cwd apps/mobile typecheck && bun run --cwd apps/web typecheck",
+    "test:app": "node --experimental-strip-types --test apps/api/test/*.test.mts packages/contracts/*.test.mts apps/mobile/store/*.test.mts"
+  }
+}

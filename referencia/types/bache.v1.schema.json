@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bache · observación",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "diametro_estimado_cm": { "type": "number", "exclusiveMinimum": 0 },
+    "profundidad_estimada_cm": { "type": "number", "exclusiveMinimum": 0 },
+    "carril": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "con_agua": { "type": "boolean" }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://example.org/mx/estado-de-mexico/toluca/baches",
+  "url": "https://example.org/mx/estado-de-mexico/toluca/baches",
+  "name": "Baches en Toluca · mapa, fechas y reparaciones verificadas",
+  "description": "Ejemplo ficticio de una página municipal con seguimiento por calle y enlaces a las evidencias.",
+  "inLanguage": "es-MX",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "url": "https://example.org/reportes/bache-calle-ejemplo-toluca-a7h2" },
+      { "@type": "ListItem", "position": 2, "url": "https://example.org/reportes/bache-calle-muestra-toluca-p1k3" }
+    ]
+  }
+}

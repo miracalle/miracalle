@@ -1,0 +1,73 @@
+version: 1
+requires:
+  platform: [android, ios]
+  runtimeKind: mobile
+steps:
+  - launch: mx.miracalle.app
+  - await: { visible: { id: explore-services } }
+  - await: { idle: true }
+  - tap: { id: explore-services }
+  - await: { visible: { text: '7.16 %' } }
+  - await: { idle: true }
+  - tap: { id: service-topic-2 }
+  - await: { visible: { text: '865,865' } }
+  - await: { idle: true }
+  - tap: { id: services-picker }
+  - await: { visible: { id: query } }
+  - await: { idle: true }
+  - type: { into: { id: query }, text: '15106', submit: false }
+  - await: { visible: { id: place-15106 } }
+  - await: { idle: true }
+  - tap: { id: place-15106 }
+  - await: { visible: { text: '6,368' } }
+  - await: { idle: true }
+  - tap: { id: service-topic-3 }
+  - await: { visible: { text: '25,297' } }
+  - await: { idle: true }
+  - tap: { id: services-zoom }
+  - await: { visible: { text: 'Alejar' } }
+  - await: { idle: true }
+  - tap: { id: services-picker }
+  - await: { visible: { id: query } }
+  - await: { idle: true }
+  - type: { into: { id: query }, text: '02007', submit: false }
+  - await: { visible: { id: place-02007 } }
+  - await: { idle: true }
+  - tap: { id: place-02007 }
+  - await: { visible: { text: 'Sin datos' } }
+  - await: { idle: true }
+  - tap: { id: service-topic-0 }
+  - await: { idle: true }
+  - tap: { id: services-picker }
+  - await: { visible: { id: query } }
+  - await: { idle: true }
+  - type: { into: { id: query }, text: '07125', submit: false }
+  - await: { visible: { id: place-07125 } }
+  - await: { idle: true }
+  - tap: { id: place-07125 }
+  - await: { visible: { text: '0 %' } }
+  - await: { idle: true }
+  - tap: { id: services-picker }
+  - await: { visible: { id: query } }
+  - await: { idle: true }
+  - type: { into: { id: query }, text: '29026', submit: false }
+  - await: { visible: { id: place-29026 } }
+  - await: { idle: true }
+  - tap: { id: place-29026 }
+  - await: { visible: { text: 'Sin datos' } }
+  - await: { idle: true }
+  - tap: { id: services-picker }
+  - await: { visible: { id: query } }
+  - await: { idle: true }
+  - type: { into: { id: query }, text: '09007', submit: false }
+  - await: { visible: { id: place-09007 } }
+  - await: { idle: true }
+  - tap: { id: place-09007 }
+  - await: { visible: { text: '0.8 %' } }
+  - await: { idle: true }
+  - tap: { id: service-topic-1 }
+  - await: { visible: { text: 'Sin datos' } }
+  - await: { idle: true }
+  - tap: { id: services-country }
+  - await: { visible: { text: '1,559,337' } }
+  - await: { idle: true }

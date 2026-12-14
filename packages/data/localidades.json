@@ -1,0 +1,452 @@
+{
+  "acapulco-de-juarez": {
+    "code": "120010001",
+    "name": "Acapulco de Juárez",
+    "lon": -99.8865578,
+    "lat": 16.8618669
+  },
+  "aguascalientes": {
+    "code": "010010001",
+    "name": "Aguascalientes",
+    "lon": -102.2960467,
+    "lat": 21.8798228
+  },
+  "apodaca": {
+    "code": "190060001",
+    "name": "Ciudad Apodaca",
+    "lon": -100.1892278,
+    "lat": 25.7812944
+  },
+  "atizapan-de-zaragoza": {
+    "code": "150130001",
+    "name": "Ciudad López Mateos",
+    "lon": -99.2350408,
+    "lat": 19.5431706
+  },
+  "cancun": {
+    "code": "230050001",
+    "name": "Cancún",
+    "lon": -86.8248111,
+    "lat": 21.1614161
+  },
+  "chetumal": {
+    "code": "230040001",
+    "name": "Chetumal",
+    "lon": -88.2978989,
+    "lat": 18.4938894
+  },
+  "chihuahua": {
+    "code": "080190001",
+    "name": "Chihuahua",
+    "lon": -106.0763067,
+    "lat": 28.6367939
+  },
+  "chilpancingo-de-los-bravo": {
+    "code": "120290001",
+    "name": "Chilpancingo de los Bravo",
+    "lon": -99.5010628,
+    "lat": 17.5516494
+  },
+  "chimalhuacan": {
+    "code": "150310001",
+    "name": "Chimalhuacán",
+    "lon": -98.9452992,
+    "lat": 19.4169075
+  },
+  "ciudad-nezahualcoyotl": {
+    "code": "150580001",
+    "name": "Ciudad Nezahualcóyotl",
+    "lon": -99.0182,
+    "lat": 19.4087633
+  },
+  "ciudad-obregon": {
+    "code": "260180001",
+    "name": "Ciudad Obregón",
+    "lon": -109.9327161,
+    "lat": 27.4964889
+  },
+  "ciudad-victoria": {
+    "code": "280410001",
+    "name": "Ciudad Victoria",
+    "lon": -99.1512503,
+    "lat": 23.7310531
+  },
+  "ciudad-del-carmen": {
+    "code": "040030001",
+    "name": "Ciudad del Carmen",
+    "lon": -91.83645,
+    "lat": 18.6377894
+  },
+  "coatzacoalcos": {
+    "code": "300390001",
+    "name": "Coatzacoalcos",
+    "lon": -94.4530014,
+    "lat": 18.1378828
+  },
+  "colima": {
+    "code": "060020001",
+    "name": "Colima",
+    "lon": -103.7281189,
+    "lat": 19.2429222
+  },
+  "cuautitlan-izcalli": {
+    "code": "151210001",
+    "name": "Cuautitlán Izcalli",
+    "lon": -99.2092861,
+    "lat": 19.6569956
+  },
+  "cuernavaca": {
+    "code": "170070001",
+    "name": "Cuernavaca",
+    "lon": -99.2348969,
+    "lat": 18.9217828
+  },
+  "culiacan": {
+    "code": "250060001",
+    "name": "Culiacán Rosales",
+    "lon": -107.3937561,
+    "lat": 24.8088081
+  },
+  "durango": {
+    "code": "100050001",
+    "name": "Victoria de Durango",
+    "lon": -104.6701944,
+    "lat": 24.0239881
+  },
+  "ecatepec-de-morelos": {
+    "code": "150330001",
+    "name": "Ecatepec de Morelos",
+    "lon": -99.0491586,
+    "lat": 19.5990694
+  },
+  "fresnillo": {
+    "code": "320100001",
+    "name": "Fresnillo",
+    "lon": -102.8682294,
+    "lat": 23.1748947
+  },
+  "general-escobedo": {
+    "code": "190210001",
+    "name": "Ciudad General Escobedo",
+    "lon": -100.3226417,
+    "lat": 25.8079861
+  },
+  "guadalajara": {
+    "code": "140390001",
+    "name": "Guadalajara",
+    "lon": -103.3422222,
+    "lat": 20.6763889
+  },
+  "guadalupe": {
+    "code": "190260001",
+    "name": "Guadalupe",
+    "lon": -100.2598972,
+    "lat": 25.677325
+  },
+  "guanajuato": {
+    "code": "110150001",
+    "name": "Guanajuato",
+    "lon": -101.2536214,
+    "lat": 21.0160975
+  },
+  "hermosillo": {
+    "code": "260300001",
+    "name": "Hermosillo",
+    "lon": -110.9585347,
+    "lat": 29.0748997
+  },
+  "puebla": {
+    "code": "211140001",
+    "name": "Heroica Puebla de Zaragoza",
+    "lon": -98.1974947,
+    "lat": 19.0439897
+  },
+  "irapuato": {
+    "code": "110170001",
+    "name": "Irapuato",
+    "lon": -101.3481169,
+    "lat": 20.6728014
+  },
+  "ixtapa-zihuatanejo": {
+    "code": "120380001",
+    "name": "Zihuatanejo",
+    "lon": -101.5481756,
+    "lat": 17.6504575
+  },
+  "juarez": {
+    "code": "080370001",
+    "name": "Juárez",
+    "lon": -106.4850186,
+    "lat": 31.7464653
+  },
+  "la-laguna": {
+    "code": "100070001",
+    "name": "Gómez Palacio",
+    "lon": -103.4964169,
+    "lat": 25.5701072
+  },
+  "la-paz": {
+    "code": "030030001",
+    "name": "La Paz",
+    "lon": -110.30659,
+    "lat": 24.148745
+  },
+  "leon": {
+    "code": "110200001",
+    "name": "León de los Aldama",
+    "lon": -101.6831997,
+    "lat": 21.1219719
+  },
+  "los-cabos": {
+    "code": "030080001",
+    "name": "San José del Cabo",
+    "lon": -109.6947492,
+    "lat": 23.0615914
+  },
+  "los-mochis": {
+    "code": "250010001",
+    "name": "Los Mochis",
+    "lon": -108.9943428,
+    "lat": 25.7834169
+  },
+  "lazaro-cardenas": {
+    "code": "160520001",
+    "name": "Ciudad Lázaro Cárdenas",
+    "lon": -102.1979808,
+    "lat": 17.9623342
+  },
+  "manzanillo": {
+    "code": "060070001",
+    "name": "Manzanillo",
+    "lon": -104.3163806,
+    "lat": 19.0532058
+  },
+  "mazatlan": {
+    "code": "250120001",
+    "name": "Mazatlán",
+    "lon": -106.4222214,
+    "lat": 23.2003158
+  },
+  "mexicali": {
+    "code": "020020001",
+    "name": "Mexicali",
+    "lon": -115.4755789,
+    "lat": 32.6411758
+  },
+  "monterrey": {
+    "code": "190390001",
+    "name": "Monterrey",
+    "lon": -100.3108917,
+    "lat": 25.6646972
+  },
+  "morelia": {
+    "code": "160530001",
+    "name": "Morelia",
+    "lon": -101.1920464,
+    "lat": 19.7033839
+  },
+  "merida": {
+    "code": "310500001",
+    "name": "Mérida",
+    "lon": -89.624365,
+    "lat": 20.9671842
+  },
+  "naucalpan-de-juarez": {
+    "code": "150570001",
+    "name": "Naucalpan de Juárez",
+    "lon": -99.2332181,
+    "lat": 19.4788028
+  },
+  "nogales": {
+    "code": "260430001",
+    "name": "Heroica Nogales",
+    "lon": -110.945785,
+    "lat": 31.3258975
+  },
+  "nuevo-laredo": {
+    "code": "280270001",
+    "name": "Nuevo Laredo",
+    "lon": -99.5084928,
+    "lat": 27.4862914
+  },
+  "oaxaca-de-juarez": {
+    "code": "200670001",
+    "name": "Oaxaca de Juárez",
+    "lon": -96.7254503,
+    "lat": 17.0599931
+  },
+  "pachuca-de-soto": {
+    "code": "130480001",
+    "name": "Pachuca de Soto",
+    "lon": -98.7370006,
+    "lat": 20.1223597
+  },
+  "piedras-negras": {
+    "code": "050250001",
+    "name": "Piedras Negras",
+    "lon": -100.5284414,
+    "lat": 28.7080931
+  },
+  "puerto-vallarta": {
+    "code": "140670001",
+    "name": "Puerto Vallarta",
+    "lon": -105.2272222,
+    "lat": 20.6136111
+  },
+  "queretaro": {
+    "code": "220140001",
+    "name": "Santiago de Querétaro",
+    "lon": -100.3899572,
+    "lat": 20.5933911
+  },
+  "reynosa": {
+    "code": "280320001",
+    "name": "Reynosa",
+    "lon": -98.2781292,
+    "lat": 26.09235
+  },
+  "saltillo": {
+    "code": "050300001",
+    "name": "Saltillo",
+    "lon": -100.9997211,
+    "lat": 25.4216647
+  },
+  "san-francisco-de-campeche": {
+    "code": "040020001",
+    "name": "San Francisco de Campeche",
+    "lon": -90.5396492,
+    "lat": 19.8448142
+  },
+  "san-luis-potosi": {
+    "code": "240280001",
+    "name": "San Luis Potosí",
+    "lon": -100.9769581,
+    "lat": 22.151655
+  },
+  "san-nicolas-de-los-garza": {
+    "code": "190460001",
+    "name": "San Nicolás de los Garza",
+    "lon": -100.2895861,
+    "lat": 25.7552528
+  },
+  "san-pedro-garza-garcia": {
+    "code": "190190001",
+    "name": "San Pedro Garza García",
+    "lon": -100.4024667,
+    "lat": 25.6651694
+  },
+  "san-pedro-tlaquepaque": {
+    "code": "140980001",
+    "name": "Tlaquepaque",
+    "lon": -103.3072222,
+    "lat": 20.6386111
+  },
+  "santa-catarina": {
+    "code": "190480001",
+    "name": "Ciudad Santa Catarina",
+    "lon": -100.4617472,
+    "lat": 25.6743639
+  },
+  "tampico": {
+    "code": "280380001",
+    "name": "Tampico",
+    "lon": -97.8583867,
+    "lat": 22.2160603
+  },
+  "tapachula": {
+    "code": "070890001",
+    "name": "Tapachula de Córdova y Ordóñez",
+    "lon": -92.26432,
+    "lat": 14.9110714
+  },
+  "tepic": {
+    "code": "180170001",
+    "name": "Tepic",
+    "lon": -104.8937992,
+    "lat": 21.5074131
+  },
+  "tijuana": {
+    "code": "020040001",
+    "name": "Tijuana",
+    "lon": -117.0189133,
+    "lat": 32.5324608
+  },
+  "tlajomulco-de-zuniga": {
+    "code": "140970001",
+    "name": "Tlajomulco de Zúñiga",
+    "lon": -103.4430556,
+    "lat": 20.4736111
+  },
+  "tlalnepantla-de-baz": {
+    "code": "151040001",
+    "name": "Tlalnepantla",
+    "lon": -99.1951983,
+    "lat": 19.5385233
+  },
+  "tlaxcala-de-xicohtencatl": {
+    "code": "290330001",
+    "name": "Tlaxcala de Xicohténcatl",
+    "lon": -98.2376403,
+    "lat": 19.3165528
+  },
+  "toluca": {
+    "code": "151060001",
+    "name": "Toluca de Lerdo",
+    "lon": -99.6573167,
+    "lat": 19.2934881
+  },
+  "tonala": {
+    "code": "141010001",
+    "name": "Tonalá",
+    "lon": -103.2455556,
+    "lat": 20.6233333
+  },
+  "torreon": {
+    "code": "050350001",
+    "name": "Torreón",
+    "lon": -103.4530606,
+    "lat": 25.5417533
+  },
+  "tuxtla-gutierrez": {
+    "code": "071010001",
+    "name": "Tuxtla Gutiérrez",
+    "lon": -93.1151917,
+    "lat": 16.7539722
+  },
+  "uruapan": {
+    "code": "161020001",
+    "name": "Uruapan",
+    "lon": -102.0627992,
+    "lat": 19.4208875
+  },
+  "veracruz": {
+    "code": "301930001",
+    "name": "Veracruz",
+    "lon": -96.1530275,
+    "lat": 19.1903233
+  },
+  "villahermosa": {
+    "code": "270040001",
+    "name": "Villahermosa",
+    "lon": -92.9194161,
+    "lat": 17.9878375
+  },
+  "xalapa": {
+    "code": "300870001",
+    "name": "Xalapa-Enríquez",
+    "lon": -96.9226447,
+    "lat": 19.5270847
+  },
+  "zacatecas": {
+    "code": "320560001",
+    "name": "Zacatecas",
+    "lon": -102.5718364,
+    "lat": 22.7760961
+  },
+  "zapopan": {
+    "code": "141200001",
+    "name": "Zapopan",
+    "lon": -103.3883333,
+    "lat": 20.7205556
+  }
+}

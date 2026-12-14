@@ -1,0 +1,35 @@
+import {app,metadata,services,environment,compareTowns,serviceGrid,national,series,compare,heat,chalco,guides} from "@/site";
+import {Header,ReadMore} from "@/components";
+import {Offline} from "@/offline";
+import {Sources} from "@/references";
+
+export const generateMetadata=()=>metadata(app);
+export default function AppPage(){
+  return <>
+    <Header page={app} tag="Miracalle en tu celular" title="Tus mapas, aun sin conexión" lead="Guarda Miracalle en tu pantalla de inicio y vuelve a los mapas desde un solo lugar. Puedes hacerlo hoy con la versión web, sin abrir una cuenta."/>
+    <div className="app-layout">
+      <div className="prose">
+        <h2>Agrega la versión web a Inicio</h2>
+        <h3>iPhone</h3>
+        <p>En Safari, abre <b>Compartir</b> y toca <b>Agregar a Inicio</b>. Activa <b>Abrir como app web</b> si aparece y toca <b>Agregar</b>.</p>
+        <h3>Android</h3>
+        <p>En Chrome, abre el menú de tres puntos. Elige <b>Instalar y crear acceso directo</b> o <b>Agregar a la pantalla principal</b> y confirma la instalación.</p>
+        <p>Para llevar los mapas, abre Miracalle desde el ícono nuevo, vuelve a esta página y guarda la copia. El navegador y la versión de Inicio pueden guardar copias separadas.</p>
+        <Offline/>
+      </div>
+      <aside>
+        <div className="app-shots">
+          <img src="/previews/zonas.webp" width="572" height="1243" alt="Vista previa del mapa de bacheo por zona en Iztapalapa en la app para iPhone"/>
+          <img src="/previews/comparar.webp" width="572" height="1243" alt="Vista previa de una comparación de Toluca y Monterrey"/>
+        </div>
+        <h2>La app para iPhone y Android</h2>
+        <p>Estas capturas muestran la versión en pruebas. Todavía no está publicada en App Store ni Google Play. En la app podrás guardar borradores privados con fotos. La web no recibe reportes.</p>
+        <a href="/privacidad">Privacidad y uso de datos</a>
+      </aside>
+    </div>
+    <section className="block"><h2>Qué incluye la copia</h2>
+      <div className="stack">{[services,environment,serviceGrid,heat,national,series,chalco,compare,compareTowns,guides].map(item=><ReadMore page={item} key={item.path}/>)}</div>
+    </section>
+    <Sources page={app}/>
+  </>;
+}

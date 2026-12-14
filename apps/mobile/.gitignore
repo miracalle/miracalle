@@ -1,0 +1,5 @@
+expo-env.d.ts
+*.aab
+*.apk
+*.ipa
+*.xcarchive

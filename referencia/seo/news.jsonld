@@ -1,0 +1,17 @@
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "url": "https://example.org/noticias/toluca-verificacion-bacheo-noviembre-2026",
+  "headline": "Toluca tras el bacheo · vecinos documentan dos resultados distintos",
+  "description": "Ejemplo ficticio de una investigación local que contrasta dos cierres municipales con fotografías de seguimiento.",
+  "inLanguage": "es-MX",
+  "datePublished": "2026-11-21T08:00:00-06:00",
+  "dateModified": "2026-11-21T12:00:00-06:00",
+  "author": { "@type": "Person", "name": "Autora de Ejemplo", "url": "https://example.org/equipo/autora-de-ejemplo" },
+  "publisher": { "@type": "Organization", "name": "Redacción de Ejemplo", "url": "https://example.org/" },
+  "image": ["https://example.org/media/a7h2-despues.webp", "https://example.org/media/p1k3-despues.webp"],
+  "citation": [
+    "https://example.org/reportes/bache-calle-ejemplo-toluca-a7h2",
+    "https://example.org/reportes/bache-calle-muestra-toluca-p1k3"
+  ]
+}

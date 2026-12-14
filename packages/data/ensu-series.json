@@ -1,0 +1,58 @@
+{
+  "2025-09": {
+    "estimacion": [
+      "https://www.inegi.org.mx/contenidos/programas/ensu/tabulados/2025/ensu_tabulados_basicos_septiembre_2025_estimacion_xlsx.zip",
+      "01f6e1bb935ad707763ce9bbd3ce60e51a026032c823fa359456183c0eb90094"
+    ],
+    "intervalos": [
+      "https://www.inegi.org.mx/contenidos/programas/ensu/tabulados/2025/ensu_tabulados_basicos_septiembre_2025_intervalos_xlsx.zip",
+      "686136cf62dedbdb8b4c5c7d62c0af66fb134fe218027f0495c5586f308a5bc8"
+    ],
+    "coeficiente": [
+      "https://www.inegi.org.mx/contenidos/programas/ensu/tabulados/2025/ensu_tabulados_basicos_septiembre_2025_coeficiente_xlsx.zip",
+      "eb02dd4de34a42f571b7e699126ed07e2fd9584ae5db633085242f2eb976ac06"
+    ]
+  },
+  "2025-12": {
+    "estimacion": [
+      "https://www.inegi.org.mx/contenidos/programas/ensu/tabulados/2025/ensu_tabulados_basicos_diciembre_2025_estimacion_xlsx.zip",
+      "7cc8f5447b5220944bd676234b399ece6615b8c8c0cb94da1e38667e059e81b7"
+    ],
+    "intervalos": [
+      "https://www.inegi.org.mx/contenidos/programas/ensu/tabulados/2025/ensu_tabulados_basicos_diciembre_2025_intervalos_xlsx.zip",
+      "824059e27d3bb8bfcaf83169b6034e904770e4c723a422f19715c04f32e5ce86"
+    ],
+    "coeficiente": [
+      "https://www.inegi.org.mx/contenidos/programas/ensu/tabulados/2025/ensu_tabulados_basicos_diciembre_2025_coeficiente_xlsx.zip",
+      "7a935f11ec661fb3ad4d3dbcefd22d4185525a0e716fb5f82fb0bd4abdd678f6"
+    ]
+  },
+  "2026-03": {
+    "estimacion": [
+      "https://www.inegi.org.mx/contenidos/programas/ensu/tabulados/2026/ensu_tabulados_basicos_marzo_2026_estimacion_xlsx.zip",
+      "3d6d32b351fb58f01989405ba6f9971101650360b336d148889d2884850603fc"
+    ],
+    "intervalos": [
+      "https://www.inegi.org.mx/contenidos/programas/ensu/tabulados/2026/ensu_tabulados_basicos_marzo_2026_intervalos_xlsx.zip",
+      "3bd7e57a446910a22ef51f0b9ddfa857ccb7f7b69f340502aa5ccfb62ef7f9e1"
+    ],
+    "coeficiente": [
+      "https://www.inegi.org.mx/contenidos/programas/ensu/tabulados/2026/ensu_tabulados_basicos_marzo_2026_coeficiente_xlsx.zip",
+      "383a68b9697ee57cab0691cf606c737bd80e0ada1bf53e98dc0e0a673f7f414b"
+    ]
+  },
+  "2026-06": {
+    "estimacion": [
+      "https://www.inegi.org.mx/contenidos/programas/ensu/tabulados/2026/ensu_tabulados_basicos_junio_2026_estimacion_xlsx.zip",
+      "4e05c0eccfd40fbd63f17b824766493f446dbc3c78e46e6e8da7873c6bb84efe"
+    ],
+    "intervalos": [
+      "https://www.inegi.org.mx/contenidos/programas/ensu/tabulados/2026/ensu_tabulados_basicos_junio_2026_intervalos_xlsx.zip",
+      "5f947fc6e7796ca603dbe2189e4c794dcdcbb196ce1aeb239242dea01dc20397"
+    ],
+    "coeficiente": [
+      "https://www.inegi.org.mx/contenidos/programas/ensu/tabulados/2026/ensu_tabulados_basicos_junio_2026_coeficiente_xlsx.zip",
+      "38ff949426375d5b7d56c79c4faa47667e8dccd0f5ee40dcb46bae1818e23bbe"
+    ]
+  }
+}

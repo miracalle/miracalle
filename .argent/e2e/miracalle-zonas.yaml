@@ -1,0 +1,30 @@
+version: 1
+requires:
+  platform: [android, ios]
+  runtimeKind: mobile
+steps:
+  - launch: mx.miracalle.app
+  - await: { visible: { id: explore-grid } }
+  - await: { idle: true }
+  - tap: { id: explore-grid }
+  - await: { visible: { id: grid-next } }
+  - await: { idle: true }
+  - assert: { text: { in: { id: grid-count }, equals: '55 solicitudes' } }
+  - tap: { id: grid-next }
+  - await: { visible: { text: '46 solicitudes' } }
+  - tap: { id: grid-prev }
+  - await: { visible: { text: '55 solicitudes' } }
+  - tap: { id: map-topic-3 }
+  - await: { visible: { text: '61 solicitudes' } }
+  - tap: { id: grid-picker }
+  - await: { visible: { id: query } }
+  - await: { idle: true }
+  - type: { into: { id: query }, text: Milpa, submit: false }
+  - await: { visible: { id: place-milpa-alta } }
+  - tap: { id: place-milpa-alta }
+  - await: { visible: { id: grid-empty } }
+  - await: { idle: true }
+  - assert: { text: { in: { id: grid-empty }, equals: 'Sin datos publicables' } }
+  - tap: { id: map-topic-0 }
+  - await: { visible: { id: grid-count } }
+  - assert: { text: { in: { id: grid-count }, equals: '29 solicitudes' } }

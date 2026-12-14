@@ -1,0 +1,23 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), geolocation=(), microphone=()
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+  X-Frame-Options: DENY
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/*.txt
+  X-Robots-Tag: noindex
+/descargas/*
+  Content-Type: text/csv; charset=utf-8
+  Content-Disposition: attachment
+/404
+  X-Robots-Tag: noindex
+/novedades.xml
+  Content-Type: application/atom+xml; charset=UTF-8
+/mapas-sw.js
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+/mapas-offline.json
+  Cache-Control: no-store
+  X-Robots-Tag: noindex

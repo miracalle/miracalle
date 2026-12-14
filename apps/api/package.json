@@ -1,0 +1,19 @@
+{
+  "name": "@miracalle/api",
+  "private": true,
+  "version": "0.0.0",
+  "dependencies": {
+    "@miracalle/contracts": "workspace:*",
+    "@miracalle/data": "workspace:*",
+    "sharp": "0.35.6"
+  },
+  "type": "module",
+  "scripts": {
+    "start": "node --experimental-strip-types src/server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "24",
+    "typescript": "~6.0.3"
+  }
+}

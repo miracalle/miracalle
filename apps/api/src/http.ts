@@ -1,0 +1,98 @@
+import { timingSafeEqual } from "node:crypto";
+import { isAbsolute } from "node:path";
+import { byId } from "@miracalle/contracts/places.ts";
+import { uuid } from "@miracalle/contracts/reports.ts";
+import { hash, Invalid, jsonBody, submission } from "./inputs.ts";
+import { pages } from "./pages.ts";
+import { Store } from "./store.ts";
+
+let db:Store|undefined;
+export function storage() {
+  const file=process.env.MIRACALLE_DB;
+  if (!file) return;
+  if (!isAbsolute(file)) throw new Error("MIRACALLE_DB debe ser una ruta absoluta en almacenamiento persistente.");
+  return db ??= new Store(file);
+}
+export function accepting() {
+  return !!(process.env.MIRACALLE_DB && process.env.OPENAI_API_KEY && process.env.MIRACALLE_PUBLISHER &&
+    process.env.MIRACALLE_ADDRESS && process.env.MIRACALLE_ADMIN_TOKEN?.match(/^[a-f0-9]{64}$/) &&
+    process.env.MIRACALLE_REPORTS==="enabled");
+}
+const headers={"Cache-Control":"private, no-store","X-Robots-Tag":"noindex","X-Content-Type-Options":"nosniff"};
+const json=(data:unknown,status=200)=>Response.json(data,{status,headers});
+const unauthorized = () => new Invalid("Se requiere autorización.",401);
+const notFound=()=>new Invalid("No disponible.",404);
+const tokenFor=(request:Request)=>{
+  const token=request.headers.get("authorization")?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];
+  if(!token) throw unauthorized();
+  return token;
+};
+export async function handle(request:Request,store=storage()) {
+  try {
+    const url=new URL(request.url), path=url.pathname, method=request.method;
+    if(method==="GET" && path==="/v1/estado") return json({accepting:accepting()});
+    if(!store) {
+      if(!path.startsWith("/v1/"))throw notFound();
+      if(path==="/v1/public/casos" && method==="GET") return json({items:[],more:false});
+      if(path.startsWith("/v1/public/")) throw notFound();
+      throw new Invalid("Los envíos aún no están disponibles.",503);
+    }
+    if(!path.startsWith("/v1/")){
+      if(!accepting()||method!=="GET")throw notFound();
+      return pages(path,store);
+    }
+    if(path==="/v1/moderacion") {
+      const admin=process.env.MIRACALLE_ADMIN_TOKEN;
+      if(!admin || !/^[a-f0-9]{64}$/.test(admin) || !timingSafeEqual(Buffer.from(admin),Buffer.from(tokenFor(request)))) throw unauthorized();
+      if(method==="GET") return json(store.flags());
+      if(method==="POST") {
+        const {path:target,action}=await jsonBody(request,512);
+        if(typeof target!=="string" || !["withdraw","ban"].includes(action)) throw new Invalid("Acción inválida.");
+        store.moderate(target,action==="ban");
+        return json({ok:true});
+      }
+    }
+    if(path==="/v1/reportes" && method==="POST") {
+      if(!accepting()) throw new Invalid("No se están recibiendo reportes. Conserva tu borrador.",503);
+      const owner=hash(tokenFor(request));
+      const report=submission(await jsonBody(request));
+      return json(await store.submit(report,owner,process.env.OPENAI_API_KEY!));
+    }
+    const id=path.match(/^\/v1\/me\/reportes\/([^/]+)$/)?.[1];
+    if(id && uuid.test(id)) {
+      const owner=hash(tokenFor(request));
+      if(method==="GET") return json(store.receipt(id,owner));
+      if(method==="DELETE") return json(store.withdraw(id,owner));
+    }
+    if(method==="GET"&&!accepting())throw notFound();
+    const viewer=request.headers.has("authorization")?hash(tokenFor(request)):"";
+    if(method==="GET" && path==="/v1/public/casos") {
+      const area=url.searchParams.get("area")??"", page=Number(url.searchParams.get("pagina")??1);
+      if((area && !byId.has(area)) || !Number.isSafeInteger(page) || page<1 || page>1e6) throw new Invalid("Filtro inválido.");
+      const rows=store.list(viewer,page,area);
+      return json({items:rows.slice(0,20),more:rows.length>20});
+    }
+    const match=path.match(/^\/v1\/public\/casos\/([a-z0-9-]{1,160})(?:\/(foto|avisar))?$/);
+    if(match) {
+      const target="/reportes/"+match[1];
+      if(method==="POST" && match[2]==="avisar") {
+        if(!viewer) throw unauthorized();
+        const {reason}=await jsonBody(request,256);
+        store.flag(target,viewer,reason);
+        return json({ok:true});
+      }
+      const item=store.one(target,viewer);
+      if(!item) throw notFound();
+      if(method==="GET" && !match[2]) return json(item);
+      if(method==="GET" && match[2]==="foto") {
+        const photo=store.photo(target);
+        if(!photo) throw notFound();
+        return new Response(new Uint8Array(photo), {headers:{...headers,"Content-Type":"image/jpeg","Content-Disposition":"inline"}});
+      }
+    }
+    throw notFound();
+  } catch(e) {
+    if(e instanceof Invalid) return json({error:e.message},e.status);
+    return json({error:"No se pudo completar la operación."},500);
+  }
+}

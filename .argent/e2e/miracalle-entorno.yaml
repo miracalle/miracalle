@@ -1,0 +1,81 @@
+version: 1
+requires:
+  platform: [android, ios]
+  runtimeKind: mobile
+steps:
+  - launch: mx.miracalle.app
+  - await: { visible: { id: explore-census } }
+  - await: { idle: true }
+  - tap: { id: explore-census }
+  - await: { visible: { text: '37.22 %' } }
+  - await: { idle: true }
+  - tap: { id: census-topic-1 }
+  - tap: { id: extent-1 }
+  - tap: { id: census-picker }
+  - await: { visible: { id: query } }
+  - await: { idle: true }
+  - type: { into: { id: query }, text: '09007', submit: false }
+  - await: { visible: { id: place-09007 } }
+  - await: { idle: true }
+  - tap: { id: place-09007 }
+  - await: { visible: { text: '94.12 %' } }
+  - await: { idle: true }
+  - tap: { id: census-zoom }
+  - await: { visible: { text: 'Alejar' } }
+  - tap: { id: census-country }
+  - tap: { id: census-topic-0 }
+  - tap: { id: extent-0 }
+  - await: { visible: { text: '37.22 %' } }
+  - tap: { id: census-picker }
+  - await: { visible: { id: query } }
+  - await: { idle: true }
+  - type: { into: { id: query }, text: 'Ocampo', submit: false }
+  - await: { visible: { id: place-08051 } }
+  - await: { idle: true }
+  - tap: { id: place-08051 }
+  - await: { visible: { text: 'Sin datos' } }
+  - await: { idle: true }
+  - tap: { id: census-picker }
+  - await: { visible: { id: query } }
+  - await: { idle: true }
+  - type: { into: { id: query }, text: 'San Juan Mixtepec', submit: false }
+  - await: { visible: { id: place-20209 } }
+  - await: { visible: { id: place-20208 } }
+  - await: { idle: true }
+  - tap: { id: place-20209 }
+  - await: { visible: { text: '0 %' } }
+  - await: { idle: true }
+  - tap: { id: extent-1 }
+  - await: { visible: { text: '25.81 %' } }
+  - launch: mx.miracalle.app
+  - await: { visible: { id: explore-map } }
+  - await: { idle: true }
+  - tap: { id: tab-comparar }
+  - await: { visible: { id: compare-urban } }
+  - await: { idle: true }
+  - tap: { id: compare-urban }
+  - await: { visible: { id: town-0 } }
+  - await: { visible: { text: '32.4 %' } }
+  - await: { idle: true }
+  - tap: { id: town-0 }
+  - await: { visible: { id: query } }
+  - await: { idle: true }
+  - type: { into: { id: query }, text: 'San Juan Mixtepec', submit: false }
+  - await: { visible: { id: place-20208 } }
+  - await: { visible: { id: place-20209 } }
+  - await: { idle: true }
+  - tap: { id: place-20208 }
+  - await: { visible: { text: '1.82 %' } }
+  - await: { idle: true }
+  - tap: { id: town-1 }
+  - await: { visible: { id: query } }
+  - await: { idle: true }
+  - type: { into: { id: query }, text: 'San Juan Mixtepec', submit: false }
+  - await: { visible: { id: place-20209 } }
+  - await: { idle: true }
+  - tap: { id: place-20209 }
+  - await: { visible: { text: '0 %' } }
+  - await: { idle: true }
+  - tap: { id: extent-1 }
+  - await: { visible: { text: '25.81 %' } }
+  - await: { visible: { text: '8.18 %' } }

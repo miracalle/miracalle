@@ -1,0 +1,55 @@
+version: 1
+requires:
+  platform: [android, ios]
+  runtimeKind: mobile
+steps:
+  - launch: mx.miracalle.app
+  - await: { visible: { id: explore } }
+  - await: { idle: true }
+  - tap: { id: tab-reportar }
+  - await: { visible: { id: report-city } }
+  - await: { idle: true }
+  - tap: { id: report-city }
+  - await: { visible: { id: query } }
+  - await: { idle: true }
+  - type: { into: { id: query }, text: Toluca, submit: false }
+  - await: { visible: { id: place-toluca } }
+  - tap: { id: place-toluca }
+  - await: { visible: { id: street } }
+  - await: { idle: true }
+  - type: { into: { id: street }, text: 'Calle de prueba y Parque QA', submit: true }
+  - await: { idle: true }
+  - scroll-to: { target: { id: summary } }
+  - type: { into: { id: summary }, text: 'Ejemplo local de pavimento irregular en el cruce.', submit: false }
+  - await: { idle: true }
+  - scroll-to: { target: { id: preview } }
+  - tap: { id: preview }
+  - await: { visible: { text: Vista previa } }
+  - await: { idle: true }
+  - assert: { visible: { text: 'Calle de prueba y Parque QA' } }
+  - assert: { visible: { text: 'Ejemplo local de pavimento irregular en el cruce.' } }
+  - tap: { id: draft-save }
+  - await: { visible: { text: 'Bache · Calle de prueba y Parque QA' } }
+  - await: { idle: true }
+  - tap: { text: 'Bache · Calle de prueba y Parque QA' }
+  - await: { visible: { id: draft-share } }
+  - await: { idle: true }
+  - tap: { id: draft-edit }
+  - await: { visible: { id: street } }
+  - await: { idle: true }
+  - tap: { text: Banqueta }
+  - scroll-to: { target: { id: draft-save } }
+  - tap: { id: draft-save }
+  - await: { visible: { text: 'Banqueta · Calle de prueba y Parque QA' } }
+  - await: { idle: true }
+  - tap: { text: 'Banqueta · Calle de prueba y Parque QA' }
+  - await: { visible: { id: draft-delete } }
+  - await: { idle: true }
+  - assert: { visible: { text: 'Calle de prueba y Parque QA' } }
+  - tap: { id: draft-delete }
+  - await: { visible: { text: '¿Eliminar de este dispositivo?' } }
+  - await: { idle: true }
+  - tap: { text: { matches: '^(Eliminar|ELIMINAR)$' } }
+  - await: { visible: { id: activity } }
+  - await: { idle: true }
+  - assert: { hidden: { text: 'Calle de prueba y Parque QA' } }

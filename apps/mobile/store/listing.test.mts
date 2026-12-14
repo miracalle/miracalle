@@ -1,0 +1,53 @@
+import assert from "node:assert/strict";
+import {test} from "node:test";
+import {readFileSync} from "node:fs";
+import {areas,email} from "@miracalle/contracts/places.ts";
+import {regions,urbanCountry} from "@miracalle/contracts/urban.ts";
+import {serviceCountry} from "@miracalle/contracts/service-data.ts";
+import {grid} from "@miracalle/contracts/grid.ts";
+import refs from "@miracalle/contracts/references.json" with {type:"json"};
+import listing from "./es-MX/listing.json" with {type:"json"};
+
+const {appStore:apple,googlePlay:play}=listing;
+test("Mexican Spanish storefront copy fits both providers",()=>{
+  assert.equal(listing.locale,"es-MX");
+  assert.equal(apple.locale,"es-MX");
+  assert.equal(play.locale,"es-419");
+  assert.equal(play.graphicsAltText.phoneScreenshots.length,8);
+  for(const [s,limit] of [
+    [apple.name,30],[apple.subtitle,30],[apple.promotionalText,170],[apple.description,4000],
+    [play.title,30],[play.shortDescription,80],[play.fullDescription,4000]
+  ] as const){
+    assert.ok(s.trim().length&&s.length<=limit&&s.trim()===s);
+  }
+  assert.ok(Buffer.byteLength(apple.keywords)<=100);
+  const keys=apple.keywords.split(",");
+  assert.equal(keys.length,new Set(keys).size);
+  assert.ok(keys.every(k=>k.length>2&&k.trim()===k));
+});
+test("Both storefronts disclose sources and the private nature of a draft",()=>{
+  for(const copy of [apple.description,play.fullDescription]){
+    for(const ref of [refs.tables,refs.geo,refs.environment,refs.censusBounds,refs.government,refs.governmentResults,refs.municipalFrame,refs.archive,refs.chalcoLights])assert.ok(copy.includes(ref.url));
+    assert.match(copy,/No representa a ninguna entidad de gobierno/);
+    assert.match(copy,/borradores se guardan en el dispositivo/);
+    assert.ok(copy.includes(areas.length+" áreas urbanas"));
+    assert.ok(copy.includes(regions.length+" entidades"));
+    assert.ok(copy.includes(urbanCountry.blocks.toLocaleString("es-MX")+" manzanas"));
+    assert.ok(copy.includes(serviceCountry.units.toLocaleString("es-MX")+" municipios y alcaldías"));
+    const requests=serviceCountry.values.slice(1).reduce<number>((sum,v)=>sum+v!,0);
+    assert.ok(copy.includes(requests.toLocaleString("es-MX")+" solicitudes"));
+    assert.match(copy,/Compara dos municipios o alcaldías/);
+  }
+  assert.ok(apple.promotionalText.includes(grid.cells.length+" zonas"));
+  assert.equal(listing.supportEmail,email);
+  for(const url of [listing.marketingUrl,listing.privacyPolicyUrl,listing.supportUrl])assert.equal(new URL(url).origin,"https://miracalle.mx");
+});
+test("Play icon is an opaque 512 pixel RGB PNG",()=>{
+  const data=readFileSync(new URL("./es-MX/icon.png",import.meta.url));
+  assert.equal(data.toString("ascii",1,4),"PNG");
+  assert.equal(data.readUInt32BE(16),512);
+  assert.equal(data.readUInt32BE(20),512);
+  assert.equal(data[24],8);
+  assert.equal(data[25],2);
+  assert.ok(data.length<1024*1024);
+});

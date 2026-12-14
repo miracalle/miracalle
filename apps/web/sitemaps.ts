@@ -1,0 +1,18 @@
+import {production,url,preview,app,type PageInfo} from "./site";
+
+export function xml(root:"sitemapindex"|"urlset",body:string){
+  const xml=`<?xml version="1.0" encoding="UTF-8"?>
+<${root} xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${production?body:""}
+</${root}>`;
+  return new Response(xml,{headers:{"Content-Type":"application/xml; charset=utf-8"}});
+}
+export function sitemap(pages:PageInfo[]){
+  return xml("urlset",pages.filter(p=>!p.noindex).map(p=>{
+    const images=[preview(p).path];
+    if(p.path==="/")images.push("/calle.webp");
+    if(p===app)images.push("/previews/zonas.webp","/previews/comparar.webp");
+    const image=images.map(path=>`<image:image><image:loc>${url(path)}</image:loc></image:image>`).join("");
+    return `<url><loc>${url(p.path)}</loc><lastmod>2026-12-14</lastmod>${image}</url>`;
+  }).join("\n"));
+}

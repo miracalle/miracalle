@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Otro reporte · sin clasificación previa",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "tema_sugerido": { "type": "string", "minLength": 1, "maxLength": 120 }
+  }
+}

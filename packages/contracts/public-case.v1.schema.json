@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Miracalle · Ficha pública v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["path", "title", "summary", "public_place", "topic", "published_at", "updated_at", "robots"],
+  "properties": {
+    "path": {"type": "string", "pattern": "^/reportes/[a-z0-9]+(-[a-z0-9]+)+$", "not": {"pattern": "[\\r\\n]"}},
+    "title": {"type": "string", "pattern": "\\S"},
+    "summary": {"type": "string", "pattern": "\\S"},
+    "public_place": {"type": ["string", "null"]},
+    "topic": {"type": "string", "minLength": 1},
+    "published_at": {"type": "integer", "minimum": 0},
+    "updated_at": {"type": "integer", "minimum": 0},
+    "robots": {"enum": ["index,follow", "noindex,follow"]}
+  }
+}

@@ -1,0 +1,911 @@
+mes,entidad,area,problema,porcentaje,ic90_inf,ic90_sup,cv_pct,precision,fila
+2026-09,Aguascalientes,Aguascalientes,Alumbrado público insuficiente,49.98,44.59,55.37,6.558,alta,31
+2026-09,Aguascalientes,Aguascalientes,Baches en calles y avenidas,91.38,87.68,95.09,2.465,alta,25
+2026-09,Aguascalientes,Aguascalientes,Calles y avenidas con embotellamientos frecuentes,49.71,43.94,55.49,7.061,alta,32
+2026-09,Aguascalientes,Aguascalientes,Coladeras tapadas por acumulación de desechos,62.51,56.44,68.59,5.909,alta,27
+2026-09,Aguascalientes,Aguascalientes,Deficiencias en la red pública de drenaje,55.71,49.50,61.91,6.773,alta,29
+2026-09,Aguascalientes,Aguascalientes,Fallas y fugas en el suministro de agua potable,86.24,82.04,90.44,2.960,alta,26
+2026-09,Aguascalientes,Aguascalientes,Hospitales saturados o con servicio deficiente,58.34,52.38,64.31,6.219,alta,28
+2026-09,Aguascalientes,Aguascalientes,Ineficiencia en el servicio de limpia y recolección de basura,33.02,27.11,38.93,10.874,alta,35
+2026-09,Aguascalientes,Aguascalientes,Parques y jardines descuidados,39.33,34.07,44.59,8.137,alta,34
+2026-09,Aguascalientes,Aguascalientes,Servicio de transporte público deficiente,42.93,37.40,48.46,7.830,alta,33
+2026-09,Baja California,Mexicali,Alumbrado público insuficiente,56.70,51.21,62.20,5.892,alta,40
+2026-09,Baja California,Mexicali,Baches en calles y avenidas,85.07,80.64,89.51,3.169,alta,38
+2026-09,Baja California,Mexicali,Calles y avenidas con embotellamientos frecuentes,52.43,45.91,58.96,7.563,alta,41
+2026-09,Baja California,Mexicali,Coladeras tapadas por acumulación de desechos,48.66,42.51,54.81,7.681,alta,44
+2026-09,Baja California,Mexicali,Deficiencias en la red pública de drenaje,38.06,31.69,44.43,10.177,alta,45
+2026-09,Baja California,Mexicali,Fallas y fugas en el suministro de agua potable,25.90,20.97,30.83,11.579,alta,47
+2026-09,Baja California,Mexicali,Hospitales saturados o con servicio deficiente,61.69,55.28,68.11,6.325,alta,39
+2026-09,Baja California,Mexicali,Ineficiencia en el servicio de limpia y recolección de basura,22.56,17.62,27.50,13.310,alta,48
+2026-09,Baja California,Mexicali,Parques y jardines descuidados,48.96,43.30,54.62,7.033,alta,43
+2026-09,Baja California,Mexicali,Servicio de transporte público deficiente,29.71,24.68,34.74,10.289,alta,46
+2026-09,Baja California,Tijuana,Alumbrado público insuficiente,66.75,60.39,73.11,5.789,alta,53
+2026-09,Baja California,Tijuana,Baches en calles y avenidas,92.48,88.97,95.99,2.307,alta,50
+2026-09,Baja California,Tijuana,Calles y avenidas con embotellamientos frecuentes,70.86,64.55,77.17,5.416,alta,52
+2026-09,Baja California,Tijuana,Coladeras tapadas por acumulación de desechos,62.65,56.03,69.27,6.422,alta,54
+2026-09,Baja California,Tijuana,Deficiencias en la red pública de drenaje,43.13,36.88,49.39,8.816,alta,58
+2026-09,Baja California,Tijuana,Fallas y fugas en el suministro de agua potable,79.14,73.50,84.77,4.329,alta,51
+2026-09,Baja California,Tijuana,Hospitales saturados o con servicio deficiente,51.13,45.62,56.65,6.560,alta,56
+2026-09,Baja California,Tijuana,Ineficiencia en el servicio de limpia y recolección de basura,37.32,30.87,43.77,10.510,alta,59
+2026-09,Baja California,Tijuana,Parques y jardines descuidados,47.47,40.88,54.06,8.443,alta,57
+2026-09,Baja California,Tijuana,Servicio de transporte público deficiente,30.83,25.47,36.18,10.558,alta,60
+2026-09,Baja California Sur,La Paz,Alumbrado público insuficiente,66.67,60.90,72.43,5.256,alta,65
+2026-09,Baja California Sur,La Paz,Baches en calles y avenidas,86.79,82.90,90.68,2.724,alta,63
+2026-09,Baja California Sur,La Paz,Calles y avenidas con embotellamientos frecuentes,51.53,46.25,56.80,6.219,alta,68
+2026-09,Baja California Sur,La Paz,Coladeras tapadas por acumulación de desechos,49.43,43.50,55.36,7.294,alta,69
+2026-09,Baja California Sur,La Paz,Deficiencias en la red pública de drenaje,62.06,56.48,67.64,5.467,alta,67
+2026-09,Baja California Sur,La Paz,Fallas y fugas en el suministro de agua potable,84.64,80.84,88.43,2.724,alta,64
+2026-09,Baja California Sur,La Paz,Hospitales saturados o con servicio deficiente,65.69,60.27,71.11,5.016,alta,66
+2026-09,Baja California Sur,La Paz,Ineficiencia en el servicio de limpia y recolección de basura,46.14,40.20,52.08,7.824,alta,71
+2026-09,Baja California Sur,La Paz,Parques y jardines descuidados,35.87,29.67,42.07,10.507,alta,73
+2026-09,Baja California Sur,La Paz,Servicio de transporte público deficiente,47.68,42.27,53.09,6.897,alta,70
+2026-09,Baja California Sur,Los Cabos,Alumbrado público insuficiente,64.68,59.14,70.21,5.204,alta,78
+2026-09,Baja California Sur,Los Cabos,Baches en calles y avenidas,83.15,78.28,88.02,3.562,alta,76
+2026-09,Baja California Sur,Los Cabos,Calles y avenidas con embotellamientos frecuentes,74.90,68.85,80.95,4.912,alta,77
+2026-09,Baja California Sur,Los Cabos,Coladeras tapadas por acumulación de desechos,56.83,51.14,62.53,6.090,alta,80
+2026-09,Baja California Sur,Los Cabos,Deficiencias en la red pública de drenaje,58.17,50.77,65.56,7.728,alta,79
+2026-09,Baja California Sur,Los Cabos,Fallas y fugas en el suministro de agua potable,88.75,84.46,93.04,2.938,alta,75
+2026-09,Baja California Sur,Los Cabos,Hospitales saturados o con servicio deficiente,56.46,50.45,62.47,6.470,alta,81
+2026-09,Baja California Sur,Los Cabos,Ineficiencia en el servicio de limpia y recolección de basura,28.83,23.51,34.15,11.226,alta,85
+2026-09,Baja California Sur,Los Cabos,Parques y jardines descuidados,42.93,36.70,49.15,8.820,alta,83
+2026-09,Baja California Sur,Los Cabos,Servicio de transporte público deficiente,51.32,44.03,58.62,8.644,alta,82
+2026-09,Campeche,Ciudad del Carmen,Alumbrado público insuficiente,49.02,42.49,55.54,8.093,alta,102
+2026-09,Campeche,Ciudad del Carmen,Baches en calles y avenidas,53.34,47.04,59.63,7.176,alta,101
+2026-09,Campeche,Ciudad del Carmen,Calles y avenidas con embotellamientos frecuentes,35.53,29.14,41.92,10.936,alta,106
+2026-09,Campeche,Ciudad del Carmen,Coladeras tapadas por acumulación de desechos,43.09,36.31,49.87,9.566,alta,104
+2026-09,Campeche,Ciudad del Carmen,Deficiencias en la red pública de drenaje,32.30,26.42,38.17,11.059,alta,107
+2026-09,Campeche,Ciudad del Carmen,Fallas y fugas en el suministro de agua potable,70.39,64.77,76.02,4.857,alta,100
+2026-09,Campeche,Ciudad del Carmen,Hospitales saturados o con servicio deficiente,44.75,37.76,51.75,9.504,alta,103
+2026-09,Campeche,Ciudad del Carmen,Ineficiencia en el servicio de limpia y recolección de basura,11.43,7.20,15.67,22.526,moderada,109
+2026-09,Campeche,Ciudad del Carmen,Parques y jardines descuidados,7.48,4.35,10.60,25.421,moderada,110
+2026-09,Campeche,Ciudad del Carmen,Servicio de transporte público deficiente,25.04,19.34,30.73,13.830,alta,108
+2026-09,Campeche,San Francisco de Campeche,Alumbrado público insuficiente,67.08,61.25,72.90,5.281,alta,89
+2026-09,Campeche,San Francisco de Campeche,Baches en calles y avenidas,85.56,81.06,90.05,3.194,alta,88
+2026-09,Campeche,San Francisco de Campeche,Calles y avenidas con embotellamientos frecuentes,44.91,39.12,50.70,7.836,alta,95
+2026-09,Campeche,San Francisco de Campeche,Coladeras tapadas por acumulación de desechos,61.10,55.03,67.17,6.043,alta,91
+2026-09,Campeche,San Francisco de Campeche,Deficiencias en la red pública de drenaje,44.45,38.25,50.64,8.473,alta,96
+2026-09,Campeche,San Francisco de Campeche,Fallas y fugas en el suministro de agua potable,59.26,52.56,65.96,6.874,alta,92
+2026-09,Campeche,San Francisco de Campeche,Hospitales saturados o con servicio deficiente,62.18,55.69,68.67,6.349,alta,90
+2026-09,Campeche,San Francisco de Campeche,Ineficiencia en el servicio de limpia y recolección de basura,22.10,17.59,26.60,12.399,alta,98
+2026-09,Campeche,San Francisco de Campeche,Parques y jardines descuidados,50.62,43.60,57.63,8.429,alta,93
+2026-09,Campeche,San Francisco de Campeche,Servicio de transporte público deficiente,32.54,27.05,38.03,10.257,alta,97
+2026-09,Chiapas,Tapachula,Alumbrado público insuficiente,83.33,79.22,87.44,2.999,alta,200
+2026-09,Chiapas,Tapachula,Baches en calles y avenidas,83.38,78.63,88.12,3.460,alta,199
+2026-09,Chiapas,Tapachula,Calles y avenidas con embotellamientos frecuentes,47.96,42.32,53.61,7.154,alta,207
+2026-09,Chiapas,Tapachula,Coladeras tapadas por acumulación de desechos,73.81,68.25,79.36,4.576,alta,202
+2026-09,Chiapas,Tapachula,Deficiencias en la red pública de drenaje,63.50,57.64,69.36,5.610,alta,204
+2026-09,Chiapas,Tapachula,Fallas y fugas en el suministro de agua potable,75.42,70.66,80.18,3.838,alta,201
+2026-09,Chiapas,Tapachula,Hospitales saturados o con servicio deficiente,62.08,55.10,69.05,6.830,alta,206
+2026-09,Chiapas,Tapachula,Ineficiencia en el servicio de limpia y recolección de basura,62.16,55.94,68.38,6.088,alta,205
+2026-09,Chiapas,Tapachula,Parques y jardines descuidados,47.09,41.49,52.70,7.238,alta,208
+2026-09,Chiapas,Tapachula,Servicio de transporte público deficiente,30.27,24.47,36.06,11.637,alta,209
+2026-09,Chiapas,Tuxtla Gutiérrez,Alumbrado público insuficiente,71.04,66.48,75.60,3.900,alta,189
+2026-09,Chiapas,Tuxtla Gutiérrez,Baches en calles y avenidas,87.13,82.87,91.38,2.971,alta,187
+2026-09,Chiapas,Tuxtla Gutiérrez,Calles y avenidas con embotellamientos frecuentes,57.61,51.78,63.43,6.146,alta,193
+2026-09,Chiapas,Tuxtla Gutiérrez,Coladeras tapadas por acumulación de desechos,64.70,59.66,69.75,4.739,alta,191
+2026-09,Chiapas,Tuxtla Gutiérrez,Deficiencias en la red pública de drenaje,56.84,50.76,62.91,6.502,alta,194
+2026-09,Chiapas,Tuxtla Gutiérrez,Fallas y fugas en el suministro de agua potable,79.28,75.00,83.56,3.283,alta,188
+2026-09,Chiapas,Tuxtla Gutiérrez,Hospitales saturados o con servicio deficiente,70.48,65.81,75.14,4.023,alta,190
+2026-09,Chiapas,Tuxtla Gutiérrez,Ineficiencia en el servicio de limpia y recolección de basura,51.94,46.48,57.41,6.399,alta,196
+2026-09,Chiapas,Tuxtla Gutiérrez,Parques y jardines descuidados,50.76,45.91,55.60,5.804,alta,197
+2026-09,Chiapas,Tuxtla Gutiérrez,Servicio de transporte público deficiente,53.00,47.75,58.25,6.025,alta,195
+2026-09,Chihuahua,Chihuahua,Alumbrado público insuficiente,40.68,34.44,46.91,9.318,alta,216
+2026-09,Chihuahua,Chihuahua,Baches en calles y avenidas,81.49,77.04,85.94,3.321,alta,212
+2026-09,Chihuahua,Chihuahua,Calles y avenidas con embotellamientos frecuentes,49.88,44.48,55.27,6.577,alta,215
+2026-09,Chihuahua,Chihuahua,Coladeras tapadas por acumulación de desechos,20.51,16.02,25.00,13.303,alta,220
+2026-09,Chihuahua,Chihuahua,Deficiencias en la red pública de drenaje,16.62,12.31,20.92,15.743,moderada,221
+2026-09,Chihuahua,Chihuahua,Fallas y fugas en el suministro de agua potable,57.45,51.83,63.08,5.953,alta,214
+2026-09,Chihuahua,Chihuahua,Hospitales saturados o con servicio deficiente,58.15,52.46,63.84,5.945,alta,213
+2026-09,Chihuahua,Chihuahua,Ineficiencia en el servicio de limpia y recolección de basura,15.73,11.17,20.29,17.628,moderada,222
+2026-09,Chihuahua,Chihuahua,Parques y jardines descuidados,31.70,25.62,37.77,11.644,alta,217
+2026-09,Chihuahua,Chihuahua,Servicio de transporte público deficiente,24.36,19.42,29.29,12.326,alta,219
+2026-09,Chihuahua,Juárez,Alumbrado público insuficiente,62.85,57.83,67.88,4.861,alta,226
+2026-09,Chihuahua,Juárez,Baches en calles y avenidas,89.75,85.69,93.81,2.752,alta,224
+2026-09,Chihuahua,Juárez,Calles y avenidas con embotellamientos frecuentes,58.58,52.89,64.28,5.912,alta,229
+2026-09,Chihuahua,Juárez,Coladeras tapadas por acumulación de desechos,66.29,60.99,71.59,4.860,alta,225
+2026-09,Chihuahua,Juárez,Deficiencias en la red pública de drenaje,57.42,51.72,63.13,6.040,alta,230
+2026-09,Chihuahua,Juárez,Fallas y fugas en el suministro de agua potable,60.00,54.07,65.93,6.008,alta,228
+2026-09,Chihuahua,Juárez,Hospitales saturados o con servicio deficiente,60.52,54.88,66.16,5.667,alta,227
+2026-09,Chihuahua,Juárez,Ineficiencia en el servicio de limpia y recolección de basura,17.47,13.59,21.35,13.504,alta,234
+2026-09,Chihuahua,Juárez,Parques y jardines descuidados,50.52,44.18,56.87,7.636,alta,231
+2026-09,Chihuahua,Juárez,Servicio de transporte público deficiente,43.56,37.74,49.39,8.135,alta,233
+2026-09,Ciudad de México,Azcapotzalco,Alumbrado público insuficiente,39.30,33.12,45.48,9.557,alta,401
+2026-09,Ciudad de México,Azcapotzalco,Baches en calles y avenidas,86.31,81.91,90.71,3.102,alta,397
+2026-09,Ciudad de México,Azcapotzalco,Calles y avenidas con embotellamientos frecuentes,44.04,37.68,50.40,8.781,alta,400
+2026-09,Ciudad de México,Azcapotzalco,Coladeras tapadas por acumulación de desechos,51.09,45.14,57.05,7.087,alta,399
+2026-09,Ciudad de México,Azcapotzalco,Deficiencias en la red pública de drenaje,33.11,26.85,39.37,11.498,alta,402
+2026-09,Ciudad de México,Azcapotzalco,Fallas y fugas en el suministro de agua potable,52.26,46.54,57.98,6.655,alta,398
+2026-09,Ciudad de México,Azcapotzalco,Hospitales saturados o con servicio deficiente,30.10,24.91,35.29,10.482,alta,404
+2026-09,Ciudad de México,Azcapotzalco,Ineficiencia en el servicio de limpia y recolección de basura,18.71,13.19,24.24,17.951,moderada,407
+2026-09,Ciudad de México,Azcapotzalco,Parques y jardines descuidados,27.46,22.12,32.80,11.826,alta,405
+2026-09,Ciudad de México,Azcapotzalco,Servicio de transporte público deficiente,22.99,18.52,27.45,11.806,alta,406
+2026-09,Ciudad de México,Benito Juárez,Alumbrado público insuficiente,36.90,31.49,42.30,8.900,alta,290
+2026-09,Ciudad de México,Benito Juárez,Baches en calles y avenidas,86.06,82.33,89.79,2.636,alta,287
+2026-09,Ciudad de México,Benito Juárez,Calles y avenidas con embotellamientos frecuentes,66.29,60.86,71.71,4.975,alta,288
+2026-09,Ciudad de México,Benito Juárez,Coladeras tapadas por acumulación de desechos,48.20,42.22,54.17,7.535,alta,289
+2026-09,Ciudad de México,Benito Juárez,Deficiencias en la red pública de drenaje,29.31,23.20,35.42,12.670,alta,291
+2026-09,Ciudad de México,Benito Juárez,Fallas y fugas en el suministro de agua potable,27.29,22.29,32.29,11.135,alta,293
+2026-09,Ciudad de México,Benito Juárez,Hospitales saturados o con servicio deficiente,21.23,16.22,26.25,14.359,alta,294
+2026-09,Ciudad de México,Benito Juárez,Ineficiencia en el servicio de limpia y recolección de basura,12.93,8.47,17.38,20.940,moderada,296
+2026-09,Ciudad de México,Benito Juárez,Parques y jardines descuidados,28.35,22.18,34.51,13.226,alta,292
+2026-09,Ciudad de México,Benito Juárez,Servicio de transporte público deficiente,10.78,6.52,15.05,24.048,moderada,297
+2026-09,Ciudad de México,Coyoacán,Alumbrado público insuficiente,44.27,38.75,49.79,7.579,alta,303
+2026-09,Ciudad de México,Coyoacán,Baches en calles y avenidas,85.23,80.86,89.61,3.121,alta,299
+2026-09,Ciudad de México,Coyoacán,Calles y avenidas con embotellamientos frecuentes,53.46,47.44,59.48,6.847,alta,301
+2026-09,Ciudad de México,Coyoacán,Coladeras tapadas por acumulación de desechos,64.60,59.34,69.87,4.951,alta,300
+2026-09,Ciudad de México,Coyoacán,Deficiencias en la red pública de drenaje,39.12,33.35,44.89,8.964,alta,304
+2026-09,Ciudad de México,Coyoacán,Fallas y fugas en el suministro de agua potable,46.20,39.25,53.14,9.140,alta,302
+2026-09,Ciudad de México,Coyoacán,Hospitales saturados o con servicio deficiente,29.98,24.18,35.77,11.755,alta,307
+2026-09,Ciudad de México,Coyoacán,Ineficiencia en el servicio de limpia y recolección de basura,22.52,17.59,27.45,13.315,alta,309
+2026-09,Ciudad de México,Coyoacán,Parques y jardines descuidados,37.96,31.98,43.94,9.572,alta,305
+2026-09,Ciudad de México,Coyoacán,Servicio de transporte público deficiente,29.42,24.27,34.56,10.632,alta,308
+2026-09,Ciudad de México,Cuajimalpa de Morelos,Alumbrado público insuficiente,39.91,33.56,46.26,9.676,alta,414
+2026-09,Ciudad de México,Cuajimalpa de Morelos,Baches en calles y avenidas,78.47,74.18,82.77,3.325,alta,409
+2026-09,Ciudad de México,Cuajimalpa de Morelos,Calles y avenidas con embotellamientos frecuentes,77.86,71.91,83.80,4.639,alta,410
+2026-09,Ciudad de México,Cuajimalpa de Morelos,Coladeras tapadas por acumulación de desechos,46.95,39.86,54.03,9.178,alta,412
+2026-09,Ciudad de México,Cuajimalpa de Morelos,Deficiencias en la red pública de drenaje,36.93,31.07,42.79,9.640,alta,415
+2026-09,Ciudad de México,Cuajimalpa de Morelos,Fallas y fugas en el suministro de agua potable,53.49,46.23,60.75,8.252,alta,411
+2026-09,Ciudad de México,Cuajimalpa de Morelos,Hospitales saturados o con servicio deficiente,26.84,22.00,31.67,10.953,alta,417
+2026-09,Ciudad de México,Cuajimalpa de Morelos,Ineficiencia en el servicio de limpia y recolección de basura,24.75,19.54,29.95,12.797,alta,418
+2026-09,Ciudad de México,Cuajimalpa de Morelos,Parques y jardines descuidados,18.26,13.52,23.00,15.770,moderada,419
+2026-09,Ciudad de México,Cuajimalpa de Morelos,Servicio de transporte público deficiente,42.18,36.06,48.30,8.817,alta,413
+2026-09,Ciudad de México,Cuauhtémoc,Alumbrado público insuficiente,61.30,55.84,66.75,5.409,alta,276
+2026-09,Ciudad de México,Cuauhtémoc,Baches en calles y avenidas,85.19,81.20,89.18,2.849,alta,274
+2026-09,Ciudad de México,Cuauhtémoc,Calles y avenidas con embotellamientos frecuentes,62.27,55.60,68.95,6.514,alta,275
+2026-09,Ciudad de México,Cuauhtémoc,Coladeras tapadas por acumulación de desechos,57.92,51.92,63.91,6.295,alta,277
+2026-09,Ciudad de México,Cuauhtémoc,Deficiencias en la red pública de drenaje,33.83,27.85,39.80,10.734,alta,280
+2026-09,Ciudad de México,Cuauhtémoc,Fallas y fugas en el suministro de agua potable,32.07,25.01,39.13,13.387,alta,281
+2026-09,Ciudad de México,Cuauhtémoc,Hospitales saturados o con servicio deficiente,29.83,24.10,35.57,11.689,alta,282
+2026-09,Ciudad de México,Cuauhtémoc,Ineficiencia en el servicio de limpia y recolección de basura,28.50,22.83,34.16,12.083,alta,284
+2026-09,Ciudad de México,Cuauhtémoc,Parques y jardines descuidados,45.74,39.30,52.19,8.570,alta,278
+2026-09,Ciudad de México,Cuauhtémoc,Servicio de transporte público deficiente,28.68,22.79,34.57,12.485,alta,283
+2026-09,Ciudad de México,Gustavo A. Madero,Alumbrado público insuficiente,46.93,41.50,52.36,7.033,alta,241
+2026-09,Ciudad de México,Gustavo A. Madero,Baches en calles y avenidas,82.23,77.57,86.89,3.448,alta,238
+2026-09,Ciudad de México,Gustavo A. Madero,Calles y avenidas con embotellamientos frecuentes,48.74,41.87,55.60,8.564,alta,240
+2026-09,Ciudad de México,Gustavo A. Madero,Coladeras tapadas por acumulación de desechos,60.88,55.53,66.22,5.339,alta,239
+2026-09,Ciudad de México,Gustavo A. Madero,Deficiencias en la red pública de drenaje,41.15,35.87,46.42,7.793,alta,244
+2026-09,Ciudad de México,Gustavo A. Madero,Fallas y fugas en el suministro de agua potable,44.26,37.24,51.27,9.634,alta,243
+2026-09,Ciudad de México,Gustavo A. Madero,Hospitales saturados o con servicio deficiente,38.28,32.06,44.50,9.880,alta,245
+2026-09,Ciudad de México,Gustavo A. Madero,Ineficiencia en el servicio de limpia y recolección de basura,24.36,19.56,29.15,11.965,alta,248
+2026-09,Ciudad de México,Gustavo A. Madero,Parques y jardines descuidados,32.30,26.84,37.76,10.273,alta,247
+2026-09,Ciudad de México,Gustavo A. Madero,Servicio de transporte público deficiente,32.46,26.26,38.66,11.611,alta,246
+2026-09,Ciudad de México,Iztacalco,Alumbrado público insuficiente,42.27,36.30,48.24,8.586,alta,256
+2026-09,Ciudad de México,Iztacalco,Baches en calles y avenidas,84.22,80.08,88.35,2.985,alta,250
+2026-09,Ciudad de México,Iztacalco,Calles y avenidas con embotellamientos frecuentes,60.92,55.02,66.82,5.891,alta,252
+2026-09,Ciudad de México,Iztacalco,Coladeras tapadas por acumulación de desechos,63.83,59.05,68.60,4.546,alta,251
+2026-09,Ciudad de México,Iztacalco,Deficiencias en la red pública de drenaje,48.52,42.32,54.72,7.766,alta,255
+2026-09,Ciudad de México,Iztacalco,Fallas y fugas en el suministro de agua potable,50.88,44.19,57.58,7.994,alta,254
+2026-09,Ciudad de México,Iztacalco,Hospitales saturados o con servicio deficiente,36.49,30.89,42.08,9.320,alta,258
+2026-09,Ciudad de México,Iztacalco,Ineficiencia en el servicio de limpia y recolección de basura,27.80,22.98,32.62,10.537,alta,260
+2026-09,Ciudad de México,Iztacalco,Parques y jardines descuidados,39.46,33.71,45.22,8.866,alta,257
+2026-09,Ciudad de México,Iztacalco,Servicio de transporte público deficiente,28.62,22.08,35.16,13.895,alta,259
+2026-09,Ciudad de México,Iztapalapa,Alumbrado público insuficiente,56.47,51.27,61.67,5.597,alta,340
+2026-09,Ciudad de México,Iztapalapa,Baches en calles y avenidas,88.13,84.07,92.19,2.802,alta,336
+2026-09,Ciudad de México,Iztapalapa,Calles y avenidas con embotellamientos frecuentes,43.02,37.14,48.90,8.307,alta,343
+2026-09,Ciudad de México,Iztapalapa,Coladeras tapadas por acumulación de desechos,69.10,64.31,73.89,4.212,alta,337
+2026-09,Ciudad de México,Iztapalapa,Deficiencias en la red pública de drenaje,46.78,40.28,53.28,8.445,alta,341
+2026-09,Ciudad de México,Iztapalapa,Fallas y fugas en el suministro de agua potable,62.61,56.92,68.31,5.533,alta,338
+2026-09,Ciudad de México,Iztapalapa,Hospitales saturados o con servicio deficiente,42.88,36.37,49.39,9.229,alta,344
+2026-09,Ciudad de México,Iztapalapa,Ineficiencia en el servicio de limpia y recolección de basura,26.93,21.75,32.11,11.694,alta,346
+2026-09,Ciudad de México,Iztapalapa,Parques y jardines descuidados,44.88,38.30,51.46,8.909,alta,342
+2026-09,Ciudad de México,Iztapalapa,Servicio de transporte público deficiente,32.64,26.43,38.85,11.569,alta,345
+2026-09,Ciudad de México,La Magdalena Contreras,Alumbrado público insuficiente,50.64,44.35,56.93,7.557,alta,315
+2026-09,Ciudad de México,La Magdalena Contreras,Baches en calles y avenidas,81.01,76.81,85.21,3.152,alta,311
+2026-09,Ciudad de México,La Magdalena Contreras,Calles y avenidas con embotellamientos frecuentes,68.16,62.00,74.31,5.489,alta,312
+2026-09,Ciudad de México,La Magdalena Contreras,Coladeras tapadas por acumulación de desechos,61.24,55.27,67.21,5.925,alta,313
+2026-09,Ciudad de México,La Magdalena Contreras,Deficiencias en la red pública de drenaje,33.43,28.19,38.66,9.528,alta,319
+2026-09,Ciudad de México,La Magdalena Contreras,Fallas y fugas en el suministro de agua potable,46.00,39.83,52.17,8.154,alta,317
+2026-09,Ciudad de México,La Magdalena Contreras,Hospitales saturados o con servicio deficiente,25.12,19.92,30.33,12.601,alta,321
+2026-09,Ciudad de México,La Magdalena Contreras,Ineficiencia en el servicio de limpia y recolección de basura,38.68,33.32,44.03,8.422,alta,318
+2026-09,Ciudad de México,La Magdalena Contreras,Parques y jardines descuidados,26.71,20.65,32.78,13.807,alta,320
+2026-09,Ciudad de México,La Magdalena Contreras,Servicio de transporte público deficiente,55.93,49.56,62.30,6.925,alta,314
+2026-09,Ciudad de México,Miguel Hidalgo,Alumbrado público insuficiente,38.44,32.48,44.39,9.423,alta,425
+2026-09,Ciudad de México,Miguel Hidalgo,Baches en calles y avenidas,73.86,68.11,79.62,4.740,alta,421
+2026-09,Ciudad de México,Miguel Hidalgo,Calles y avenidas con embotellamientos frecuentes,54.85,48.92,60.78,6.576,alta,423
+2026-09,Ciudad de México,Miguel Hidalgo,Coladeras tapadas por acumulación de desechos,61.63,56.38,66.87,5.174,alta,422
+2026-09,Ciudad de México,Miguel Hidalgo,Deficiencias en la red pública de drenaje,39.91,32.66,47.16,11.045,alta,424
+2026-09,Ciudad de México,Miguel Hidalgo,Fallas y fugas en el suministro de agua potable,26.58,20.83,32.34,13.167,alta,429
+2026-09,Ciudad de México,Miguel Hidalgo,Hospitales saturados o con servicio deficiente,22.48,17.60,27.35,13.189,alta,430
+2026-09,Ciudad de México,Miguel Hidalgo,Ineficiencia en el servicio de limpia y recolección de basura,28.67,23.84,33.50,10.238,alta,427
+2026-09,Ciudad de México,Miguel Hidalgo,Parques y jardines descuidados,28.65,23.08,34.23,11.831,alta,428
+2026-09,Ciudad de México,Miguel Hidalgo,Servicio de transporte público deficiente,22.29,16.82,27.76,14.926,alta,431
+2026-09,Ciudad de México,Milpa Alta,Alumbrado público insuficiente,53.30,46.44,60.15,7.818,alta,351
+2026-09,Ciudad de México,Milpa Alta,Baches en calles y avenidas,83.53,79.76,87.30,2.744,alta,348
+2026-09,Ciudad de México,Milpa Alta,Calles y avenidas con embotellamientos frecuentes,48.39,41.89,54.89,8.168,alta,352
+2026-09,Ciudad de México,Milpa Alta,Coladeras tapadas por acumulación de desechos,43.81,38.28,49.34,7.669,alta,353
+2026-09,Ciudad de México,Milpa Alta,Deficiencias en la red pública de drenaje,32.34,26.46,38.22,11.058,alta,356
+2026-09,Ciudad de México,Milpa Alta,Fallas y fugas en el suministro de agua potable,67.09,61.37,72.81,5.182,alta,349
+2026-09,Ciudad de México,Milpa Alta,Hospitales saturados o con servicio deficiente,34.58,28.59,40.57,10.526,alta,355
+2026-09,Ciudad de México,Milpa Alta,Ineficiencia en el servicio de limpia y recolección de basura,22.34,17.32,27.36,13.663,alta,358
+2026-09,Ciudad de México,Milpa Alta,Parques y jardines descuidados,25.04,20.05,30.02,12.101,alta,357
+2026-09,Ciudad de México,Milpa Alta,Servicio de transporte público deficiente,54.68,48.80,60.57,6.544,alta,350
+2026-09,Ciudad de México,Tlalpan,Alumbrado público insuficiente,41.06,35.50,46.61,8.226,alta,329
+2026-09,Ciudad de México,Tlalpan,Baches en calles y avenidas,80.16,74.38,85.94,4.386,alta,323
+2026-09,Ciudad de México,Tlalpan,Calles y avenidas con embotellamientos frecuentes,54.80,47.53,62.06,8.056,alta,325
+2026-09,Ciudad de México,Tlalpan,Coladeras tapadas por acumulación de desechos,55.73,48.36,63.10,8.039,alta,324
+2026-09,Ciudad de México,Tlalpan,Deficiencias en la red pública de drenaje,38.59,32.45,44.73,9.674,alta,330
+2026-09,Ciudad de México,Tlalpan,Fallas y fugas en el suministro de agua potable,51.96,46.31,57.61,6.611,alta,326
+2026-09,Ciudad de México,Tlalpan,Hospitales saturados o con servicio deficiente,41.65,34.63,48.66,10.240,alta,328
+2026-09,Ciudad de México,Tlalpan,Ineficiencia en el servicio de limpia y recolección de basura,29.77,23.46,36.07,12.875,alta,332
+2026-09,Ciudad de México,Tlalpan,Parques y jardines descuidados,24.76,18.97,30.56,14.223,alta,333
+2026-09,Ciudad de México,Tlalpan,Servicio de transporte público deficiente,45.13,39.03,51.23,8.211,alta,327
+2026-09,Ciudad de México,Tláhuac,Alumbrado público insuficiente,38.43,32.93,43.93,8.705,alta,368
+2026-09,Ciudad de México,Tláhuac,Baches en calles y avenidas,82.34,77.46,87.22,3.603,alta,360
+2026-09,Ciudad de México,Tláhuac,Calles y avenidas con embotellamientos frecuentes,40.34,33.37,47.31,10.500,alta,366
+2026-09,Ciudad de México,Tláhuac,Coladeras tapadas por acumulación de desechos,67.20,60.27,74.13,6.269,alta,361
+2026-09,Ciudad de México,Tláhuac,Deficiencias en la red pública de drenaje,51.18,44.52,57.84,7.909,alta,364
+2026-09,Ciudad de México,Tláhuac,Fallas y fugas en el suministro de agua potable,54.15,46.94,61.35,8.091,alta,363
+2026-09,Ciudad de México,Tláhuac,Hospitales saturados o con servicio deficiente,42.36,36.01,48.71,9.113,alta,365
+2026-09,Ciudad de México,Tláhuac,Ineficiencia en el servicio de limpia y recolección de basura,32.67,27.02,38.32,10.519,alta,369
+2026-09,Ciudad de México,Tláhuac,Parques y jardines descuidados,39.82,34.38,45.26,8.300,alta,367
+2026-09,Ciudad de México,Tláhuac,Servicio de transporte público deficiente,28.88,23.62,34.14,11.069,alta,370
+2026-09,Ciudad de México,Venustiano Carranza,Alumbrado público insuficiente,46.52,40.34,52.70,8.072,alta,264
+2026-09,Ciudad de México,Venustiano Carranza,Baches en calles y avenidas,74.78,68.81,80.76,4.858,alta,262
+2026-09,Ciudad de México,Venustiano Carranza,Calles y avenidas con embotellamientos frecuentes,38.63,31.76,45.51,10.821,alta,266
+2026-09,Ciudad de México,Venustiano Carranza,Coladeras tapadas por acumulación de desechos,54.54,47.73,61.36,7.594,alta,263
+2026-09,Ciudad de México,Venustiano Carranza,Deficiencias en la red pública de drenaje,34.20,27.32,41.08,12.224,alta,267
+2026-09,Ciudad de México,Venustiano Carranza,Fallas y fugas en el suministro de agua potable,32.83,27.36,38.30,10.136,alta,268
+2026-09,Ciudad de México,Venustiano Carranza,Hospitales saturados o con servicio deficiente,31.86,25.88,37.84,11.413,alta,269
+2026-09,Ciudad de México,Venustiano Carranza,Ineficiencia en el servicio de limpia y recolección de basura,22.74,17.85,27.62,13.057,alta,270
+2026-09,Ciudad de México,Venustiano Carranza,Parques y jardines descuidados,21.95,18.04,25.86,10.840,alta,271
+2026-09,Ciudad de México,Venustiano Carranza,Servicio de transporte público deficiente,18.33,13.85,22.80,14.847,alta,272
+2026-09,Ciudad de México,Xochimilco,Alumbrado público insuficiente,62.93,56.98,68.87,5.744,alta,373
+2026-09,Ciudad de México,Xochimilco,Baches en calles y avenidas,81.10,76.47,85.72,3.469,alta,372
+2026-09,Ciudad de México,Xochimilco,Calles y avenidas con embotellamientos frecuentes,51.61,45.37,57.85,7.351,alta,377
+2026-09,Ciudad de México,Xochimilco,Coladeras tapadas por acumulación de desechos,60.08,53.98,66.19,6.173,alta,374
+2026-09,Ciudad de México,Xochimilco,Deficiencias en la red pública de drenaje,51.90,45.51,58.29,7.486,alta,376
+2026-09,Ciudad de México,Xochimilco,Fallas y fugas en el suministro de agua potable,58.97,52.97,64.97,6.183,alta,375
+2026-09,Ciudad de México,Xochimilco,Hospitales saturados o con servicio deficiente,32.17,27.35,37.00,9.117,alta,381
+2026-09,Ciudad de México,Xochimilco,Ineficiencia en el servicio de limpia y recolección de basura,33.29,28.46,38.11,8.816,alta,380
+2026-09,Ciudad de México,Xochimilco,Parques y jardines descuidados,31.81,26.53,37.10,10.100,alta,382
+2026-09,Ciudad de México,Xochimilco,Servicio de transporte público deficiente,35.74,29.34,42.13,10.877,alta,379
+2026-09,Ciudad de México,Álvaro Obregón,Alumbrado público insuficiente,48.65,41.16,56.13,9.353,alta,387
+2026-09,Ciudad de México,Álvaro Obregón,Baches en calles y avenidas,78.01,71.84,84.18,4.805,alta,385
+2026-09,Ciudad de México,Álvaro Obregón,Calles y avenidas con embotellamientos frecuentes,56.54,49.35,63.72,7.728,alta,386
+2026-09,Ciudad de México,Álvaro Obregón,Coladeras tapadas por acumulación de desechos,40.19,32.93,47.44,10.978,alta,388
+2026-09,Ciudad de México,Álvaro Obregón,Deficiencias en la red pública de drenaje,24.57,18.59,30.55,14.800,alta,394
+2026-09,Ciudad de México,Álvaro Obregón,Fallas y fugas en el suministro de agua potable,38.51,32.23,44.80,9.915,alta,389
+2026-09,Ciudad de México,Álvaro Obregón,Hospitales saturados o con servicio deficiente,30.02,24.41,35.63,11.368,alta,392
+2026-09,Ciudad de México,Álvaro Obregón,Ineficiencia en el servicio de limpia y recolección de basura,20.80,14.52,27.07,18.346,moderada,395
+2026-09,Ciudad de México,Álvaro Obregón,Parques y jardines descuidados,27.84,22.12,33.56,12.496,alta,393
+2026-09,Ciudad de México,Álvaro Obregón,Servicio de transporte público deficiente,32.82,26.20,39.44,12.261,alta,391
+2026-09,Coahuila de Zaragoza,Piedras Negras,Alumbrado público insuficiente,21.93,17.54,26.32,12.179,alta,155
+2026-09,Coahuila de Zaragoza,Piedras Negras,Baches en calles y avenidas,70.74,65.59,75.89,4.427,alta,150
+2026-09,Coahuila de Zaragoza,Piedras Negras,Calles y avenidas con embotellamientos frecuentes,27.20,21.17,33.24,13.488,alta,154
+2026-09,Coahuila de Zaragoza,Piedras Negras,Coladeras tapadas por acumulación de desechos,42.79,36.11,49.46,9.483,alta,152
+2026-09,Coahuila de Zaragoza,Piedras Negras,Deficiencias en la red pública de drenaje,51.97,45.59,58.34,7.459,alta,151
+2026-09,Coahuila de Zaragoza,Piedras Negras,Fallas y fugas en el suministro de agua potable,78.49,74.65,82.33,2.973,alta,149
+2026-09,Coahuila de Zaragoza,Piedras Negras,Hospitales saturados o con servicio deficiente,33.33,28.38,38.27,9.015,alta,153
+2026-09,Coahuila de Zaragoza,Piedras Negras,Ineficiencia en el servicio de limpia y recolección de basura,9.81,5.90,13.72,24.210,moderada,159
+2026-09,Coahuila de Zaragoza,Piedras Negras,Parques y jardines descuidados,21.83,16.15,27.51,15.830,moderada,156
+2026-09,Coahuila de Zaragoza,Piedras Negras,Servicio de transporte público deficiente,10.32,7.28,13.36,17.896,moderada,158
+2026-09,Coahuila de Zaragoza,Saltillo,Alumbrado público insuficiente,39.16,33.97,44.35,8.058,alta,117
+2026-09,Coahuila de Zaragoza,Saltillo,Baches en calles y avenidas,83.78,79.23,88.32,3.296,alta,113
+2026-09,Coahuila de Zaragoza,Saltillo,Calles y avenidas con embotellamientos frecuentes,45.52,39.84,51.20,7.586,alta,114
+2026-09,Coahuila de Zaragoza,Saltillo,Coladeras tapadas por acumulación de desechos,36.27,31.11,41.43,8.652,alta,118
+2026-09,Coahuila de Zaragoza,Saltillo,Deficiencias en la red pública de drenaje,20.96,16.16,25.77,13.935,alta,122
+2026-09,Coahuila de Zaragoza,Saltillo,Fallas y fugas en el suministro de agua potable,45.31,39.60,51.03,7.669,alta,115
+2026-09,Coahuila de Zaragoza,Saltillo,Hospitales saturados o con servicio deficiente,43.59,37.17,50.00,8.948,alta,116
+2026-09,Coahuila de Zaragoza,Saltillo,Ineficiencia en el servicio de limpia y recolección de basura,9.50,6.69,12.31,18.002,moderada,123
+2026-09,Coahuila de Zaragoza,Saltillo,Parques y jardines descuidados,28.97,23.75,34.18,10.943,alta,120
+2026-09,Coahuila de Zaragoza,Saltillo,Servicio de transporte público deficiente,33.54,28.57,38.51,9.012,alta,119
+2026-09,Coahuila de Zaragoza,Torreón,Alumbrado público insuficiente,39.10,33.97,44.22,7.975,alta,143
+2026-09,Coahuila de Zaragoza,Torreón,Baches en calles y avenidas,84.06,80.18,87.95,2.811,alta,137
+2026-09,Coahuila de Zaragoza,Torreón,Calles y avenidas con embotellamientos frecuentes,42.25,35.56,48.95,9.638,alta,142
+2026-09,Coahuila de Zaragoza,Torreón,Coladeras tapadas por acumulación de desechos,56.65,50.36,62.94,6.752,alta,140
+2026-09,Coahuila de Zaragoza,Torreón,Deficiencias en la red pública de drenaje,61.42,56.19,66.65,5.178,alta,139
+2026-09,Coahuila de Zaragoza,Torreón,Fallas y fugas en el suministro de agua potable,77.94,73.70,82.18,3.308,alta,138
+2026-09,Coahuila de Zaragoza,Torreón,Hospitales saturados o con servicio deficiente,43.58,38.03,49.14,7.749,alta,141
+2026-09,Coahuila de Zaragoza,Torreón,Ineficiencia en el servicio de limpia y recolección de basura,11.34,7.43,15.26,20.965,moderada,147
+2026-09,Coahuila de Zaragoza,Torreón,Parques y jardines descuidados,32.14,27.34,36.93,9.071,alta,145
+2026-09,Coahuila de Zaragoza,Torreón,Servicio de transporte público deficiente,37.87,32.15,43.60,9.186,alta,144
+2026-09,Coahuila de Zaragoza / Durango,La Laguna,Alumbrado público insuficiente,44.70,40.79,48.60,5.317,alta,129
+2026-09,Coahuila de Zaragoza / Durango,La Laguna,Baches en calles y avenidas,86.04,83.21,88.88,2.004,alta,125
+2026-09,Coahuila de Zaragoza / Durango,La Laguna,Calles y avenidas con embotellamientos frecuentes,36.65,32.03,41.27,7.668,alta,131
+2026-09,Coahuila de Zaragoza / Durango,La Laguna,Coladeras tapadas por acumulación de desechos,51.93,47.36,56.50,5.347,alta,128
+2026-09,Coahuila de Zaragoza / Durango,La Laguna,Deficiencias en la red pública de drenaje,58.80,54.82,62.78,4.117,alta,127
+2026-09,Coahuila de Zaragoza / Durango,La Laguna,Fallas y fugas en el suministro de agua potable,70.73,67.33,74.13,2.922,alta,126
+2026-09,Coahuila de Zaragoza / Durango,La Laguna,Hospitales saturados o con servicio deficiente,40.46,36.45,44.47,6.028,alta,130
+2026-09,Coahuila de Zaragoza / Durango,La Laguna,Ineficiencia en el servicio de limpia y recolección de basura,12.75,9.98,15.53,13.210,alta,135
+2026-09,Coahuila de Zaragoza / Durango,La Laguna,Parques y jardines descuidados,32.02,28.46,35.58,6.760,alta,133
+2026-09,Coahuila de Zaragoza / Durango,La Laguna,Servicio de transporte público deficiente,34.98,30.75,39.21,7.349,alta,132
+2026-09,Colima,Colima,Alumbrado público insuficiente,70.07,64.79,75.36,4.587,alta,163
+2026-09,Colima,Colima,Baches en calles y avenidas,80.60,75.32,85.88,3.984,alta,162
+2026-09,Colima,Colima,Calles y avenidas con embotellamientos frecuentes,24.90,19.96,29.83,12.050,alta,170
+2026-09,Colima,Colima,Coladeras tapadas por acumulación de desechos,33.43,27.96,38.89,9.947,alta,167
+2026-09,Colima,Colima,Deficiencias en la red pública de drenaje,22.91,17.87,27.95,13.380,alta,171
+2026-09,Colima,Colima,Fallas y fugas en el suministro de agua potable,27.02,21.53,32.52,12.365,alta,168
+2026-09,Colima,Colima,Hospitales saturados o con servicio deficiente,49.19,43.66,54.73,6.839,alta,165
+2026-09,Colima,Colima,Ineficiencia en el servicio de limpia y recolección de basura,22.13,17.01,27.25,14.075,alta,172
+2026-09,Colima,Colima,Parques y jardines descuidados,54.35,48.64,60.07,6.391,alta,164
+2026-09,Colima,Colima,Servicio de transporte público deficiente,25.67,20.52,30.83,12.215,alta,169
+2026-09,Colima,Manzanillo,Alumbrado público insuficiente,59.89,54.51,65.27,5.461,alta,179
+2026-09,Colima,Manzanillo,Baches en calles y avenidas,92.99,90.42,95.56,1.678,alta,174
+2026-09,Colima,Manzanillo,Calles y avenidas con embotellamientos frecuentes,78.60,73.67,83.52,3.807,alta,176
+2026-09,Colima,Manzanillo,Coladeras tapadas por acumulación de desechos,70.84,65.64,76.03,4.458,alta,177
+2026-09,Colima,Manzanillo,Deficiencias en la red pública de drenaje,58.20,52.85,63.55,5.588,alta,180
+2026-09,Colima,Manzanillo,Fallas y fugas en el suministro de agua potable,81.39,77.13,85.65,3.179,alta,175
+2026-09,Colima,Manzanillo,Hospitales saturados o con servicio deficiente,69.75,64.27,75.23,4.779,alta,178
+2026-09,Colima,Manzanillo,Ineficiencia en el servicio de limpia y recolección de basura,44.42,39.06,49.78,7.332,alta,184
+2026-09,Colima,Manzanillo,Parques y jardines descuidados,52.35,46.53,58.17,6.761,alta,182
+2026-09,Colima,Manzanillo,Servicio de transporte público deficiente,55.98,49.76,62.20,6.757,alta,181
+2026-09,Durango,Durango,Alumbrado público insuficiente,46.67,39.92,53.42,8.793,alta,438
+2026-09,Durango,Durango,Baches en calles y avenidas,84.25,78.16,90.33,4.391,alta,434
+2026-09,Durango,Durango,Calles y avenidas con embotellamientos frecuentes,40.62,33.56,47.68,10.562,alta,441
+2026-09,Durango,Durango,Coladeras tapadas por acumulación de desechos,57.16,50.57,63.75,7.011,alta,436
+2026-09,Durango,Durango,Deficiencias en la red pública de drenaje,42.65,36.99,48.30,8.066,alta,440
+2026-09,Durango,Durango,Fallas y fugas en el suministro de agua potable,61.05,55.23,66.87,5.795,alta,435
+2026-09,Durango,Durango,Hospitales saturados o con servicio deficiente,57.05,50.52,63.57,6.955,alta,437
+2026-09,Durango,Durango,Ineficiencia en el servicio de limpia y recolección de basura,14.60,10.03,19.16,19.010,moderada,444
+2026-09,Durango,Durango,Parques y jardines descuidados,30.21,23.94,36.47,12.603,alta,442
+2026-09,Durango,Durango,Servicio de transporte público deficiente,24.84,19.19,30.49,13.827,alta,443
+2026-09,Guanajuato,Guanajuato,Alumbrado público insuficiente,68.64,62.16,75.11,5.734,alta,473
+2026-09,Guanajuato,Guanajuato,Baches en calles y avenidas,76.08,71.39,80.77,3.746,alta,471
+2026-09,Guanajuato,Guanajuato,Calles y avenidas con embotellamientos frecuentes,69.77,64.22,75.31,4.829,alta,472
+2026-09,Guanajuato,Guanajuato,Coladeras tapadas por acumulación de desechos,52.83,47.24,58.42,6.435,alta,475
+2026-09,Guanajuato,Guanajuato,Deficiencias en la red pública de drenaje,26.37,20.99,31.75,12.407,alta,481
+2026-09,Guanajuato,Guanajuato,Fallas y fugas en el suministro de agua potable,45.39,38.98,51.81,8.593,alta,478
+2026-09,Guanajuato,Guanajuato,Hospitales saturados o con servicio deficiente,51.57,45.91,57.22,6.665,alta,476
+2026-09,Guanajuato,Guanajuato,Ineficiencia en el servicio de limpia y recolección de basura,41.43,36.38,46.48,7.412,alta,479
+2026-09,Guanajuato,Guanajuato,Parques y jardines descuidados,40.15,34.87,45.44,8.001,alta,480
+2026-09,Guanajuato,Guanajuato,Servicio de transporte público deficiente,56.43,50.57,62.29,6.316,alta,474
+2026-09,Guanajuato,Irapuato,Alumbrado público insuficiente,44.28,37.87,50.68,8.798,alta,489
+2026-09,Guanajuato,Irapuato,Baches en calles y avenidas,73.64,67.68,79.61,4.925,alta,483
+2026-09,Guanajuato,Irapuato,Calles y avenidas con embotellamientos frecuentes,45.35,40.01,50.70,7.166,alta,488
+2026-09,Guanajuato,Irapuato,Coladeras tapadas por acumulación de desechos,65.65,60.01,71.30,5.228,alta,485
+2026-09,Guanajuato,Irapuato,Deficiencias en la red pública de drenaje,46.69,40.83,52.55,7.635,alta,487
+2026-09,Guanajuato,Irapuato,Fallas y fugas en el suministro de agua potable,42.84,37.22,48.46,7.979,alta,490
+2026-09,Guanajuato,Irapuato,Hospitales saturados o con servicio deficiente,47.14,40.90,53.39,8.049,alta,486
+2026-09,Guanajuato,Irapuato,Ineficiencia en el servicio de limpia y recolección de basura,8.17,5.56,10.78,19.449,moderada,493
+2026-09,Guanajuato,Irapuato,Parques y jardines descuidados,17.76,13.51,22.01,14.552,alta,492
+2026-09,Guanajuato,Irapuato,Servicio de transporte público deficiente,25.45,20.68,30.21,11.390,alta,491
+2026-09,Guanajuato,León de los Aldama,Alumbrado público insuficiente,39.84,32.80,46.88,10.737,alta,466
+2026-09,Guanajuato,León de los Aldama,Baches en calles y avenidas,56.07,50.18,61.97,6.391,alta,459
+2026-09,Guanajuato,León de los Aldama,Calles y avenidas con embotellamientos frecuentes,40.66,34.07,47.26,9.859,alta,465
+2026-09,Guanajuato,León de los Aldama,Coladeras tapadas por acumulación de desechos,52.11,46.78,57.45,6.227,alta,461
+2026-09,Guanajuato,León de los Aldama,Deficiencias en la red pública de drenaje,28.58,22.82,34.35,12.266,alta,467
+2026-09,Guanajuato,León de los Aldama,Fallas y fugas en el suministro de agua potable,42.44,36.02,48.86,9.195,alta,463
+2026-09,Guanajuato,León de los Aldama,Hospitales saturados o con servicio deficiente,47.51,41.34,53.68,7.895,alta,462
+2026-09,Guanajuato,León de los Aldama,Ineficiencia en el servicio de limpia y recolección de basura,12.00,8.07,15.94,19.920,moderada,469
+2026-09,Guanajuato,León de los Aldama,Parques y jardines descuidados,25.99,20.53,31.46,12.778,alta,468
+2026-09,Guanajuato,León de los Aldama,Servicio de transporte público deficiente,41.66,35.27,48.05,9.328,alta,464
+2026-09,Guerrero,Acapulco de Juárez,Alumbrado público insuficiente,73.84,68.69,78.99,4.239,alta,498
+2026-09,Guerrero,Acapulco de Juárez,Baches en calles y avenidas,83.26,78.57,87.96,3.426,alta,497
+2026-09,Guerrero,Acapulco de Juárez,Calles y avenidas con embotellamientos frecuentes,54.48,48.31,60.64,6.877,alta,503
+2026-09,Guerrero,Acapulco de Juárez,Coladeras tapadas por acumulación de desechos,69.60,63.75,75.45,5.108,alta,499
+2026-09,Guerrero,Acapulco de Juárez,Deficiencias en la red pública de drenaje,64.43,58.54,70.31,5.553,alta,500
+2026-09,Guerrero,Acapulco de Juárez,Fallas y fugas en el suministro de agua potable,90.14,86.81,93.48,2.248,alta,496
+2026-09,Guerrero,Acapulco de Juárez,Hospitales saturados o con servicio deficiente,58.75,51.74,65.76,7.254,alta,501
+2026-09,Guerrero,Acapulco de Juárez,Ineficiencia en el servicio de limpia y recolección de basura,41.19,34.38,48.01,10.052,alta,505
+2026-09,Guerrero,Acapulco de Juárez,Parques y jardines descuidados,39.76,32.86,46.66,10.550,alta,506
+2026-09,Guerrero,Acapulco de Juárez,Servicio de transporte público deficiente,43.30,36.82,49.79,9.104,alta,504
+2026-09,Guerrero,Chilpancingo de los Bravo,Alumbrado público insuficiente,77.36,71.98,82.74,4.226,alta,510
+2026-09,Guerrero,Chilpancingo de los Bravo,Baches en calles y avenidas,85.89,81.86,89.93,2.857,alta,508
+2026-09,Guerrero,Chilpancingo de los Bravo,Calles y avenidas con embotellamientos frecuentes,62.45,57.28,67.62,5.032,alta,514
+2026-09,Guerrero,Chilpancingo de los Bravo,Coladeras tapadas por acumulación de desechos,74.87,69.64,80.10,4.248,alta,511
+2026-09,Guerrero,Chilpancingo de los Bravo,Deficiencias en la red pública de drenaje,62.46,56.74,68.18,5.567,alta,513
+2026-09,Guerrero,Chilpancingo de los Bravo,Fallas y fugas en el suministro de agua potable,84.87,80.71,89.02,2.975,alta,509
+2026-09,Guerrero,Chilpancingo de los Bravo,Hospitales saturados o con servicio deficiente,61.27,54.43,68.10,6.785,alta,515
+2026-09,Guerrero,Chilpancingo de los Bravo,Ineficiencia en el servicio de limpia y recolección de basura,55.97,50.28,61.67,6.187,alta,516
+2026-09,Guerrero,Chilpancingo de los Bravo,Parques y jardines descuidados,46.80,40.93,52.68,7.633,alta,518
+2026-09,Guerrero,Chilpancingo de los Bravo,Servicio de transporte público deficiente,48.33,42.51,54.15,7.317,alta,517
+2026-09,Guerrero,Ixtapa-Zihuatanejo,Alumbrado público insuficiente,41.07,35.05,47.09,8.909,alta,525
+2026-09,Guerrero,Ixtapa-Zihuatanejo,Baches en calles y avenidas,45.35,39.20,51.50,8.249,alta,524
+2026-09,Guerrero,Ixtapa-Zihuatanejo,Calles y avenidas con embotellamientos frecuentes,25.21,20.24,30.18,11.986,alta,527
+2026-09,Guerrero,Ixtapa-Zihuatanejo,Coladeras tapadas por acumulación de desechos,48.49,42.47,54.50,7.542,alta,523
+2026-09,Guerrero,Ixtapa-Zihuatanejo,Deficiencias en la red pública de drenaje,37.59,32.06,43.11,8.941,alta,526
+2026-09,Guerrero,Ixtapa-Zihuatanejo,Fallas y fugas en el suministro de agua potable,58.07,52.08,64.06,6.270,alta,521
+2026-09,Guerrero,Ixtapa-Zihuatanejo,Hospitales saturados o con servicio deficiente,65.63,60.33,70.94,4.914,alta,520
+2026-09,Guerrero,Ixtapa-Zihuatanejo,Ineficiencia en el servicio de limpia y recolección de basura,11.34,7.47,15.21,20.738,moderada,530
+2026-09,Guerrero,Ixtapa-Zihuatanejo,Parques y jardines descuidados,19.90,15.18,24.62,14.421,alta,528
+2026-09,Guerrero,Ixtapa-Zihuatanejo,Servicio de transporte público deficiente,17.19,12.58,21.80,16.307,moderada,529
+2026-09,Hidalgo,Pachuca de Soto,Alumbrado público insuficiente,68.82,63.00,74.64,5.138,alta,536
+2026-09,Hidalgo,Pachuca de Soto,Baches en calles y avenidas,93.91,91.50,96.31,1.557,alta,533
+2026-09,Hidalgo,Pachuca de Soto,Calles y avenidas con embotellamientos frecuentes,62.87,57.34,68.39,5.341,alta,537
+2026-09,Hidalgo,Pachuca de Soto,Coladeras tapadas por acumulación de desechos,71.36,65.47,77.25,5.019,alta,535
+2026-09,Hidalgo,Pachuca de Soto,Deficiencias en la red pública de drenaje,53.70,46.00,61.39,8.716,alta,542
+2026-09,Hidalgo,Pachuca de Soto,Fallas y fugas en el suministro de agua potable,75.12,68.81,81.43,5.106,alta,534
+2026-09,Hidalgo,Pachuca de Soto,Hospitales saturados o con servicio deficiente,61.72,56.38,67.07,5.267,alta,538
+2026-09,Hidalgo,Pachuca de Soto,Ineficiencia en el servicio de limpia y recolección de basura,38.81,33.24,44.38,8.725,alta,543
+2026-09,Hidalgo,Pachuca de Soto,Parques y jardines descuidados,60.22,53.46,66.99,6.827,alta,540
+2026-09,Hidalgo,Pachuca de Soto,Servicio de transporte público deficiente,61.01,54.94,67.07,6.041,alta,539
+2026-09,Jalisco,Guadalajara,Alumbrado público insuficiente,37.72,32.77,42.68,7.987,alta,553
+2026-09,Jalisco,Guadalajara,Baches en calles y avenidas,79.76,74.72,84.79,3.836,alta,546
+2026-09,Jalisco,Guadalajara,Calles y avenidas con embotellamientos frecuentes,60.34,53.79,66.89,6.600,alta,549
+2026-09,Jalisco,Guadalajara,Coladeras tapadas por acumulación de desechos,49.03,43.29,54.77,7.119,alta,551
+2026-09,Jalisco,Guadalajara,Deficiencias en la red pública de drenaje,48.00,42.08,53.92,7.501,alta,552
+2026-09,Jalisco,Guadalajara,Fallas y fugas en el suministro de agua potable,70.02,64.33,75.71,4.941,alta,548
+2026-09,Jalisco,Guadalajara,Hospitales saturados o con servicio deficiente,52.78,47.41,58.15,6.188,alta,550
+2026-09,Jalisco,Guadalajara,Ineficiencia en el servicio de limpia y recolección de basura,21.69,17.27,26.12,12.410,alta,556
+2026-09,Jalisco,Guadalajara,Parques y jardines descuidados,34.51,29.29,39.73,9.198,alta,555
+2026-09,Jalisco,Guadalajara,Servicio de transporte público deficiente,37.12,32.30,41.94,7.887,alta,554
+2026-09,Jalisco,Puerto Vallarta,Alumbrado público insuficiente,65.17,58.86,71.48,5.887,alta,611
+2026-09,Jalisco,Puerto Vallarta,Baches en calles y avenidas,90.71,86.32,95.10,2.941,alta,607
+2026-09,Jalisco,Puerto Vallarta,Calles y avenidas con embotellamientos frecuentes,70.89,65.85,75.94,4.326,alta,610
+2026-09,Jalisco,Puerto Vallarta,Coladeras tapadas por acumulación de desechos,57.94,50.59,65.29,7.713,alta,613
+2026-09,Jalisco,Puerto Vallarta,Deficiencias en la red pública de drenaje,54.09,47.11,61.08,7.853,alta,615
+2026-09,Jalisco,Puerto Vallarta,Fallas y fugas en el suministro de agua potable,92.15,88.62,95.68,2.326,alta,606
+2026-09,Jalisco,Puerto Vallarta,Hospitales saturados o con servicio deficiente,61.67,55.42,67.92,6.158,alta,612
+2026-09,Jalisco,Puerto Vallarta,Ineficiencia en el servicio de limpia y recolección de basura,78.43,72.77,84.08,4.387,alta,608
+2026-09,Jalisco,Puerto Vallarta,Parques y jardines descuidados,55.84,49.53,62.15,6.867,alta,614
+2026-09,Jalisco,Puerto Vallarta,Servicio de transporte público deficiente,75.75,69.88,81.63,4.713,alta,609
+2026-09,Jalisco,San Pedro Tlaquepaque,Alumbrado público insuficiente,59.67,54.19,65.14,5.575,alta,584
+2026-09,Jalisco,San Pedro Tlaquepaque,Baches en calles y avenidas,79.11,74.18,84.05,3.793,alta,582
+2026-09,Jalisco,San Pedro Tlaquepaque,Calles y avenidas con embotellamientos frecuentes,40.64,33.81,47.47,10.212,alta,587
+2026-09,Jalisco,San Pedro Tlaquepaque,Coladeras tapadas por acumulación de desechos,43.27,37.02,49.51,8.775,alta,586
+2026-09,Jalisco,San Pedro Tlaquepaque,Deficiencias en la red pública de drenaje,32.92,27.63,38.20,9.768,alta,588
+2026-09,Jalisco,San Pedro Tlaquepaque,Fallas y fugas en el suministro de agua potable,66.30,60.31,72.29,5.495,alta,583
+2026-09,Jalisco,San Pedro Tlaquepaque,Hospitales saturados o con servicio deficiente,28.37,22.55,34.20,12.487,alta,589
+2026-09,Jalisco,San Pedro Tlaquepaque,Ineficiencia en el servicio de limpia y recolección de basura,26.72,20.73,32.71,13.634,alta,590
+2026-09,Jalisco,San Pedro Tlaquepaque,Parques y jardines descuidados,26.36,20.70,32.01,13.039,alta,591
+2026-09,Jalisco,San Pedro Tlaquepaque,Servicio de transporte público deficiente,25.33,19.08,31.59,15.016,moderada,592
+2026-09,Jalisco,Tlajomulco de Zúñiga,Alumbrado público insuficiente,60.82,53.90,67.73,6.910,alta,572
+2026-09,Jalisco,Tlajomulco de Zúñiga,Baches en calles y avenidas,81.82,76.37,87.28,4.051,alta,570
+2026-09,Jalisco,Tlajomulco de Zúñiga,Calles y avenidas con embotellamientos frecuentes,55.50,49.50,61.50,6.572,alta,573
+2026-09,Jalisco,Tlajomulco de Zúñiga,Coladeras tapadas por acumulación de desechos,53.44,46.30,60.59,8.127,alta,574
+2026-09,Jalisco,Tlajomulco de Zúñiga,Deficiencias en la red pública de drenaje,38.68,31.60,45.75,11.125,alta,578
+2026-09,Jalisco,Tlajomulco de Zúñiga,Fallas y fugas en el suministro de agua potable,64.04,56.63,71.45,7.038,alta,571
+2026-09,Jalisco,Tlajomulco de Zúñiga,Hospitales saturados o con servicio deficiente,35.89,29.74,42.04,10.422,alta,579
+2026-09,Jalisco,Tlajomulco de Zúñiga,Ineficiencia en el servicio de limpia y recolección de basura,26.51,21.23,31.79,12.104,alta,580
+2026-09,Jalisco,Tlajomulco de Zúñiga,Parques y jardines descuidados,42.27,36.18,48.35,8.753,alta,577
+2026-09,Jalisco,Tlajomulco de Zúñiga,Servicio de transporte público deficiente,46.69,40.68,52.69,7.821,alta,575
+2026-09,Jalisco,Tonalá,Alumbrado público insuficiente,71.40,66.78,76.02,3.932,alta,559
+2026-09,Jalisco,Tonalá,Baches en calles y avenidas,82.44,78.31,86.58,3.051,alta,558
+2026-09,Jalisco,Tonalá,Calles y avenidas con embotellamientos frecuentes,41.94,36.36,47.52,8.086,alta,565
+2026-09,Jalisco,Tonalá,Coladeras tapadas por acumulación de desechos,53.97,47.96,59.99,6.776,alta,561
+2026-09,Jalisco,Tonalá,Deficiencias en la red pública de drenaje,41.93,36.00,47.87,8.599,alta,566
+2026-09,Jalisco,Tonalá,Fallas y fugas en el suministro de agua potable,57.07,51.00,63.14,6.467,alta,560
+2026-09,Jalisco,Tonalá,Hospitales saturados o con servicio deficiente,42.78,37.01,48.54,8.194,alta,564
+2026-09,Jalisco,Tonalá,Ineficiencia en el servicio de limpia y recolección de basura,27.53,22.47,32.60,11.189,alta,568
+2026-09,Jalisco,Tonalá,Parques y jardines descuidados,51.24,45.17,57.30,7.195,alta,562
+2026-09,Jalisco,Tonalá,Servicio de transporte público deficiente,38.07,32.44,43.69,8.986,alta,567
+2026-09,Jalisco,Zapopan,Alumbrado público insuficiente,56.06,50.16,61.96,6.398,alta,596
+2026-09,Jalisco,Zapopan,Baches en calles y avenidas,80.06,75.14,84.98,3.737,alta,594
+2026-09,Jalisco,Zapopan,Calles y avenidas con embotellamientos frecuentes,53.80,47.86,59.73,6.707,alta,597
+2026-09,Jalisco,Zapopan,Coladeras tapadas por acumulación de desechos,46.23,39.53,52.92,8.802,alta,598
+2026-09,Jalisco,Zapopan,Deficiencias en la red pública de drenaje,42.03,35.84,48.23,8.961,alta,600
+2026-09,Jalisco,Zapopan,Fallas y fugas en el suministro de agua potable,68.92,63.57,74.27,4.720,alta,595
+2026-09,Jalisco,Zapopan,Hospitales saturados o con servicio deficiente,42.57,36.25,48.88,9.018,alta,599
+2026-09,Jalisco,Zapopan,Ineficiencia en el servicio de limpia y recolección de basura,18.79,14.53,23.06,13.800,alta,604
+2026-09,Jalisco,Zapopan,Parques y jardines descuidados,33.90,27.69,40.12,11.144,alta,602
+2026-09,Jalisco,Zapopan,Servicio de transporte público deficiente,31.63,25.85,37.41,11.106,alta,603
+2026-09,Michoacán de Ocampo,Lázaro Cárdenas,Alumbrado público insuficiente,66.26,60.69,71.84,5.117,alta,741
+2026-09,Michoacán de Ocampo,Lázaro Cárdenas,Baches en calles y avenidas,82.77,78.57,86.96,3.081,alta,740
+2026-09,Michoacán de Ocampo,Lázaro Cárdenas,Calles y avenidas con embotellamientos frecuentes,44.37,37.99,50.75,8.741,alta,747
+2026-09,Michoacán de Ocampo,Lázaro Cárdenas,Coladeras tapadas por acumulación de desechos,64.60,58.35,70.85,5.881,alta,743
+2026-09,Michoacán de Ocampo,Lázaro Cárdenas,Deficiencias en la red pública de drenaje,54.21,48.76,59.65,6.111,alta,745
+2026-09,Michoacán de Ocampo,Lázaro Cárdenas,Fallas y fugas en el suministro de agua potable,65.23,59.88,70.58,4.987,alta,742
+2026-09,Michoacán de Ocampo,Lázaro Cárdenas,Hospitales saturados o con servicio deficiente,57.92,52.77,63.08,5.408,alta,744
+2026-09,Michoacán de Ocampo,Lázaro Cárdenas,Ineficiencia en el servicio de limpia y recolección de basura,44.47,37.46,51.48,9.586,alta,746
+2026-09,Michoacán de Ocampo,Lázaro Cárdenas,Parques y jardines descuidados,39.75,34.19,45.30,8.498,alta,748
+2026-09,Michoacán de Ocampo,Lázaro Cárdenas,Servicio de transporte público deficiente,36.06,30.73,41.39,8.984,alta,750
+2026-09,Michoacán de Ocampo,Morelia,Alumbrado público insuficiente,58.67,53.64,63.69,5.207,alta,719
+2026-09,Michoacán de Ocampo,Morelia,Baches en calles y avenidas,88.52,84.36,92.67,2.851,alta,716
+2026-09,Michoacán de Ocampo,Morelia,Calles y avenidas con embotellamientos frecuentes,63.22,57.65,68.78,5.353,alta,717
+2026-09,Michoacán de Ocampo,Morelia,Coladeras tapadas por acumulación de desechos,62.45,56.41,68.48,5.875,alta,718
+2026-09,Michoacán de Ocampo,Morelia,Deficiencias en la red pública de drenaje,40.40,34.83,45.96,8.377,alta,725
+2026-09,Michoacán de Ocampo,Morelia,Fallas y fugas en el suministro de agua potable,56.68,50.77,62.60,6.346,alta,721
+2026-09,Michoacán de Ocampo,Morelia,Hospitales saturados o con servicio deficiente,54.32,49.16,59.47,5.767,alta,722
+2026-09,Michoacán de Ocampo,Morelia,Ineficiencia en el servicio de limpia y recolección de basura,35.06,28.78,41.35,10.893,alta,726
+2026-09,Michoacán de Ocampo,Morelia,Parques y jardines descuidados,41.73,35.33,48.14,9.326,alta,724
+2026-09,Michoacán de Ocampo,Morelia,Servicio de transporte público deficiente,42.47,36.99,47.96,7.853,alta,723
+2026-09,Michoacán de Ocampo,Uruapan,Alumbrado público insuficiente,46.69,41.69,51.68,6.508,alta,732
+2026-09,Michoacán de Ocampo,Uruapan,Baches en calles y avenidas,67.85,62.59,73.11,4.715,alta,728
+2026-09,Michoacán de Ocampo,Uruapan,Calles y avenidas con embotellamientos frecuentes,46.87,40.48,53.26,8.287,alta,731
+2026-09,Michoacán de Ocampo,Uruapan,Coladeras tapadas por acumulación de desechos,38.23,31.29,45.17,11.037,alta,734
+2026-09,Michoacán de Ocampo,Uruapan,Deficiencias en la red pública de drenaje,13.40,8.71,18.09,21.285,moderada,738
+2026-09,Michoacán de Ocampo,Uruapan,Fallas y fugas en el suministro de agua potable,44.82,38.63,51.01,8.391,alta,733
+2026-09,Michoacán de Ocampo,Uruapan,Hospitales saturados o con servicio deficiente,49.62,43.24,55.99,7.813,alta,729
+2026-09,Michoacán de Ocampo,Uruapan,Ineficiencia en el servicio de limpia y recolección de basura,33.82,28.67,38.98,9.261,alta,735
+2026-09,Michoacán de Ocampo,Uruapan,Parques y jardines descuidados,19.62,15.11,24.13,13.979,alta,737
+2026-09,Michoacán de Ocampo,Uruapan,Servicio de transporte público deficiente,19.67,15.90,23.44,11.656,alta,736
+2026-09,Morelos,Cuernavaca,Alumbrado público insuficiente,62.58,55.96,69.21,6.437,alta,755
+2026-09,Morelos,Cuernavaca,Baches en calles y avenidas,81.22,76.45,85.99,3.571,alta,753
+2026-09,Morelos,Cuernavaca,Calles y avenidas con embotellamientos frecuentes,34.20,27.77,40.64,11.436,alta,761
+2026-09,Morelos,Cuernavaca,Coladeras tapadas por acumulación de desechos,40.39,33.25,47.54,10.755,alta,760
+2026-09,Morelos,Cuernavaca,Deficiencias en la red pública de drenaje,42.06,35.80,48.32,9.050,alta,759
+2026-09,Morelos,Cuernavaca,Fallas y fugas en el suministro de agua potable,62.00,56.62,67.37,5.271,alta,756
+2026-09,Morelos,Cuernavaca,Hospitales saturados o con servicio deficiente,50.50,43.87,57.14,7.990,alta,758
+2026-09,Morelos,Cuernavaca,Ineficiencia en el servicio de limpia y recolección de basura,22.06,17.13,27.00,13.604,alta,763
+2026-09,Morelos,Cuernavaca,Parques y jardines descuidados,25.18,19.88,30.49,12.814,alta,762
+2026-09,Morelos,Cuernavaca,Servicio de transporte público deficiente,51.02,44.76,57.28,7.457,alta,757
+2026-09,México,Atizapán de Zaragoza,Alumbrado público insuficiente,52.81,45.81,59.81,8.063,alta,683
+2026-09,México,Atizapán de Zaragoza,Baches en calles y avenidas,90.02,86.68,93.36,2.253,alta,679
+2026-09,México,Atizapán de Zaragoza,Calles y avenidas con embotellamientos frecuentes,69.96,63.93,76.00,5.245,alta,681
+2026-09,México,Atizapán de Zaragoza,Coladeras tapadas por acumulación de desechos,44.55,37.56,51.54,9.534,alta,687
+2026-09,México,Atizapán de Zaragoza,Deficiencias en la red pública de drenaje,32.26,25.73,38.79,12.314,alta,688
+2026-09,México,Atizapán de Zaragoza,Fallas y fugas en el suministro de agua potable,77.41,71.81,83.02,4.400,alta,680
+2026-09,México,Atizapán de Zaragoza,Hospitales saturados o con servicio deficiente,51.63,44.19,59.08,8.771,alta,684
+2026-09,México,Atizapán de Zaragoza,Ineficiencia en el servicio de limpia y recolección de basura,25.68,20.11,31.25,13.195,alta,689
+2026-09,México,Atizapán de Zaragoza,Parques y jardines descuidados,46.02,39.18,52.87,9.040,alta,685
+2026-09,México,Atizapán de Zaragoza,Servicio de transporte público deficiente,45.41,38.35,52.48,9.463,alta,686
+2026-09,México,Chimalhuacán,Alumbrado público insuficiente,66.66,60.31,73.01,5.792,alta,695
+2026-09,México,Chimalhuacán,Baches en calles y avenidas,87.71,83.67,91.74,2.799,alta,691
+2026-09,México,Chimalhuacán,Calles y avenidas con embotellamientos frecuentes,35.97,29.06,42.88,11.674,alta,698
+2026-09,México,Chimalhuacán,Coladeras tapadas por acumulación de desechos,71.29,65.84,76.74,4.648,alta,694
+2026-09,México,Chimalhuacán,Deficiencias en la red pública de drenaje,50.42,44.26,56.58,7.429,alta,697
+2026-09,México,Chimalhuacán,Fallas y fugas en el suministro de agua potable,76.73,70.61,82.85,4.850,alta,693
+2026-09,México,Chimalhuacán,Hospitales saturados o con servicio deficiente,55.45,49.27,61.64,6.780,alta,696
+2026-09,México,Chimalhuacán,Ineficiencia en el servicio de limpia y recolección de basura,34.49,28.74,40.23,10.127,alta,701
+2026-09,México,Chimalhuacán,Parques y jardines descuidados,35.97,30.17,41.77,9.799,alta,699
+2026-09,México,Chimalhuacán,Servicio de transporte público deficiente,35.90,29.49,42.32,10.859,alta,700
+2026-09,México,Ciudad Nezahualcóyotl,Alumbrado público insuficiente,55.20,49.74,60.66,6.010,alta,647
+2026-09,México,Ciudad Nezahualcóyotl,Baches en calles y avenidas,88.60,84.87,92.33,2.560,alta,643
+2026-09,México,Ciudad Nezahualcóyotl,Calles y avenidas con embotellamientos frecuentes,33.16,27.82,38.51,9.797,alta,651
+2026-09,México,Ciudad Nezahualcóyotl,Coladeras tapadas por acumulación de desechos,66.08,60.10,72.06,5.503,alta,645
+2026-09,México,Ciudad Nezahualcóyotl,Deficiencias en la red pública de drenaje,58.12,52.18,64.06,6.213,alta,646
+2026-09,México,Ciudad Nezahualcóyotl,Fallas y fugas en el suministro de agua potable,70.03,64.18,75.88,5.075,alta,644
+2026-09,México,Ciudad Nezahualcóyotl,Hospitales saturados o con servicio deficiente,48.55,43.59,53.52,6.215,alta,648
+2026-09,México,Ciudad Nezahualcóyotl,Ineficiencia en el servicio de limpia y recolección de basura,20.28,15.37,25.19,14.718,alta,653
+2026-09,México,Ciudad Nezahualcóyotl,Parques y jardines descuidados,34.06,28.81,39.30,9.365,alta,650
+2026-09,México,Ciudad Nezahualcóyotl,Servicio de transporte público deficiente,23.18,18.25,28.11,12.926,alta,652
+2026-09,México,Cuautitlán Izcalli,Alumbrado público insuficiente,59.41,52.86,65.95,6.699,alta,707
+2026-09,México,Cuautitlán Izcalli,Baches en calles y avenidas,96.14,94.12,98.16,1.276,alta,703
+2026-09,México,Cuautitlán Izcalli,Calles y avenidas con embotellamientos frecuentes,60.11,53.98,66.23,6.193,alta,706
+2026-09,México,Cuautitlán Izcalli,Coladeras tapadas por acumulación de desechos,60.44,55.47,65.41,4.997,alta,705
+2026-09,México,Cuautitlán Izcalli,Deficiencias en la red pública de drenaje,47.06,40.06,54.06,9.046,alta,710
+2026-09,México,Cuautitlán Izcalli,Fallas y fugas en el suministro de agua potable,61.21,54.60,67.82,6.566,alta,704
+2026-09,México,Cuautitlán Izcalli,Hospitales saturados o con servicio deficiente,31.65,24.91,38.38,12.939,alta,711
+2026-09,México,Cuautitlán Izcalli,Ineficiencia en el servicio de limpia y recolección de basura,28.21,22.98,33.44,11.267,alta,713
+2026-09,México,Cuautitlán Izcalli,Parques y jardines descuidados,48.00,42.07,53.94,7.517,alta,709
+2026-09,México,Cuautitlán Izcalli,Servicio de transporte público deficiente,30.90,25.63,36.17,10.365,alta,712
+2026-09,México,Ecatepec de Morelos,Alumbrado público insuficiente,58.80,52.89,64.71,6.110,alta,638
+2026-09,México,Ecatepec de Morelos,Baches en calles y avenidas,95.22,92.76,97.68,1.571,alta,631
+2026-09,México,Ecatepec de Morelos,Calles y avenidas con embotellamientos frecuentes,59.24,53.77,64.71,5.615,alta,637
+2026-09,México,Ecatepec de Morelos,Coladeras tapadas por acumulación de desechos,73.27,68.54,78.00,3.927,alta,633
+2026-09,México,Ecatepec de Morelos,Deficiencias en la red pública de drenaje,63.18,57.13,69.22,5.814,alta,635
+2026-09,México,Ecatepec de Morelos,Fallas y fugas en el suministro de agua potable,78.87,74.57,83.16,3.312,alta,632
+2026-09,México,Ecatepec de Morelos,Hospitales saturados o con servicio deficiente,60.12,54.66,65.59,5.529,alta,636
+2026-09,México,Ecatepec de Morelos,Ineficiencia en el servicio de limpia y recolección de basura,53.55,45.79,61.32,8.819,alta,640
+2026-09,México,Ecatepec de Morelos,Parques y jardines descuidados,56.93,50.44,63.41,6.925,alta,639
+2026-09,México,Ecatepec de Morelos,Servicio de transporte público deficiente,51.51,45.51,57.50,7.074,alta,641
+2026-09,México,Naucalpan de Juárez,Alumbrado público insuficiente,70.52,64.91,76.13,4.840,alta,656
+2026-09,México,Naucalpan de Juárez,Baches en calles y avenidas,88.20,83.50,92.90,3.239,alta,655
+2026-09,México,Naucalpan de Juárez,Calles y avenidas con embotellamientos frecuentes,62.96,56.58,69.34,6.161,alta,658
+2026-09,México,Naucalpan de Juárez,Coladeras tapadas por acumulación de desechos,45.89,39.14,52.64,8.942,alta,661
+2026-09,México,Naucalpan de Juárez,Deficiencias en la red pública de drenaje,34.45,28.72,40.18,10.116,alta,664
+2026-09,México,Naucalpan de Juárez,Fallas y fugas en el suministro de agua potable,66.10,59.60,72.60,5.980,alta,657
+2026-09,México,Naucalpan de Juárez,Hospitales saturados o con servicio deficiente,58.36,52.42,64.31,6.192,alta,660
+2026-09,México,Naucalpan de Juárez,Ineficiencia en el servicio de limpia y recolección de basura,34.01,27.14,40.88,12.282,alta,665
+2026-09,México,Naucalpan de Juárez,Parques y jardines descuidados,45.88,40.75,51.00,6.792,alta,662
+2026-09,México,Naucalpan de Juárez,Servicio de transporte público deficiente,40.20,33.92,46.47,9.491,alta,663
+2026-09,México,Tlalnepantla de Baz,Alumbrado público insuficiente,62.02,56.38,67.66,5.530,alta,668
+2026-09,México,Tlalnepantla de Baz,Baches en calles y avenidas,82.26,78.28,86.24,2.939,alta,667
+2026-09,México,Tlalnepantla de Baz,Calles y avenidas con embotellamientos frecuentes,48.05,41.15,54.95,8.725,alta,673
+2026-09,México,Tlalnepantla de Baz,Coladeras tapadas por acumulación de desechos,56.10,49.43,62.77,7.225,alta,669
+2026-09,México,Tlalnepantla de Baz,Deficiencias en la red pública de drenaje,29.25,23.28,35.22,12.411,alta,676
+2026-09,México,Tlalnepantla de Baz,Fallas y fugas en el suministro de agua potable,51.97,45.09,58.85,8.053,alta,670
+2026-09,México,Tlalnepantla de Baz,Hospitales saturados o con servicio deficiente,51.77,45.46,58.07,7.408,alta,671
+2026-09,México,Tlalnepantla de Baz,Ineficiencia en el servicio de limpia y recolección de basura,16.40,10.96,21.84,20.160,moderada,677
+2026-09,México,Tlalnepantla de Baz,Parques y jardines descuidados,36.50,29.89,43.10,10.998,alta,674
+2026-09,México,Tlalnepantla de Baz,Servicio de transporte público deficiente,34.79,28.36,41.22,11.234,alta,675
+2026-09,México,Toluca de Lerdo,Alumbrado público insuficiente,66.07,60.70,71.44,4.943,alta,623
+2026-09,México,Toluca de Lerdo,Baches en calles y avenidas,96.34,93.66,99.01,1.687,alta,619
+2026-09,México,Toluca de Lerdo,Calles y avenidas con embotellamientos frecuentes,66.46,59.21,73.71,6.633,alta,622
+2026-09,México,Toluca de Lerdo,Coladeras tapadas por acumulación de desechos,63.77,59.33,68.21,4.232,alta,624
+2026-09,México,Toluca de Lerdo,Deficiencias en la red pública de drenaje,38.04,30.58,45.50,11.916,alta,628
+2026-09,México,Toluca de Lerdo,Fallas y fugas en el suministro de agua potable,78.28,71.74,84.82,5.077,alta,620
+2026-09,México,Toluca de Lerdo,Hospitales saturados o con servicio deficiente,62.94,57.34,68.54,5.413,alta,625
+2026-09,México,Toluca de Lerdo,Ineficiencia en el servicio de limpia y recolección de basura,33.66,27.86,39.45,10.464,alta,629
+2026-09,México,Toluca de Lerdo,Parques y jardines descuidados,52.10,45.04,59.15,8.235,alta,626
+2026-09,México,Toluca de Lerdo,Servicio de transporte público deficiente,42.89,35.55,50.22,10.400,alta,627
+2026-09,Nayarit,Tepic,Alumbrado público insuficiente,69.79,65.21,74.37,3.992,alta,767
+2026-09,Nayarit,Tepic,Baches en calles y avenidas,84.71,80.54,88.87,2.990,alta,766
+2026-09,Nayarit,Tepic,Calles y avenidas con embotellamientos frecuentes,32.63,28.01,37.26,8.623,alta,773
+2026-09,Nayarit,Tepic,Coladeras tapadas por acumulación de desechos,49.43,43.16,55.71,7.717,alta,769
+2026-09,Nayarit,Tepic,Deficiencias en la red pública de drenaje,37.61,32.14,43.09,8.849,alta,772
+2026-09,Nayarit,Tepic,Fallas y fugas en el suministro de agua potable,46.31,40.86,51.76,7.153,alta,770
+2026-09,Nayarit,Tepic,Hospitales saturados o con servicio deficiente,53.29,47.21,59.37,6.932,alta,768
+2026-09,Nayarit,Tepic,Ineficiencia en el servicio de limpia y recolección de basura,14.69,10.57,18.82,17.082,moderada,776
+2026-09,Nayarit,Tepic,Parques y jardines descuidados,32.06,26.37,37.74,10.787,alta,774
+2026-09,Nayarit,Tepic,Servicio de transporte público deficiente,26.74,21.85,31.62,11.112,alta,775
+2026-09,Nuevo León,Apodaca,Alumbrado público insuficiente,58.57,53.12,64.02,5.657,alta,804
+2026-09,Nuevo León,Apodaca,Baches en calles y avenidas,75.66,70.51,80.80,4.136,alta,803
+2026-09,Nuevo León,Apodaca,Calles y avenidas con embotellamientos frecuentes,50.51,44.20,56.82,7.597,alta,805
+2026-09,Nuevo León,Apodaca,Coladeras tapadas por acumulación de desechos,38.80,32.60,45.01,9.724,alta,809
+2026-09,Nuevo León,Apodaca,Deficiencias en la red pública de drenaje,39.40,33.47,45.33,9.151,alta,807
+2026-09,Nuevo León,Apodaca,Fallas y fugas en el suministro de agua potable,33.15,28.25,38.06,8.998,alta,811
+2026-09,Nuevo León,Apodaca,Hospitales saturados o con servicio deficiente,39.23,31.94,46.53,11.306,alta,808
+2026-09,Nuevo León,Apodaca,Ineficiencia en el servicio de limpia y recolección de basura,12.31,9.22,15.39,15.260,moderada,813
+2026-09,Nuevo León,Apodaca,Parques y jardines descuidados,33.69,28.56,38.81,9.247,alta,810
+2026-09,Nuevo León,Apodaca,Servicio de transporte público deficiente,50.06,43.62,56.50,7.816,alta,806
+2026-09,Nuevo León,General Escobedo,Alumbrado público insuficiente,60.69,54.65,66.73,6.052,alta,829
+2026-09,Nuevo León,General Escobedo,Baches en calles y avenidas,72.96,67.04,78.88,4.934,alta,827
+2026-09,Nuevo León,General Escobedo,Calles y avenidas con embotellamientos frecuentes,45.35,39.33,51.38,8.079,alta,833
+2026-09,Nuevo León,General Escobedo,Coladeras tapadas por acumulación de desechos,57.79,51.47,64.11,6.649,alta,830
+2026-09,Nuevo León,General Escobedo,Deficiencias en la red pública de drenaje,61.00,54.55,67.46,6.434,alta,828
+2026-09,Nuevo León,General Escobedo,Fallas y fugas en el suministro de agua potable,41.10,35.46,46.74,8.341,alta,834
+2026-09,Nuevo León,General Escobedo,Hospitales saturados o con servicio deficiente,29.66,24.33,35.00,10.939,alta,836
+2026-09,Nuevo León,General Escobedo,Ineficiencia en el servicio de limpia y recolección de basura,16.47,12.15,20.79,15.958,moderada,837
+2026-09,Nuevo León,General Escobedo,Parques y jardines descuidados,46.75,40.16,53.34,8.574,alta,831
+2026-09,Nuevo León,General Escobedo,Servicio de transporte público deficiente,45.83,40.24,51.43,7.424,alta,832
+2026-09,Nuevo León,Guadalupe,Alumbrado público insuficiente,59.62,53.37,65.88,6.377,alta,817
+2026-09,Nuevo León,Guadalupe,Baches en calles y avenidas,86.26,82.47,90.06,2.678,alta,815
+2026-09,Nuevo León,Guadalupe,Calles y avenidas con embotellamientos frecuentes,61.72,55.47,67.98,6.161,alta,816
+2026-09,Nuevo León,Guadalupe,Coladeras tapadas por acumulación de desechos,42.54,36.32,48.77,8.896,alta,820
+2026-09,Nuevo León,Guadalupe,Deficiencias en la red pública de drenaje,43.76,37.47,50.04,8.733,alta,819
+2026-09,Nuevo León,Guadalupe,Fallas y fugas en el suministro de agua potable,38.30,32.21,44.40,9.670,alta,821
+2026-09,Nuevo León,Guadalupe,Hospitales saturados o con servicio deficiente,37.12,30.17,44.06,11.375,alta,822
+2026-09,Nuevo León,Guadalupe,Ineficiencia en el servicio de limpia y recolección de basura,9.42,6.05,12.79,21.772,moderada,825
+2026-09,Nuevo León,Guadalupe,Parques y jardines descuidados,36.08,30.92,41.24,8.696,alta,823
+2026-09,Nuevo León,Guadalupe,Servicio de transporte público deficiente,44.02,37.37,50.67,9.186,alta,818
+2026-09,Nuevo León,Monterrey,Alumbrado público insuficiente,50.99,45.24,56.73,6.850,alta,782
+2026-09,Nuevo León,Monterrey,Baches en calles y avenidas,71.95,66.02,77.88,5.011,alta,779
+2026-09,Nuevo León,Monterrey,Calles y avenidas con embotellamientos frecuentes,52.77,46.24,59.29,7.517,alta,781
+2026-09,Nuevo León,Monterrey,Coladeras tapadas por acumulación de desechos,53.74,46.56,60.91,8.115,alta,780
+2026-09,Nuevo León,Monterrey,Deficiencias en la red pública de drenaje,45.15,38.15,52.15,9.421,alta,785
+2026-09,Nuevo León,Monterrey,Fallas y fugas en el suministro de agua potable,50.41,44.06,56.76,7.660,alta,783
+2026-09,Nuevo León,Monterrey,Hospitales saturados o con servicio deficiente,41.81,35.90,47.72,8.595,alta,786
+2026-09,Nuevo León,Monterrey,Ineficiencia en el servicio de limpia y recolección de basura,17.31,12.76,21.85,15.963,moderada,789
+2026-09,Nuevo León,Monterrey,Parques y jardines descuidados,34.77,28.51,41.03,10.945,alta,788
+2026-09,Nuevo León,Monterrey,Servicio de transporte público deficiente,48.71,42.66,54.77,7.559,alta,784
+2026-09,Nuevo León,San Nicolás de los Garza,Alumbrado público insuficiente,49.53,43.50,55.56,7.407,alta,840
+2026-09,Nuevo León,San Nicolás de los Garza,Baches en calles y avenidas,64.10,57.82,70.38,5.956,alta,839
+2026-09,Nuevo León,San Nicolás de los Garza,Calles y avenidas con embotellamientos frecuentes,48.38,41.91,54.85,8.125,alta,841
+2026-09,Nuevo León,San Nicolás de los Garza,Coladeras tapadas por acumulación de desechos,40.96,34.53,47.40,9.550,alta,843
+2026-09,Nuevo León,San Nicolás de los Garza,Deficiencias en la red pública de drenaje,36.98,31.48,42.48,9.043,alta,845
+2026-09,Nuevo León,San Nicolás de los Garza,Fallas y fugas en el suministro de agua potable,23.77,18.87,28.67,12.534,alta,847
+2026-09,Nuevo León,San Nicolás de los Garza,Hospitales saturados o con servicio deficiente,41.53,35.08,47.98,9.441,alta,842
+2026-09,Nuevo León,San Nicolás de los Garza,Ineficiencia en el servicio de limpia y recolección de basura,4.49,1.88,7.10,35.283,baja,849
+2026-09,Nuevo León,San Nicolás de los Garza,Parques y jardines descuidados,27.42,21.56,33.28,12.992,alta,846
+2026-09,Nuevo León,San Nicolás de los Garza,Servicio de transporte público deficiente,37.24,31.69,42.79,9.067,alta,844
+2026-09,Nuevo León,San Pedro Garza García,Alumbrado público insuficiente,20.62,15.60,25.64,14.798,alta,796
+2026-09,Nuevo León,San Pedro Garza García,Baches en calles y avenidas,45.26,38.40,52.12,9.216,alta,792
+2026-09,Nuevo León,San Pedro Garza García,Calles y avenidas con embotellamientos frecuentes,64.39,58.07,70.71,5.965,alta,791
+2026-09,Nuevo León,San Pedro Garza García,Coladeras tapadas por acumulación de desechos,25.63,19.50,31.76,14.544,alta,794
+2026-09,Nuevo León,San Pedro Garza García,Deficiencias en la red pública de drenaje,20.57,15.49,25.65,15.012,moderada,797
+2026-09,Nuevo León,San Pedro Garza García,Fallas y fugas en el suministro de agua potable,22.77,17.05,28.50,15.284,moderada,795
+2026-09,Nuevo León,San Pedro Garza García,Hospitales saturados o con servicio deficiente,16.62,11.50,21.74,18.732,moderada,798
+2026-09,Nuevo León,San Pedro Garza García,Ineficiencia en el servicio de limpia y recolección de basura,8.82,4.77,12.87,27.896,moderada,800
+2026-09,Nuevo León,San Pedro Garza García,Parques y jardines descuidados,8.34,4.26,12.41,29.710,moderada,801
+2026-09,Nuevo León,San Pedro Garza García,Servicio de transporte público deficiente,37.02,30.44,43.61,10.811,alta,793
+2026-09,Nuevo León,Santa Catarina,Alumbrado público insuficiente,53.67,47.16,60.17,7.367,alta,856
+2026-09,Nuevo León,Santa Catarina,Baches en calles y avenidas,79.69,74.68,84.71,3.825,alta,851
+2026-09,Nuevo León,Santa Catarina,Calles y avenidas con embotellamientos frecuentes,54.25,48.78,59.73,6.140,alta,855
+2026-09,Nuevo León,Santa Catarina,Coladeras tapadas por acumulación de desechos,41.75,34.47,49.04,10.605,alta,857
+2026-09,Nuevo León,Santa Catarina,Deficiencias en la red pública de drenaje,28.62,22.68,34.55,12.610,alta,860
+2026-09,Nuevo León,Santa Catarina,Fallas y fugas en el suministro de agua potable,56.99,51.50,62.47,5.849,alta,852
+2026-09,Nuevo León,Santa Catarina,Hospitales saturados o con servicio deficiente,31.07,25.52,36.63,10.877,alta,859
+2026-09,Nuevo León,Santa Catarina,Ineficiencia en el servicio de limpia y recolección de basura,17.14,13.24,21.04,13.841,alta,861
+2026-09,Nuevo León,Santa Catarina,Parques y jardines descuidados,56.46,49.91,63.02,7.058,alta,853
+2026-09,Nuevo León,Santa Catarina,Servicio de transporte público deficiente,56.21,50.31,62.10,6.378,alta,854
+2026-09,Oaxaca,Oaxaca de Juárez,Alumbrado público insuficiente,65.49,59.87,71.11,5.217,alta,870
+2026-09,Oaxaca,Oaxaca de Juárez,Baches en calles y avenidas,93.60,90.64,96.56,1.922,alta,864
+2026-09,Oaxaca,Oaxaca de Juárez,Calles y avenidas con embotellamientos frecuentes,83.87,79.85,87.90,2.919,alta,868
+2026-09,Oaxaca,Oaxaca de Juárez,Coladeras tapadas por acumulación de desechos,75.19,69.99,80.39,4.206,alta,869
+2026-09,Oaxaca,Oaxaca de Juárez,Deficiencias en la red pública de drenaje,64.45,57.48,71.41,6.571,alta,871
+2026-09,Oaxaca,Oaxaca de Juárez,Fallas y fugas en el suministro de agua potable,88.32,84.47,92.16,2.647,alta,865
+2026-09,Oaxaca,Oaxaca de Juárez,Hospitales saturados o con servicio deficiente,84.54,80.70,88.39,2.766,alta,867
+2026-09,Oaxaca,Oaxaca de Juárez,Ineficiencia en el servicio de limpia y recolección de basura,56.16,50.03,62.29,6.640,alta,872
+2026-09,Oaxaca,Oaxaca de Juárez,Parques y jardines descuidados,50.06,44.43,55.69,6.832,alta,873
+2026-09,Oaxaca,Oaxaca de Juárez,Servicio de transporte público deficiente,43.76,38.99,48.53,6.629,alta,874
+2026-09,Puebla,Heroica Puebla de Zaragoza,Alumbrado público insuficiente,68.21,61.99,74.43,5.541,alta,881
+2026-09,Puebla,Heroica Puebla de Zaragoza,Baches en calles y avenidas,90.04,85.98,94.10,2.741,alta,877
+2026-09,Puebla,Heroica Puebla de Zaragoza,Calles y avenidas con embotellamientos frecuentes,69.54,62.11,76.97,6.495,alta,880
+2026-09,Puebla,Heroica Puebla de Zaragoza,Coladeras tapadas por acumulación de desechos,58.21,52.02,64.41,6.474,alta,883
+2026-09,Puebla,Heroica Puebla de Zaragoza,Deficiencias en la red pública de drenaje,42.86,37.10,48.61,8.162,alta,886
+2026-09,Puebla,Heroica Puebla de Zaragoza,Fallas y fugas en el suministro de agua potable,57.76,51.03,64.49,7.081,alta,884
+2026-09,Puebla,Heroica Puebla de Zaragoza,Hospitales saturados o con servicio deficiente,71.20,65.40,77.00,4.953,alta,879
+2026-09,Puebla,Heroica Puebla de Zaragoza,Ineficiencia en el servicio de limpia y recolección de basura,31.02,25.29,36.74,11.219,alta,887
+2026-09,Puebla,Heroica Puebla de Zaragoza,Parques y jardines descuidados,44.82,37.88,51.76,9.417,alta,885
+2026-09,Puebla,Heroica Puebla de Zaragoza,Servicio de transporte público deficiente,64.89,59.42,70.37,5.131,alta,882
+2026-09,Querétaro,Querétaro,Alumbrado público insuficiente,48.82,42.54,55.11,7.826,alta,893
+2026-09,Querétaro,Querétaro,Baches en calles y avenidas,76.73,71.33,82.14,4.282,alta,890
+2026-09,Querétaro,Querétaro,Calles y avenidas con embotellamientos frecuentes,53.47,46.76,60.18,7.630,alta,892
+2026-09,Querétaro,Querétaro,Coladeras tapadas por acumulación de desechos,62.19,55.86,68.52,6.187,alta,891
+2026-09,Querétaro,Querétaro,Deficiencias en la red pública de drenaje,45.70,37.75,53.65,10.578,alta,895
+2026-09,Querétaro,Querétaro,Fallas y fugas en el suministro de agua potable,45.90,39.61,52.19,8.335,alta,894
+2026-09,Querétaro,Querétaro,Hospitales saturados o con servicio deficiente,39.07,33.53,44.60,8.614,alta,896
+2026-09,Querétaro,Querétaro,Ineficiencia en el servicio de limpia y recolección de basura,21.55,15.87,27.23,16.033,moderada,899
+2026-09,Querétaro,Querétaro,Parques y jardines descuidados,25.10,19.83,30.37,12.758,alta,898
+2026-09,Querétaro,Querétaro,Servicio de transporte público deficiente,17.48,12.57,22.39,17.074,moderada,900
+2026-09,Quintana Roo,Cancún,Alumbrado público insuficiente,69.05,62.95,75.15,5.372,alta,904
+2026-09,Quintana Roo,Cancún,Baches en calles y avenidas,81.03,75.42,86.64,4.209,alta,903
+2026-09,Quintana Roo,Cancún,Calles y avenidas con embotellamientos frecuentes,58.51,51.78,65.25,6.997,alta,909
+2026-09,Quintana Roo,Cancún,Coladeras tapadas por acumulación de desechos,61.41,55.33,67.48,6.014,alta,907
+2026-09,Quintana Roo,Cancún,Deficiencias en la red pública de drenaje,47.04,40.71,53.37,8.181,alta,911
+2026-09,Quintana Roo,Cancún,Fallas y fugas en el suministro de agua potable,65.57,60.08,71.06,5.090,alta,905
+2026-09,Quintana Roo,Cancún,Hospitales saturados o con servicio deficiente,63.02,56.36,69.67,6.420,alta,906
+2026-09,Quintana Roo,Cancún,Ineficiencia en el servicio de limpia y recolección de basura,27.15,21.28,33.02,13.151,alta,913
+2026-09,Quintana Roo,Cancún,Parques y jardines descuidados,43.91,37.06,50.76,9.480,alta,912
+2026-09,Quintana Roo,Cancún,Servicio de transporte público deficiente,53.99,47.41,60.57,7.412,alta,910
+2026-09,Quintana Roo,Chetumal,Alumbrado público insuficiente,77.15,72.98,81.31,3.283,alta,916
+2026-09,Quintana Roo,Chetumal,Baches en calles y avenidas,79.76,74.27,85.26,4.191,alta,915
+2026-09,Quintana Roo,Chetumal,Calles y avenidas con embotellamientos frecuentes,22.26,17.64,26.89,12.631,alta,924
+2026-09,Quintana Roo,Chetumal,Coladeras tapadas por acumulación de desechos,57.01,51.19,62.83,6.211,alta,917
+2026-09,Quintana Roo,Chetumal,Deficiencias en la red pública de drenaje,48.21,42.67,53.74,6.985,alta,919
+2026-09,Quintana Roo,Chetumal,Fallas y fugas en el suministro de agua potable,45.19,39.15,51.24,8.132,alta,920
+2026-09,Quintana Roo,Chetumal,Hospitales saturados o con servicio deficiente,51.26,44.23,58.29,8.342,alta,918
+2026-09,Quintana Roo,Chetumal,Ineficiencia en el servicio de limpia y recolección de basura,28.35,23.21,33.49,11.016,alta,923
+2026-09,Quintana Roo,Chetumal,Parques y jardines descuidados,42.18,36.62,47.74,8.020,alta,921
+2026-09,Quintana Roo,Chetumal,Servicio de transporte público deficiente,15.56,10.98,20.13,17.870,moderada,925
+2026-09,San Luis Potosí,San Luis Potosí,Alumbrado público insuficiente,36.98,31.41,42.56,9.159,alta,935
+2026-09,San Luis Potosí,San Luis Potosí,Baches en calles y avenidas,78.51,73.92,83.11,3.559,alta,928
+2026-09,San Luis Potosí,San Luis Potosí,Calles y avenidas con embotellamientos frecuentes,45.61,39.10,52.12,8.679,alta,934
+2026-09,San Luis Potosí,San Luis Potosí,Coladeras tapadas por acumulación de desechos,62.38,56.59,68.17,5.642,alta,931
+2026-09,San Luis Potosí,San Luis Potosí,Deficiencias en la red pública de drenaje,55.71,49.41,62.01,6.874,alta,932
+2026-09,San Luis Potosí,San Luis Potosí,Fallas y fugas en el suministro de agua potable,72.56,66.57,78.54,5.013,alta,929
+2026-09,San Luis Potosí,San Luis Potosí,Hospitales saturados o con servicio deficiente,62.76,57.26,68.26,5.330,alta,930
+2026-09,San Luis Potosí,San Luis Potosí,Ineficiencia en el servicio de limpia y recolección de basura,24.02,18.53,29.51,13.901,alta,937
+2026-09,San Luis Potosí,San Luis Potosí,Parques y jardines descuidados,31.31,25.64,36.99,11.016,alta,936
+2026-09,San Luis Potosí,San Luis Potosí,Servicio de transporte público deficiente,18.70,14.21,23.19,14.604,alta,938
+2026-09,Sinaloa,Culiacán Rosales,Alumbrado público insuficiente,58.33,52.72,63.95,5.853,alta,943
+2026-09,Sinaloa,Culiacán Rosales,Baches en calles y avenidas,76.53,70.89,82.16,4.475,alta,941
+2026-09,Sinaloa,Culiacán Rosales,Calles y avenidas con embotellamientos frecuentes,50.14,43.74,56.54,7.759,alta,948
+2026-09,Sinaloa,Culiacán Rosales,Coladeras tapadas por acumulación de desechos,58.19,52.28,64.09,6.169,alta,944
+2026-09,Sinaloa,Culiacán Rosales,Deficiencias en la red pública de drenaje,53.86,47.50,60.21,7.172,alta,946
+2026-09,Sinaloa,Culiacán Rosales,Fallas y fugas en el suministro de agua potable,69.19,63.71,74.66,4.813,alta,942
+2026-09,Sinaloa,Culiacán Rosales,Hospitales saturados o con servicio deficiente,57.72,50.69,64.75,7.406,alta,945
+2026-09,Sinaloa,Culiacán Rosales,Ineficiencia en el servicio de limpia y recolección de basura,25.94,21.01,30.87,11.546,alta,951
+2026-09,Sinaloa,Culiacán Rosales,Parques y jardines descuidados,48.47,42.11,54.82,7.971,alta,949
+2026-09,Sinaloa,Culiacán Rosales,Servicio de transporte público deficiente,37.41,32.42,42.40,8.103,alta,950
+2026-09,Sinaloa,Los Mochis,Alumbrado público insuficiente,71.42,65.84,76.99,4.746,alta,968
+2026-09,Sinaloa,Los Mochis,Baches en calles y avenidas,90.27,86.57,93.96,2.488,alta,965
+2026-09,Sinaloa,Los Mochis,Calles y avenidas con embotellamientos frecuentes,58.31,51.45,65.17,7.150,alta,971
+2026-09,Sinaloa,Los Mochis,Coladeras tapadas por acumulación de desechos,73.96,68.15,79.78,4.781,alta,967
+2026-09,Sinaloa,Los Mochis,Deficiencias en la red pública de drenaje,75.63,70.13,81.13,4.422,alta,966
+2026-09,Sinaloa,Los Mochis,Fallas y fugas en el suministro de agua potable,66.05,60.02,72.09,5.552,alta,970
+2026-09,Sinaloa,Los Mochis,Hospitales saturados o con servicio deficiente,70.22,65.01,75.44,4.512,alta,969
+2026-09,Sinaloa,Los Mochis,Ineficiencia en el servicio de limpia y recolección de basura,25.34,20.59,30.09,11.389,alta,975
+2026-09,Sinaloa,Los Mochis,Parques y jardines descuidados,54.75,48.93,60.58,6.466,alta,972
+2026-09,Sinaloa,Los Mochis,Servicio de transporte público deficiente,36.50,30.51,42.48,9.968,alta,973
+2026-09,Sinaloa,Mazatlán,Alumbrado público insuficiente,50.86,45.53,56.20,6.372,alta,960
+2026-09,Sinaloa,Mazatlán,Baches en calles y avenidas,75.28,69.35,81.21,4.790,alta,953
+2026-09,Sinaloa,Mazatlán,Calles y avenidas con embotellamientos frecuentes,55.81,47.50,64.13,9.059,alta,957
+2026-09,Sinaloa,Mazatlán,Coladeras tapadas por acumulación de desechos,60.82,54.64,67.00,6.178,alta,956
+2026-09,Sinaloa,Mazatlán,Deficiencias en la red pública de drenaje,64.04,58.28,69.80,5.467,alta,955
+2026-09,Sinaloa,Mazatlán,Fallas y fugas en el suministro de agua potable,52.84,46.28,59.40,7.545,alta,958
+2026-09,Sinaloa,Mazatlán,Hospitales saturados o con servicio deficiente,51.56,45.00,58.13,7.744,alta,959
+2026-09,Sinaloa,Mazatlán,Ineficiencia en el servicio de limpia y recolección de basura,23.41,17.54,29.28,15.247,moderada,963
+2026-09,Sinaloa,Mazatlán,Parques y jardines descuidados,37.28,31.08,43.48,10.113,alta,961
+2026-09,Sinaloa,Mazatlán,Servicio de transporte público deficiente,25.46,20.05,30.86,12.910,alta,962
+2026-09,Sonora,Ciudad Obregón,Alumbrado público insuficiente,70.36,65.43,75.28,4.257,alta,1005
+2026-09,Sonora,Ciudad Obregón,Baches en calles y avenidas,97.11,95.45,98.78,1.042,alta,1002
+2026-09,Sonora,Ciudad Obregón,Calles y avenidas con embotellamientos frecuentes,36.90,30.06,43.75,11.279,alta,1011
+2026-09,Sonora,Ciudad Obregón,Coladeras tapadas por acumulación de desechos,81.88,76.89,86.88,3.707,alta,1003
+2026-09,Sonora,Ciudad Obregón,Deficiencias en la red pública de drenaje,80.28,75.18,85.39,3.868,alta,1004
+2026-09,Sonora,Ciudad Obregón,Fallas y fugas en el suministro de agua potable,62.16,54.72,69.61,7.281,alta,1007
+2026-09,Sonora,Ciudad Obregón,Hospitales saturados o con servicio deficiente,48.41,40.72,56.11,9.664,alta,1009
+2026-09,Sonora,Ciudad Obregón,Ineficiencia en el servicio de limpia y recolección de basura,20.56,15.37,25.74,15.342,moderada,1012
+2026-09,Sonora,Ciudad Obregón,Parques y jardines descuidados,62.22,56.59,67.84,5.494,alta,1006
+2026-09,Sonora,Ciudad Obregón,Servicio de transporte público deficiente,38.68,31.98,45.37,10.524,alta,1010
+2026-09,Sonora,Hermosillo,Alumbrado público insuficiente,49.64,43.93,55.35,6.995,alta,984
+2026-09,Sonora,Hermosillo,Baches en calles y avenidas,96.31,93.63,98.99,1.690,alta,978
+2026-09,Sonora,Hermosillo,Calles y avenidas con embotellamientos frecuentes,59.37,52.63,66.11,6.901,alta,981
+2026-09,Sonora,Hermosillo,Coladeras tapadas por acumulación de desechos,55.52,49.37,61.67,6.733,alta,983
+2026-09,Sonora,Hermosillo,Deficiencias en la red pública de drenaje,57.53,51.27,63.79,6.611,alta,982
+2026-09,Sonora,Hermosillo,Fallas y fugas en el suministro de agua potable,87.43,83.45,91.40,2.762,alta,979
+2026-09,Sonora,Hermosillo,Hospitales saturados o con servicio deficiente,64.20,58.65,69.75,5.258,alta,980
+2026-09,Sonora,Hermosillo,Ineficiencia en el servicio de limpia y recolección de basura,24.51,18.98,30.05,13.730,alta,988
+2026-09,Sonora,Hermosillo,Parques y jardines descuidados,47.84,41.83,53.86,7.646,alta,985
+2026-09,Sonora,Hermosillo,Servicio de transporte público deficiente,38.67,32.21,45.13,10.157,alta,987
+2026-09,Sonora,Nogales,Alumbrado público insuficiente,62.71,57.33,68.10,5.220,alta,998
+2026-09,Sonora,Nogales,Baches en calles y avenidas,92.03,89.42,94.65,1.727,alta,991
+2026-09,Sonora,Nogales,Calles y avenidas con embotellamientos frecuentes,80.10,75.68,84.52,3.353,alta,992
+2026-09,Sonora,Nogales,Coladeras tapadas por acumulación de desechos,77.22,72.07,82.37,4.053,alta,993
+2026-09,Sonora,Nogales,Deficiencias en la red pública de drenaje,69.84,63.84,75.85,5.224,alta,995
+2026-09,Sonora,Nogales,Fallas y fugas en el suministro de agua potable,94.39,91.92,96.86,1.589,alta,990
+2026-09,Sonora,Nogales,Hospitales saturados o con servicio deficiente,63.11,57.92,68.29,4.997,alta,996
+2026-09,Sonora,Nogales,Ineficiencia en el servicio de limpia y recolección de basura,24.60,19.43,29.76,12.774,alta,1000
+2026-09,Sonora,Nogales,Parques y jardines descuidados,62.73,56.67,68.79,5.873,alta,997
+2026-09,Sonora,Nogales,Servicio de transporte público deficiente,71.76,66.61,76.90,4.357,alta,994
+2026-09,Tabasco,Villahermosa,Alumbrado público insuficiente,68.54,62.22,74.86,5.606,alta,1022
+2026-09,Tabasco,Villahermosa,Baches en calles y avenidas,92.84,90.01,95.67,1.852,alta,1015
+2026-09,Tabasco,Villahermosa,Calles y avenidas con embotellamientos frecuentes,80.50,75.35,85.66,3.895,alta,1017
+2026-09,Tabasco,Villahermosa,Coladeras tapadas por acumulación de desechos,76.93,71.71,82.15,4.123,alta,1019
+2026-09,Tabasco,Villahermosa,Deficiencias en la red pública de drenaje,69.75,63.11,76.40,5.790,alta,1021
+2026-09,Tabasco,Villahermosa,Fallas y fugas en el suministro de agua potable,74.51,68.79,80.23,4.669,alta,1020
+2026-09,Tabasco,Villahermosa,Hospitales saturados o con servicio deficiente,81.32,76.92,85.72,3.289,alta,1016
+2026-09,Tabasco,Villahermosa,Ineficiencia en el servicio de limpia y recolección de basura,42.23,34.80,49.66,10.694,alta,1025
+2026-09,Tabasco,Villahermosa,Parques y jardines descuidados,49.89,43.50,56.28,7.789,alta,1024
+2026-09,Tabasco,Villahermosa,Servicio de transporte público deficiente,53.38,47.62,59.14,6.563,alta,1023
+2026-09,Tamaulipas,Ciudad Victoria,Alumbrado público insuficiente,66.22,60.83,71.62,4.955,alta,1066
+2026-09,Tamaulipas,Ciudad Victoria,Baches en calles y avenidas,84.14,79.55,88.72,3.311,alta,1065
+2026-09,Tamaulipas,Ciudad Victoria,Calles y avenidas con embotellamientos frecuentes,35.16,29.03,41.30,10.608,alta,1074
+2026-09,Tamaulipas,Ciudad Victoria,Coladeras tapadas por acumulación de desechos,41.62,35.58,47.66,8.828,alta,1072
+2026-09,Tamaulipas,Ciudad Victoria,Deficiencias en la red pública de drenaje,50.56,44.12,57.00,7.747,alta,1068
+2026-09,Tamaulipas,Ciudad Victoria,Fallas y fugas en el suministro de agua potable,90.81,87.29,94.33,2.358,alta,1064
+2026-09,Tamaulipas,Ciudad Victoria,Hospitales saturados o con servicio deficiente,57.42,51.59,63.25,6.173,alta,1067
+2026-09,Tamaulipas,Ciudad Victoria,Ineficiencia en el servicio de limpia y recolección de basura,49.00,42.39,55.61,8.198,alta,1069
+2026-09,Tamaulipas,Ciudad Victoria,Parques y jardines descuidados,45.50,38.75,52.25,9.019,alta,1071
+2026-09,Tamaulipas,Ciudad Victoria,Servicio de transporte público deficiente,36.94,31.06,42.82,9.674,alta,1073
+2026-09,Tamaulipas,Nuevo Laredo,Alumbrado público insuficiente,54.81,49.40,60.22,6.003,alta,1054
+2026-09,Tamaulipas,Nuevo Laredo,Baches en calles y avenidas,62.68,57.63,67.73,4.898,alta,1053
+2026-09,Tamaulipas,Nuevo Laredo,Calles y avenidas con embotellamientos frecuentes,36.32,31.61,41.02,7.875,alta,1058
+2026-09,Tamaulipas,Nuevo Laredo,Coladeras tapadas por acumulación de desechos,45.79,40.17,51.42,7.465,alta,1057
+2026-09,Tamaulipas,Nuevo Laredo,Deficiencias en la red pública de drenaje,46.98,40.93,53.03,7.828,alta,1056
+2026-09,Tamaulipas,Nuevo Laredo,Fallas y fugas en el suministro de agua potable,84.08,79.81,88.34,3.084,alta,1052
+2026-09,Tamaulipas,Nuevo Laredo,Hospitales saturados o con servicio deficiente,53.80,48.28,59.31,6.233,alta,1055
+2026-09,Tamaulipas,Nuevo Laredo,Ineficiencia en el servicio de limpia y recolección de basura,13.09,9.05,17.13,18.757,moderada,1062
+2026-09,Tamaulipas,Nuevo Laredo,Parques y jardines descuidados,25.08,19.60,30.57,13.286,alta,1060
+2026-09,Tamaulipas,Nuevo Laredo,Servicio de transporte público deficiente,30.60,25.10,36.11,10.932,alta,1059
+2026-09,Tamaulipas,Reynosa,Alumbrado público insuficiente,74.46,68.96,79.96,4.490,alta,1044
+2026-09,Tamaulipas,Reynosa,Baches en calles y avenidas,90.82,87.69,93.96,2.099,alta,1040
+2026-09,Tamaulipas,Reynosa,Calles y avenidas con embotellamientos frecuentes,60.95,55.85,66.06,5.094,alta,1047
+2026-09,Tamaulipas,Reynosa,Coladeras tapadas por acumulación de desechos,76.89,71.34,82.45,4.394,alta,1043
+2026-09,Tamaulipas,Reynosa,Deficiencias en la red pública de drenaje,78.24,73.42,83.07,3.747,alta,1042
+2026-09,Tamaulipas,Reynosa,Fallas y fugas en el suministro de agua potable,85.59,81.06,90.12,3.217,alta,1041
+2026-09,Tamaulipas,Reynosa,Hospitales saturados o con servicio deficiente,70.91,65.10,76.72,4.981,alta,1045
+2026-09,Tamaulipas,Reynosa,Ineficiencia en el servicio de limpia y recolección de basura,48.82,42.91,54.73,7.362,alta,1050
+2026-09,Tamaulipas,Reynosa,Parques y jardines descuidados,60.30,54.38,66.21,5.965,alta,1048
+2026-09,Tamaulipas,Reynosa,Servicio de transporte público deficiente,56.85,51.51,62.19,5.711,alta,1049
+2026-09,Tamaulipas,Tampico,Alumbrado público insuficiente,58.21,52.28,64.14,6.191,alta,1030
+2026-09,Tamaulipas,Tampico,Baches en calles y avenidas,65.77,59.22,72.32,6.057,alta,1029
+2026-09,Tamaulipas,Tampico,Calles y avenidas con embotellamientos frecuentes,28.15,21.52,34.79,14.326,alta,1035
+2026-09,Tamaulipas,Tampico,Coladeras tapadas por acumulación de desechos,43.63,36.84,50.41,9.454,alta,1032
+2026-09,Tamaulipas,Tampico,Deficiencias en la red pública de drenaje,50.74,44.04,57.43,8.024,alta,1031
+2026-09,Tamaulipas,Tampico,Fallas y fugas en el suministro de agua potable,71.29,65.56,77.01,4.880,alta,1028
+2026-09,Tamaulipas,Tampico,Hospitales saturados o con servicio deficiente,42.62,35.77,49.46,9.766,alta,1033
+2026-09,Tamaulipas,Tampico,Ineficiencia en el servicio de limpia y recolección de basura,21.60,17.53,25.68,11.464,alta,1037
+2026-09,Tamaulipas,Tampico,Parques y jardines descuidados,24.78,19.77,29.79,12.292,alta,1036
+2026-09,Tamaulipas,Tampico,Servicio de transporte público deficiente,30.44,24.65,36.23,11.567,alta,1034
+2026-09,Tlaxcala,Tlaxcala de Xicohténcatl,Alumbrado público insuficiente,55.71,49.51,61.92,6.771,alta,1079
+2026-09,Tlaxcala,Tlaxcala de Xicohténcatl,Baches en calles y avenidas,81.38,75.67,87.10,4.271,alta,1077
+2026-09,Tlaxcala,Tlaxcala de Xicohténcatl,Calles y avenidas con embotellamientos frecuentes,41.44,35.10,47.78,9.299,alta,1083
+2026-09,Tlaxcala,Tlaxcala de Xicohténcatl,Coladeras tapadas por acumulación de desechos,44.99,39.42,50.56,7.527,alta,1082
+2026-09,Tlaxcala,Tlaxcala de Xicohténcatl,Deficiencias en la red pública de drenaje,32.85,27.14,38.55,10.563,alta,1085
+2026-09,Tlaxcala,Tlaxcala de Xicohténcatl,Fallas y fugas en el suministro de agua potable,47.66,41.37,53.95,8.027,alta,1081
+2026-09,Tlaxcala,Tlaxcala de Xicohténcatl,Hospitales saturados o con servicio deficiente,50.04,44.86,55.22,6.296,alta,1080
+2026-09,Tlaxcala,Tlaxcala de Xicohténcatl,Ineficiencia en el servicio de limpia y recolección de basura,37.93,32.01,43.85,9.485,alta,1084
+2026-09,Tlaxcala,Tlaxcala de Xicohténcatl,Parques y jardines descuidados,31.83,26.44,37.23,10.304,alta,1086
+2026-09,Tlaxcala,Tlaxcala de Xicohténcatl,Servicio de transporte público deficiente,26.21,20.81,31.61,12.530,alta,1087
+2026-09,Veracruz de Ignacio de la Llave,Coatzacoalcos,Alumbrado público insuficiente,78.71,73.88,83.55,3.731,alta,1105
+2026-09,Veracruz de Ignacio de la Llave,Coatzacoalcos,Baches en calles y avenidas,83.77,80.10,87.44,2.661,alta,1102
+2026-09,Veracruz de Ignacio de la Llave,Coatzacoalcos,Calles y avenidas con embotellamientos frecuentes,47.20,41.04,53.35,7.924,alta,1110
+2026-09,Veracruz de Ignacio de la Llave,Coatzacoalcos,Coladeras tapadas por acumulación de desechos,80.13,74.67,85.59,4.142,alta,1104
+2026-09,Veracruz de Ignacio de la Llave,Coatzacoalcos,Deficiencias en la red pública de drenaje,73.37,67.81,78.93,4.609,alta,1107
+2026-09,Veracruz de Ignacio de la Llave,Coatzacoalcos,Fallas y fugas en el suministro de agua potable,80.85,76.43,85.27,3.323,alta,1103
+2026-09,Veracruz de Ignacio de la Llave,Coatzacoalcos,Hospitales saturados o con servicio deficiente,72.37,66.67,78.08,4.789,alta,1108
+2026-09,Veracruz de Ignacio de la Llave,Coatzacoalcos,Ineficiencia en el servicio de limpia y recolección de basura,37.41,31.08,43.75,10.300,alta,1112
+2026-09,Veracruz de Ignacio de la Llave,Coatzacoalcos,Parques y jardines descuidados,51.04,44.10,57.98,8.267,alta,1109
+2026-09,Veracruz de Ignacio de la Llave,Coatzacoalcos,Servicio de transporte público deficiente,37.69,31.36,44.01,10.204,alta,1111
+2026-09,Veracruz de Ignacio de la Llave,Veracruz,Alumbrado público insuficiente,73.34,66.74,79.93,5.466,alta,1091
+2026-09,Veracruz de Ignacio de la Llave,Veracruz,Baches en calles y avenidas,92.02,88.94,95.09,2.033,alta,1090
+2026-09,Veracruz de Ignacio de la Llave,Veracruz,Calles y avenidas con embotellamientos frecuentes,53.96,46.91,61.01,7.938,alta,1097
+2026-09,Veracruz de Ignacio de la Llave,Veracruz,Coladeras tapadas por acumulación de desechos,66.03,60.01,72.04,5.537,alta,1092
+2026-09,Veracruz de Ignacio de la Llave,Veracruz,Deficiencias en la red pública de drenaje,51.44,45.01,57.86,7.590,alta,1098
+2026-09,Veracruz de Ignacio de la Llave,Veracruz,Fallas y fugas en el suministro de agua potable,57.60,51.90,63.30,6.014,alta,1094
+2026-09,Veracruz de Ignacio de la Llave,Veracruz,Hospitales saturados o con servicio deficiente,63.36,58.04,68.67,5.102,alta,1093
+2026-09,Veracruz de Ignacio de la Llave,Veracruz,Ineficiencia en el servicio de limpia y recolección de basura,30.06,24.01,36.12,12.243,alta,1100
+2026-09,Veracruz de Ignacio de la Llave,Veracruz,Parques y jardines descuidados,49.97,43.97,55.97,7.294,alta,1099
+2026-09,Veracruz de Ignacio de la Llave,Veracruz,Servicio de transporte público deficiente,55.82,49.56,62.08,6.815,alta,1096
+2026-09,Veracruz de Ignacio de la Llave,Xalapa,Alumbrado público insuficiente,52.84,46.76,58.92,6.994,alta,1120
+2026-09,Veracruz de Ignacio de la Llave,Xalapa,Baches en calles y avenidas,81.02,76.99,85.05,3.024,alta,1114
+2026-09,Veracruz de Ignacio de la Llave,Xalapa,Calles y avenidas con embotellamientos frecuentes,61.51,56.33,66.69,5.125,alta,1117
+2026-09,Veracruz de Ignacio de la Llave,Xalapa,Coladeras tapadas por acumulación de desechos,57.76,50.94,64.59,7.185,alta,1119
+2026-09,Veracruz de Ignacio de la Llave,Xalapa,Deficiencias en la red pública de drenaje,34.38,29.04,39.73,9.454,alta,1123
+2026-09,Veracruz de Ignacio de la Llave,Xalapa,Fallas y fugas en el suministro de agua potable,72.05,66.60,77.49,4.593,alta,1115
+2026-09,Veracruz de Ignacio de la Llave,Xalapa,Hospitales saturados o con servicio deficiente,68.10,62.85,73.34,4.683,alta,1116
+2026-09,Veracruz de Ignacio de la Llave,Xalapa,Ineficiencia en el servicio de limpia y recolección de basura,33.48,28.43,38.54,9.179,alta,1124
+2026-09,Veracruz de Ignacio de la Llave,Xalapa,Parques y jardines descuidados,41.51,36.67,46.35,7.088,alta,1122
+2026-09,Veracruz de Ignacio de la Llave,Xalapa,Servicio de transporte público deficiente,42.41,36.94,47.88,7.839,alta,1121
+2026-09,Yucatán,Mérida,Alumbrado público insuficiente,52.02,46.26,57.78,6.732,alta,1132
+2026-09,Yucatán,Mérida,Baches en calles y avenidas,82.02,77.33,86.72,3.478,alta,1127
+2026-09,Yucatán,Mérida,Calles y avenidas con embotellamientos frecuentes,58.06,53.15,62.97,5.142,alta,1130
+2026-09,Yucatán,Mérida,Coladeras tapadas por acumulación de desechos,67.36,61.06,73.66,5.688,alta,1128
+2026-09,Yucatán,Mérida,Deficiencias en la red pública de drenaje,44.12,37.40,50.84,9.260,alta,1133
+2026-09,Yucatán,Mérida,Fallas y fugas en el suministro de agua potable,63.69,56.86,70.53,6.526,alta,1129
+2026-09,Yucatán,Mérida,Hospitales saturados o con servicio deficiente,55.14,50.00,60.28,5.667,alta,1131
+2026-09,Yucatán,Mérida,Ineficiencia en el servicio de limpia y recolección de basura,28.64,22.84,34.44,12.308,alta,1137
+2026-09,Yucatán,Mérida,Parques y jardines descuidados,35.31,29.46,41.16,10.076,alta,1134
+2026-09,Yucatán,Mérida,Servicio de transporte público deficiente,29.92,24.02,35.82,11.989,alta,1136
+2026-09,Zacatecas,Fresnillo,Alumbrado público insuficiente,67.09,61.07,73.11,5.454,alta,1154
+2026-09,Zacatecas,Fresnillo,Baches en calles y avenidas,87.52,83.79,91.25,2.589,alta,1152
+2026-09,Zacatecas,Fresnillo,Calles y avenidas con embotellamientos frecuentes,41.40,34.45,48.35,10.207,alta,1158
+2026-09,Zacatecas,Fresnillo,Coladeras tapadas por acumulación de desechos,44.04,36.93,51.14,9.808,alta,1157
+2026-09,Zacatecas,Fresnillo,Deficiencias en la red pública de drenaje,24.89,19.42,30.36,13.363,alta,1162
+2026-09,Zacatecas,Fresnillo,Fallas y fugas en el suministro de agua potable,78.90,74.16,83.65,3.657,alta,1153
+2026-09,Zacatecas,Fresnillo,Hospitales saturados o con servicio deficiente,60.34,53.64,67.04,6.752,alta,1155
+2026-09,Zacatecas,Fresnillo,Ineficiencia en el servicio de limpia y recolección de basura,30.37,23.73,37.02,13.303,alta,1160
+2026-09,Zacatecas,Fresnillo,Parques y jardines descuidados,35.27,28.58,41.95,11.522,alta,1159
+2026-09,Zacatecas,Fresnillo,Servicio de transporte público deficiente,27.59,22.16,33.01,11.953,alta,1161
+2026-09,Zacatecas,Zacatecas,Alumbrado público insuficiente,60.20,54.09,66.30,6.164,alta,1143
+2026-09,Zacatecas,Zacatecas,Baches en calles y avenidas,85.93,81.73,90.13,2.970,alta,1140
+2026-09,Zacatecas,Zacatecas,Calles y avenidas con embotellamientos frecuentes,50.59,44.66,56.52,7.123,alta,1148
+2026-09,Zacatecas,Zacatecas,Coladeras tapadas por acumulación de desechos,58.15,52.67,63.64,5.739,alta,1144
+2026-09,Zacatecas,Zacatecas,Deficiencias en la red pública de drenaje,29.93,24.13,35.72,11.769,alta,1150
+2026-09,Zacatecas,Zacatecas,Fallas y fugas en el suministro de agua potable,63.43,57.77,69.10,5.428,alta,1142
+2026-09,Zacatecas,Zacatecas,Hospitales saturados o con servicio deficiente,70.74,65.47,76.01,4.531,alta,1141
+2026-09,Zacatecas,Zacatecas,Ineficiencia en el servicio de limpia y recolección de basura,34.44,28.45,40.42,10.560,alta,1149
+2026-09,Zacatecas,Zacatecas,Parques y jardines descuidados,51.83,46.02,57.65,6.820,alta,1146
+2026-09,Zacatecas,Zacatecas,Servicio de transporte público deficiente,51.41,45.01,57.81,7.571,alta,1147

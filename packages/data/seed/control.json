@@ -1,0 +1,35 @@
+{
+  "revision": "2026-12-13",
+  "locatel": {
+    "folios": 1640580,
+    "sin_alcaldia_archivo": 804643,
+    "dias_sin_filas": [
+      "2020-08-19",
+      "2020-08-20",
+      "2020-08-21",
+      "2020-08-22",
+      "2020-08-23",
+      "2020-08-24",
+      "2020-08-25"
+    ],
+    "seleccion": 675613,
+    "sin_alcaldia_seleccion": 309151,
+    "con_colonia": 337579,
+    "incluidas_colonia": 239799,
+    "grupos_colonia_omitidos": 29888
+  },
+  "ensu": {
+    "areas": 91,
+    "indicadores": 910,
+    "precision": {
+      "alta": 871,
+      "moderada": 38,
+      "baja": 1
+    }
+  },
+  "sha256": {
+    "ensu.csv": "d08e32d9050e884a4f8dc14174b857bd703dea88aebac3721ee25ff94b933da6",
+    "locatel_colonia.csv": "92d2e1edd813245bae88aff82c906b0f6f041fb73c97f10318e920b7eb2ce452",
+    "locatel_mes.csv": "16316f6c5ecac199f5b1b1abafeec377230d3b3dd95ea9673bc1b08d22d11b37"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "miracalle",
+  "main": "./worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "dev": {"host":"localhost"},
+  "routes": [
+    {"pattern":"miracalle.mx","custom_domain":true},
+    {"pattern":"www.miracalle.mx","custom_domain":true}
+  ],
+  "assets": {
+    "directory":"./out",
+    "binding":"ASSETS",
+    "html_handling":"drop-trailing-slash",
+    "not_found_handling":"404-page",
+    "run_worker_first":["/*","!/_next/static/*"]
+  }
+}

@@ -1,0 +1,53 @@
+version: 1
+requires:
+  platform: [android, ios]
+  runtimeKind: mobile
+steps:
+  - launch: mx.miracalle.app
+  - await: { visible: { id: explore } }
+  - await: { idle: true }
+  - tap: { id: explore-map }
+  - await: { visible: { id: district-number } }
+  - await: { idle: true }
+  - assert: { text: { in: { id: district-number }, equals: '88.1 %' } }
+  - tap: { id: quarter-2026-03 }
+  - await: { idle: true }
+  - assert: { text: { in: { id: district-number }, equals: '77.7 %' } }
+  - tap: { id: history }
+  - await: { visible: { id: map-topic-3 } }
+  - tap: { id: map-topic-3 }
+  - await: { visible: { text: '1,761' } }
+  - assert: { text: { in: { id: district-number }, equals: '1,761' } }
+  - tap: { id: region-1 }
+  - await: { visible: { id: national-picker } }
+  - await: { idle: true }
+  - tap: { id: quarter-2025-09 }
+  - await: { idle: true }
+  - assert: { text: { in: { id: national-number }, equals: '95.2 %' } }
+  - tap: { id: zoom-in }
+  - tap: { id: region-2 }
+  - await: { visible: { id: next-cell } }
+  - await: { idle: true }
+  - assert: { text: { in: { id: cell-count }, equals: '71 reportes' } }
+  - tap: { id: next-cell }
+  - await: { visible: { text: '67 reportes' } }
+  - tap: { id: region-0 }
+  - await: { visible: { id: district-number } }
+  - await: { idle: true }
+  - assert: { text: { in: { id: district-number }, equals: '1,761' } }
+  - tap: { id: tab-comparar }
+  - await: { visible: { id: compare-0 } }
+  - await: { idle: true }
+  - tap: { id: priority-5 }
+  - await: { visible: { text: '78.3 %' } }
+  - assert: { visible: { text: '50.4 %' } }
+  - tap: { id: compare-local }
+  - await: { visible: { text: Solicitudes registradas } }
+  - tap: { id: tab-index }
+  - await: { visible: { id: city-toluca } }
+  - await: { idle: true }
+  - tap: { id: city-toluca }
+  - await: { visible: { id: city-detail } }
+  - await: { idle: true }
+  - tap: { id: city-topic-1 }
+  - await: { visible: { text: 'Intervalo de 93.7 a 99.0 %' } }

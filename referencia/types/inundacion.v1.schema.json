@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Inundación · observación",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "paso_bloqueado": { "type": "boolean" },
+    "duracion_estimada_min": { "type": "integer", "minimum": 1 },
+    "recurrente": { "type": "boolean" }
+  }
+}
