@@ -68,7 +68,7 @@ test("private Worker persists a reviewed photo, consumes the grant once and with
         const data=await request.json() as {input:{content:{image_url:string}[]}[];questions:{name:string}[]};
         reviewed.push(Buffer.from(data.input[1].content[1].image_url.split(",")[1],"base64"));
         return Response.json({usage:{input_tokens:800},answers:data.questions.map(({name})=>({
-          name,type:"predicate",probability:["civic","searchable"].includes(name)?1:0,
+          name,type:"predicate",probability:["civic","searchable","evidence"].includes(name)?1:0,
         }))});
       }}},
     }],
@@ -90,6 +90,7 @@ test("private Worker persists a reviewed photo, consumes the grant once and with
   assert.equal((await send("/v1/reportes",report,grant)).status,412);
   assert.equal(reviewed.length,1);
   assert.equal(reviewed[0].includes("private-metadata"),false);
+  assert.equal((await sharp(reviewed[0]).metadata()).width,319);
   await worker.dispose();
   worker=start();
   const image="/v1/public/casos/"+path.slice(10)+"/foto";

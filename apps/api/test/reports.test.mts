@@ -50,6 +50,25 @@ test("only complete, unique, high-confidence predicates can publish",()=>{
     {answers:answers.with(2,{...answers[2],type:"refusal"})}]) assert.throws(()=>verdict(invalid));
 });
 
+test("a relevant observation can publish without indexing and never overrides a safety concern",()=>{
+  const score=(...probabilities:number[])=>verdict({answers:answers.map((entry,i)=>({...entry,probability:probabilities[i]}))});
+  assert.deepEqual(score(.97,0,0,0,.95),{publish:true,index:true});
+  assert.deepEqual(score(.98,0,0,0,.94),{publish:true,index:false});
+  for(const scores of [[.96,0,0,0,1],[1,.02,0,0,1],[1,0,.02,0,1],[1,0,0,.02,1]]){
+    assert.deepEqual(score(...scores),{publish:false,index:false});
+  }
+});
+
+test("a photo needs a separate positive evidence decision even when the text qualifies",async()=>{
+  const photo=(await sharp({create:{width:320,height:240,channels:3,background:"navy"}}).jpeg().toBuffer()).toString("base64");
+  const item={...report,photo};
+  assert.equal((await send(item)).status,503);
+  globalThis.fetch=async()=>Response.json({answers:[...answers,{name:"evidence",type:"predicate",probability:0.1}]});
+  assert.equal((await receipt(send(item))).status,"private");
+  assert.equal(store.list().length,0);
+  assert.equal(store.db.prepare("SELECT photo FROM reports WHERE id=?").get(item.id)?.photo,null);
+});
+
 test("rejects malformed, unconsented or unauthenticated submissions before AI",async()=>{
   let calls=0;
   globalThis.fetch=async()=>{calls++;return allow();};
@@ -103,11 +122,12 @@ test("retries and concurrent requests have one public URL, a scrubbed JPEG and a
     assert.equal(url,"https://api.openai.com/v1/decisions");
     const body=JSON.parse(String(init?.body));
     assert.equal(body.model,"gpt-6-luna");
-    assert.equal(body.questions.length,5);
+    assert.equal(body.questions.length,6);
+    assert.equal(body.questions.at(-1).name,"evidence");
     assert.equal(body.input[1].content[0].data.tramo,report.street);
     assert.ok(body.input[1].content[1].image_url.startsWith("data:image/jpeg;base64,"));
     assert.ok(!JSON.stringify(body).includes(report.id));
-    return allow();
+    return Response.json({answers:[...answers,{name:"evidence",type:"predicate",probability:0.99}]});
   };
   const results=await Promise.all([send({...report,photo}),send({...report,photo})]);
   assert.equal(results[0].status,200);

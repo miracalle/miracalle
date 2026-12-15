@@ -35,7 +35,9 @@ async function sanitize(images:Images,photo?:string){
   try{
     const info=await images.info(input());
     if(info.format!=="image/jpeg"||!("width" in info)||Math.min(info.width,info.height)<100||info.width*info.height>4_000_000)throw new Error();
-    const result=await images.input(input()).transform({width:1280,height:1280,fit:"scale-down"})
+    // Images can return the original JPEG unchanged when it already fits.
+    const edge=Math.min(1280,Math.max(info.width,info.height)-1);
+    const result=await images.input(input()).transform({width:edge,height:edge,fit:"scale-down"})
       .output({format:"image/jpeg",quality:82});
     const out=Buffer.from(await result.response().arrayBuffer());
     if(result.contentType()!=="image/jpeg"||out.equals(bytes))throw new Error();
