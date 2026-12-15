@@ -1,9 +1,10 @@
+import type {Regional} from "./regional.ts";
 import {areas, normalize} from "./places.ts";
 import type {IconName} from "./icons.ts";
 import refs from "./references.json" with {type:"json"};
 
 export type Point = {x:number; y:number};
-export type Camera = Point & {scale:number};
+export type Camera = Point & {scale:number;regional?:Regional;indicator?:number;origin?:Point;estimated?:boolean};
 export type Frame = {width:number; height:number};
 export type Box = [number, number, number, number];
 export type Tile = [Box, number, number, string, string, string];
@@ -131,8 +132,10 @@ export const minZoom=.24, maxZoom=6;
 export function moveCamera(cam:Camera, frame:Frame, from:Point, to:Point, factor=1):Camera{
   const scale=clamp(cam.scale*factor,minZoom,maxZoom);
   const at=world(from,cam,frame);
-  return {x:clamp(at.x-(to.x-frame.width/2)/scale,extent[0],extent[2]),
-    y:clamp(at.y-(to.y-frame.height/2)/scale,extent[1],extent[3]),scale};
+  const [l,t,r,b]=cam.regional?[9800,-24500,41300,-2250]:extent;
+  const x=clamp(at.x-(to.x-frame.width/2)/scale,l,r);
+  const y=clamp(at.y-(to.y-frame.height/2)/scale,t,b);
+  return {...cam,x,y,scale};
 }
 export function zoom(cam:Camera,factor:number){
   return {...cam,scale:clamp(cam.scale*factor,minZoom,maxZoom)};
@@ -141,7 +144,7 @@ export function gesture(points:Point[]){
   const [a,b]=points;
   return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,span:Math.max(1,distance(a,b))}:{...a,span:0};
 }
-function contains(ring:number[][],p:Point){
+export function contains(ring:number[][],p:Point){
   let inside=false;
   for(let i=0,j=ring.length-1;i<ring.length;j=i++){
     const [x,y]=ring[i],[x2,y2]=ring[j];
@@ -273,6 +276,12 @@ export function labelsFor(base:Base,cam:Camera,frame:Frame,occupied:Box[]=[],zon
     const area:Box=[pixel.x-w,pixel.y-h,pixel.x+w,pixel.y+h];
     if(area[0]<2||area[1]<0||area[2]>frame.width-2||area[3]>frame.height||filled.some(other=>overlaps(area,other)))return;
     labels.push({...pixel,title,type,size,angle});filled.push(area);
+  }
+  if(cam.regional){
+    for(const town of cam.regional.visible(box)){
+      if(within(town.x,town.y,box))add(town.x,town.y,town.name,"place",0,13);
+    }
+    return labels;
   }
   const used=new Set<string>();
   for(const [title,x,y] of base.roads.towns){

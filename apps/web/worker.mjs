@@ -32,6 +32,12 @@ export default {
       url.protocol="https:";
       return Response.redirect(url,308);
     }
+    if(url.pathname==="/v1/zona"&&request.method==="GET"){
+      const {country,latitude,longitude}=request.cf??{};
+      const lat=Number(latitude),lon=Number(longitude);
+      const covered=country==="MX"&&lat>=14.3&&lat<=32.9&&lon>=-118.5&&lon<=-86.4;
+      return Response.json(covered?{latitude:+lat.toFixed(2),longitude:+lon.toFixed(2)}:{},{headers});
+    }
     if(env.COMMUNITY==="enabled"&&env.REPORTS&&(servicePath.test(url.pathname)||publicPath.test(url.pathname))){
       return reports(request,env,url);
     }

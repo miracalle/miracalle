@@ -110,7 +110,7 @@ def map_sheet(code, shapes):
     else:
         raise ValueError("Revisar la simplificación de "+code)
     print(code,len(keys),grid,round(tol),shapely.count_coordinates(simplified),f"{delta:.2%}",flush=True)
-    return dict(view=bounds(frame,grid), parts=[vector(k,g,grid) for k,g in zip(keys,simplified)])
+    return dict(grid=grid, view=bounds(frame,grid), parts=[vector(k,g,grid) for k,g in zip(keys,simplified)])
 
 
 def render(services=False):
@@ -136,4 +136,7 @@ if __name__ == "__main__":
     cli.add_argument("--verify",action="store_true")
     cli.add_argument("--services",action="store_true")
     args=cli.parse_args()
-    save({"service-atlas" if args.services else "urban-atlas":render(args.services)},args.verify)
+    maps = render(args.services)
+    # Scale in metres per SVG unit for local lookup in Mexico ITRF2008 / LCC.
+    grids = {code: sheet.pop("grid") for code, sheet in maps.items()}
+    save({"service-atlas": maps, "service-grid": grids} if args.services else {"urban-atlas": maps}, args.verify)
