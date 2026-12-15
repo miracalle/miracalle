@@ -1,4 +1,4 @@
-const servicePath=/^\/v1\/(?:estado|reportes|me\/reportes\/[a-f0-9-]{36}|public\/(?:mapa|casos(?:\/[a-z0-9-]{1,160}(?:\/(?:avisar|foto))?)?))$/;
+const servicePath=/^\/v1\/(?:estado|desafio|verificar|reportes|me\/reportes\/[a-f0-9-]{36}|public\/(?:mapa|casos(?:\/[a-z0-9-]{1,160}(?:\/(?:avisar|foto))?)?))$/;
 const publicPath=/^\/(?:reportes(?:\/(?:[a-z0-9-]{1,160}|pagina\/\d{1,6}))?|sitemap-reportes(?:-\d{4}-\d\d-\d\d)?\.xml)$/;
 const headers={"Cache-Control":"private, no-store","X-Robots-Tag":"noindex","X-Content-Type-Options":"nosniff"};
 const unavailable=()=>Response.json({error:"No disponible."},{status:503,headers});
@@ -6,6 +6,10 @@ const unavailable=()=>Response.json({error:"No disponible."},{status:503,headers
 async function reports(request,env,url){
   const forward=new Headers();
   if(servicePath.test(url.pathname)){
+    if(url.pathname==="/v1/reportes"&&request.method==="POST"){
+      const grant=request.headers.get("x-miracalle-upload");
+      if(grant)forward.set("x-miracalle-upload",grant);
+    }
     for(const key of ["authorization","content-type"]){
       const value=request.headers.get(key);
       if(value)forward.set(key,value);

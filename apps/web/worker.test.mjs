@@ -21,7 +21,7 @@ test("public reporting is off unless the explicit switch and reports binding are
       assert.match(feed.headers.get("cache-control"),/no-store/);
       assert.equal(feed.headers.get("x-robots-tag"),"noindex");
     }
-    assert.equal((await send(env,"/v1/reportes","POST")).status,503);
+    for(const path of ["/v1/desafio","/v1/verificar","/v1/reportes"])assert.equal((await send(env,path,"POST")).status,503);
     assert.equal((await send(env,"/v1/public/casos/uno")).status,404);
   }
   assert.equal(calls,0);
@@ -42,6 +42,13 @@ test("the reports binding only receives supported paths and credentials for the 
     assert.equal((await send(env,path)).status,200);
     assert.deepEqual(seen.at(-1).headers,{});
     assert.equal(seen.at(-1).url,site+path);
+  }
+  for(const path of ["/v1/desafio","/v1/verificar","/v1/reportes"]){
+    const grant="f".repeat(64);
+    await worker.fetch(new Request(site+path,{method:"POST",headers:{...auth,"x-miracalle-upload":grant},body:"{}"}),env);
+    assert.equal(seen.at(-1).url,site+path);
+    assert.equal(seen.at(-1).headers["x-miracalle-upload"],path==="/v1/reportes"?grant:undefined);
+    assert.equal(seen.at(-1).headers.cookie,undefined);
   }
   const post=await send(env,"/v1/reportes","POST");
   assert.deepEqual(await post.json(),{ok:true});

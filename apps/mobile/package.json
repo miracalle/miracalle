@@ -3,6 +3,7 @@
   "private": true,
   "version": "1.1.0",
   "dependencies": {
+    "@expo/app-integrity": "~58.0.2",
     "@expo/material-symbols": "^0.1.1",
     "@expo/ui": "~58.1.2",
     "@miracalle/contracts": "workspace:*",

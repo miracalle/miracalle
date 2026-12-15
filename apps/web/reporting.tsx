@@ -5,6 +5,7 @@ import {channel,placeFor,reportPlaces} from "@miracalle/contracts/places.ts";
 import {draftLocation,draftTopic,DraftError,forReview,localToday,readReceipt,type Draft} from "@miracalle/contracts/drafts.ts";
 import {categories,reportText,statuses,validateReport,aiConsent,publicConsent,termsConsent,type Category} from "@miracalle/contracts/reports.ts";
 import {approximate,cities,codeAt,reportAreaId,nearbyCrossing,type Junction,type Camera} from "@miracalle/contracts/streets.ts";
+import {webGrant} from "./integrity";
 import {createDraft,drafts,preparePhoto,removeDraft,reportAPI} from "./browser-store";
 import {StreetMap,StreetSearch,type Cartography} from "./street-map";
 import {usePhotoMode} from "@miracalle/report-ui/photo";
@@ -27,6 +28,7 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
   const dialog=useRef<HTMLDialogElement>(null);
   const description=useRef<HTMLTextAreaElement>(null);
   useDialogViewport(dialog);
+  const verification=useRef<HTMLDialogElement>(null);
   const [item,setItem]=useState<Draft>(()=>newDraft(initialTopic,initialArea));
   const camera=useRef<HTMLInputElement>(null);
   const library=useRef<HTMLInputElement>(null);
@@ -148,10 +150,11 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
   async function submit(){
     if(!enabled||!checks.every(Boolean)||item.receipt&&item.receipt.status!=="reviewing")return;
     const body=forReview(item,checks);
+    const grant=await webGrant(body,verification.current);
     const pending=await createDraft({...item,pending:true});
     setChanged(false);setItem(pending);
     try{
-      const receipt=readReceipt(await reportAPI("reportes","POST",body),item.id);
+      const receipt=readReceipt(await reportAPI("reportes","POST",body,grant),item.id);
       await keep({...pending,receipt,pending:receipt.status==="reviewing"});
     }catch(e){
       if(e instanceof DraftError&&!item.pending){
@@ -186,6 +189,11 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
     else exit();
   };
   return <dialog ref={dialog} className="report-dialog" aria-labelledby="report-title" onCancel={e=>{e.preventDefault();exit();}}>
+    <dialog className="verify-upload" aria-label="Verificar envío" ref={verification}>
+      <h3>Verificar envío</h3>
+      <div/>
+      <button onClick={()=>verification.current?.close()}>Cancelar</button>
+    </dialog>
     <div className="compose-frame">
       <div className="compose-bar">
         <button className="icon-act" onClick={back} disabled={busy} aria-label={stage==="list"||stage==="write"&&!fromList?"Cerrar":"Volver"}>

@@ -1,11 +1,12 @@
 import {createServer, type IncomingMessage} from "node:http";
+import {providers} from "./providers.ts";
 import {handle,storage} from "./http.ts";
 
 function requestFor(message:IncomingMessage){
   const headers=new Headers();
-  for(const name of ["authorization","content-type"] as const){
+  for(const name of ["authorization","content-type","x-miracalle-upload"] as const){
     const value=message.headers[name];
-    if(value) headers.set(name,value);
+    if(typeof value==="string") headers.set(name,value);
   }
   const init:RequestInit & {duplex?:"half"}={method:message.method==="HEAD"?"GET":message.method,headers};
   if(message.method==="POST"){
@@ -16,7 +17,7 @@ function requestFor(message:IncomingMessage){
   return new Request("http://127.0.0.1"+message.url,init);
 }
 
-export function createApiServer(store=storage()){
+export function createApiServer(store=storage(),verifiers=providers){
   return createServer({headersTimeout:8_000,requestTimeout:25_000,maxHeaderSize:8192},async(req,res)=>{
     const error=(status:number)=>{
       res.writeHead(status,{"Content-Type":"application/json","Cache-Control":"no-store","X-Robots-Tag":"noindex","Connection":"close"});
@@ -24,7 +25,7 @@ export function createApiServer(store=storage()){
     };
     try{
       if(!req.url?.startsWith("/")||!["GET","POST","DELETE","HEAD"].includes(req.method??""))return error(404);
-      const result=await handle(requestFor(req),store);
+      const result=await handle(requestFor(req),store,verifiers);
       const data=new Uint8Array(await result.arrayBuffer());
       if(!req.complete)res.setHeader("Connection","close");
       res.writeHead(result.status,Object.fromEntries(result.headers));

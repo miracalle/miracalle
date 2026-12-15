@@ -3,6 +3,7 @@ import {Alert,Keyboard,KeyboardAvoidingView,Platform,Pressable,ScrollView,Text,T
 import {router,useLocalSearchParams,usePreventRemove} from "expo-router";
 import {Stack} from "expo-router/stack";
 import {useHeaderHeight} from "expo-router/react-navigation";
+import {mobileGrant,supported} from "@/integrity";
 import {randomUUID} from "expo-crypto";
 import {Host,Switch} from "@expo/ui";
 import {usePhotoMode} from "@miracalle/report-ui/photo";
@@ -95,7 +96,7 @@ export default function Report(){
   useEffect(()=>{
     clearReportCamera();
     let active=true;
-    if(community)api<{accepting:boolean}>("estado").then(result=>{if(active)setOnline(result.accepting===true);}).catch(()=>{});
+    if(community&&supported)api<{accepting:boolean}>("estado").then(result=>{if(active)setOnline(result.accepting===true);}).catch(()=>{});
     return ()=>{active=false;};
   },[]);
   function change(next:Partial<Local>){
@@ -138,9 +139,10 @@ export default function Report(){
     sending.current=true;setBusy(true);setError("");
     try{
       const payload=forReview(item,checks);
+      const grant=await mobileGrant(payload);
       const pending={...item,pending:true};
       storeReport(pending);setItem(pending);setChanged(false);
-      const receipt=readReceipt(await api("reportes","POST",payload),item.id);
+      const receipt=readReceipt(await api("reportes","POST",payload,grant),item.id);
       storeReport({...item,receipt,pending:receipt.status==="reviewing"});
       finish();
     }catch(e){

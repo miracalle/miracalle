@@ -4,11 +4,15 @@ import {once} from "node:events";
 import {randomUUID} from "node:crypto";
 import {createApiServer} from "../src/server.ts";
 import type {CaseDetail,Receipt} from "@miracalle/contracts/reports.ts";
+import {hash} from "../src/inputs.ts";
 import {Store} from "../src/store.ts";
 
 test("the loopback server enforces consent, size, owner and withdrawal with a synthetic decision",async t=>{
   const store=new Store(":memory:");
-  const server=createApiServer(store);
+  const server=createApiServer(store,{ready:()=>true,check:async({binding,proof})=>{
+    assert.equal(proof.token,"test-"+binding.nonce);
+    return undefined;
+  }});
   t.after(async()=>{
     server.close();
     await once(server,"close");
@@ -29,7 +33,15 @@ test("the loopback server enforces consent, size, owner and withdrawal with a sy
     return Response.json({answers});
   });
   const headers={"Content-Type":"application/json",Authorization:"Bearer "+"f".repeat(64)};
-  const post=(body:string)=>local(root+"reportes",{method:"POST",headers,body});
+  const post=async(body:string)=>{
+    const start=await local(root+"desafio",{method:"POST",headers,body:JSON.stringify({digest:hash(body),platform:"web"})});
+    if(!start.ok)return start;
+    const {nonce}=await start.json() as {nonce:string};
+    const proof=await local(root+"verificar",{method:"POST",headers,body:JSON.stringify({nonce,token:"test-"+nonce})});
+    if(!proof.ok)return proof;
+    const {grant}=await proof.json() as {grant:string};
+    return local(root+"reportes",{method:"POST",headers:{...headers,"x-miracalle-upload":grant},body});
+  };
   Object.assign(process.env,{MIRACALLE_REPORTS:"disabled",MIRACALLE_ADMIN_TOKEN:"9".repeat(64),MIRACALLE_DECISIONS_KEY:"mock",MIRACALLE_DB:"/mock",MIRACALLE_PUBLISHER:"Prueba",MIRACALLE_ADDRESS:"Prueba"});
   assert.deepEqual(await (await local(root+"estado")).json(),{accepting:false});
   assert.equal((await post("{}")).status,503);
@@ -40,6 +52,8 @@ test("the loopback server enforces consent, size, owner and withdrawal with a sy
   assert.equal((await post("x".repeat(1_600_001))).status,413);
   assert.equal(calls,0);
   const report={area:"toluca",id:randomUUID(),topic:"bache",street:"Calle de Prueba y Parque QA",summary:"Se observa un bache en el carril lateral junto al cruce.",observed:"2026-01-01",terms:true,ai:true,publish:true};
+  assert.equal((await local(root+"reportes",{method:"POST",headers,body:JSON.stringify(report)})).status,412);
+  assert.equal(calls,0);
   const published=await post(JSON.stringify(report));
   assert.equal(published.status,200);
   const receipt=await published.json() as Receipt;

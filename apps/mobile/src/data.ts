@@ -1,6 +1,7 @@
 import Storage from "expo-sqlite/kv-store";
 import * as SecureStore from "expo-secure-store";
 import * as Crypto from "expo-crypto";
+import {uploadHeader} from "@miracalle/contracts/integrity.ts";
 import {localToday,requestError,type Draft} from "@miracalle/contracts/drafts.ts";
 import type {Camera} from "@miracalle/contracts/streets.ts";
 
@@ -43,14 +44,15 @@ function credential(create:boolean){
   SecureStore.setItem("miracalle-token",token,{keychainAccessible:SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY});
   return token;
 }
-export async function api<T>(path:string, method="GET", body?:unknown):Promise<T>{
+export async function api<T>(path:string, method="GET", body?:unknown, grant?:string):Promise<T>{
+  if(path==="reportes"&&method==="POST"&&!grant)throw Error("Falta verificar el envío.");
   if(!community) throw new Error("Los envíos no están habilitados.");
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),25_000);
   try{
     const key=path==="estado"?null:credential(method==="POST");
     if(method==="POST"&&!key)throw Error("No pudimos guardar el acceso a tus reportes.");
-    const response=await fetch(site+"/v1/"+path,{method,headers:key?{Authorization:"Bearer "+key,"Content-Type":"application/json"}:undefined,
+    const response=await fetch(site+"/v1/"+path,{method,headers:key?{Authorization:"Bearer "+key,"Content-Type":"application/json",...(grant&&path==="reportes"?{[uploadHeader]:grant}:{})}:undefined,
       body:body?JSON.stringify(body):undefined,signal:controller.signal,redirect:"error"});
     if(!response.ok) {
       const error=await response.json().catch(()=>null);

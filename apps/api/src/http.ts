@@ -5,6 +5,8 @@ import { uuid } from "@miracalle/contracts/reports.ts";
 import { hash, Invalid, jsonBody, submission } from "./inputs.ts";
 import { pages } from "./pages.ts";
 import { Store } from "./store.ts";
+import {challenge,consumeGrant,verifyUpload} from "./uploads.ts";
+import {providers} from "./providers.ts";
 
 let db:Store|undefined;
 export function storage() {
@@ -13,10 +15,10 @@ export function storage() {
   if (!isAbsolute(file)) throw new Error("MIRACALLE_DB debe ser una ruta absoluta en almacenamiento persistente.");
   return db ??= new Store(file);
 }
-export function accepting() {
+export function accepting(verifiers=providers) {
   return !!(process.env.MIRACALLE_DB && process.env.MIRACALLE_DECISIONS_KEY?.trim() && process.env.MIRACALLE_PUBLISHER?.trim() &&
     process.env.MIRACALLE_ADDRESS?.trim() && process.env.MIRACALLE_ADMIN_TOKEN?.match(/^[a-f0-9]{64}$/) &&
-    process.env.MIRACALLE_REPORTS==="enabled");
+    verifiers.ready() && process.env.MIRACALLE_REPORTS==="enabled");
 }
 const headers={"Cache-Control":"private, no-store","X-Robots-Tag":"noindex","X-Content-Type-Options":"nosniff"};
 const json=(data:unknown,status=200)=>Response.json(data,{status,headers});
@@ -27,10 +29,10 @@ const tokenFor=(request:Request)=>{
   if(!token) throw unauthorized();
   return token;
 };
-export async function handle(request:Request,store=storage()) {
+export async function handle(request:Request,store=storage(),verifiers=providers) {
   try {
     const url=new URL(request.url), path=url.pathname, method=request.method;
-    if(method==="GET" && path==="/v1/estado") return json({accepting:accepting()});
+    if(method==="GET" && path==="/v1/estado") return json({accepting:accepting(verifiers)});
     if(!store) {
       if(!path.startsWith("/v1/"))throw notFound();
       if((path==="/v1/public/casos"||path==="/v1/public/mapa") && method==="GET") return json({items:[],more:false});
@@ -38,7 +40,7 @@ export async function handle(request:Request,store=storage()) {
       throw new Invalid("Los envíos aún no están disponibles.",503);
     }
     if(!path.startsWith("/v1/")){
-      if(!accepting()||method!=="GET")throw notFound();
+      if(!accepting(verifiers)||method!=="GET")throw notFound();
       return pages(path,store);
     }
     if(path==="/v1/moderacion") {
@@ -52,10 +54,13 @@ export async function handle(request:Request,store=storage()) {
         return json({ok:true});
       }
     }
-    if(path==="/v1/reportes" && method==="POST") {
-      if(!accepting()) throw new Invalid("No se están recibiendo reportes. Conserva tu borrador.",503);
+    if(["/v1/desafio","/v1/verificar","/v1/reportes"].includes(path) && method==="POST") {
+      if(!accepting(verifiers)) throw new Invalid("No se están recibiendo reportes. Conserva tu borrador.",503);
       const owner=hash(tokenFor(request));
-      const report=submission(await jsonBody(request));
+      if(path==="/v1/desafio")return json(challenge(store,owner,await jsonBody(request,512)));
+      if(path==="/v1/verificar")return json(await verifyUpload(store,owner,await jsonBody(request,40_000),verifiers));
+      const digest=consumeGrant(store.db,owner,request);
+      const report=submission(await jsonBody(request,1_600_000,digest));
       return json(await store.submit(report,owner,process.env.MIRACALLE_DECISIONS_KEY!));
     }
     const id=path.match(/^\/v1\/me\/reportes\/([^/]+)$/)?.[1];
@@ -64,7 +69,7 @@ export async function handle(request:Request,store=storage()) {
       if(method==="GET") return json(store.receipt(id,owner));
       if(method==="DELETE") return json(store.withdraw(id,owner));
     }
-    if(method==="GET"&&!accepting())throw notFound();
+    if(method==="GET"&&!accepting(verifiers))throw notFound();
     const viewer=request.headers.has("authorization")?hash(tokenFor(request)):"";
     if(method==="GET" && path==="/v1/public/mapa"){
       const pins=store.pins(viewer);
