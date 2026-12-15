@@ -1,5 +1,5 @@
 import {useDeferredValue,useMemo,useState} from "react";
-import {FlatList,KeyboardAvoidingView,Modal,Platform,Pressable,Text,TextInput,View} from "react-native";
+import {FlatList,Keyboard,KeyboardAvoidingView,Modal,Platform,Pressable,Text,TextInput,View} from "react-native";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
 import {suggestions,type Point,type Match} from "@miracalle/contracts/streets.ts";
 import {atlas,base} from "@/street-layer";
@@ -11,10 +11,10 @@ export function StreetSearch({at,choose,short=false}:{at:Point;choose:(m:Match)=
   const search=useDeferredValue(query);
   const insets=useSafeAreaInsets();
   const list=useMemo(()=>visible?suggestions(atlas,base,search,at):[],[visible,search,at]);
-  function close(){setVisible(false);setQuery("");}
+  function close(){Keyboard.dismiss();setVisible(false);setQuery("");}
   return <>
     <Pressable accessibilityRole="button" accessibilityLabel="Buscar calle o colonia" testID="street-search"
-      style={[s.row,{minHeight:48,paddingHorizontal:15}]} onPress={()=>setVisible(true)}>
+      style={[s.row,{minHeight:48,paddingHorizontal:15}]} onPress={()=>{Keyboard.dismiss();setVisible(true);}}>
       <Icon name="search" color={c.ink} size={20}/>
       <Text style={[s.body,{flexShrink:1,fontSize:16}]} numberOfLines={1}>{short?"Calle o colonia":"Buscar calle o colonia"}</Text>
     </Pressable>

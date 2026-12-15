@@ -1,4 +1,5 @@
 "use client";
+import {MenuPicker,numbered} from "./menu-picker";
 import {issue,estimate,periodName,released} from "@miracalle/contracts/surveys.ts";
 import {SurveyTimeline,TrendLink} from "./periods";
 import {useState} from "react";
@@ -24,7 +25,7 @@ export function MapPanel({full=false}:{full?:boolean}){
         <button aria-pressed={!archive} onClick={()=>{if(archive)set({...view,archive:false,topic:1});}}>ENSU · 2025–26</button>
         <button aria-pressed={archive} onClick={()=>{if(!archive)set({...view,archive:true,topic:1});}}>Solicitudes · 2019–22</button>
       </div>
-      <label>Tema<select value={topic} onChange={e=>set({...view,topic:Number(e.target.value)})}>{choices.map((text,i)=><option key={i} value={i}>{text}</option>)}</select></label>
+      <label>Tema<MenuPicker label="Tema" value={topic} options={numbered(choices)} choose={topic=>set({...view,topic})}/></label>
     </div>
     {!archive&&<SurveyTimeline area={area} topic={topic} period={period} choose={period=>set({...view,period})}/>}
     <div className="map-layout">
@@ -44,9 +45,7 @@ export function MapPanel({full=false}:{full?:boolean}){
           <div>{stops.map((stop,i)=><span key={stop}><i style={{backgroundColor:palette[i]}}/>{format(stop)}{i===stops.length-1?"+":""}</span>)}</div></div>
       </div>
       <div className="map-side">
-        <label>Alcaldía<select value={active.code} onChange={e=>{hover("");select(e.target.value);}}>
-          {[...entries].sort((a,b)=>a.area.name.localeCompare(b.area.name,"es")).map(row=><option key={row.code} value={row.code}>{row.area.name}</option>)}
-        </select></label>
+        <label>Alcaldía<MenuPicker label="Alcaldía" value={active.code} options={[...entries].sort((a,b)=>a.area.name.localeCompare(b.area.name,"es")).map(row=>[row.code,row.area.name] as const)} choose={code=>{hover("");select(code);}}/></label>
         <div aria-live="polite" aria-atomic="true">
           <div className="figure">{active.display}</div>
           <p>{archive?<>solicitudes por <b>{choices[topic].toLowerCase()}</b> asignadas a {area.name} entre junio de 2019 y diciembre de 2022.</>:<>de adultos en {area.name} mencionó <b>{topics[topic].toLowerCase()}</b> en {periodName(period)}.</>}</p>

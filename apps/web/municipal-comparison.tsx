@@ -1,4 +1,5 @@
 "use client";
+import {MenuPicker,numbered} from "./menu-picker";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {amenities,extents,measure,regionFor,urbanLink,urbanPercent,type UrbanArea} from "@miracalle/contracts/urban.ts";
 import {byCode,comparisonStart,municipalMatches,townLabel} from "@miracalle/contracts/municipal.ts";
@@ -13,15 +14,20 @@ function TownField({side,town,exclude,choose}:FieldProps){
   function select(code:string){
     choose(code);
     set("");
-    input.current?.focus();
+    if(matchMedia("(pointer:coarse)").matches)input.current?.blur();
+    else input.current?.focus();
   }
   return <div className="panel town-select">
     <span className="eyebrow">Municipio {side}</span>
     <h2 aria-live="polite">{townLabel(town)}</h2>
     <p>{town.blocks?format(town.blocks)+" manzanas en el archivo":"Sin manzanas en el archivo"}</p>
-    <label>Buscar municipio {side}<input type="search" value={term} ref={input} placeholder="Municipio, localidad o clave" autoComplete="off"
+    <label>Buscar municipio {side}<input type="search" autoCorrect="off" enterKeyHint="search" value={term} ref={input} placeholder="Municipio, localidad o clave" autoComplete="off"
       onKeyDown={e=>{
-        if(e.key==="Enter"&&matches.length===1)select(matches[0].id);
+        if(e.nativeEvent.isComposing)return;
+        if(e.key==="Enter"){
+          if(matches.length===1)select(matches[0].id);
+          else if(matchMedia("(pointer:coarse)").matches)e.currentTarget.blur();
+        }
         if(e.key==="Escape")set("");
       }} onChange={e=>set(e.target.value)}/></label>
     {term.trim()&&<>
@@ -51,7 +57,7 @@ export function MunicipalComparison(){
     <div className="pair-grid">{rows.map((town,i)=><TownField key={i} town={town} side={i?"B":"A"}
       exclude={pair[1-i]} choose={code=>setPair(pair.map((id,j)=>i===j?code:id))}/>)}</div>
     <label>Presencia alrededor de la manzana
-      <select value={extent} onChange={e=>change(Number(e.target.value))}>{extents.map((v,i)=><option key={v.id} value={i}>{v.label}</option>)}</select>
+      <MenuPicker label="Presencia alrededor de la manzana" value={extent} options={numbered(extents.map(v=>v.label))} choose={change}/>
     </label>
     <p className="note">Las claves del censo distinguen lugares con el mismo nombre. Tus búsquedas se hacen en este dispositivo.</p>
     <div className="pair-grid">{amenities.map((field,i)=><article className="panel" key={field.id}>

@@ -19,6 +19,7 @@ cv.zip
 ci.zip
 apps/mobile/ios/
 apps/mobile/android/
+apps/mobile/modules/*/android/build/
 apps/web/out/
 apps/web/public/previews/
 *.tsbuildinfo

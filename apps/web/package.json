@@ -3,11 +3,14 @@
   "private": true,
   "version": "0.0.0",
   "dependencies": {
-    "@miracalle/contracts": "workspace:*",
+    "@expo/ui": "~58.1.2",
     "@fontsource-variable/dm-sans": "^5.3.1",
+    "@miracalle/contracts": "workspace:*",
+    "@miracalle/report-ui": "workspace:*",
     "next": "16.5.1",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "react-native-web": "~0.21.4"
   },
   "scripts": {
     "dev": "node preview-assets.mjs && next dev",
@@ -16,12 +19,13 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "devDependencies": {
-    "typescript": "~6.0.3",
-    "@types/react": "~19.3.0",
+    "@expo-google-fonts/dm-sans": "^0.4.2",
+    "@types/dom-chromium-ai": "^0.0.18",
     "@types/node": "24",
+    "@types/react": "~19.3.0",
     "@types/react-dom": "19",
-    "wrangler": "4.173.1",
     "sharp": "0.35.6",
-    "@expo-google-fonts/dm-sans": "^0.4.2"
+    "typescript": "~6.0.3",
+    "wrangler": "4.173.1"
   }
 }

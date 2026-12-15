@@ -72,6 +72,11 @@ jobs:
         with:
           bun-version: '1.4.4'
       - run: bun install --frozen-lockfile
+      - name: Comprobar medidas sintéticas y descartar escenas sin profundidad fiable
+        working-directory: apps/mobile
+        run: |
+          swiftc modules/miracalle-evidence/ios/DepthGrid.swift tests/DepthChecks.swift -o "$RUNNER_TEMP/depth-check"
+          "$RUNNER_TEMP/depth-check"
       - name: Verificar los dos paquetes sin firmas ni credenciales
         working-directory: apps/mobile
         run: bunx expo export --platform all --max-workers 2

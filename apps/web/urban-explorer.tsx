@@ -1,4 +1,5 @@
 "use client";
+import {MenuPicker,numbered} from "./menu-picker";
 import {useCallback,useRef} from "react";
 import {format} from "@miracalle/contracts/places.ts";
 import {urbanCountry,amenities,extents,baseView,urbanLink,regionFor,measure,urbanPercent,
@@ -67,12 +68,8 @@ export function UrbanExplorer({region,rows,map}:Props){
     <div className="urban-toolbar" ref={surface} tabIndex={-1}>
       <div className="urban-head"><Search view={view}/></div>
       <div className="urban-controls">
-      <label>Indicador<select value={topic} onChange={e=>set({...view,topic:Number(e.target.value)})}>
-        {amenities.map((a,i)=><option key={a.id} value={i}>{a.label}</option>)}
-      </select></label>
-      <label>Vialidades<select value={extent} onChange={e=>set({...view,extent:Number(e.target.value)})}>
-        {extents.map((label,i)=><option key={label.id} value={i}>{["Todas","Al menos una","Solo algunas","Ninguna"][i]}</option>)}
-      </select></label>
+      <label>Indicador<MenuPicker label="Indicador" value={topic} options={numbered(amenities.map(a=>a.label))} choose={topic=>set({...view,topic})}/></label>
+      <label>Vialidades<MenuPicker label="Vialidades" value={extent} options={numbered(["Todas","Al menos una","Solo algunas","Ninguna"])} choose={extent=>set({...view,extent})}/></label>
       </div>
     </div>
     <div className="map-layout urban-layout">

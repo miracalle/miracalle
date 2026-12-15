@@ -1,4 +1,6 @@
 "use client";
+import {finishFilter} from "./keyboard";
+import {MenuPicker,numbered} from "./menu-picker";
 import {useState} from "react";
 import {findAreas,byId,labels,topics,percent,interval,visits,sourceNote,archiveNote,format,areaLabel,ensu,locatel} from "@miracalle/contracts/places.ts";
 import {neighborhoods,neighborhoodLabel,findNeighborhoods,compareHistory} from "@miracalle/contracts/neighborhood.ts";
@@ -27,7 +29,7 @@ export function Compare(){
       const current=local&&id?neighborhoods[Number(id)]:null;
       const matches=local?findNeighborhoods(query[i]):[];
       return <div key={side} className="field">
-        {local&&<label>Busca la colonia {side}<input type="search" placeholder="Escribe un nombre" value={query[i]} onChange={e=>setQuery(query.map((q,k)=>i===k?e.target.value:q))}/></label>}
+        {local&&<label>Busca la colonia {side}<input type="search" autoCorrect="off" autoComplete="off" enterKeyHint="done" onKeyDown={finishFilter} placeholder="Escribe un nombre" value={query[i]} onChange={e=>setQuery(query.map((q,k)=>i===k?e.target.value:q))}/></label>}
         <label>{local?"Colonia":"Área urbana"} {side}
           <select value={id} onChange={e=>{setPair(pair.map((v,j)=>j===i?e.target.value:v));setQuery(query.map((q,k)=>i===k?"":q));}}>
             {local?<><option value="">Elige una colonia</option>
@@ -38,10 +40,8 @@ export function Compare(){
         {local&&!matches.length&&<span role="status">Sin resultados. Prueba con otro nombre.</span>}
       </div>;
     })}
-      {local?<label>Año<select value={year} onChange={e=>setYear(e.target.value)}>
-        {["2022","2021","2020","2019"].map(y=><option key={y}>{y}</option>)}</select></label>:
-        <label>Mi prioridad<select value={priority} onChange={e=>setPriority(Number(e.target.value))}>
-          {labels.map((label,i)=><option value={i} key={label}>{label}</option>)}</select></label>}
+      {local?<label>Año<MenuPicker label="Año" value={year} options={["2022","2021","2020","2019"].map(y=>[y,y] as const)} choose={setYear}/></label>:
+        <label>Mi prioridad<MenuPicker label="Mi prioridad" value={priority} options={numbered(labels)} choose={setPriority}/></label>}
     </div>
     {local?<div>
       {x&&y?<div className="table-wrap"><table>

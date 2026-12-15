@@ -1,4 +1,5 @@
 "use client";
+import {MenuPicker,numbered} from "./menu-picker";
 import {byId,labels,topics,findAreas,percent,interval,areaLabel} from "@miracalle/contracts/places.ts";
 import {asymmetric,estimate,issue,periodName,periods,released,seriesNote} from "@miracalle/contracts/surveys.ts";
 import {initialTrend,readTrend,trendLink,districtLink,nationalLink} from "@miracalle/contracts/map-links.ts";
@@ -18,9 +19,7 @@ export function Trends(){
         <option value="total">{total}</option>
         {sorted.map(a=><option key={a.id} value={a.id}>{areaLabel(a)}</option>)}
       </select></label>
-      <label>Servicio<select value={topic} onChange={e=>set({id,topic:Number(e.target.value)})}>
-        {labels.map((label,i)=><option key={i} value={i}>{label}</option>)}
-      </select></label>
+      <label>Servicio<MenuPicker label="Servicio" value={topic} options={numbered(labels)} choose={topic=>set({id,topic})}/></label>
     </div>
     <div className="trend-panel">
       <div className="trend-intro" aria-live="polite">

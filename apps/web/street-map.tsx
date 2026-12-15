@@ -1,12 +1,13 @@
 "use client";
 
-import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState,type PointerEvent as Pointer} from "react";
+import {useCallback,useEffect,useId,useLayoutEffect,useMemo,useRef,useState,type PointerEvent as Pointer} from "react";
 import {
   bounds, center, codeAt, colors, distance, gesture, heatOpacity, labelsFor, maxZoom, minZoom, moveCamera,
   osmSource, overlaps, position, project, streetSource, suggestions, within, world, zoom,
   type Atlas,type Base,type Box,type Tile,type Camera,type Cluster,type Filter,type Frame,type Landscape,type Match,type Point,type Roads,
 } from "@miracalle/contracts/streets.ts";
 import type {CommunityCluster} from "@miracalle/contracts/drafts.ts";
+import {useVisibleResults} from "./keyboard";
 import Icon from "./icon";
 
 type Overview={atlas:Atlas;base:Base;coverage:Box};
@@ -288,22 +289,34 @@ export function StreetSearch({data,cam,pick,placeholder="Buscar calle o colonia"
   const [open,setOpen]=useState(false);
   const [selected,setSelected]=useState(0);
   const suggestionsList=useMemo(()=>open?suggestions(data.atlas,data.base,term,cam):[],[data,term,cam,open]);
-  const choose=(m:Match)=>{setOpen(false);setTerm("");pick(m);};
+  const input=useRef<HTMLInputElement>(null);
+  const results=useRef<HTMLDivElement>(null);
+  const id=useId();
+  useVisibleResults(results,open);
+  useEffect(()=>{
+    if(open)results.current?.children[selected]?.scrollIntoView({block:"nearest"});
+  },[selected,open]);
+  const choose=(m:Match)=>{
+    if(matchMedia("(pointer:coarse)").matches)input.current?.blur();
+    setOpen(false);setTerm("");pick(m);
+  };
   return <div className="street-search" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false);}}>
-    <Icon name="search" size={20}/><input type="search" placeholder={placeholder} aria-label={placeholder} value={term} autoComplete="off"
+    <Icon name="search" size={20}/><input type="search" autoCorrect="off" enterKeyHint="search" ref={input} role="combobox" aria-expanded={open} aria-controls={open?id:undefined}
+      aria-autocomplete="list" aria-activedescendant={open&&suggestionsList[selected]?id+"-"+selected:undefined} placeholder={placeholder} aria-label={placeholder} value={term} autoComplete="off"
       onChange={e=>{setTerm(e.target.value);setSelected(0);setOpen(true);}} onFocus={()=>{data.expand?.();setOpen(true);setSelected(0);}}
       onClick={()=>setOpen(true)}
       onKeyDown={e=>{
+        if(e.nativeEvent.isComposing)return;
         if(e.key==="Escape"&&open){e.preventDefault();e.stopPropagation();setOpen(false);}
         if(["ArrowDown","ArrowUp"].includes(e.key)){
           e.preventDefault();setOpen(true);setSelected(n=>Math.max(0,Math.min(suggestionsList.length-1,n+(e.key==="ArrowUp"?-1:1))));
         }
         if(e.key==="Enter"&&open){e.preventDefault();if(suggestionsList[selected])choose(suggestionsList[selected]);}
       }}/>
-    {open&&<div className="street-results">
-      {suggestionsList.map((m,i)=><button key={m.name} type="button" className={i===selected?"highlight":""}
-        onPointerDown={e=>e.preventDefault()} onClick={()=>choose(m)}><span>{m.name}</span><small>{m.detail}</small></button>)}
-      {suggestionsList.length===0&&<span>Sin coincidencias en CDMX, Chalco o Toluca.</span>}
+    {open&&<div ref={results} role="listbox" id={id} aria-label="Calles y colonias" className="street-results">
+      {suggestionsList.map((m,i)=><button key={m.name} id={id+"-"+i} role="option" aria-selected={i===selected} tabIndex={-1} type="button" className={i===selected?"highlight":""}
+        onMouseDown={e=>e.preventDefault()} onClick={()=>choose(m)}><span>{m.name}</span><small>{m.detail}</small></button>)}
+      {suggestionsList.length===0&&<span role="option" aria-selected="false" aria-disabled="true">Sin coincidencias en CDMX, Chalco o Toluca.</span>}
     </div>}
   </div>;
 }

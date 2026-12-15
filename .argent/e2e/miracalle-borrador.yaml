@@ -4,11 +4,15 @@ requires:
   runtimeKind: mobile
 steps:
   - launch: mx.miracalle.app
-  - await: { visible: { id: explore } }
+  - await: { visible: { id: report-start } }
   - await: { idle: true }
-  - tap: { id: tab-reportar }
-  - await: { visible: { id: report-city } }
+  - tap: { id: report-start }
+  - await: { visible: { id: add-photo } }
   - await: { idle: true }
+  - tap: { id: report-topic }
+  - await: { visible: { text: Banqueta } }
+  - tap: { text: Banqueta }
+  - await: { visible: { text: 'Problema, Banqueta' } }
   - tap: { id: report-city }
   - await: { visible: { id: query } }
   - await: { idle: true }
@@ -19,37 +23,38 @@ steps:
   - await: { idle: true }
   - type: { into: { id: street }, text: 'Calle de prueba y Parque QA', submit: true }
   - await: { idle: true }
-  - scroll-to: { target: { id: summary } }
+  - assert: { visible: { id: summary } }
   - type: { into: { id: summary }, text: 'Ejemplo local de pavimento irregular en el cruce.', submit: false }
   - await: { idle: true }
-  - scroll-to: { target: { id: preview } }
-  - tap: { id: preview }
-  - await: { visible: { text: Vista previa } }
-  - await: { idle: true }
-  - assert: { visible: { text: 'Calle de prueba y Parque QA' } }
-  - assert: { visible: { text: 'Ejemplo local de pavimento irregular en el cruce.' } }
-  - tap: { id: draft-save }
-  - await: { visible: { text: 'Bache · Calle de prueba y Parque QA' } }
-  - await: { idle: true }
-  - tap: { text: 'Bache · Calle de prueba y Parque QA' }
-  - await: { visible: { id: draft-share } }
-  - await: { idle: true }
-  - tap: { id: draft-edit }
-  - await: { visible: { id: street } }
-  - await: { idle: true }
-  - tap: { text: Banqueta }
-  - scroll-to: { target: { id: draft-save } }
-  - tap: { id: draft-save }
+  - assert: { visible: { text: Fecha } }
+  - tap: { text: Revisar }
   - await: { visible: { text: 'Banqueta · Calle de prueba y Parque QA' } }
-  - await: { idle: true }
-  - tap: { text: 'Banqueta · Calle de prueba y Parque QA' }
-  - await: { visible: { id: draft-delete } }
+  - assert: { visible: { text: 'Ejemplo local de pavimento irregular en el cruce.' } }
+  - tap: { text: Guardar borrador }
+  - await: { visible: { id: report-detail } }
   - await: { idle: true }
   - assert: { visible: { text: 'Calle de prueba y Parque QA' } }
-  - tap: { id: draft-delete }
+  - scroll-to: { target: { id: draft-edit } }
+  - tap: { id: draft-edit }
+  - await: { visible: { id: report-topic } }
+  - await: { idle: true }
+  - tap: { id: report-topic }
+  - await: { visible: { text: Bache } }
+  - tap: { text: Bache }
+  - await: { visible: { text: 'Problema, Bache' } }
+  - tap: { text: Revisar }
+  - await: { visible: { text: 'Bache · Calle de prueba y Parque QA' } }
+  - tap: { text: Guardar borrador }
+  - await: { visible: { id: report-detail } }
+  - await: { idle: true }
+  - assert: { visible: { text: 'Calle de prueba y Parque QA' } }
+  - tap: { text: 'Más opciones' }
+  - await: { visible: { text: 'Eliminar copia local' } }
+  - tap: { text: 'Eliminar copia local' }
   - await: { visible: { text: '¿Eliminar de este dispositivo?' } }
-  - await: { idle: true }
   - tap: { text: { matches: '^(Eliminar|ELIMINAR)$' } }
+  - await: { visible: { id: report-start } }
+  - tap: { id: tab-actividad }
   - await: { visible: { id: activity } }
-  - await: { idle: true }
-  - assert: { hidden: { text: 'Calle de prueba y Parque QA' } }
+  - assert: { hidden: { text: { matches: '.*Calle de prueba y Parque QA.*' } } }
+  - tap: { id: tab-index }

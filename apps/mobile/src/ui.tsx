@@ -3,9 +3,10 @@ import {Stack} from "expo-router/stack";
 import {SymbolView,type AndroidSymbol,type SFSymbol} from "expo-symbols";
 import {GlassView,isLiquidGlassAvailable,isGlassEffectAPIAvailable} from "expo-glass-effect";
 import {useEffect,useState,type ReactNode} from "react";
-import {AccessibilityInfo,ActionSheetIOS,Alert,Linking,Modal,Platform,Pressable,ScrollView,StyleSheet,Text,View,type StyleProp,type ViewStyle} from "react-native";
+import {AccessibilityInfo,Alert,Linking,Platform,Pressable,ScrollView,StyleSheet,Text,View,type StyleProp,type ViewStyle} from "react-native";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
-import NativeSegments,{type SegmentedControlProps} from "@react-native-segmented-control/segmented-control";
+import {SegmentedControl} from "@expo/ui/community/segmented-control";
+import {MenuView,type MenuAction} from "@expo/ui/community/menu";
 import type {IconName} from "@miracalle/contracts/icons.ts";
 
 export const c={paper:"#f3f5f8",ink:"#131c2e",blue:"#1649df",muted:"#536178",line:"#dfe4eb",white:"#ffffff",amber:"#ffad14",pale:"#e7edff",red:"#b32030",mint:"#daefe6"};
@@ -65,37 +66,40 @@ export function Circle({label,icon="next",onPress,testID,selected=false,disabled
     style={({pressed})=>[s.hit,{opacity:disabled?.35:1,borderRadius:22,backgroundColor:pressed||selected?c.pale:"transparent"}]}>
     <Icon name={icon} color={selected?c.blue:c.ink} filled={selected}/></Pressable>;
 }
-const SegmentedControl=NativeSegments as unknown as React.ComponentType<SegmentedControlProps>;
 export function Segments({options,index,onChange,testID}:{options:string[];index:number;onChange:(i:number)=>void;testID?:string}){
   return <SegmentedControl testID={testID} appearance="light" values={options} selectedIndex={index} onValueChange={v=>onChange(options.indexOf(v))} style={{height:44}}/>;
 }
-export function Select({title,options,index,onChange,testID,compact=false,icon}:{title:string;options:string[];index:number;onChange:(i:number)=>void;testID?:string;compact?:boolean;icon?:IconName}){
-  const [visible,setVisible]=useState(false);
-  const show=()=>{
-    if(Platform.OS==="ios")ActionSheetIOS.showActionSheetWithOptions({title,options:[...options,"Cancelar"],cancelButtonIndex:options.length,userInterfaceStyle:"light"},
-      choice=>{if(choice>=0&&choice<options.length)onChange(choice);});
-    else setVisible(true);
-  };
-  return <>
-    <Pressable accessibilityRole="button" testID={testID} accessibilityLabel={title+", "+options[index]} onPress={show}
-      style={({pressed})=>[s.row,compact?{minHeight:46,paddingHorizontal:13,justifyContent:"center",gap:6}:[s.field,{paddingVertical:12}],{opacity:pressed?.6:1}]}>
+type SelectProps={
+  title:string;options:string[];index:number;onChange:(i:number)=>void;
+  testID?:string;compact?:boolean;icon?:IconName;
+  smart?:{active:boolean;choose:()=>void};
+};
+export function Select({title,options,index,onChange,testID,compact=false,icon,smart}:SelectProps){
+  const [width,setWidth]=useState<number>();
+  const stretch=!compact&&Platform.OS==="android";
+  const choices:MenuAction[]=options.map((option,i)=>({
+    id:String(i),title:option,state:!smart?.active&&index===i?"on":"off",
+  }));
+  const actions:MenuAction[]=smart?[
+    {id:"smart",title:"Inteligente",state:smart.active?"on":"off",image:"camera.viewfinder"},
+    {id:"categories",title:"Categorías",displayInline:true,subactions:choices},
+  ]:choices;
+  const selected=smart?.active?"Inteligente":options[index]??"Elegir categoría";
+  const menu=<MenuView colorScheme="light" actions={actions}
+    onPressAction={({nativeEvent:{event}})=>{
+      if(event==="smart"){smart?.choose();return;}
+      const choice=choices.findIndex(action=>action.id===event);
+      if(choice>=0)onChange(choice);
+    }}>
+    <View testID={testID} accessible accessibilityRole="button" accessibilityLabel={title+", "+selected}
+      style={[s.row,compact?{minHeight:46,paddingHorizontal:13,justifyContent:"center",gap:6}:[s.field,{paddingVertical:12,width}]]}>
       {icon&&<Icon name={icon} size={20} color={c.ink}/>}
       {!compact&&<Text style={[s.body,s.grow]}>{title}</Text>}
-      <Text numberOfLines={1} style={[compact?s.label:s.body,{color:compact?c.ink:c.blue,flexShrink:1}]}>{options[index]}</Text>
+      <Text numberOfLines={compact?1:2} style={[compact?s.label:s.body,{color:compact?c.ink:c.blue,flexShrink:1}]}>{selected}</Text>
       <Icon name="down" size={14} color={c.muted}/>
-    </Pressable>
-    {visible&&<Modal animationType="fade" transparent onRequestClose={()=>setVisible(false)} visible>
-      <View style={{flex:1,backgroundColor:"#0a122f66",padding:22,justifyContent:"center"}}>
-        <Pressable accessibilityLabel="Cancelar" style={StyleSheet.absoluteFill} onPress={()=>setVisible(false)}/>
-        <View style={[s.card,{maxHeight:"82%",padding:18}]}><Text style={s.h2}>{title}</Text>
-          <ScrollView>{options.map((option,i)=><Pressable key={i} testID={testID+"-"+i} accessibilityRole="radio" accessibilityState={{checked:index===i}}
-            style={[s.between,{minHeight:50}]} onPress={()=>{setVisible(false);onChange(i);}}>
-            <Text style={[s.body,{color:i===index?c.blue:c.ink,flexShrink:1}]}>{option}</Text>{i===index&&<Icon name="check" color={c.blue}/>}
-          </Pressable>)}</ScrollView>
-        </View>
-      </View>
-    </Modal>}
-  </>;
+    </View>
+  </MenuView>;
+  return stretch?<View onLayout={e=>setWidth(e.nativeEvent.layout.width)}>{menu}</View>:menu;
 }
 export function Page({children,back=false,title,actions,menu,testID}:{menu?:MenuItem[];children?:ReactNode;back?:boolean;title?:string;actions?:ReactNode;testID?:string}){
   const insets=useSafeAreaInsets();

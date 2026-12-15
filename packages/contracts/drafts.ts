@@ -6,7 +6,8 @@ export function requestError(path:string,status:number,reason?:string){
   const message=reason||"No se pudo completar la solicitud.";
   return path==="reportes"&&[400,413,415].includes(status)?new DraftError(message):new Error(message);
 }
-export type Draft = Report & {id:string;revision?:number; pin?:Point; streetSource?:"search"|"pin";receipt?:Receipt;pending?:boolean};
+export type Draft = Report & {id:string;revision?:number; unclassified?:boolean; pin?:Point; streetSource?:"search"|"pin";receipt?:Receipt;pending?:boolean};
+export const draftTopic=(draft:Pick<Draft,"unclassified"|"topic">)=>draft.unclassified?"Por clasificar":categories[draft.topic];
 type LocationFields=Pick<Draft,"area"|"pin"|"street"|"streetSource">;
 export function draftLocation(draft:LocationFields,area:string,point?:Point,street?:string):LocationFields{
   const pin=area&&point?{x:point.x,y:point.y}:undefined;
@@ -28,6 +29,7 @@ export function localToday(){
   return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 }
 export function forReview(draft:Draft,consent:boolean[]):Submission{
+  if(draft.unclassified)throw new DraftError("Confirma la categoría del reporte.");
   if(consent.length!==3||!consent.every(v=>v===true))throw Error("Confirma los tres permisos.");
   if(!uuid.test(draft.id)||draft.receipt&&draft.receipt.status!=="reviewing")throw Error("Este reporte ya tiene una respuesta.");
   const {area,topic,summary,street,observed,id,photo,pin}=draft;

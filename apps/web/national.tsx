@@ -1,4 +1,5 @@
 "use client";
+import {MenuPicker,numbered} from "./menu-picker";
 import {estimate,issue,asymmetric,periodName,released} from "@miracalle/contracts/surveys.ts";
 import {SurveyTimeline,TrendLink} from "./periods";
 import {nationalLink,initialCountry,readNational} from "@miracalle/contracts/map-links.ts";
@@ -27,7 +28,7 @@ export function CountryMap(){
         <button onClick={()=>setZoom(zoom-1)} disabled={!zoom} aria-label="Alejar mapa">−</button>
         <button onClick={()=>setZoom(zoom+1)} disabled={zoom===scales.length-1} aria-label="Acercar mapa">+</button>
       </div>
-      <label>Tema<select value={topic} onChange={e=>set({...selection,topic:Number(e.target.value)})}>{labels.map((label,i)=><option key={label} value={i}>{label}</option>)}</select></label>
+      <label>Tema<MenuPicker label="Tema" value={topic} options={numbered(labels)} choose={topic=>set({...selection,topic})}/></label>
     </div>
     <SurveyTimeline area={area} topic={topic} period={period} choose={period=>set({...selection,period})}/>
     <div className="map-layout national">

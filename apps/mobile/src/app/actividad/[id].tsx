@@ -2,9 +2,9 @@ import {Alert,Share,Text,View} from "react-native";
 import {router,useFocusEffect,useLocalSearchParams} from "expo-router";
 import {useCallback,useRef,useState} from "react";
 import {Image} from "expo-image";
-import {categories,reportText,statuses,uuid} from "@miracalle/contracts/reports.ts";
+import {reportText,statuses,uuid} from "@miracalle/contracts/reports.ts";
 import {channel,placeFor} from "@miracalle/contracts/places.ts";
-import {readReceipt} from "@miracalle/contracts/drafts.ts";
+import {draftTopic,readReceipt} from "@miracalle/contracts/drafts.ts";
 import {api,localReport,storeReport,removeReport,type Local} from "@/data";
 import {ItemMenu,type MenuItem} from "@/item-menu";
 import {StreetLayer} from "@/street-layer";
@@ -21,8 +21,8 @@ export default function Detail(){
   const {receipt,pending,pin}=item;
   const draft=!pending&&!receipt;
   const place=placeFor(item.area);
-  const source=place&&channel(place,item.topic);
-  const message=draft?reportText(item):undefined;
+  const source=!item.unclassified&&place&&channel(place,item.topic);
+  const message=draft&&!item.unclassified?reportText(item):undefined;
   const change=async(method:string)=>{
     if(sending.current)return;
     sending.current=true;setBusy(true);
@@ -52,7 +52,7 @@ export default function Detail(){
     {text:"Cancelar",style:"cancel"},{text:"Eliminar",style:"destructive",onPress:discard}])});
   return <>
     <ItemMenu items={actions} disabled={busy}/>
-    <Page back title={categories[item.topic]} testID="report-detail">
+    <Page back title={draftTopic(item)} testID="report-detail">
       <View style={s.group}>
         <Text style={s.tag}>{receipt?statuses[receipt.status]:pending?"Por confirmar":"Borrador privado"}</Text>
         <Text style={s.h2}>{item.street||place?.name||"Sin ubicación"}</Text>

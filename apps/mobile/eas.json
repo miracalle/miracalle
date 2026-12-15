@@ -12,6 +12,13 @@
       "env": {
         "EXPO_PUBLIC_COMMUNITY": "disabled",
         "EXPO_PUBLIC_SITE_URL": "https://miracalle.mx"
+      },
+      "channel": "production"
+    },
+    "simulator": {
+      "extends": "preview",
+      "ios": {
+        "simulator": true
       }
     },
     "preview": {
@@ -21,7 +28,8 @@
       },
       "env": {
         "EXPO_PUBLIC_COMMUNITY": "disabled"
-      }
+      },
+      "channel": "preview"
     }
   },
   "submit": {

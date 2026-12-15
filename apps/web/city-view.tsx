@@ -1,5 +1,7 @@
 "use client";
 
+import {MenuPicker} from "./menu-picker";
+
 import {useEffect,useMemo,useRef,useState,type ReactNode} from "react";
 import {format,placeFor} from "@miracalle/contracts/places.ts";
 import {categories,type Category} from "@miracalle/contracts/reports.ts";
@@ -148,9 +150,8 @@ export function CityView({title="Reportes de tu calle",defaultMode="heat",childr
         <h1>{title}</h1>
         {data?<StreetSearch data={data} cam={cam} pick={m=>change({x:m.x,y:m.y,scale:m.scale})}/>:<div className="street-search"><Icon name="search"/>Buscar calle o colonia</div>}
         <div className="select-service">
-          <select aria-label="Servicio" value={filter} onChange={e=>{setFilter(e.target.value as Filter);reset();}}>
-            {Object.entries(filters).map(([k,label])=><option key={k} value={k}>{label}</option>)}
-          </select><Icon name="down" size={16}/>
+          <MenuPicker label="Servicio" value={filter} options={Object.entries(filters)}
+            choose={value=>{setFilter(value as Filter);reset();}}/><Icon name="down" size={16}/>
         </div>
       </div>
       <div className="rail-body">
@@ -193,6 +194,6 @@ export function CityView({title="Reportes de tu calle",defaultMode="heat",childr
     </div>
     {flag&&<FlagDialog key={flag} slug={flag} close={close}/>}
     {dialog&&<Reporting key={dialog} start={dialog==="mis-reportes"?"mis-reportes":"reportar"} initialArea={area?.id}
-      initialTopic={Object.hasOwn(categories,topic)?topic as Category:reportTopic(filter)} data={data} cam={cam} close={close}/>}
+      automatic={filter==="all"&&!Object.hasOwn(categories,topic)} initialTopic={Object.hasOwn(categories,topic)?topic as Category:reportTopic(filter)} data={data} cam={cam} close={close}/>}
   </section>;
 }
