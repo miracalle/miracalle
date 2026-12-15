@@ -4,7 +4,7 @@ import {approximate,bounds,distance,extent,position,within,type Point,type Filte
 export class DraftError extends Error {}
 export function requestError(path:string,status:number,reason?:string){
   const message=reason||"No se pudo completar la solicitud.";
-  return path==="reportes"&&[400,413,415].includes(status)?new DraftError(message):new Error(message);
+  return path==="reportes"&&[400,412,413,415,428].includes(status)?new DraftError(message):new Error(message);
 }
 export type Draft = Report & {id:string;revision?:number; unclassified?:boolean; pin?:Point; streetSource?:"search"|"pin";receipt?:Receipt;pending?:boolean};
 export const draftTopic=(draft:Pick<Draft,"unclassified"|"topic">)=>draft.unclassified?"Por clasificar":categories[draft.topic];

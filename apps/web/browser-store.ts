@@ -1,4 +1,5 @@
 import {requestError,type Draft} from "@miracalle/contracts/drafts.ts";
+import {uploadHeader} from "@miracalle/contracts/integrity.ts";
 import {uuid} from "@miracalle/contracts/reports.ts";
 
 type Table="borradores"|"acceso";
@@ -87,14 +88,15 @@ function credential(create:boolean){
   });
 }
 
-export async function reportAPI<T>(path:string,method="GET",body?:unknown):Promise<T>{
+export async function reportAPI<T>(path:string,method="GET",body?:unknown,grant?:string):Promise<T>{
+  if(path==="reportes"&&method==="POST"&&!grant)throw Error("Falta verificar el envío.");
   const token=path==="estado"?undefined:await credential(method==="POST");
   if(!token&&path.startsWith("me/"))throw Error("Esta copia no tiene acceso a la publicación.");
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),25000);
   try{
     const result=await fetch("/v1/"+path,{method,redirect:"error",cache:"no-store",signal:controller.signal,
-      headers:token?{"Content-Type":"application/json",Authorization:"Bearer "+token}:undefined,
+      headers:token?{"Content-Type":"application/json",Authorization:"Bearer "+token,...(grant&&path==="reportes"?{[uploadHeader]:grant}:{})}:undefined,
       body:body?JSON.stringify(body):undefined});
     if(!result.ok)throw requestError(path,result.status,(await result.json().catch(()=>null))?.error);
     return await result.json() as T;

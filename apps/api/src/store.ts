@@ -4,6 +4,7 @@ import { placeFor } from "@miracalle/contracts/places.ts";
 import { categories, type CaseDetail, type Receipt, type Submission } from "@miracalle/contracts/reports.ts";
 import { hash, Invalid, sanitize } from "./inputs.ts";
 import type {CommunityPin} from "@miracalle/contracts/drafts.ts";
+import {initializeUploads} from "./uploads.ts";
 import { review, reviewReservation } from "./decisions.ts";
 
 const monthlyLimit=8_500_000;
@@ -42,6 +43,7 @@ export class Store {
         WHERE state='published' AND path IS NOT NULL AND published_at IS NOT NULL
           AND robots IN ('index,follow','noindex,follow') AND NOT EXISTS (SELECT 1 FROM banned WHERE author=owner);
     `);
+    initializeUploads(this.db);
   }
   limit(key:string, seconds:number, maximum:number) {
     const time=now();

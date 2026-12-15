@@ -9,7 +9,7 @@ export class Invalid extends Error {
   status:number;
   constructor(message:string, status=400){super(message); this.status=status;}
 }
-export async function jsonBody(request:Request, limit=1_600_000) {
+export async function jsonBody(request:Request, limit=1_600_000, digest?:string) {
   if(request.headers.get("content-type")?.split(";")[0].trim() !== "application/json" || !request.body)
     throw new Invalid("Se requiere JSON.",415);
   const reader=request.body.getReader();
@@ -22,8 +22,10 @@ export async function jsonBody(request:Request, limit=1_600_000) {
     if(size>limit) {await reader.cancel(); throw new Invalid("La imagen excede el límite.",413);}
     chunks.push(value);
   }
+  const raw=Buffer.concat(chunks);
+  if(digest&&createHash("sha256").update(raw).digest("hex")!==digest)throw new Invalid("El reporte cambió. Vuelve a verificar el envío.",412);
   try {
-    const result=JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    const result=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(raw));
     if(result && typeof result==="object" && !Array.isArray(result)) return result;
   } catch {}
   throw new Invalid("Solicitud inválida.");

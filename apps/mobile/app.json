@@ -11,6 +11,9 @@
     "ios": {
       "bundleIdentifier": "mx.miracalle.app",
       "buildNumber": "2",
+      "entitlements": {
+        "com.apple.developer.devicecheck.appattest-environment": "production"
+      },
       "supportsTablet": false,
       "infoPlist": {
         "CFBundleDevelopmentRegion": "es_MX",

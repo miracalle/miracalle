@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {randomUUID} from "node:crypto";
 import sharp from "sharp";
 import {handle} from "../src/http.ts";
+import {verifyUpload} from "../src/uploads.ts";
 import {Store} from "../src/store.ts";
 import {hash} from "../src/inputs.ts";
 import type {Receipt,PublicCase} from "@miracalle/contracts/reports.ts";
@@ -11,12 +12,20 @@ import {verdict} from "../src/decisions.ts";
 const token="c".repeat(64), other="d".repeat(64), admin="a".repeat(64);
 const answers=["civic","private","harm","manipulation","searchable"].map((name,i)=>({name,type:"predicate",probability:i===0 || i===4?0.999:0.001}));
 const report = {id:randomUUID(),topic:"bache",area:"toluca",street:"Calle Ejemplo y Avenida Prueba",summary:"Se observa un bache en el carril lateral junto al cruce.",observed:"2026-01-01",publish:true,terms:true,ai:true};
-const req = (path:string,method="GET",body?:unknown,key=token)=>handle(new Request("https://localhost/v1/"+path,{
-  method,headers:{"Content-Type":"application/json",...(key?{authorization:"Bearer "+key}:{})},
+const synthetic={ready:()=>true,check:async()=>undefined};
+const req = (path:string,method="GET",body?:unknown,key=token,grant="")=>handle(new Request("https://localhost/v1/"+path,{
+  method,headers:{"Content-Type":"application/json","x-miracalle-upload":grant,...(key?{authorization:"Bearer "+key}:{})},
   body:body===undefined?undefined:JSON.stringify(body)
-}),store);
-const web = (path:string)=>handle(new Request("https://miracalle.mx"+path),store);
-const send = (item:object=report,key=token)=>req("reportes","POST",item,key);
+}),store,synthetic);
+const web = (path:string)=>handle(new Request("https://miracalle.mx"+path),store,synthetic);
+const send=async(item:object=report,key=token)=>{
+  const owner=hash(key);
+  const request=await req("desafio","POST",{platform:"web",digest:hash(JSON.stringify(item))},key);
+  if(!request.ok)return request;
+  const {nonce}=await request.json() as {nonce:string};
+  const {grant}=await verifyUpload(store,owner,{nonce},synthetic);
+  return req("reportes","POST",item,key,grant);
+};
 const receipt=async(response:Promise<Response>)=>await (await response).json() as Receipt;
 const savedFetch=globalThis.fetch;
 const allow=async()=>Response.json({answers});
