@@ -56,7 +56,7 @@ export default function Detail(){
       <View style={s.group}>
         <Text style={s.tag}>{receipt?statuses[receipt.status]:pending?"Por confirmar":"Borrador privado"}</Text>
         <Text style={s.h2}>{item.street||place?.name||"Sin ubicación"}</Text>
-        <Text style={s.note}>{[item.street&&place?.name,item.observed].filter(Boolean).join(" · ")}</Text>
+        <Text style={s.note}>{[item.street&&place?.label,item.observed].filter(Boolean).join(" · ")}</Text>
         {pin&&<View style={{height:208,borderRadius:16,overflow:"hidden",marginTop:8}}>
           <StreetLayer cam={{...pin,scale:2.6}} frame={frame} onFrame={setFrame} selected={pin} small readOnly/>
         </View>}

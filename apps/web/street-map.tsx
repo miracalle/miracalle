@@ -2,11 +2,12 @@
 
 import {useCallback,useEffect,useId,useLayoutEffect,useMemo,useRef,useState,type PointerEvent as Pointer} from "react";
 import {
-  bounds, center, codeAt, colors, distance, gesture, heatOpacity, labelsFor, maxZoom, minZoom, moveCamera,
-  osmSource, overlaps, position, project, streetSource, suggestions, within, world, zoom,
+  bounds, center, colors, distance, gesture, heatOpacity, labelsFor, maxZoom, minZoom, moveCamera,
+  osmSource, overlaps, position, streetSource, suggestions, within, world, zoom,
   type Atlas,type Base,type Box,type Tile,type Camera,type Cluster,type Filter,type Frame,type Landscape,type Match,type Point,type Roads,
 } from "@miracalle/contracts/streets.ts";
 import type {CommunityCluster} from "@miracalle/contracts/drafts.ts";
+import {cameraAt} from "@miracalle/contracts/start-location.ts";
 import {useVisibleResults} from "./keyboard";
 import Icon from "./icon";
 
@@ -81,31 +82,45 @@ function draw(canvas:HTMLCanvasElement,data:Cartography,cam:Camera,frame:Frame,h
   ctx.translate(width/2,height/2);
   ctx.scale(cam.scale,cam.scale);
   ctx.translate(-cam.x,-cam.y);
-  ctx.fillStyle=colors.parks;
-  ctx.fill(vector(base.land.parks.join("")),"evenodd");
-  ctx.fillStyle=colors.water;
-  ctx.fill(vector(base.land.water.join("")),"evenodd");
   const windowBox=bounds(cam,frame);
-  const tiles=base.roads.tiles.filter(([box])=>overlaps(box,windowBox));
-  ctx.lineCap=ctx.lineJoin="round";
-  function paint(rank:3|4|5,color:string,stroke:number){
-    if(!ctx)return;
-    ctx.strokeStyle=color;
-    ctx.lineWidth=stroke;
-    for(const tile of tiles){
-      if(!tile[rank])continue;
-      ctx.save();ctx.translate(tile[1],tile[2]);ctx.stroke(vector(tile[rank]));ctx.restore();
+  if(cam.regional){
+    const town=cam.regional.at(cam);
+    ctx.lineJoin="round";
+    for(const area of cam.regional.visible(windowBox)){
+      const path=vector(area.path);
+      ctx.save();ctx.scale(area.scale,area.scale);
+      ctx.fillStyle=cam.regional.color(area,cam.indicator??0);
+      ctx.fill(path,"evenodd");
+      ctx.strokeStyle=town===area?"#174cee":"#fff";
+      ctx.lineWidth=(town===area?3:1.25)/area.scale/cam.scale;
+      ctx.stroke(path);ctx.restore();
     }
-  }
-  paint(3,colors.street,Math.max(.52/cam.scale,1.3));
-  paint(4,colors.edge,Math.max(2.6/cam.scale,3));
-  paint(5,colors.edge,Math.max(4.1/cam.scale,4.3));
-  paint(4,colors.main,Math.max(1.7/cam.scale,2.45));
-  paint(5,colors.main,Math.max(3/cam.scale,3.7));
-  if(heat){
-    const image=texture(heat);
-    ctx.globalAlpha=heatOpacity(cam.scale);
-    if(image.naturalWidth)ctx.drawImage(image,...atlas.frames[heat]);
+  }else{
+    ctx.fillStyle=colors.parks;
+    ctx.fill(vector(base.land.parks.join("")),"evenodd");
+    ctx.fillStyle=colors.water;
+    ctx.fill(vector(base.land.water.join("")),"evenodd");
+    const tiles=base.roads.tiles.filter(([box])=>overlaps(box,windowBox));
+    ctx.lineCap=ctx.lineJoin="round";
+    function paint(rank:3|4|5,color:string,stroke:number){
+      if(!ctx)return;
+      ctx.strokeStyle=color;
+      ctx.lineWidth=stroke;
+      for(const tile of tiles){
+        if(!tile[rank])continue;
+        ctx.save();ctx.translate(tile[1],tile[2]);ctx.stroke(vector(tile[rank]));ctx.restore();
+      }
+    }
+    paint(3,colors.street,Math.max(.52/cam.scale,1.3));
+    paint(4,colors.edge,Math.max(2.6/cam.scale,3));
+    paint(5,colors.edge,Math.max(4.1/cam.scale,4.3));
+    paint(4,colors.main,Math.max(1.7/cam.scale,2.45));
+    paint(5,colors.main,Math.max(3/cam.scale,3.7));
+    if(heat){
+      const image=texture(heat);
+      ctx.globalAlpha=heatOpacity(cam.scale);
+      if(image.naturalWidth)ctx.drawImage(image,...atlas.frames[heat]);
+    }
   }
   ctx.restore();
   ctx.textAlign="center";ctx.textBaseline="middle";
@@ -122,6 +137,11 @@ function draw(canvas:HTMLCanvasElement,data:Cartography,cam:Camera,frame:Frame,h
     ctx.font=(type==="place"?"670 ":"510 ")+size+"px system-ui,sans-serif";
     ctx.fillStyle=type==="place"?colors.label:colors.sub;
     ctx.strokeText(title,0,0);ctx.fillText(title,0,0);ctx.restore();
+  }
+  if(cam.origin){
+    const p=position(cam.origin,cam,frame);
+    ctx.beginPath();ctx.arc(p.x,p.y,7,0,Math.PI*2);
+    ctx.fillStyle="#174cee";ctx.fill();ctx.strokeStyle="#fff";ctx.stroke();
   }
 }
 const blank:Cluster[]=[];
@@ -210,6 +230,7 @@ export function StreetMap({data,cam,onCamera,onFrame,onPick,onReady,shared,onSha
       list.delete(event.pointerId);
       if(event.type==="pointerup"&&origin.current&&distance(p,origin.current)<6){
         if(choosing)move({...world(p,cam,frame),scale:cam.scale});
+        else if(cam.regional)move({...cam,...world(p,cam,frame)});
         else onPick?.(p);
       }
       origin.current=null;
@@ -226,24 +247,25 @@ export function StreetMap({data,cam,onCamera,onFrame,onPick,onReady,shared,onSha
     if(!navigator.geolocation){setMessage("El navegador no ofrece ubicación.");return;}
     const ticket=++seq.current;
     setLocating(true);setMessage("");
-    navigator.geolocation.getCurrentPosition(({coords})=>{
+    navigator.geolocation.getCurrentPosition(async({coords})=>{
+      const next=await cameraAt(data.atlas,coords,"button").catch(()=>undefined);
       if(ticket!==seq.current)return;
-      const p=project(coords.longitude,coords.latitude);
       setLocating(false);
-      if(!codeAt(data.atlas,p)){setMessage("Sin calles para esta ubicación. Elige la ciudad al reportar.");return;}
-      move({...p,scale:3.2});
+      if(!next||choosing&&next.regional){setMessage("Sin calles para esta ubicación. Elige la ciudad al reportar.");return;}
+      move(next);
     },()=>{
       if(ticket!==seq.current)return;
       setLocating(false);setMessage("Ubicación no disponible. Busca una calle.");
     },{timeout:9000,maximumAge:60000});
   }
   const [west,north,east,south]=bounds(cam,frame);
-  const outside=!!data.expand&&(!within(west,north,data.coverage)||!within(east,south,data.coverage));
+  const outside=!cam.regional&&!!data.expand&&(!within(west,north,data.coverage)||!within(east,south,data.coverage));
   useEffect(()=>{if(outside)data.expand?.();},[outside,data.expand]);
   const pos=selected&&position(selected,cam,frame);
-  const scale=[50,100,200,500,1000,2000,5000].filter(m=>m*cam.scale<=960).at(-1)??50;
+  const unit=cam.regional?100:10;
+  const scale=[50,100,200,500,1000,2000,5000,10000,20000].filter(m=>m*cam.scale<=96*unit).at(-1)??50;
   return <div className="street-map">
-    <canvas aria-label="Mapa de calles. Usa las flechas para moverte y más o menos para cambiar la escala." role="application" tabIndex={0}
+    <canvas aria-label={(cam.regional?"Mapa de municipios":"Mapa de calles")+". Usa las flechas para moverte y más o menos para cambiar la escala."} role="application" tabIndex={0}
       ref={canvas} onPointerDown={pointer} onPointerMove={pointer} onPointerCancel={pointer} onPointerUp={pointer} onLostPointerCapture={pointer}
       onKeyDown={e=>{
         if(e.metaKey||e.ctrlKey||e.altKey)return;
@@ -279,12 +301,13 @@ export function StreetMap({data,cam,onCamera,onFrame,onPick,onReady,shared,onSha
       if(message)setMessage("");
       else if(heat){textures.delete(heat);setImageIssue(false);redraw(n=>n+1);}
     }}>{message||"Sin capa de calor. Reintentar"}</button>}
-    <div className="map-credit"><span style={{width:scale*cam.scale/10}}>{scale>=1000?scale/1000+" km":scale+" m"}</span>
-      <a href={streetSource} target="_blank" rel="noreferrer">INEGI</a><a target="_blank" rel="noreferrer" href={osmSource}>© OpenStreetMap</a></div>
+    <div className="map-credit">{cam.estimated&&!choosing&&<small>Zona aproximada</small>}<span style={{width:scale*cam.scale/unit}}>{scale>=1000?scale/1000+" km":scale+" m"}</span>
+      <a href={cam.regional?.source??streetSource} target="_blank" rel="noreferrer">INEGI</a>
+      {!cam.regional&&<a target="_blank" rel="noreferrer" href={osmSource}>© OpenStreetMap</a>}</div>
   </div>;
 }
 
-export function StreetSearch({data,cam,pick,placeholder="Buscar calle o colonia"}:{data:Cartography;cam:Point;pick:(m:Match)=>void;placeholder?:string}){
+export function StreetSearch({data,cam,pick,placeholder="Buscar calle o colonia"}:{data:Cartography;cam:Camera;pick:(m:Match)=>void;placeholder?:string}){
   const [term,setTerm]=useState("");
   const [open,setOpen]=useState(false);
   const [selected,setSelected]=useState(0);
@@ -303,7 +326,7 @@ export function StreetSearch({data,cam,pick,placeholder="Buscar calle o colonia"
   return <div className="street-search" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false);}}>
     <Icon name="search" size={20}/><input type="search" autoCorrect="off" enterKeyHint="search" ref={input} role="combobox" aria-expanded={open} aria-controls={open?id:undefined}
       aria-autocomplete="list" aria-activedescendant={open&&suggestionsList[selected]?id+"-"+selected:undefined} placeholder={placeholder} aria-label={placeholder} value={term} autoComplete="off"
-      onChange={e=>{setTerm(e.target.value);setSelected(0);setOpen(true);}} onFocus={()=>{data.expand?.();setOpen(true);setSelected(0);}}
+      onChange={e=>{setTerm(e.target.value);setSelected(0);setOpen(true);}} onFocus={()=>{if(!cam.regional)data.expand?.();setOpen(true);setSelected(0);}}
       onClick={()=>setOpen(true)}
       onKeyDown={e=>{
         if(e.nativeEvent.isComposing)return;
@@ -313,10 +336,10 @@ export function StreetSearch({data,cam,pick,placeholder="Buscar calle o colonia"
         }
         if(e.key==="Enter"&&open){e.preventDefault();if(suggestionsList[selected])choose(suggestionsList[selected]);}
       }}/>
-    {open&&<div ref={results} role="listbox" id={id} aria-label="Calles y colonias" className="street-results">
-      {suggestionsList.map((m,i)=><button key={m.name} id={id+"-"+i} role="option" aria-selected={i===selected} tabIndex={-1} type="button" className={i===selected?"highlight":""}
+    {open&&<div ref={results} role="listbox" id={id} aria-label={cam.regional?"Municipios":"Calles y colonias"} className="street-results">
+      {suggestionsList.map((m,i)=><button key={m.name+m.detail} id={id+"-"+i} role="option" aria-selected={i===selected} tabIndex={-1} type="button" className={i===selected?"highlight":""}
         onMouseDown={e=>e.preventDefault()} onClick={()=>choose(m)}><span>{m.name}</span><small>{m.detail}</small></button>)}
-      {suggestionsList.length===0&&<span role="option" aria-selected="false" aria-disabled="true">Sin coincidencias en CDMX, Chalco o Toluca.</span>}
+      {suggestionsList.length===0&&<span role="option" aria-selected="false" aria-disabled="true">{cam.regional?"Sin coincidencias en México.":"Sin coincidencias en CDMX, Chalco o Toluca."}</span>}
     </div>}
   </div>;
 }

@@ -52,6 +52,7 @@ test("Both storefronts disclose sources and the private nature of a draft",()=>{
   for(const copy of [apple.description,play.fullDescription]){
     assert.match(copy,/no se publican en internet/i);
     assert.match(copy,/mapa de calor/i);
+    assert.match(copy,/si ya diste permiso de ubicación/);
   }
   assert.equal(play.fullDescription.split("\n").at(-1),"https://miracalle.mx/terminos");
   assert.ok(apple.whatsNew.length<=4000&&play.releaseNotes.length<=500);

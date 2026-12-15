@@ -13,7 +13,7 @@ import {Image} from "expo-image";
 import DateTimePicker from "@expo/ui/community/datetime-picker";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
 import {placeFor} from "@miracalle/contracts/places.ts";
-import {approximate,center,cities,codeAt,reportAreaId,type Camera} from "@miracalle/contracts/streets.ts";
+import {approximate,center,codeAt,reportAreaId,reportCenter,type Camera} from "@miracalle/contracts/streets.ts";
 import {categories,aiConsent,publicConsent,termsConsent,validateReport,uuid,type Category} from "@miracalle/contracts/reports.ts";
 import {draftLocation,DraftError,forReview,readReceipt} from "@miracalle/contracts/drafts.ts";
 import {api,localReport,community,storeReport,today,reportCamera,clearReportCamera,type Local} from "@/data";
@@ -25,18 +25,12 @@ import {Button,Circle,Select,c,s} from "@/ui";
 const keys=Object.keys(categories) as Category[];
 const permissions=[aiConsent,publicConsent,termsConsent];
 const dayString=(d:Date)=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
-function cameraFor(area:string){
-  if(area==="toluca")return cities[2];
-  if(area==="chalco")return cities[1];
-  const code=placeFor(area)?.district;
-  return code?atlas.zones.find(z=>z.code===code):undefined;
-}
 function initial(id="",area="",topic=""){
   const found=uuid.test(id)?localReport(id):undefined;
   const camera=reportCamera();
   const edit=found&&(!found.receipt||found.pending)?found:undefined;
   const item:Local=edit??{id:randomUUID(),area:placeFor(area)?area:"",topic:Object.hasOwn(categories,topic)?topic as Category:"bache",street:"",summary:"",observed:today()};
-  const focus=item.pin??camera??cameraFor(item.area)??center;
+  const focus=item.pin??reportCenter(atlas,item.area)??camera??center;
   return {item,editing:!!edit,map:{x:focus.x,y:focus.y,scale:Math.max(2.5,camera?.scale??0)}};
 }
 export default function Report(){
@@ -57,7 +51,7 @@ export default function Report(){
   const insets=useSafeAreaInsets();
   const scroll=useRef<React.ComponentRef<typeof ScrollView>>(null);
   const place=placeFor(item.area);
-  const showMap=!place||!!item.pin||!!cameraFor(place.id);
+  const showMap=!place||!!item.pin||!!reportCenter(atlas,place.id);
   const previewPin=item.pin&&online?approximate(item.pin):item.pin;
   const headerHeight=useHeaderHeight();
   const description=useRef<React.ComponentRef<typeof TextInput>>(null);
@@ -186,7 +180,7 @@ export default function Report(){
         contentContainerStyle={{paddingHorizontal:17,paddingTop:14,paddingBottom:Math.max(insets.bottom,14),gap:15}}>
         {preview?<View style={s.group}>
           <Text style={s.h2}>{categories[item.topic]} · {item.street}</Text>
-          <Text style={s.note}>{place?.name} · {item.observed}</Text>
+          <Text style={s.note}>{place?.label} · {item.observed}</Text>
           <Text style={s.body}>{item.summary}</Text>
           {previewPin&&<View style={{height:186,borderRadius:16,overflow:"hidden"}}><StreetLayer cam={{...previewPin,scale:1.55}} selected={previewPin} small readOnly frame={frame} onFrame={setFrame}/></View>}
           {previewPin&&online&&<Text style={s.note}>Este punto se publicará redondeado a una cuadrícula de 250 m.</Text>}
@@ -219,9 +213,9 @@ export default function Report(){
               </View>
             </View>}
             {lastPin&&!item.pin&&<Text style={s.note}>Fuera de cobertura. Elige la ciudad y escribe el cruce.</Text>}
-            <PlacePicker label="Ciudad o alcaldía" report value={place?.name} testID="report-city" choose={area=>{
+            <PlacePicker label="Ciudad o alcaldía" report value={place?.label} testID="report-city" choose={area=>{
               if(area===item.area)return;
-              const next=cameraFor(area);
+              const next=reportCenter(atlas,area);
               if(next)setCam({x:next.x,y:next.y,scale:1.5});
               setLastPin(false);change(draftLocation(item,area));
             }}/>

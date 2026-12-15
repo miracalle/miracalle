@@ -1,6 +1,8 @@
 "use client";
 
-import {MenuPicker} from "./menu-picker";
+import {MenuPicker,numbered} from "./menu-picker";
+import {useHomeMap} from "@miracalle/report-ui/position";
+import {deviceLocation} from "./initial-location";
 
 import {useEffect,useMemo,useRef,useState,type ReactNode} from "react";
 import {format,placeFor} from "@miracalle/contracts/places.ts";
@@ -40,7 +42,9 @@ function CaseSummary({entry,back}:{entry:ReportEntry;back:()=>void}){
 
 export function CityView({title="Reportes de tu calle",defaultMode="heat",children}:{title?:string;defaultMode?:Mode;children:ReactNode}){
   const {data,failed,reload}=useMap();
-  const [cam,setCam]=useState<Camera>(center);
+  const {cam,setCam,stop}=useHomeMap(defaultMode==="pins"?undefined:data?.atlas,deviceLocation,"");
+  const {regional,indicator=0}=cam;
+  const town=regional?.at(cam);
   const [frame,setFrame]=useState<Frame>({width:0,height:0});
   const [mode,setMode]=useState<Mode|"neighbors">(defaultMode);
   const [filter,setFilter]=useState<Filter>("all");
@@ -56,7 +60,7 @@ export function CityView({title="Reportes de tu calle",defaultMode="heat",childr
   const [flag,setFlag]=useState("");
   const [selectedPaths,setPaths]=useState<Set<string>>();
   const {enabled,feed,error,retry}=useCommunity(!!dialog||!!flag);
-  const live=mode==="neighbors"&&enabled;
+  const live=!regional&&mode==="neighbors"&&enabled;
   const neighbors=useMemo(()=>communityIn(feed?.items??[],filter,cam,frame),[feed,filter,cam,frame]);
   const nearby=selectedPaths?neighbors.visible.filter(item=>selectedPaths.has(item.path)):neighbors.visible;
   const [painted,setPainted]=useState(false);
@@ -101,7 +105,7 @@ export function CityView({title="Reportes de tu calle",defaultMode="heat",childr
       setFlag(/^avisar-[a-z0-9-]{1,160}$/.test(name)?name.slice(7):"");
       if(name==="reportar"||name.startsWith("reportar?")||name==="mis-reportes"){
         document.querySelector(".mobile-nav")?.removeAttribute("open");
-        setDialog(name);
+        stop();setDialog(name);
       }else setDialog(undefined);
     }
     function clicked(e:MouseEvent){
@@ -110,24 +114,24 @@ export function CityView({title="Reportes de tu calle",defaultMode="heat",childr
       if(link?.hash!=="#reportar"&&link?.hash!=="#mis-reportes")return;
       e.preventDefault();
       document.querySelector(".mobile-nav")?.removeAttribute("open");
-      history.replaceState(history.state,"",link.hash);
+      stop();history.replaceState(history.state,"",link.hash);
       setDialog(link.hash==="#reportar"?"reportar":"mis-reportes");
     }
     check();window.addEventListener("hashchange",check);document.addEventListener("click",clicked);
     return ()=>{window.removeEventListener("hashchange",check);document.removeEventListener("click",clicked);};
-  },[]);
+  },[stop]);
   function close(){
     setDialog(undefined);setFlag("");setPaths(undefined);
     if(flag||dialog)history.replaceState(history.state,"",location.pathname+location.search);
   }
-  return <section className={"city-view"+(expanded?" expanded":"")} aria-label="Mapa y reportes">
+  return <section onPointerDownCapture={stop} onKeyDownCapture={stop} className={"city-view"+(expanded?" expanded":"")} aria-label="Mapa y reportes">
     <div className="city-map-wrap">
       {data&&<StreetMap onReady={setPainted} data={data} cam={cam} onCamera={change} onFrame={setFrame}
         shared={live?neighbors.groups:undefined} onShared={group=>{
           if(group.items.length===1){location.assign(group.items[0].path);return;}
           reset();setPaths(new Set(group.items.map(item=>item.path)));setExpanded(true);
         }}
-        heat={mode==="heat"||mode==="neighbors"&&!enabled?filter:undefined} pins={pins} onCluster={p=>choose(p.zones)} selected={active}
+        heat={!regional&&(mode==="heat"||mode==="neighbors"&&!enabled)?filter:undefined} pins={pins} onCluster={p=>choose(p.zones)} selected={active}
         onPick={point=>{if(live){reset();setExpanded(false);return;}const z=nearZone(visible,cam,frame,point);if(z)choose([z]);else{reset();setExpanded(false);}}}/>}
       {!painted&&<div className="map-wait">
         <picture><source media="(max-width: 600px)" srcSet="/previews/mapa-celular.webp"/>
@@ -137,29 +141,40 @@ export function CityView({title="Reportes de tu calle",defaultMode="heat",childr
         {failed&&<button onClick={reload}>No se pudo cargar. Reintentar</button>}
       </div>}
       <div className="map-bar">
-        <div className={"layer-choice"+(enabled?" includes-public":"")} role="group" aria-label="Vista del mapa">
+        {regional?<div className="layer-choice"><button onClick={()=>{setMode("heat");change(center);}}><Icon name="heat" size={18}/>Mapa de calor de CDMX</button></div>
+          :<div className={"layer-choice"+(enabled?" includes-public":"")} role="group" aria-label="Vista del mapa">
           <button aria-pressed={mode==="heat"||mode==="neighbors"&&!enabled} onClick={()=>{setMode("heat");reset();}}><Icon name="heat" size={18}/>Calor</button>
           <button aria-pressed={mode==="pins"} onClick={()=>{setMode("pins");reset();}}><Icon name="pin" size={17}/>{enabled?"Archivo":"Reportes"}</button>
           {enabled&&<button aria-pressed={live} onClick={()=>{setMode("neighbors");reset();}}>Miracalle</button>}
-        </div>
-        {mode==="heat"&&total>0&&<div className="heat-key" aria-label="Densidad relativa de solicitudes">Menos<i/>Más</div>}
+        </div>}
+        {regional&&<div className="heat-key" aria-label="Escala de datos municipales">
+          {indicator?"0":"0 %"}<i style={{background:"linear-gradient(90deg,"+regional.tones.join(",")+")"}}/>{indicator?"≥ 5,000":"≥ 40 %"}
+        </div>}
+        {!regional&&mode==="heat"&&total>0&&<div className="heat-key" aria-label="Densidad relativa de solicitudes">Menos<i/>Más</div>}
       </div>
     </div>
     <div className="city-rail">
       <div className="map-rail-top">
-        <h1>{title}</h1>
-        {data?<StreetSearch data={data} cam={cam} pick={m=>change({x:m.x,y:m.y,scale:m.scale})}/>:<div className="street-search"><Icon name="search"/>Buscar calle o colonia</div>}
+        <h1>{regional?"Servicios municipales":title}</h1>
+        {data?<StreetSearch data={data} cam={cam} placeholder={regional?"Buscar municipio":undefined} pick={change}/>:<div className="street-search"><Icon name="search"/>Buscar calle o colonia</div>}
         <div className="select-service">
-          <MenuPicker label="Servicio" value={filter} options={Object.entries(filters)}
-            choose={value=>{setFilter(value as Filter);reset();}}/><Icon name="down" size={16}/>
+          {regional?<MenuPicker label="Indicador municipal" value={indicator}
+            options={numbered(regional.topics.map(item=>item.short))} choose={indicator=>setCam({...cam,indicator})}/>
+            :<MenuPicker label="Servicio" value={filter} options={Object.entries(filters)}
+            choose={value=>{setFilter(value as Filter);reset();}}/>}<Icon name="down" size={16}/>
         </div>
       </div>
       <div className="rail-body">
-        <button className="toggle-list" aria-expanded={expanded} onClick={()=>setExpanded(v=>!v)}>
+        {!regional&&<button className="toggle-list" aria-expanded={expanded} onClick={()=>setExpanded(v=>!v)}>
           <b>{live?format(nearby.length)+(nearby.length===1?" reporte":" reportes"):!data||!frame.width?"Solicitudes por colonia":entry?services[entry.kind]:selection?.length===1?selection[0].name:format(total)+(total===1?" solicitud":" solicitudes")}</b><span>{live?"Miracalle":scope}</span><Icon name="down" size={18}/>
-        </button>
+        </button>}
         <div className="rail-scroller" ref={results}>
-          {!data||!frame.width?children:live?<NeighborList rows={nearby} more={feed?.more} ready={!!feed} error={error}
+          {!data||!frame.width?children:regional?<div className="municipal-result">
+            <h2>{town?town.name+", "+town.state:"Elige un municipio"}</h2>
+            {town&&<div><span>{regional.topics[indicator].label}</span><strong>{regional.value(town,indicator)}</strong></div>}
+            <div><a className="arrow" href={town?.link(indicator)??"/servicios"}>Ver datos municipales <Icon name="arrow" size={18}/></a>
+              <a href={regional.publication} target="_blank" rel="noreferrer">INEGI · 2024 <Icon name="external" size={13}/></a></div>
+          </div>:live?<NeighborList rows={nearby} more={feed?.more} ready={!!feed} error={error}
             selection={!!selectedPaths} reset={reset} retry={retry}/>:entry?<CaseSummary entry={entry} back={backToList}/>:<>
             <div className="report-results">
               {selection?<button className="view-back" onClick={reset}><Icon name="back" size={18}/>Ver toda la zona</button>:null}
@@ -193,7 +208,7 @@ export function CityView({title="Reportes de tu calle",defaultMode="heat",childr
       </div>
     </div>
     {flag&&<FlagDialog key={flag} slug={flag} close={close}/>}
-    {dialog&&<Reporting key={dialog} start={dialog==="mis-reportes"?"mis-reportes":"reportar"} initialArea={area?.id}
-      automatic={filter==="all"&&!Object.hasOwn(categories,topic)} initialTopic={Object.hasOwn(categories,topic)?topic as Category:reportTopic(filter)} data={data} cam={cam} close={close}/>}
+    {dialog&&<Reporting key={dialog} start={dialog==="mis-reportes"?"mis-reportes":"reportar"} initialArea={area?.id??(dialog.startsWith("reportar")?town?.area:undefined)}
+      automatic={filter==="all"&&!Object.hasOwn(categories,topic)} initialTopic={Object.hasOwn(categories,topic)?topic as Category:reportTopic(filter)} data={data} cam={regional?center:cam} close={close}/>}
   </section>;
 }

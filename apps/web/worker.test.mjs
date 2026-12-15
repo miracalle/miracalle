@@ -10,6 +10,22 @@ const send=(env,path,method="GET")=>worker.fetch(new Request(site+path,{
   method,headers:auth,...(method==="POST"?{body:'{"sample":true}'}:{}),
 }),env);
 
+test("the initial area uses only the edge estimate, omits the address and is never cached",async()=>{
+  const request=()=>new Request(site+"/v1/zona?latitude=20",{headers:auth});
+  const check=async(cf,expected)=>{
+    const res=await worker.fetch(Object.assign(request(),{cf}),{COMMUNITY:"enabled",REPORTS:{fetch(){throw Error("unrelated service");}}});
+    assert.equal(res.status,200);
+    assert.match(res.headers.get("cache-control"),/private, no-store/);
+    assert.equal(res.headers.get("x-robots-tag"),"noindex");
+    assert.deepEqual(await res.json(),expected);
+  };
+  const fix={country:"MX",latitude:"19.43178",longitude:"-99.13219",city:"Mexico City",postalCode:"synthetic"};
+  await check(fix,{latitude:19.43,longitude:-99.13});
+  for(const cf of [undefined,{}, {...fix,country:"US"}, {...fix,latitude:""}, {...fix,longitude:"Infinity"},
+    {...fix,latitude:33}, {...fix,longitude:undefined}])await check(cf,{});
+  assert.equal((await send({},"/v1/zona","POST")).status,503);
+});
+
 test("public reporting is off unless the explicit switch and reports binding are both present",async()=>{
   let calls=0;
   const REPORTS={fetch(){calls++;return new Response();}};

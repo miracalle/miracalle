@@ -1,10 +1,11 @@
 import {memo,useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from "react";
 import {ActivityIndicator,Alert,Pressable,StyleSheet,Text,View,type GestureResponderEvent} from "react-native";
 import {Svg,Path,G,Text as TextShape,Image as Raster,Circle as Dot} from "react-native-svg";
-import {getCurrentPositionAsync,requestForegroundPermissionsAsync,Accuracy} from "expo-location";
+import {cameraAt} from "@miracalle/contracts/start-location.ts";
+import {locate as readLocation} from "./initial-location";
 import {
-  bounds,clusters,codeAt,colors,distance,gesture,heatOpacity,labelsFor,minZoom,maxZoom,moveCamera,nearbyCrossing,nearZone,osmSource,overlaps,
-  position,project,streetSource,world,zoom,type Atlas,type Base,type Camera,type Cluster,type Filter,type Frame,type Junction,
+  bounds,clusters,colors,distance,gesture,heatOpacity,labelsFor,minZoom,maxZoom,moveCamera,nearbyCrossing,nearZone,osmSource,overlaps,
+  position,streetSource,world,zoom,type Atlas,type Base,type Camera,type Cluster,type Filter,type Frame,type Junction,
   type Point,type Roads,type Zone,
 } from "@miracalle/contracts/streets.ts";
 import type {CommunityCluster,CommunityPin} from "@miracalle/contracts/drafts.ts";
@@ -60,6 +61,9 @@ export function StreetLayer({cam,change,frame,onFrame,filter="all",heat=false,vi
   const [left,top,right,bottom]=bounds(cam,frame);
   const [x,y,w,h]=atlas.frames[filter];
   const [dx,dy]=[width/2-cam.x*cam.scale,height/2-cam.y*cam.scale];
+  const {regional,indicator=0}=cam;
+  const location=cam.origin&&!small?position(cam.origin,cam,frame):undefined;
+  const town=regional?.at(cam);
   const marker=selecting?{x:width/2,y:height/2}:selected?position(selected,cam,frame):undefined;
   const pins=useMemo(()=>showClusters?clusters(visible,filter,cam,frame).filter(p=>
     p.y>safeTop+25&&p.y<frame.height-safeBottom-55&&p.x>23&&p.x<frame.width-23&&(p.x<frame.width-76||p.y<frame.height-safeBottom-204)):[],
@@ -83,14 +87,14 @@ export function StreetLayer({cam,change,frame,onFrame,filter="all",heat=false,vi
     const ticket=++request.current;
     setBusy(true);
     try{
-      if(!(await requestForegroundPermissionsAsync()).granted)throw Error();
-      const {coords}=await getCurrentPositionAsync({accuracy:Accuracy.Balanced});
+      const coords=await readLocation(true);
+      if(!coords)throw Error();
+      const next=await cameraAt(atlas,coords,"button");
       if(ticket!==request.current)return;
-      const point=project(coords.longitude,coords.latitude);
-      if(!codeAt(atlas,point)){
+      if(!next||small&&next.regional){
         Alert.alert("Sin calles en esta zona","Puedes indicar tu ciudad y el cruce al reportar.");return;
       }
-      move({...point,scale:3.1});onMyLocation?.(point);
+      move(next);onMyLocation?.({x:next.x,y:next.y});
     }catch{
       if(ticket===request.current)Alert.alert("Ubicación no disponible","Busca una calle o elige el punto en el mapa.");
     }finally{if(request.current===ticket)setBusy(false);}
@@ -113,6 +117,7 @@ export function StreetLayer({cam,change,frame,onFrame,filter="all",heat=false,vi
     const point={x:e.nativeEvent.locationX,y:e.nativeEvent.locationY};
     if(start.current&&distance(point,start.current)<7){
       if(selecting)move({...world(point,cam,frame),scale:cam.scale});
+      else if(regional)move({...cam,...world(point,cam,frame)});
       else if(choose){
         const zone=nearZone(visible,cam,frame,point);
         if(zone)choose([zone]);
@@ -124,19 +129,24 @@ export function StreetLayer({cam,change,frame,onFrame,filter="all",heat=false,vi
     const {width,height}=e.nativeEvent.layout;
     if(width!==frame.width||height!==frame.height)onFrame({width,height});
   }}>
-    <View style={StyleSheet.absoluteFill} accessibilityRole="image" accessibilityLabel={selecting?"Punto del reporte":"Mapa de calles"}
+    <View style={StyleSheet.absoluteFill} accessibilityRole="image" accessibilityLabel={selecting?"Punto del reporte":regional?"Mapa de municipios":"Mapa de calles"}
       onStartShouldSetResponder={()=>!readOnly} onMoveShouldSetResponder={()=>!readOnly} onResponderGrant={touch} onResponderMove={touch}
       onResponderRelease={release} onResponderTerminate={()=>{start.current=null;last.current=undefined;}}>
       {width>0&&height>0&&<Svg width={width} height={height} pointerEvents="none">
         <G transform={`translate(${dx} ${dy}) scale(${cam.scale})`}>
-          <Land/>
-          {base.roads.tiles.map(tile=>overlaps(tile[0],[left,top,right,bottom])&&<Streets key={tile[1]+"/"+tile[2]} tile={tile} scale={cam.scale}/>)}
-          {heat&&<Raster opacity={heatOpacity(cam.scale)} href={images[filter]} x={x} y={y} width={w} height={h} preserveAspectRatio="none"/>}
+          {regional?regional.visible([left,top,right,bottom]).map(p=><Path key={p.code} d={p.path}
+            scale={p.scale} fillRule="evenodd" fill={regional.color(p,indicator)} strokeLinejoin="round"
+            stroke={town===p?c.blue:c.white} strokeWidth={(town===p?3:1.25)/p.scale/cam.scale}/>):<>
+            <Land/>
+            {base.roads.tiles.map(tile=>overlaps(tile[0],[left,top,right,bottom])&&<Streets key={tile[1]+"/"+tile[2]} tile={tile} scale={cam.scale}/>)}
+            {heat&&<Raster opacity={heatOpacity(cam.scale)} href={images[filter]} x={x} y={y} width={w} height={h} preserveAspectRatio="none"/>}
+          </>}
         </G>
-        {labels.map(({x,y,title,angle,type,size})=><G key={title} transform={`translate(${x} ${y}) rotate(${angle})`}>
+        {labels.map(({x,y,title,angle,type,size})=><G key={title+"/"+x+"/"+y} transform={`translate(${x} ${y}) rotate(${angle})`}>
           <TextShape y={size*.35} fontSize={size} textAnchor="middle" fontWeight={type==="place"?"bold":"normal"} fill={c.white} stroke={c.white} strokeOpacity={.9} strokeWidth={2.8}>{title}</TextShape>
           <TextShape y={size*.35} fontSize={size} textAnchor="middle" fontWeight={type==="place"?"bold":"normal"} fill={type==="place"?colors.label:colors.sub}>{title}</TextShape>
         </G>)}
+        {location&&<Dot cx={location.x} cy={location.y} r={7} stroke={c.white} strokeWidth={3} fill={c.blue}/>}
         {marker&&<G transform={`translate(${marker.x-18} ${marker.y-44})`}>
           <Path d="M18 44C15 40 2 28 2 18a16 16 0 1 1 32 0c0 10-13 22-16 26Z" stroke={c.white} strokeWidth={2.6} fill={c.blue}/>
           <Dot cx={18} cy={18} r={6} fill={c.white}/>
@@ -166,10 +176,10 @@ export function StreetLayer({cam,change,frame,onFrame,filter="all",heat=false,vi
         <Circle icon="minus" label="Alejar" testID="zoom-out" disabled={cam.scale<=minZoom} onPress={()=>move(zoom(cam,1/1.6))}/>
       </Surface>
     </View>}
-    <Pressable accessibilityRole="link" accessibilityLabel="Cartografía del INEGI y de OpenStreetMap" onPress={()=>Alert.alert("Cartografía","Calles y límites del INEGI. Parques, agua y colonias de OpenStreetMap.",[
+    <Pressable accessibilityRole="link" accessibilityLabel={regional?"Marco Geoestadístico del INEGI":"Cartografía del INEGI y de OpenStreetMap"} onPress={()=>regional?open(regional.source):Alert.alert("Cartografía","Calles y límites del INEGI. Parques, agua y colonias de OpenStreetMap.",[
       {text:"INEGI",onPress:()=>open(streetSource)},{text:"OpenStreetMap",onPress:()=>open(osmSource)},{text:"Cerrar",style:"cancel"},
     ])} style={{position:"absolute",left:small?8:14,bottom:small?0:safeBottom,minHeight:44,justifyContent:"flex-end",paddingBottom:4}}>
-      <Text style={{fontSize:11,color:c.ink,backgroundColor:"#ffffffdf",paddingHorizontal:6,paddingVertical:3,borderRadius:5,overflow:"hidden"}}>INEGI · © OpenStreetMap</Text>
+      <Text style={{fontSize:11,color:c.ink,backgroundColor:"#ffffffdf",paddingHorizontal:6,paddingVertical:3,borderRadius:5,overflow:"hidden"}}>{cam.estimated&&!small?"Zona aproximada · ":""}{regional?"INEGI · 2024":"INEGI · © OpenStreetMap"}</Text>
     </Pressable>
   </View>;
 }
