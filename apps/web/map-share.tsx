@@ -1,16 +1,26 @@
 "use client";
-import {useEffect, useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import Icon from "./icon";
 
 export function useMapView<T>(initial:T,parse:(hash:string)=>T|undefined){
   const [view,set]=useState(initial);
+  const panel=useRef<HTMLDivElement>(null);
   useEffect(()=>{
-    const sync=()=>{const next=parse(window.location.hash);if(next!==undefined)set(next);};
+    const sync=()=>{
+      const next=parse(window.location.hash);
+      if(next===undefined)return;
+      set(next);
+      const story=panel.current?.closest("details");
+      if(story){
+        story.open=true;
+        story.scrollIntoView({block:"start"});
+      }
+    };
     sync();
     window.addEventListener("hashchange",sync);
     return ()=>window.removeEventListener("hashchange",sync);
   },[parse]);
-  return [view,set] as const;
+  return [view,set,panel] as const;
 }
 
 export function CopyMap({path}:{path:string}){

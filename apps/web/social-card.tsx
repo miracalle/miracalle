@@ -13,10 +13,10 @@ import {ServicePreview} from "./service-preview";
 import {UrbanPreview} from "./urban-preview";
 import {regions,regionPath,urbanCountry,measure,urbanPercent} from "@miracalle/contracts/urban.ts";
 import {icons,type IconName} from "@miracalle/contracts/icons.ts";
-import {environment,chalco,series,serviceGrid,national,guidePages,compare,compareTowns,updates,mx,guides,app,
+import {home,heat,environment,chalco,series,serviceGrid,national,guidePages,compare,compareTowns,updates,mx,guides,app,
   catalog,methods,help,privacyPage,termsPage,archive,toluca,rain,suac,type PageInfo} from "./site";
 
-const ink="#141d42",blue="#183dc7",orange="#f26b26",paper="#fffaf0";
+const ink="#141d30",blue="#1646dc",paper="#f4f6fa";
 const read=(path:string)=>readFile(join(process.cwd(),"../../node_modules/@expo-google-fonts/dm-sans",path));
 const fonts=Promise.all([read("700Bold/DMSans_700Bold.ttf"),read("900Black/DMSans_900Black.ttf")]);
 
@@ -77,21 +77,21 @@ function Mark(){
 }
 
 function Bars({area}:{area:Area}){
-  return <div style={{display:"flex",flexDirection:"column",width:505,padding:44,background:"white",borderRadius:38,border:"2px solid #e6dfcf"}}>
+  return <div style={{display:"flex",flexDirection:"column",width:505,padding:44,background:"white",borderRadius:30}}>
     <div style={{color:blue,fontSize:24,marginBottom:12}}>Percepción de adultos</div>
-    {orderedMetrics(area).slice(0,3).map((metric,i)=><div key={metric.index} style={{display:"flex",flexDirection:"column",marginTop:27}}>
+    {orderedMetrics(area).slice(0,3).map(metric=><div key={metric.index} style={{display:"flex",flexDirection:"column",marginTop:27}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",fontSize:34,letterSpacing:-1}}>
         <span>{labels[metric.index]}</span><span style={{fontWeight:900}}>{percent(metric.value)}</span>
       </div>
       <div style={{display:"flex",marginTop:12,borderRadius:12,height:18,background:"#e9ecf6"}}>
-        <div style={{background:i===0?orange:blue,width:metric.value+"%",borderRadius:12}}/>
+        <div style={{background:blue,width:metric.value+"%",borderRadius:12}}/>
       </div>
     </div>)}
   </div>;
 }
 
 function Geography({page}:{page:PageInfo}){
-  if(page===series)return <div style={{display:"flex",flexDirection:"column",width:493,padding:40,background:"white",borderRadius:38,border:"2px solid #e6dfcf"}}>
+  if(page===series)return <div style={{display:"flex",flexDirection:"column",width:493,padding:40,background:"white",borderRadius:30}}>
     <div style={{color:blue,fontSize:24,marginBottom:10}}>Adultos que mencionaron baches</div>
     {periods.map(period=>{
       const {value}=estimate(undefined,1,period);
@@ -127,17 +127,19 @@ function Geography({page}:{page:PageInfo}){
 export async function renderPreview(page:PageInfo){
   const [bold,heavy]=await fonts;
   const feature=features.get(page);
+  const mapPage=page===heat||page===home;
+  const mapArt=mapPage?"data:image/jpeg;base64,"+await readFile(join(process.cwd(),"public/previews/mapa-social.jpg"),"base64"):"";
   const art=feature?"data:image/jpeg;base64,"+await readFile(join(process.cwd(),"public/previews/calle.jpg"),"base64"):"";
   const area=areas.find(a=>a.path===page.path);
   const region=regions.find(r=>regionPath(r)===page.path);
   const serviceRegion=regions.find(r=>servicePath(r)===page.path);
   const service=serviceRegion||page.path===servicePath()?serviceArea(serviceRegion):undefined;
   const census=region??(page===environment?urbanCountry:undefined);
-  const heading=feature?.heading??service?.name??census?.name??area?.name??(page===series?"Servicios por trimestre":page===serviceGrid?"Bacheo por zona en CDMX":page===national?"Servicios en México":page===chalco?"Alumbrado en Chalco":"Baches en CDMX");
+  const heading=feature?.heading??service?.name??census?.name??area?.name??(page===series?"Servicios por trimestre":page===serviceGrid?"Bacheo por zona en CDMX":page===national?"Servicios en México":page===chalco?"Alumbrado en Chalco":page===home?"Reportes de tu calle":"Mapa de calor de CDMX");
   const longest=Math.max(...heading.split(/[ -]/).map(word=>word.length));
   const headingSize=feature?(longest>=11||heading.length>=20?73:82):longest>=14?66:longest>=12||heading.length>19?70:85;
-  const subtitle=service?serviceValue(service.values[0],0)+" de luminarias fuera de servicio en inventarios completos":feature?feature.subtitle:census?urbanPercent(measure(census,0,0).value)+" de manzanas con banqueta en todas sus vialidades":area?.state??(page===series?"México · 91 áreas urbanas":page===serviceGrid?format(grid.summary.bacheo.shown)+" solicitudes en el mapa":page===national?"91 áreas urbanas":page===chalco?"40 zonas · 1,001 solicitudes":"Percepción por alcaldía");
-  const credit=service?"INEGI · Año 2024 · CNGMD 2025 · Cálculos de Miracalle":feature?feature.credit:census?"INEGI · Censo 2020 · Cálculos de Miracalle":page===series?"INEGI · ENSU · Septiembre de 2025 a septiembre de 2026":page===serviceGrid?"ADIP · Locatel 2019–2022 · CC BY 4.0 · Límites de INEGI":page===chalco?"Servicios Públicos de Chalco · Junio de 2026 · INEGI":"INEGI · ENSU · Septiembre de 2026";
+  const subtitle=service?serviceValue(service.values[0],0)+" de luminarias fuera de servicio en inventarios completos":feature?feature.subtitle:census?urbanPercent(measure(census,0,0).value)+" de manzanas con banqueta en todas sus vialidades":area?.state??(page===series?"México · 91 áreas urbanas":page===serviceGrid?format(grid.summary.bacheo.shown)+" solicitudes en el mapa":page===national?"91 áreas urbanas":page===chalco?"40 zonas · 1,001 solicitudes":page===home?"Baches, fugas y alumbrado":"Solicitudes por colonia");
+  const credit=mapPage?"ADIP · Locatel 2022 · INEGI · © OpenStreetMap":service?"INEGI · Año 2024 · CNGMD 2025 · Cálculos de Miracalle":feature?feature.credit:census?"INEGI · Censo 2020 · Cálculos de Miracalle":page===series?"INEGI · ENSU · Septiembre de 2025 a septiembre de 2026":page===serviceGrid?"ADIP · Locatel 2019–2022 · CC BY 4.0 · Límites de INEGI":page===chalco?"Servicios Públicos de Chalco · Junio de 2026 · INEGI":"INEGI · ENSU · Septiembre de 2026";
   return new ImageResponse(
     <div style={{display:"flex",width:"100%",height:"100%",padding:"52px 62px",backgroundColor:paper,color:ink,fontFamily:"DM",fontWeight:700}}>
       <div style={{display:"flex",flexDirection:"column",justifyContent:"space-between",width:"100%"}}>
@@ -145,14 +147,13 @@ export async function renderPreview(page:PageInfo){
         <div style={{display:"flex",flexDirection:"column",width:feature?548:area?536:520,marginTop:-14}}>
           <div style={{color:blue,fontSize:29,lineHeight:1.2,marginBottom:18}}>{subtitle}</div>
           <div style={{fontSize:headingSize,letterSpacing:-3.2,fontWeight:900,lineHeight:1.03}}>{heading.replace("-","- ")}</div>
-          <div style={{marginTop:28,width:86,height:11,borderRadius:10,background:orange}}/>
         </div>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",fontSize:26,color:"#384469"}}>
           <span>{credit}</span><span style={{color:blue}}>miracalle.mx</span>
         </div>
       </div>
       <div style={{display:"flex",position:"absolute",right:62,top:52,height:472,alignItems:"center"}}>
-        {service?<ServicePreview region={serviceRegion}/>:feature?<Illustration feature={feature} src={art}/>:census?<UrbanPreview region={region}/>:area?<Bars area={area}/>:<Geography page={page}/>}
+        {mapPage?<img src={mapArt} alt="" width={455} height={480} style={{borderRadius:30}}/>:service?<ServicePreview region={serviceRegion}/>:feature?<Illustration feature={feature} src={art}/>:census?<UrbanPreview region={region}/>:area?<Bars area={area}/>:<Geography page={page}/>}
       </div>
     </div>,
     {width:1200,height:630,fonts:[{name:"DM",weight:700,data:bold},{name:"DM",weight:900,data:heavy}]}

@@ -1,18 +1,11 @@
-import {ScrollView,View,Text,Pressable} from "react-native";
+import {View,Text} from "react-native";
 import {amenities,extents,measure,urbanPercent,type UrbanArea} from "@miracalle/contracts/urban.ts";
 import {format} from "@miracalle/contracts/places.ts";
-import {Bar,Chip,c,s} from "@/ui";
+import {Bar,Select,c,s} from "@/ui";
 
 type PickerProps={selected:number;choose:(i:number)=>void};
 export function ExtentPicker({selected,choose}:PickerProps){
-  return <View style={[s.row,{gap:5,alignItems:"stretch"}]}>
-    {["Todas","1 o más","Parcial","Ninguna"].map((label,i)=><Pressable accessibilityRole="button" key={i}
-      accessibilityLabel={extents[i].label} testID={"extent-"+i} accessibilityState={{selected:selected===i}} onPress={()=>choose(i)}
-      style={{flex:1,borderRadius:12,minHeight:44,padding:4,justifyContent:"center",alignItems:"center",
-        backgroundColor:selected===i?c.blue:c.white,borderWidth:1,borderColor:selected===i?c.blue:c.line}}>
-      <Text style={[s.label,{fontSize:14,color:selected===i?c.white:c.ink}]}>{label}</Text>
-    </Pressable>)}
-  </View>;
+  return <Select title="Cobertura" options={extents.map(e=>e.label)} index={selected} onChange={choose} testID="extent"/>;
 }
 
 export function CensusReadout({row,extent,topic,secondary=false}:{row:UrbanArea;extent:number;topic:number;secondary?:boolean}){
@@ -27,10 +20,7 @@ export function CensusReadout({row,extent,topic,secondary=false}:{row:UrbanArea;
 }
 
 export function CensusPicker({selected,choose}:PickerProps){
-  return <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:7}}>
-    {amenities.map((field,i)=><Chip key={field.id} label={field.label} selected={selected===i}
-      testID={"census-topic-"+i} onPress={()=>choose(i)}/>)}
-  </ScrollView>;
+  return <Select title="Servicio" options={amenities.map(field=>field.label)} index={selected} onChange={choose} testID="census-topic"/>;
 }
 
 export function CensusDefinition({extent}:{extent:number}){

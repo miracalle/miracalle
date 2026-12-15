@@ -2,9 +2,11 @@ import type { Metadata,Viewport } from "next";
 import type {ReactNode} from "react";
 import localFont from "next/font/local";
 import "./style.css";
+import "./city.css";
 import {notice} from "@miracalle/contracts/places.ts";
 import {origin,repository} from "@/site";
 import Icon from "@/icon";
+import {ReportLink} from "@/report-link";
 
 const dmSans=localFont({
   src:"../../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
@@ -26,13 +28,17 @@ export default function Layout({children}:{children:ReactNode}){
     <header className="top"><div className="wrap mast">
       <Brand/>
       <nav aria-label="Principal">
-        <a href="/mapa/mexico">Mapa</a><a href="/mx">Ciudades</a><a href="/comparar">Comparar</a><a href="/fuentes">Fuentes</a>
+        <a href="/">Mapa</a><a href="/#mis-reportes">Mis reportes</a><a href="/mx">Ciudades</a><a href="/datos">Datos</a><a href="/guias">Guías</a>
       </nav>
-      <a href="/guias" className="btn"><Icon name="pin" size={18}/>Dónde reportar</a>
+      <div className="mast-actions"><ReportLink><Icon name="plus" size={20}/>Reportar</ReportLink>
+        <details className="mobile-nav"><summary aria-label="Abrir navegación"><Icon name="menu"/></summary><div>
+          <a href="/">Mapa</a><a href="/#mis-reportes">Mis reportes</a><a href="/mx">Ciudades</a><a href="/datos">Datos</a>
+          <a href="/guias">Guías</a><a href="/app">Instalar</a><a href="/ayuda">Ayuda</a>
+        </div></details></div>
     </div></header>
     <main className="wrap" id="principal">{children}</main>
     <footer><div className="wrap foot"><div><Brand/><p>{notice}</p><a href="/ayuda">Centro de ayuda</a><a href="/app">Instalar y guardar mapas</a></div>
-      <nav aria-label="Explorar"><b>Explorar</b><a href="/mapa/mexico">Mapa nacional</a><a href="/mapa">Mapa de CDMX</a><a href="/entorno">Entorno por municipio</a><a href="/servicios">Alumbrado, fugas y pipas</a><a href="/mx">Ciudades y alcaldías</a><a href="/comparar">Comparar zonas</a><a href="/datos/locatel-cdmx">Archivo de CDMX</a><a href="/reportes">Reportes vecinales</a></nav>
+      <nav aria-label="Explorar"><b>Explorar</b><a href="/mapa/mexico">Mapa nacional</a><a href="/mapa">Mapa de CDMX</a><a href="/entorno">Entorno por municipio</a><a href="/servicios">Alumbrado, fugas y pipas</a><a href="/mx">Ciudades y alcaldías</a><a href="/comparar">Comparar zonas</a><a href="/datos/locatel-cdmx">Archivo de CDMX</a><a href="/reportes">Solicitudes por colonia</a></nav>
       <nav aria-label="Información"><b>Miracalle</b><a href="/guias">Guías de reporte</a><a href="/fuentes">Fuentes y metodología</a><a href="/datos">Descargar datos</a><a href="/novedades">Novedades</a><a href="/ayuda">Ayuda y contacto</a><a href={repository}>Código en GitHub</a></nav>
       <nav aria-label="Políticas"><b>Tu información</b><a href="/privacidad">Privacidad</a><a href="/terminos">Términos de uso</a></nav>
     </div></footer>

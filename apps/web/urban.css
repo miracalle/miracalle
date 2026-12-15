@@ -21,7 +21,7 @@
 .urban-layout .legend{width:min(350px,92%);background:white;border:1px solid #d7dedf;bottom:16px}
 .urban-layout .legend small{display:block;font-size:.78rem}
 .urban-tools{position:absolute;top:17px;left:17px;right:17px;align-items:flex-start;font-size:.9rem;font-weight:740}
-.urban-tools select,.urban-tools button,.urban-badge{border-radius:12px;padding:10px 14px;background:#fffffff7;min-height:44px;box-shadow:0 2px 1px #15204709}
+.urban-tools select,.urban-tools button,.urban-badge{border-radius:12px;padding:10px 14px;background:white;min-height:44px}
 .urban-tools select{width:min(70%,330px);min-width:0;text-overflow:ellipsis;font-weight:650;border:1px solid #8b98b0}
 .urban-badge{position:absolute;bottom:101px;left:50%;transform:translateX(-50%);max-width:95%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:.9rem;font-weight:680}
 .urban-layout .urban-badge:has(+.legend small){bottom:123px}
@@ -47,7 +47,7 @@
 .urban-foot{max-width:115ch}
 .urban-indicators,.urban-list{padding-top:48px}
 .urban-indicators>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.urban-indicators button{text-align:left;font-size:1rem;padding:16px 20px;border:1px solid var(--line);border-radius:16px;background:white;font-weight:610}
+.urban-indicators button{text-align:left;font-size:1rem;padding:16px 20px;border-radius:14px;background:var(--soft);font-weight:610}
 .urban-indicators button:hover,.urban-indicators button[aria-pressed=true]{background:var(--tint);border-color:var(--blue)}
 .urban-indicators b{white-space:nowrap}
 .urban-indicators .bar{margin-bottom:1px}

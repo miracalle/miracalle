@@ -55,11 +55,18 @@ export function Offline(){
       const cache=await caches.open(cacheName);
       try{
         await cache.addAll(requests);
-        await navigator.serviceWorker.register("/mapas-sw.js",{scope:"/",updateViaCache:"none"});
-        await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>{
+        const registration=await navigator.serviceWorker.register("/mapas-sw.js",{scope:"/",updateViaCache:"none"});
+        // ready can resolve with the previous worker, which cannot serve offline street data.
+        const next=registration.installing??registration.waiting??registration.active;
+        if(!next)throw Error();
+        if(next.state!=="activated")await new Promise<void>((resolve,reject)=>{
           const limit=AbortSignal.timeout(15000);
+          next.addEventListener("statechange",()=>{
+            if(next.state==="activated")resolve();
+            if(next.state==="redundant")reject(Error());
+          },{signal:limit});
           limit.addEventListener("abort",()=>reject(limit.reason),{once:true});
-        })]);
+        });
       }catch(error){
         if(!prior.includes(cacheName))await caches.delete(cacheName);
         throw error;

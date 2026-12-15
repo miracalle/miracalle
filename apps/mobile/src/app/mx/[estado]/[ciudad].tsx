@@ -1,11 +1,12 @@
 import {useState} from "react";
-import {Text,View,Share,Pressable} from "react-native";
+import {ItemMenu} from "@/item-menu";
+import {Alert,Text,View,Share,Pressable} from "react-native";
 import {useLocalSearchParams,router} from "expo-router";
 import {trendLink} from "@miracalle/contracts/map-links.ts";
 import {estimate,periods,shortName,asymmetric,seriesNote} from "@miracalle/contracts/surveys.ts";
 import {byId,orderedMetrics,topics,labels,percent,interval,visits,channel,ensu,sourceNote,surveyNote} from "@miracalle/contracts/places.ts";
 import {load,toggle,save,site} from "@/data";
-import {Bar,Button,Circle,Page,Source,c,s} from "@/ui";
+import {Bar,Button,Page,Source,c,s} from "@/ui";
 import atlas from "@miracalle/contracts/mexico.json";
 import {byCode} from "@miracalle/contracts/municipal.ts";
 import {Cases} from "@/cases";
@@ -18,12 +19,17 @@ export default function City(){
   if(!place||place.path!==`/mx/${estado}/${ciudad}`) return <Page back title="Área no disponible"/>;
   const contact=channel(place);
   const town=byCode.get(atlas.points.find(p=>p.id===place.id)!.code.slice(0,5))!;
-  return <Page back testID="city-detail" actions={<View style={s.row}>
-    <Circle label={saved?"Quitar de guardados":"Guardar zona"} selected={saved} icon="save" onPress={()=>setSaved(toggle("saved",ciudad).includes(ciudad))}/>
-    {site&&<Circle label="Compartir ficha" icon="share" onPress={()=>void Share.share({message:site+place.path})}/>}</View>}>
-    <View style={s.group}><Text style={s.tag}>{place.state}</Text><Text accessibilityRole="header" style={s.h1}>{place.name}</Text>
+  return <>
+    <ItemMenu items={[
+      {title:saved?"Quitar de guardados":"Guardar zona",icon:saved?"bookmark.fill":"bookmark",run:()=>setSaved(toggle("saved",ciudad).includes(ciudad))},
+      {title:"Compartir ficha",icon:"square.and.arrow.up",run:()=>void Share.share({message:site+place.path}).catch(()=>Alert.alert("No se pudo compartir la ficha"))},
+      {title:"Comparar con otra zona",icon:"arrow.left.arrow.right",run:()=>{save("compare-from",ciudad);router.push("/comparar");}},
+    ]}/>
+    <Page back testID="city-detail" title={place.name}>
+
+    <View style={s.group}><Text style={s.tag}>{place.state}</Text>
       <Text style={s.body}>{surveyNote}</Text><Text style={s.label}>INEGI · Septiembre de 2026</Text></View>
-    <Button label="Comparar con otra zona" icon="compare" onPress={()=>{save("compare-from",ciudad);router.navigate("/comparar");}}/>
+    <Button label="Reportar en esta zona" icon="plus" onPress={()=>router.push({pathname:"/reportar",params:{area:ciudad}})}/>
     <View style={s.group}><Text style={s.h2}>Servicios públicos</Text><Text style={s.note}>Toca un tema para consultar cinco trimestres y qué revisar en persona.</Text>
       <View style={[s.card,{gap:0,paddingVertical:6}]}>{orderedMetrics(place).map((m,i)=><View key={m.index}>
         {i>0&&<View style={s.rule}/>}
@@ -58,6 +64,6 @@ export default function City(){
     </View>
     {contact&&<View style={s.card}><Text style={s.h2}>Canal oficial</Text><Text style={s.body}>{contact.text}</Text><Source url={contact.url} title={contact.title}/></View>}
     <Cases area={ciudad}/>
-    <Button label="Documentar en esta zona" icon="camera" onPress={()=>{save("report-from",ciudad);router.navigate("/reportar");}}/>
-  </Page>;
+
+  </Page></>;
 }

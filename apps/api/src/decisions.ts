@@ -1,4 +1,4 @@
-import { byId } from "@miracalle/contracts/places.ts";
+import { placeFor } from "@miracalle/contracts/places.ts";
 import { categories, type Report } from "@miracalle/contracts/reports.ts";
 
 const prompts = {
@@ -29,9 +29,12 @@ export function verdict(result: unknown):Review {
   return {publish, index: publish && values.get("searchable")! >= 0.95};
 }
 
-export async function review(report:Report, image:Buffer | null, key:string):Promise<Review> {
+// https://developers.openai.com/api/docs/guides/decisions — input only. Allow 2× long context and 1.25× cache writes.
+const maxTokens=1_050_000;
+export const reviewReservation=300_000;
+export async function review(report:Report, image:Buffer | null, key:string):Promise<Review & {micros:number}> {
   const {area,topic,street,summary,observed} = report;
-  const evidence = { ciudad: byId.get(area)!.label, tema: categories[topic], tramo:street, descripcion:summary, fecha:observed };
+  const evidence = { ciudad: placeFor(area)!.label, tema: categories[topic], tramo:street, descripcion:summary, fecha:observed };
   const response = await fetch("https://api.openai.com/v1/decisions", {
     method:"POST", headers:{"Content-Type":"application/json", Authorization:`Bearer ${key}`},
     signal:AbortSignal.timeout(15_000), redirect:"error",
@@ -42,5 +45,9 @@ export async function review(report:Report, image:Buffer | null, key:string):Pro
     ]}),
   });
   if (!response.ok) throw new ReviewFailure();
-  return verdict(await response.json());
+  const result=await response.json() as {usage?:{input_tokens?:unknown}};
+  const tokens=result?.usage?.input_tokens;
+  const micros=typeof tokens==="number"&&Number.isSafeInteger(tokens)&&tokens>0&&tokens<=maxTokens
+    ? Math.ceil(tokens/4) : reviewReservation;
+  return {...verdict(result),micros};
 }

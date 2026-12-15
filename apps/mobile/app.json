@@ -3,14 +3,14 @@
     "name": "Miracalle",
     "slug": "miracalle",
     "owner": "cesargdm",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "scheme": "miracalle",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "bundleIdentifier": "mx.miracalle.app",
-      "buildNumber": "1",
+      "buildNumber": "2",
       "supportsTablet": false,
       "infoPlist": {
         "CFBundleDevelopmentRegion": "es_MX",
@@ -22,7 +22,7 @@
     },
     "android": {
       "package": "mx.miracalle.app",
-      "versionCode": 1,
+      "versionCode": 3,
       "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#183dc7",
@@ -64,7 +64,18 @@
         {
           "image": "./assets/mark.png",
           "imageWidth": 104,
-          "backgroundColor": "#fffaf0"
+          "backgroundColor": "#ffffff"
+        }
+      ],
+      "@react-native-community/datetimepicker",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Centra el mapa en tu posición para elegir la calle del reporte. Puedes mover el punto o escribir la calle.",
+          "locationAlwaysPermission": false,
+          "locationAlwaysAndWhenInUsePermission": false,
+          "locationFullAccuracyPermission": false,
+          "motionUsagePermission": false
         }
       ]
     ],

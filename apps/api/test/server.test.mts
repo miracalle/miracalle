@@ -30,7 +30,7 @@ test("the loopback server enforces consent, size, owner and withdrawal with a sy
   });
   const headers={"Content-Type":"application/json",Authorization:"Bearer "+"f".repeat(64)};
   const post=(body:string)=>local(root+"reportes",{method:"POST",headers,body});
-  Object.assign(process.env,{MIRACALLE_REPORTS:"disabled",MIRACALLE_ADMIN_TOKEN:"9".repeat(64),OPENAI_API_KEY:"mock",MIRACALLE_DB:"/mock",MIRACALLE_PUBLISHER:"Prueba",MIRACALLE_ADDRESS:"Prueba"});
+  Object.assign(process.env,{MIRACALLE_REPORTS:"disabled",MIRACALLE_ADMIN_TOKEN:"9".repeat(64),MIRACALLE_DECISIONS_KEY:"mock",MIRACALLE_DB:"/mock",MIRACALLE_PUBLISHER:"Prueba",MIRACALLE_ADDRESS:"Prueba"});
   assert.deepEqual(await (await local(root+"estado")).json(),{accepting:false});
   assert.equal((await post("{}")).status,503);
   process.env.MIRACALLE_REPORTS="enabled";

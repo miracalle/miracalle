@@ -26,7 +26,7 @@ export default function Zones(){
   const url=site+gridLink({...view,cell:selected?.id});
   const share=()=>Share.share({message:url}).catch(()=>Alert.alert("No se pudo compartir el mapa",url));
 
-  return <Page back testID="grid-page" actions={<Circle icon="share" label="Compartir zona" testID="share-grid" onPress={()=>void share()}/>}>
+  return <Page back testID="grid-page" menu={[{title:"Compartir zona",icon:"square.and.arrow.up",run:()=>void share()}]}>
     <View style={s.group}>
       <Text accessibilityRole="header" style={s.h1}>CDMX por zona</Text>
       <Text style={s.note}>Locatel · Junio de 2019 a diciembre de 2022</Text>

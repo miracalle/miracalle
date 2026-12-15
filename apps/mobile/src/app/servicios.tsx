@@ -1,5 +1,5 @@
 import {useMemo,useState} from "react";
-import {Alert,Pressable,Share,Text,View} from "react-native";
+import {Alert,Share,Text,View} from "react-native";
 import {router,useLocalSearchParams} from "expo-router";
 import {format} from "@miracalle/contracts/places.ts";
 import {byCode} from "@miracalle/contracts/municipal.ts";
@@ -10,7 +10,7 @@ import {serviceMap} from "@miracalle/contracts/service-maps.ts";
 import {serviceLink,serviceTopics,serviceValue,serviceCuts,serviceTone,serviceTones,
   gapReason,labelsForLights,labelsForStatus,type ServiceSummary} from "@miracalle/contracts/services.ts";
 import refs from "@miracalle/contracts/references.json";
-import {Button,Circle,Page,Source,c,s} from "@/ui";
+import {Button,Select,Page,Source,s} from "@/ui";
 import {PlacePicker} from "@/picker";
 import {MunicipalMap} from "@/municipal-map";
 import {site} from "@/data";
@@ -55,19 +55,11 @@ export default function Services(){
   const thousands=topic!==0&&!region;
   const url=site+serviceLink(region,{topic,code:town?.code??""});
   const share=()=>Share.share({message:url}).catch(()=>Alert.alert("No se pudo compartir el mapa",url));
-  return <Page back testID="services" actions={<Circle icon="share" label="Compartir mapa de servicios" testID="share-services" onPress={()=>void share()}/>}>
+  return <Page back testID="services" menu={[{title:"Compartir mapa de servicios",icon:"square.and.arrow.up",run:()=>void share()}]}>
     <View style={s.group}>
       <Text accessibilityRole="header" style={s.h1}>Alumbrado y agua</Text>
       <Text style={s.note}>Año 2024 · INEGI · CNGMD 2025</Text>
-      <View style={[s.row,{gap:5,alignItems:"stretch"}]}>
-        {serviceTopics.map((t,i)=><Pressable accessibilityRole="button" key={t.id} accessibilityLabel={t.label}
-          testID={"service-topic-"+i} accessibilityState={{selected:topic===i}} onPress={()=>choose(i)}
-          style={{flex:i<2?1.55:1,borderRadius:12,minHeight:44,padding:3,justifyContent:"center",
-            backgroundColor:topic===i?c.blue:c.white,borderWidth:1,borderColor:topic===i?c.blue:c.line}}>
-          <Text style={[s.label,{textAlign:"center",fontSize:14,color:topic===i?c.white:c.ink}]}>{t.short}</Text>
-        </Pressable>)}
-      </View>
-      <Text style={s.label}>{metric.label}</Text>
+      <Select title="Indicador" testID="service-topic" options={serviceTopics.map(t=>t.label)} index={topic} onChange={choose}/>
       <PlacePicker testID="services-picker" census="services" within={region?.code} search
         label={region?region.name:"Municipio, alcaldía o clave"} value={town?town.name+" · "+town.code:region?(region.code==="09"?"Elige una alcaldía":"Elige un municipio"):undefined}
         choose={select}/>

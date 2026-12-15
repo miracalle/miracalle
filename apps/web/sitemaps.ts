@@ -10,8 +10,8 @@ ${production?body:""}
 export function sitemap(pages:PageInfo[]){
   return xml("urlset",pages.filter(p=>!p.noindex).map(p=>{
     const images=[preview(p).path];
-    if(p.path==="/")images.push("/calle.webp");
-    if(p===app)images.push("/previews/zonas.webp","/previews/comparar.webp");
+    if(p.path==="/"||p.path==="/mapa")images.push("/previews/mapa.webp");
+    if(p===app)images.push("/previews/calor.webp","/previews/reportar.webp");
     const image=images.map(path=>`<image:image><image:loc>${url(path)}</image:loc></image:image>`).join("");
     return `<url><loc>${url(p.path)}</loc><lastmod>2026-12-14</lastmod>${image}</url>`;
   }).join("\n"));

@@ -1,7 +1,7 @@
 import {useState} from "react";
 import {FlatList, KeyboardAvoidingView, Platform, Modal, Pressable, Text, TextInput, View} from "react-native";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
-import {findAreas,areaLabel} from "@miracalle/contracts/places.ts";
+import {findAreas,areaLabel,normalize} from "@miracalle/contracts/places.ts";
 import {findNeighborhoods,neighborhoodLabel,neighborhoods} from "@miracalle/contracts/neighborhood.ts";
 import {censusPlaces,municipalMatches} from "@miracalle/contracts/municipal.ts";
 import {servicePlaces,serviceMatches} from "@miracalle/contracts/service-directory.ts";
@@ -13,7 +13,7 @@ function exploreMatches(query:string){
   return [...census.slice(0,3),...services.slice(0,3),...census.slice(3),...services.slice(3)];
 }
 
-export function PlacePicker({label,value,choose,local=false,testID,search=false,exclude,onlyDistricts=false,census,within}:{label:string;value?:string;choose:(id:string)=>void;local?:boolean;testID?:string;search?:boolean;exclude?:string;onlyDistricts?:boolean;census?:"map"|"compare"|"explore"|"services";within?:string}){
+export function PlacePicker({label,value,choose,local=false,testID,search=false,report=false,exclude,onlyDistricts=false,census,within}:{label:string;value?:string;choose:(id:string)=>void;local?:boolean;testID?:string;search?:boolean;report?:boolean;exclude?:string;onlyDistricts?:boolean;census?:"map"|"compare"|"explore"|"services";within?:string}){
   const [visible,setVisible]=useState(false);
   const [query,setQuery]=useState("");
   const insets=useSafeAreaInsets();
@@ -21,11 +21,12 @@ export function PlacePicker({label,value,choose,local=false,testID,search=false,
   const close=()=>setVisible(false);
   const censusMap=census==="map"||census==="compare";
   const matches=!visible?[]:census==="services"?servicePlaces(query,within):census==="map"?censusPlaces(query,within):census==="compare"?municipalMatches(query):local?findNeighborhoods(query).map(n=>({id:String(neighborhoods.indexOf(n)),title:neighborhoodLabel(n)})):[
+    ...(report&&"chalco estado de mexico".includes(normalize(query))?[{id:"chalco",title:"Chalco · Estado de México"}]:[]),
     ...findAreas(query).filter(a=>!onlyDistricts||!!a.district).map(a=>({id:a.id,title:areaLabel(a)})),
     ...(census==="explore"&&query.trim()?exploreMatches(query):[]),
   ];
   return <>
-    <Pressable accessibilityRole="button" accessibilityLabel={value?label+", "+value:label} testID={testID} onPress={open} style={[s.row,s.card,{padding:14,borderRadius:16,borderColor:search?c.ink:"#c8c9d2",minHeight:58}]}>
+    <Pressable accessibilityRole="button" accessibilityLabel={value?label+", "+value:label} testID={testID} onPress={open} style={[s.row,s.card,{padding:14,borderRadius:16,minHeight:58}]}>
       <Icon name={search?"search":"pin"} color={c.blue}/><View style={s.grow}>{value&&<Text style={s.note}>{label}</Text>}<Text style={[s.label,{color:value?c.ink:c.muted}]}>{value||label}</Text></View>
       <Icon name={search?"arrow":"next"} color={c.blue} size={20}/>
     </Pressable>
