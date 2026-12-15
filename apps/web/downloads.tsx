@@ -1,6 +1,6 @@
 import {format} from "@miracalle/contracts/places.ts";
 import refs from "@miracalle/contracts/references.json";
-import {catalog,services,environment,series,serviceGrid,national,methods,type PageInfo} from "./site";
+import {catalog,services,environment,series,serviceGrid,national,methods,repository,correctionForm,type PageInfo} from "./site";
 import {datasets,download,type Dataset} from "./datasets";
 import {Header,ReadMore} from "./components";
 import Icon from "./icon";
@@ -44,6 +44,9 @@ export function DataLibrary(){
         <h2>Antes de comparar</h2>
         <p>El censo describe manzanas. La encuesta mide percepción y las solicitudes cuentan trámites. Una fila ausente en el mapa puede tener datos insuficientes. No la sustituyas por un cero.</p>
         <ReadMore page={methods}/>
+        <h2>Revisa los cálculos</h2>
+        <p>Consulta el <a href={repository+"/tree/main/apps/ingest"}>código de preparación de datos</a> y el <a href={repository+"/blob/main/packages/contracts/references.json"}>catálogo de fuentes originales</a>.</p>
+        <p>Si encuentras una diferencia, puedes <a href={correctionForm}>pedir una revisión en GitHub</a>. La solicitud es pública. Omite datos personales y folios.</p>
       </section></aside>
     </div>
   </>;

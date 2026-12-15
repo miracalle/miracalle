@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { channels, type Area, percent, labels, orderedMetrics } from "@miracalle/contracts/places.ts";
-import { preview, home, url, type PageInfo } from "./site";
+import { channels, email, type Area, percent, labels, orderedMetrics } from "@miracalle/contracts/places.ts";
+import { preview, home, url, organization, type PageInfo } from "./site";
 import {datasetEntity} from "./datasets";
 import {citation,references} from "./references";
 import Icon from "./icon";
@@ -15,7 +15,7 @@ export function Structured({page,parents=[],items=[]}:{page:PageInfo;parents?:Pa
   const dataset=datasetEntity(page);
   return <Schema data={{"@context":"https://schema.org","@graph":[
     {"@type":"WebSite","@id":url("/#sitio"),url:url("/"),name:"Miracalle",inLanguage:"es-MX",publisher:{"@id":url("/#editor")}},
-    {"@type":"Organization","@id":url("/#editor"),url:url("/"),name:"Miracalle",logo:url("/apple-touch-icon.png")},
+    {"@type":"Organization","@id":url("/#editor"),url:url("/"),name:"Miracalle",logo:url("/apple-touch-icon.png"),sameAs:[organization],contactPoint:{"@type":"ContactPoint",contactType:"customer support",email,availableLanguage:"es-MX",url:url("/ayuda")}},
     {"@type":page.kind||"WebPage","@id":link+"#pagina",url:link,name:page.title,description:page.description,
       inLanguage:"es-MX",...(citations.length?{citation:citations}:{}),isPartOf:{"@id":url("/#sitio")},image:url(preview(page).path),...(page.path==="/"?{}:{breadcrumb:{"@id":link+"#ruta"}}),
       ...(dataset?{mainEntity:dataset}:{}),

@@ -7,6 +7,9 @@ const base = new URL(process.env.MIRACALLE_ORIGIN || "http://localhost:3214");
 if(base.pathname!=="/" || base.search || base.hash || base.username || base.password ||
    (base.protocol!=="https:" && !["localhost","127.0.0.1"].includes(base.hostname))) throw Error("MIRACALLE_ORIGIN debe ser un origen HTTPS.");
 export const origin=base.origin;
+export const organization="https://github.com/miracalle";
+export const repository=organization+"/miracalle";
+export const correctionForm=repository+"/issues/new?template=corregir-datos.yml";
 export const production=base.protocol==="https:" && process.env.MIRACALLE_INDEX==="enabled";
 export const url=(path:string)=>new URL(path,origin).href;
 export const defaultImage="/previews/calle.jpg";
