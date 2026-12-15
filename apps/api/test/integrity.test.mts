@@ -86,23 +86,41 @@ test("web tokens need the right site, action, nonce and fresh challenge time",()
   }
 });
 
-test("the official Play signature, package, licensing, device and per-action hash are mandatory",()=>{
+test("Play checks classical and hybrid delivery certificates, package, licence, device and request",t=>{
   const binding:Binding={platform:"android",created:Date.now(),nonce:"intent",keyId:null};
-  const signer=randomBytes(32).toString("base64url");
+  const legacy=randomBytes(32),classical=randomBytes(32),postQuantum=randomBytes(32),upload=randomBytes(32);
+  const fingerprint=(key:Buffer)=>key.toString("hex").toUpperCase().match(/../g)!.join(":");
+  const digest=(key:Buffer)=>key.toString("base64url");
+  const configured=[legacy,classical,postQuantum].map(fingerprint).join(", ");
   const valid={
     requestDetails:{requestPackageName:appPackage,requestHash:"intent",timestampMillis:String(Date.now())},
-    appIntegrity:{appRecognitionVerdict:"PLAY_RECOGNIZED",packageName:appPackage,versionCode:"4",certificateSha256Digest:[signer]},
+    appIntegrity:{appRecognitionVerdict:"PLAY_RECOGNIZED",packageName:appPackage,versionCode:"4",certificateSha256Digest:[digest(legacy)]},
     deviceIntegrity:{deviceRecognitionVerdict:["MEETS_DEVICE_INTEGRITY"]},accountDetails:{appLicensingVerdict:"LICENSED"},
   };
-  assert.ok(validPlay(valid,binding,signer));
-  assert.ok(!validPlay(valid,binding,"other"));
+  t.mock.property(process,"env",{...process.env,MIRACALLE_PLAY_SHA256:legacy.toString("hex"),
+    MIRACALLE_APPLE_TEAM:"TESTTEAM00",MIRACALLE_TURNSTILE_SECRET:"0x"+"a".repeat(24)});
+  const check=(...digests:string[])=>validPlay({...valid,appIntegrity:{...valid.appIntegrity,certificateSha256Digest:digests}},binding);
+  assert.ok(validPlay(valid,binding));
+  process.env.MIRACALLE_PLAY_SHA256=configured;
+  assert.ok(providers.ready());
+  assert.ok(check(digest(legacy)));
+  assert.ok(check(digest(classical),digest(postQuantum)));
+  assert.ok(check(digest(postQuantum)+"="));
+  assert.ok(!check(digest(upload)));
+  assert.ok(!check(digest(classical),digest(upload)));
+  assert.ok(!check());
   for(const patch of [{testingDetails:{isTestingResponse:true}},{accountDetails:{appLicensingVerdict:"UNLICENSED"}},
     {deviceIntegrity:{deviceRecognitionVerdict:["MEETS_BASIC_INTEGRITY"]}},
     ...[{requestPackageName:"malformed"},{requestHash:"unrelated"},{timestampMillis:"NaN"},{timestampMillis:"0"}]
       .map(r=>({requestDetails:{...valid.requestDetails,...r}})),
     ...[{versionCode:"3"},{packageName:"another"},{appRecognitionVerdict:"UNRECOGNIZED_VERSION"},{certificateSha256Digest:[]}]
       .map(a=>({appIntegrity:{...valid.appIntegrity,...a}}))]){
-    assert.ok(!validPlay({...valid,...patch},binding,signer));
+    assert.ok(!validPlay({...valid,...patch},binding));
+  }
+  for(const bad of ["",configured+",",configured+",invalid",":"+fingerprint(legacy)]){
+    process.env.MIRACALLE_PLAY_SHA256=bad;
+    assert.ok(!providers.ready());
+    assert.ok(!validPlay(valid,binding));
   }
 });
 
