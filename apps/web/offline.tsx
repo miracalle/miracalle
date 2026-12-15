@@ -93,7 +93,7 @@ export function Offline(){
   return <section className="panel offline" id="sin-conexion">
     <div className="eyebrow">{saved?plan&&key(plan)!==saved?"Actualización disponible":"Copia guardada":"Sin conexión"}</div>
     <h2>Mapas para llevar</h2>
-    <p>Guarda los mapas, incluidos el entorno de 2020 y los servicios de 2024 en las 32 entidades, los comparadores y la guía de canales. Para las fichas de ciudades, los archivos CSV y los portales oficiales necesitas internet.</p>
+    <p>Guarda los mapas de las 32 entidades, los comparadores y las guías. Las fichas de ciudades, los archivos CSV y los portales oficiales requieren internet.</p>
     <div className="links">
       <button className="btn" disabled={disabled||busy} onClick={()=>void save()}><Icon name="download"/>{saved?"Actualizar mapas":"Guardar mapas"}{plan&&" · "+(plan.bytes/1e6).toFixed(1)+" MB"}</button>
       {saved&&<button className="arrow" disabled={busy} onClick={()=>void remove()}>Borrar copia</button>}

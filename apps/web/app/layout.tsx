@@ -5,7 +5,7 @@ import "./style.css";
 import "./city.css";
 import "./menu.css";
 import {notice} from "@miracalle/contracts/places.ts";
-import {origin,repository} from "@/site";
+import {appStoreId,origin,repository} from "@/site";
 import Icon from "@/icon";
 import {ReportLink} from "@/report-link";
 
@@ -17,6 +17,7 @@ const dmSans=localFont({
 export const viewport:Viewport={themeColor:"#183dc7",interactiveWidget:"resizes-content"};
 export const metadata:Metadata={
   metadataBase:new URL(origin),applicationName:"Miracalle",appleWebApp:{capable:true,title:"Miracalle",statusBarStyle:"default"},
+  itunes:{appId:appStoreId},
   icons:{icon:[{url:"/favicon.png",type:"image/png",sizes:"96x96"},{url:"/miracalle.svg",type:"image/svg+xml"}],apple:"/apple-touch-icon.png"},
   ...(process.env.GOOGLE_SITE_VERIFICATION?{verification:{google:process.env.GOOGLE_SITE_VERIFICATION}}:{}),
 };

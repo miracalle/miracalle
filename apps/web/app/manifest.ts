@@ -1,4 +1,5 @@
 import type {MetadataRoute} from "next";
+import {appStoreId,appStoreUrl} from "@/site";
 
 export const dynamic="force-static";
 export default function manifest():MetadataRoute.Manifest{
@@ -7,6 +8,7 @@ export default function manifest():MetadataRoute.Manifest{
     description:"Prepara reportes de tu calle, ubica solicitudes por colonia y compara servicios en México.",
     start_url:"/",scope:"/",display:"standalone",background_color:"#ffffff",theme_color:"#183dc7",
     categories:["utilities","lifestyle"],
+    related_applications:[{platform:"itunes",id:appStoreId,url:appStoreUrl}],
     icons:[
       {src:"/previews/icon-192.png",sizes:"192x192",type:"image/png",purpose:"any"},
       {src:"/previews/icon-512.png",sizes:"512x512",type:"image/png",purpose:"any"},

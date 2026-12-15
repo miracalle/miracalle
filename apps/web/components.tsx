@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { channels, email, type Area, percent, labels, orderedMetrics } from "@miracalle/contracts/places.ts";
-import { preview, home, url, organization, type PageInfo } from "./site";
+import { app, appStoreUrl, preview, home, url, organization, type PageInfo } from "./site";
 import {datasetEntity} from "./datasets";
 import {citation,references} from "./references";
 import Icon from "./icon";
@@ -19,6 +19,7 @@ export function Structured({page,parents=[],items=[]}:{page:PageInfo;parents?:Pa
     {"@type":page.kind||"WebPage","@id":link+"#pagina",url:link,name:page.title,description:page.description,
       inLanguage:"es-MX",...(citations.length?{citation:citations}:{}),isPartOf:{"@id":url("/#sitio")},image:url(preview(page).path),...(page.path==="/"?{}:{breadcrumb:{"@id":link+"#ruta"}}),
       ...(dataset?{mainEntity:dataset}:{}),
+      ...(page===app?{significantLink:appStoreUrl}:{}),
       ...(items.length?{mainEntity:{"@type":"ItemList",itemListElement:items.map((item,i)=>({"@type":"ListItem",position:i+1,name:item.title,url:url(item.path)}))}}:{})},
     ...(page.path!=="/"?[{"@type":"BreadcrumbList","@id":link+"#ruta",itemListElement:crumbs.map((item,i)=>({"@type":"ListItem",position:i+1,name:i===0?"Miracalle":item.title,item:url(item.path)}))}]:[]),
   ]}}/>;

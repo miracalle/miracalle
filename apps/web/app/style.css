@@ -86,7 +86,7 @@ p.note{margin-top:18px}
 .index-row .eyebrow{min-width:192px}
 .index-row svg{margin-left:auto}
 .index-row:hover h3{color:var(--blue)}
-footer{margin-top:70px;padding:58px 0;background:#f0efe6}
+footer{margin-top:70px;padding:58px 0;background:var(--soft)}
 .foot{grid-template-columns:1.5fr 1fr 1fr .9fr;font-size:.94rem}
 .data-files{display:grid;gap:20px;margin-bottom:52px}
 .data-file{display:flex;align-items:center;justify-content:space-between;gap:30px}
@@ -174,8 +174,8 @@ caption{padding:20px;text-align:left;font-weight:750;font-size:1.18rem;letter-sp
 th,td{padding:14px 18px;border-top:1px solid var(--line);vertical-align:top}
 th{font-weight:670}
 td{color:var(--text)}
-thead{background:#efeee7}
-tbody tr:hover{background:#fafaf5}
+thead{background:var(--surface)}
+tbody tr:hover{background:var(--soft)}
 .street-table small{display:block;font-weight:400;margin-top:3px}
 .street-table th{min-width:180px}
 .street-table td{min-width:190px}
@@ -390,9 +390,9 @@ table small{display:block;color:var(--muted);font-weight:450}
 .atlas+.arrow{margin-top:12px}
 @media(max-width:845px){.national{grid-template-columns:1fr}.national .map-surface{padding:16px 2px 98px}}
 .references{margin-top:50px;border-block:1px solid var(--line);font-size:1rem}
-.references summary{font-weight:720;color:var(--blue);display:flex;align-items:center;justify-content:space-between;min-height:60px}
-.references summary::after{content:"+";font-size:1.4rem}
-.references[open] summary::after{content:"−"}
+.references summary,.app-install summary{font-weight:720;color:var(--blue);display:flex;align-items:center;justify-content:space-between;min-height:60px}
+.references summary::after,.app-install summary::after{content:"+";font-size:1.4rem}
+.references[open] summary::after,.app-install[open] summary::after{content:"−"}
 .references ul{list-style:none;padding:0;margin:0}
 .references li{margin-bottom:16px;max-width:88ch}
 .references small{display:block;color:var(--muted);margin-top:3px}
@@ -411,6 +411,15 @@ table small{display:block;color:var(--muted);font-weight:450}
 .app-layout .prose>h2:first-child,.app-layout .offline h2{margin-top:0}
 .app-layout aside h2{margin:0;font-size:1.7rem}
 .app-layout aside{gap:12px}
+.iphone-download{display:flex;align-items:flex-start;gap:clamp(14px,3vw,24px)}
+.iphone-download>img{width:clamp(64px,17vw,88px);height:auto;border-radius:22%}
+.iphone-download h2{margin:0 0 6px}
+.iphone-download p{font-size:.96rem;line-height:1.45;margin-bottom:16px}
+.iphone-download a{display:block;width:fit-content}
+.iphone-download a img{display:block}
+.app-install{margin-top:14px}
+.app-install summary{gap:12px;padding:9px 0;min-height:44px;line-height:1.4}
+.app-install p{margin:10px 0}
 .app-shots{width:100%;background:var(--surface);display:flex;gap:6%;padding:6% 7%;border-radius:var(--round);margin-bottom:12px}
 .app-shots img{border-radius:13% / 6%;height:auto;width:47%;align-self:flex-start;border:3px solid var(--ink)}
 .app-shots img+img{margin-top:7%}
