@@ -1,15 +1,14 @@
 import {randomBytes} from "node:crypto";
-import type {DatabaseSync} from "node:sqlite";
 import {uploadHeader,type Challenge} from "@miracalle/contracts/integrity.ts";
 import {hash,Invalid} from "./inputs.ts";
 import {refused,siteKey,type AppleKey,type Binding,type Providers} from "./providers.ts";
-import type {Store} from "./store.ts";
+import type {Database,Store} from "./store.ts";
 
 const lifetime=240_000;
 const hex=/^[a-f0-9]{64}$/;
 const random=()=>randomBytes(32).toString("hex");
 
-export function initializeUploads(db:DatabaseSync){
+export function initializeUploads(db:Database){
   db.exec(`
     CREATE TABLE IF NOT EXISTS challenges(
       nonce TEXT PRIMARY KEY, owner TEXT NOT NULL, digest TEXT NOT NULL,
@@ -21,10 +20,12 @@ export function initializeUploads(db:DatabaseSync){
     CREATE TABLE IF NOT EXISTS app_attest(
       keyId TEXT PRIMARY KEY, owner TEXT NOT NULL, publicKey TEXT NOT NULL, counter INTEGER NOT NULL CHECK(counter>0)
     ) STRICT;
+    CREATE INDEX IF NOT EXISTS challenge_created ON challenges(created);
+    CREATE INDEX IF NOT EXISTS grant_expiry ON upload_grants(expires);
   `);
 }
 
-function appleKey(db:DatabaseSync,owner:string,keyId:string){
+function appleKey(db:Database,owner:string,keyId:string){
   return db.prepare("SELECT publicKey,counter FROM app_attest WHERE keyId=? AND owner=?").get(keyId,owner) as AppleKey|undefined;
 }
 
@@ -72,7 +73,7 @@ export async function verifyUpload(store:Store,owner:string,proof:Record<string,
   return {grant};
 }
 
-export function consumeGrant(db:DatabaseSync,owner:string,request:Request){
+export function consumeGrant(db:Database,owner:string,request:Request){
   const grant=request.headers.get(uploadHeader);
   if(!grant||!hex.test(grant))throw refused();
   const row=db.prepare("DELETE FROM upload_grants WHERE token=? AND owner=? AND expires>? RETURNING digest")

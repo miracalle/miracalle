@@ -4,6 +4,8 @@ import {router,useLocalSearchParams,usePreventRemove} from "expo-router";
 import {Stack} from "expo-router/stack";
 import {useHeaderHeight} from "expo-router/react-navigation";
 import {mobileGrant,supported} from "@/integrity";
+import {uploadNotice,type UploadNotice} from "@miracalle/contracts/integrity.ts";
+import {uploadSummary} from "@miracalle/contracts/policy.ts";
 import {randomUUID} from "expo-crypto";
 import {Host,Switch} from "@expo/ui";
 import {usePhotoMode} from "@miracalle/report-ui/photo";
@@ -41,7 +43,8 @@ export default function Report(){
   const [frame,setFrame]=useState({width:0,height:0});
   const [checks,setChecks]=useState([false,false,false]);
   const [busy,setBusy]=useState(false);
-  const [online,setOnline]=useState(false);
+  const [notice,setNotice]=useState<UploadNotice>();
+  const online=!!notice;
   const [preview,setPreview]=useState(!!item.pending);
   const [error,setError]=useState("");
   const [changed,setChanged]=useState(false);
@@ -90,7 +93,7 @@ export default function Report(){
   useEffect(()=>{
     clearReportCamera();
     let active=true;
-    if(community&&supported)api<{accepting:boolean}>("estado").then(result=>{if(active)setOnline(result.accepting===true);}).catch(()=>{});
+    if(community&&supported)api("estado").then(result=>{if(active)setNotice(uploadNotice(result));}).catch(()=>{});
     return ()=>{active=false;};
   },[]);
   function change(next:Partial<Local>){
@@ -238,7 +241,10 @@ export default function Report(){
         </>}
         {preview&&item.photo&&<Image source={{uri:"data:image/jpeg;base64,"+item.photo}} cachePolicy="none"
           contentFit="contain" style={{height:200,width:"100%",backgroundColor:c.white,borderRadius:16}} accessibilityLabel="Foto del reporte"/>}
-        {preview&&(online?<View style={s.group}>
+        {preview&&(notice?<View style={s.group}>
+          <Text style={s.label}>Responsable del tratamiento</Text>
+          <Text style={s.note}>{notice.publisher} · {notice.address}</Text>
+          <Text style={s.note}>{uploadSummary}</Text>
           <View style={s.card}>{permissions.map((text,i)=><Host key={text} matchContents={{vertical:true}} colorScheme="light">
             <Switch label={text} disabled={busy} value={checks[i]} onValueChange={v=>setChecks(old=>old.map((x,j)=>i===j?v:x))}/>
           </Host>)}</View>

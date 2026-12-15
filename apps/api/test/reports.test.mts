@@ -4,10 +4,11 @@ import {randomUUID} from "node:crypto";
 import sharp from "sharp";
 import {handle} from "../src/http.ts";
 import {verifyUpload} from "../src/uploads.ts";
-import {Store} from "../src/store.ts";
+import {openStore} from "../src/local.ts";
 import {hash} from "../src/inputs.ts";
 import type {Receipt,PublicCase} from "@miracalle/contracts/reports.ts";
 import {verdict} from "../src/decisions.ts";
+import {noticeVersion,uploadNotice} from "@miracalle/contracts/integrity.ts";
 
 const token="c".repeat(64), other="d".repeat(64), admin="a".repeat(64);
 const answers=["civic","private","harm","manipulation","searchable"].map((name,i)=>({name,type:"predicate",probability:i===0 || i===4?0.999:0.001}));
@@ -20,7 +21,7 @@ const req = (path:string,method="GET",body?:unknown,key=token,grant="")=>handle(
 const web = (path:string)=>handle(new Request("https://miracalle.mx"+path),store,synthetic);
 const send=async(item:object=report,key=token)=>{
   const owner=hash(key);
-  const request=await req("desafio","POST",{platform:"web",digest:hash(JSON.stringify(item))},key);
+  const request=await req("desafio","POST",{platform:"web",noticeVersion,digest:hash(JSON.stringify(item))},key);
   if(!request.ok)return request;
   const {nonce}=await request.json() as {nonce:string};
   const {grant}=await verifyUpload(store,owner,{nonce},synthetic);
@@ -29,14 +30,14 @@ const send=async(item:object=report,key=token)=>{
 const receipt=async(response:Promise<Response>)=>await (await response).json() as Receipt;
 const savedFetch=globalThis.fetch;
 const allow=async()=>Response.json({answers});
-let store:Store;
+let store:ReturnType<typeof openStore>;
 
 beforeEach(()=>{
   Object.assign(process.env,{MIRACALLE_ADMIN_TOKEN:admin,MIRACALLE_REPORTS:"enabled",MIRACALLE_PUBLISHER:"Prueba",MIRACALLE_ADDRESS:"Ficticia",MIRACALLE_DB:"/tmp/unused",MIRACALLE_DECISIONS_KEY:"synthetic-test-only"});
-  store=new Store(":memory:");
+  store=openStore(":memory:");
   globalThis.fetch=allow;
 });
-afterEach(()=>{store.db.close();globalThis.fetch=savedFetch;});
+afterEach(()=>{store.close();globalThis.fetch=savedFetch;});
 
 test("only complete, unique, high-confidence predicates can publish",()=>{
   assert.deepEqual(verdict({answers:answers.toReversed()}),{publish:true,index:true});
@@ -79,6 +80,19 @@ test("a general API credential and blank legal fields cannot enable public posti
     assert.equal((await send()).status,503);
     process.env[key]=before;
   }
+});
+
+test("clients must display the current notice before obtaining an upload challenge",async()=>{
+  const state=await (await req("estado")).json() as {accepting:boolean;notice:{version:string}};
+  assert.equal(uploadNotice(state)?.publisher,"Prueba");
+  assert.equal(uploadNotice({...state,accepting:false}),undefined);
+  assert.equal(uploadNotice({...state,notice:{...state.notice,address:" "}}),undefined);
+  assert.equal(uploadNotice({...state,notice:{...state.notice,version:"previous"}}),undefined);
+  for(const version of [undefined,"previous"]){
+    const response=await req("desafio","POST",{platform:"web",digest:hash("test"),noticeVersion:version});
+    assert.equal(response.status,412);
+  }
+  assert.equal(store.db.prepare("SELECT 1 FROM challenges").get(),undefined);
 });
 
 test("retries and concurrent requests have one public URL, a scrubbed JPEG and a private receipt",async()=>{

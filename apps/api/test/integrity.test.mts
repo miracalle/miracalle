@@ -4,11 +4,11 @@ import {afterEach,beforeEach,test} from "node:test";
 import {encode} from "cbor2";
 import {appPackage,authorizeUpload,uploadAction,uploadHeader} from "@miracalle/contracts/integrity.ts";
 import {hash,Invalid,jsonBody} from "../src/inputs.ts";
-import {providers,refused,validPlay,validWeb,verifyApple,type Binding,type Providers} from "../src/providers.ts";
+import {refused,validPlay,validWeb,verifyApple,type Binding,type Providers} from "../src/providers.ts";
 import {challenge,consumeGrant,verifyUpload} from "../src/uploads.ts";
-import {Store} from "../src/store.ts";
+import {openStore,providers} from "../src/local.ts";
 
-let store:Store;
+let store:ReturnType<typeof openStore>;
 const owner=hash("owner"),other=hash("other");
 const raw=JSON.stringify({summary:"Descripción de prueba",photo:"synthetic"});
 const digest=hash(raw);
@@ -19,8 +19,8 @@ const request=(grant:string)=>new Request("https://example.invalid/v1/reportes",
 });
 const begin=()=>challenge(store,owner,{digest,platform:"web"});
 
-beforeEach(()=>{store=new Store(":memory:");});
-afterEach(()=>{store.db.close();});
+beforeEach(()=>{store=openStore(":memory:");});
+afterEach(()=>{store.close();});
 
 test("only challenge material reaches the verification service, never the draft",async t=>{
   const challenge=begin();
