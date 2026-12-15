@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 import {test} from "node:test";
+import {runInNewContext} from "node:vm";
 import worker from "./worker.mjs";
 
 const site="https://miracalle.mx";
@@ -70,4 +72,42 @@ test("the public site canonicalizes mobile deep links and keeps search parameter
     assert.equal(response.status,308);
     assert.equal(response.headers.get("location"),site+"/mapa?tema=agua");
   }
+});
+
+test("an offline map update takes over open tabs and serves street data without caching submissions",async()=>{
+  const events={};
+  const actions=[];
+  const self={
+    addEventListener(name,handle){events[name]=handle;},
+    async skipWaiting(){actions.push("install");},
+    clients:{async claim(){actions.push("activate");}},
+  };
+  const cacheName="miracalle-mapas-"+"a".repeat(20);
+  const caches={
+    async keys(){return [cacheName];},
+    async match(path,options){
+      assert.equal(options.cacheName,cacheName);
+      return Response.json({path});
+    },
+  };
+  runInNewContext(readFileSync(new URL("./public/mapas-sw.js",import.meta.url),"utf8"),{
+    self,caches,URL,location:new URL(site),fetch:async()=>{throw Error("offline");},
+  });
+  for(const name of ["install","activate"]){
+    let completed;
+    events[name]({waitUntil(promise){completed=promise;}});
+    await completed;
+  }
+  assert.deepEqual(actions,["install","activate"]);
+  async function offline(path,init){
+    let response;
+    events.fetch({request:new Request(site+path,init),respondWith(promise){response=promise;}});
+    return response;
+  }
+  for(const path of ["/previews/map/requests.json","/previews/map/junctions.json"]){
+    assert.deepEqual(await (await offline(path)).json(),{path});
+  }
+  assert.equal(await offline("/previews/map/requests.json",{headers:auth}),undefined);
+  assert.equal(await offline("/v1/reportes",{method:"POST"}),undefined);
+  assert.equal(await offline("/reportes/uno"),undefined);
 });
