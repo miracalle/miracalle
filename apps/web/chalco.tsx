@@ -21,10 +21,10 @@ export function Lights(){
         <div className="compass" aria-hidden="true">N<span>↑</span></div>
         <svg className="country local-map" role="group" aria-label="Solicitudes de reparación de luminarias por cuadrícula en Chalco" viewBox="40 20 960 600">
           <defs><clipPath id="chalco"><path d={data.boundary}/></clipPath></defs>
-          <path d={data.boundary} fill="#fffaf0" stroke="#727d99" strokeWidth="2.5"/>
+          <path d={data.boundary} fill="#ffffff" stroke="#727d99" strokeWidth="2.5"/>
           <g clipPath="url(#chalco)">
             {data.cells.map((cell,i)=><rect key={i} x={cell.x-14.8} y={cell.y-15.8} width="29.6" height="31.6" rx="2"
-              fill={palette[shade(cell.count,stops)]} stroke="#fffcf4" strokeWidth="1.3"
+              fill={palette[shade(cell.count,stops)]} stroke="#ffffff" strokeWidth="1.3"
               onClick={()=>set(i)} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();set(i);}}}
               tabIndex={0} role="button" aria-pressed={i===index} aria-label={label(i)+", "+cell.count+" solicitudes"}/>)}
           </g>
@@ -32,7 +32,7 @@ export function Lights(){
           <path d={`M${current.x} ${current.y+offset*16}v${offset*35}`} stroke="#172045" strokeWidth="3" pointerEvents="none"/>
           <rect x={current.x-35} y={current.y+offset*63-22} width="70" height="45" rx="10" fill="#172045" pointerEvents="none"/>
           <text x={current.x} y={current.y+offset*63} fontSize="32" fill="white">{current.count}</text>
-          <g className="anchors" fill="#293355" fontSize="22" pointerEvents="none" stroke="#fffaf0" strokeWidth="5" paintOrder="stroke">
+          <g className="anchors" fill="#293355" fontSize="22" pointerEvents="none" stroke="#ffffff" strokeWidth="5" paintOrder="stroke">
             <text x="235" y="82">Chalco de Díaz Covarrubias</text>
             <path d="M290 117L313 251" stroke="#293355" strokeWidth="2"/>
             <text x="143" y="493">Ayotzingo</text>

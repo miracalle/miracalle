@@ -115,6 +115,13 @@ def check(path):
     assert editor["@type"] == "Organization" and ORGANIZATION in editor["sameAs"], path
     assert editor["contactPoint"]["email"] == "soporte@miracalle.mx", path
     assert f'href="{REPOSITORY}"' in data, path
+    if path in ("/", "/mapa", "/mapa/cdmx/solicitudes"):
+        assert "/previews/mapa-celular.webp" in data and 'src="/previews/mapa.webp"' in data and 'href="/#reportar"' in data, path
+        assert "Solicitudes por colonia" in data and "Locatel · 2022" in data, path
+        assert "https://datos.cdmx.gob.mx/dataset/0311" in data and "OpenStreetMap" in data
+    if path.startswith("/mx/"):
+        area = path.split("/")[3]
+        assert f'href="/#reportar?area={area}' in data, path
     if path in ("/ayuda", "/privacidad"):
         assert 'href="mailto:soporte@miracalle.mx"' in data and "en activación" not in data, path
     if path in ("/ayuda", "/datos"):
@@ -137,7 +144,14 @@ def offline_bundle(pages):
             "/mx/estado-de-mexico/chalco/alumbrado"} <= urls.keys()
     for prefix in ("/entorno", "/servicios"):
         assert prefix in urls and len([p for p in urls if p.startswith(prefix+"/")]) == 32
-    assert {s["url"] for s in manifest["shortcuts"]} <= urls.keys()
+    shortcuts = {s["url"] for s in manifest["shortcuts"]}
+    assert {"/#reportar", "/#mis-reportes"} <= shortcuts
+    for shortcut in shortcuts:
+        link = urlsplit(shortcut)
+        assert not (link.scheme or link.netloc or link.query) and link.path in urls
+        assert link.fragment in ("", "reportar", "mis-reportes")
+    assert {"/previews/map/" + name for name in ("all.png", "requests.json", "inegi.json", "vialidades.json",
+            "junctions.json", "openstreetmap.json")} <= urls.keys()
     assert {i["src"] for i in manifest["icons"]} <= urls.keys()
     for path in urls:
         assert path in pages or path.startswith(("/previews/","/_next/static/")) or path in {

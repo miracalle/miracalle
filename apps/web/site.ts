@@ -12,11 +12,11 @@ export const repository=organization+"/miracalle";
 export const correctionForm=repository+"/issues/new?template=corregir-datos.yml";
 export const production=base.protocol==="https:" && process.env.MIRACALLE_INDEX==="enabled";
 export const url=(path:string)=>new URL(path,origin).href;
-export const defaultImage="/previews/calle.jpg";
+export const defaultImage="/tarjetas/inicio.png";
 export type PageInfo={path:string;title:string;description:string;kind?:"CollectionPage"|"AboutPage"|"ContactPage";noindex?:boolean};
 export const updates:PageInfo={path:"/novedades",title:"Novedades de los mapas y datos de Miracalle",description:"Sigue las nuevas guías, mapas y series de servicios urbanos en México. Revisa qué cambió, cuándo lo publicó Miracalle y de dónde provienen los datos.",kind:"CollectionPage"};
 export const feed="/novedades.xml";
-export const home:PageInfo={path:"/",title:"Miracalle · Reportes y servicios públicos en México",description:"Compara servicios en 91 áreas urbanas y colonias de CDMX. Consulta cómo reportar baches, fugas de agua y fallas de alumbrado en tu ciudad."};
+export const home:PageInfo={path:"/",title:"Miracalle · Reportes y servicios públicos en México",description:"Prepara un reporte de tu calle. Busca solicitudes de baches, fugas y alumbrado por colonia en el mapa de calor de CDMX y Chalco."};
 export const mx:PageInfo={path:"/mx",title:"Servicios públicos por ciudad en México",description:"Explora 91 áreas urbanas con datos del INEGI. Compara la percepción de baches, agua, transporte y otros siete servicios con intervalos de confianza.",kind:"CollectionPage"};
 export const compareTowns:PageInfo={path:"/comparar/municipios",title:"Compara las calles de dos municipios de México",description:"Compara banquetas, alumbrado, ciclovías y otros cinco indicadores de dos municipios o alcaldías. Revisa cuántas manzanas observó el INEGI en 2020."};
 export const compare:PageInfo={path:"/comparar",title:"Compara ciudades y colonias de CDMX",description:"Compara dos áreas urbanas de la ENSU o dos colonias de Ciudad de México con solicitudes históricas de Locatel. Elige los temas que necesitas revisar."};
@@ -38,13 +38,13 @@ export const serviceInfo=(r:Region):PageInfo=>({
 });
 export const servicePages=[services,...regions.map(serviceInfo)];
 export const national:PageInfo={path:"/mapa/mexico",title:"Mapa de servicios públicos en 91 zonas de México",description:"Explora cinco trimestres de la ENSU del INEGI. Localiza 91 áreas de México y revisa qué porcentaje de adultos mencionó baches, agua y ocho temas más."};
-export const heat:PageInfo={path:"/mapa",title:"Mapa de baches, agua y servicios en CDMX",description:"Explora un mapa de calor con datos del INEGI para las 16 alcaldías de CDMX. Cambia de tema o consulta las solicitudes que recibió Locatel de 2019 a 2022."};
-export const reports:PageInfo={noindex:true,path:"/reportes",title:"Reportes vecinales en México",description:"Conoce cómo funcionan los reportes vecinales de Miracalle y encuentra los canales para enviar una solicitud oficial a tu municipio.",kind:"CollectionPage"};
+export const heat:PageInfo={path:"/mapa",title:"Mapa de calor de baches y servicios en CDMX",description:"Mapa de calor de solicitudes de Locatel en 2022. Busca tu colonia, abre un reporte de bacheo, agua o alumbrado y consulta su fecha y estado."};
+export const reports:PageInfo={noindex:true,path:"/reportes",title:"Solicitudes por colonia en CDMX y Chalco",description:"Consulta por colonia las solicitudes de bacheo, agua y alumbrado de Locatel en 2022 y las de luminarias que publicó Chalco en 2026.",kind:"CollectionPage"};
 export const methods:PageInfo={path:"/fuentes",title:"Fuentes y metodología",description:"Consulta los datos del INEGI, las solicitudes de Locatel y los expedientes de obra pública. Conoce los límites y cómo pedir una corrección.",kind:"AboutPage"};
 export const help:PageInfo={path:"/ayuda",title:"Ayuda y contacto de Miracalle",description:"Aprende a leer los mapas de Miracalle, comparte una vista, administra tus borradores privados y consulta cómo corregir un dato o canal.",kind:"ContactPage"};
 export const privacyPage:PageInfo={path:"/privacidad",title:"Aviso de privacidad de Miracalle",description:"Consulta qué datos se quedan en tu dispositivo, cómo eliminar borradores y qué ocurre cuando compartes el texto o visitas un sitio externo."};
 export const termsPage:PageInfo={path:"/terminos",title:"Términos de uso de Miracalle",description:"Consulta las condiciones de uso de Miracalle, los límites de las cifras históricas y cómo documentar un problema sin exponer datos personales."};
-export const app:PageInfo={path:"/app",title:"Mapas sin conexión en iPhone y Android",description:"Agrega Miracalle a tu pantalla de inicio. Guarda los mapas de los 32 estados, CDMX y Chalco para explorar servicios y comparar zonas sin conexión."};
+export const app:PageInfo={path:"/app",title:"App de reportes y mapas sin conexión",description:"Instala Miracalle y guarda borradores con foto. Consulta sin conexión el mapa de solicitudes de CDMX y Chalco y los datos del INEGI de los 32 estados."};
 export const catalog:PageInfo={path:"/datos",title:"Datos abiertos de servicios públicos en México",description:"Descarga en CSV los datos de alumbrado y agua de 2024, el entorno urbano del Censo 2020, cinco trimestres de la ENSU y las solicitudes de Locatel en CDMX.",kind:"CollectionPage"};
 export const archive:PageInfo={path:"/datos/locatel-cdmx",title:"Reportes a Locatel en CDMX de 2019 a 2022",description:"Consulta las 675,613 solicitudes de servicios urbanos de ocho temas. Explora la serie mensual de bacheo, agua, alumbrado y otros servicios de CDMX."};
 export const toluca:PageInfo={path:"/mx/estado-de-mexico/toluca/baches",title:"Baches en Toluca y 66 obras de pavimentación",description:"Busca tu calle en 66 obras de pavimentación de Toluca de 2024. Consulta cuánto se pagó, qué percibieron los vecinos en 2026 y cómo reportar un bache."};
@@ -70,12 +70,12 @@ export function preview(page:PageInfo) {
   const place=areas.find(a=>a.path===page.path);
   if(place)return {path:"/tarjetas/area-"+place.id+".png",alt:"Principales problemas de servicios percibidos en "+place.name+" según la ENSU de septiembre de 2026"};
   if(page===serviceGrid)return {path:"/tarjetas/locatel.png",alt:"Mapa de solicitudes históricas de bacheo por zona de CDMX, 2019 a 2022"};
-  if(page===heat)return {path:"/tarjetas/cdmx.png",alt:"Baches por alcaldía en CDMX según la ENSU de septiembre de 2026"};
+  if(page===heat)return {path:"/tarjetas/cdmx.png",alt:"Mapa de calor de solicitudes de servicios por colonia en CDMX, Locatel 2022"};
   if(page===series)return {path:"/tarjetas/ensu.png",alt:"Cinco trimestres de percepción de baches en las áreas urbanas de la ENSU del INEGI"};
   if(page===national)return {path:"/tarjetas/mexico.png",alt:"Mapa de las 91 áreas urbanas de la ENSU en México"};
   if(page===chalco)return {path:"/tarjetas/chalco.png",alt:"Reportes de luminarias por cuadrícula en Chalco, Estado de México"};
   if(page.path!==home.path&&!page.noindex)return {path:"/tarjetas/pagina-"+page.path.slice(1).replaceAll("/","-")+".png",alt:page.title+" · Miracalle"};
-  return {path:defaultImage,alt:"Ilustración de una calle de México con una jacaranda y un cruce peatonal"};
+  return {path:defaultImage,alt:"Miracalle, reportes de tu calle y mapa de solicitudes de Locatel en CDMX, 2022"};
 }
 export function metadata(page:PageInfo):Metadata{
   const title=page.path==="/"?page.title:page.title+" | Miracalle";

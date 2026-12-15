@@ -8,7 +8,7 @@ import {points,viewport,country,colorAt,pointSource,scales,stops} from "@miracal
 import {counts,topics,interval,percent,locatel,areaLabel} from "@miracalle/contracts/places.ts";
 import chalco from "@miracalle/contracts/chalco.json";
 import refs from "@miracalle/contracts/references.json";
-import {Page,Button,Chip,Circle,Source,c,s} from "@/ui";
+import {Page,Button,Segments,Circle,Source,c,s} from "@/ui";
 import {Legend,TopicPicker,QuarterPicker} from "@/map-controls";
 import {PlacePicker} from "@/picker";
 import {site} from "@/data";
@@ -26,10 +26,7 @@ function DistrictMap({selection,set}:ViewProps<District>){
   const {area}=active;
   const metric=estimate(area,topic,period);
   return <View style={s.section} testID="district-map">
-    <View style={s.wrap}>
-      <Chip label="ENSU 2025–26" selected={!archive} testID="survey" onPress={()=>{if(archive)set({...selection,archive:false,topic:1});}}/>
-      <Chip label="Locatel 2019–22" selected={archive} testID="history" onPress={()=>{if(!archive)set({...selection,archive:true,topic:1});}}/>
-    </View>
+    <Segments testID="source" options={["ENSU 2025–26","Locatel 2019–22"]} index={archive?1:0} onChange={i=>{if(archive!==(i===1))set({...selection,archive:i===1,topic:1});}}/>
     <TopicPicker topic={topic} choose={choose} history={archive}/>
     <View style={s.row}>
       <View style={s.grow}><PlacePicker onlyDistricts testID="district-picker" label="Alcaldía" value={area.name} choose={id=>select(entries.find(r=>r.area.id===id)!.code)}/></View>
@@ -39,7 +36,7 @@ function DistrictMap({selection,set}:ViewProps<District>){
     <View style={[s.card,{backgroundColor:"#edf1ee",padding:13,gap:5}]}>
       <Svg viewBox={districts.view} width="100%" height={archive?302:252} accessibilityLabel="Mapa por alcaldía. También puedes elegirla en la lista.">
         {entries.map(row=><G key={row.code} onPress={()=>select(row.code)}>
-          <Path d={row.path} fill={palette[row.level]} stroke="#fffaf0" strokeWidth={4} fillRule="evenodd"/>
+          <Path d={row.path} fill={palette[row.level]} stroke="#ffffff" strokeWidth={4} fillRule="evenodd"/>
           <Label x={row.point[0]} y={row.point[1]+9} textAnchor="middle" fill={row.level>2?"white":c.ink} fontSize={24} fontWeight="bold">{mapAbbr(row.area)}</Label>
         </G>)}
         <Path d={active.path} stroke={c.ink} strokeWidth={7} strokeLinejoin="round" fill="none" pointerEvents="none"/>
@@ -76,7 +73,7 @@ function NationalMap({selection,set}:ViewProps<National>){
     <QuarterPicker topic={topic} area={area} period={period} choose={period=>set({...selection,period})}/>
     <View style={[s.card,{backgroundColor:"#edf1ee",padding:12}]}>
       <Svg width="100%" height={236} viewBox={view} accessibilityLabel="Mapa de México. Elige una zona en la lista o toca un grupo para ampliar.">
-        {country.vectors.map(state=><Path key={state.code} d={state.path} fill="#fffcf4" stroke="#909fb4" strokeWidth={r*.17} fillRule="evenodd"/>)}
+        {country.vectors.map(state=><Path key={state.code} d={state.path} fill="#ffffff" stroke="#909fb4" strokeWidth={r*.17} fillRule="evenodd"/>)}
         {groups.map(group=>{
           const count=group.places.length,active=group.places.includes(point);
           const p=active?point:group.places[0];
@@ -141,8 +138,8 @@ export default function MapScreen(){
   const [index,setIndex]=useState(0);
   const url=site+(mode===0?districtLink(district):mode===1?nationalLink(national):chalcoLink(chalco.cells[index]));
   const share=()=>Share.share({message:url}).catch(()=>Alert.alert("No se pudo compartir el mapa",url));
-  return <Page title="Mapa" testID="map" actions={<Circle icon="share" label="Compartir mapa" testID="share-map" onPress={()=>void share()}/>}>
-    <View style={s.wrap}>{regions.map((n,i)=><Chip key={n} label={n} testID={"region-"+i} selected={i===mode} onPress={()=>setMode(i)}/>)}</View>
+  return <Page back title="Mapas de datos" testID="map" menu={[{title:"Compartir mapa",icon:"square.and.arrow.up",run:()=>void share()}]}>
+    <Segments testID="regions" options={regions} index={mode} onChange={setMode}/>
     {mode===2?<ChalcoMap selection={index} set={setIndex}/>:mode===1?<NationalMap selection={national} set={setNational}/>:<DistrictMap selection={district} set={setDistrict}/>}
     <Button kind="light" label="Alumbrado y agua · 2024" icon="light" testID="open-services" onPress={()=>router.push("/servicios")}/>
     <Button kind="light" label="Servicios por municipio · Censo 2020" icon="pin" testID="open-urban" onPress={()=>router.push("/entorno")}/>

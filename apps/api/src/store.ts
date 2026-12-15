@@ -1,10 +1,12 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
-import { byId } from "@miracalle/contracts/places.ts";
+import { placeFor } from "@miracalle/contracts/places.ts";
 import { categories, type CaseDetail, type Receipt, type Submission } from "@miracalle/contracts/reports.ts";
 import { hash, Invalid, sanitize } from "./inputs.ts";
-import { review } from "./decisions.ts";
+import type {CommunityPin} from "@miracalle/contracts/drafts.ts";
+import { review, reviewReservation } from "./decisions.ts";
 
+const monthlyLimit=8_500_000;
 const now = () => Math.floor(Date.now()/1000);
 const projection = "path,title,summary,public_place,topic,published_at,updated_at,robots";
 const detail = projection + ",area,observed,photo IS NOT NULL AS hasPhoto";
@@ -24,6 +26,12 @@ export class Store {
         published_at INTEGER, updated_at INTEGER, robots TEXT, area TEXT, observed TEXT, photo BLOB,
         CHECK(state IN ('reviewing','private','published','withdrawn'))
       ) STRICT;
+      CREATE TABLE IF NOT EXISTS review_spend(month TEXT PRIMARY KEY, micros INTEGER NOT NULL CHECK(micros>=0)) STRICT;
+      CREATE TABLE IF NOT EXISTS locations(
+        report TEXT PRIMARY KEY REFERENCES reports(id), x INTEGER NOT NULL CHECK(x%25=0), y INTEGER NOT NULL CHECK(y%25=0)
+      ) STRICT;
+      CREATE TRIGGER IF NOT EXISTS clear_location AFTER UPDATE OF state ON reports
+        WHEN NEW.state<>'published' BEGIN DELETE FROM locations WHERE report=NEW.id; END;
       CREATE INDEX IF NOT EXISTS owner_reports ON reports(owner,created);
       CREATE INDEX IF NOT EXISTS latest ON reports(state,published_at);
       CREATE TABLE IF NOT EXISTS blocked(viewer TEXT, author TEXT, PRIMARY KEY(viewer,author)) STRICT;
@@ -41,6 +49,14 @@ export class Store {
     const row=this.db.prepare("INSERT INTO limits VALUES (?,?,1) ON CONFLICT(bucket) DO UPDATE SET hits=hits+1 RETURNING hits")
       .get(key, time+seconds)!;
     if(Number(row.hits)>maximum) throw new Invalid("Límite temporal alcanzado. Inténtalo más tarde.",429);
+  }
+  private reserveReview(){
+    const month=new Date().toISOString().slice(0,7);
+    const reserved=this.db.prepare(`INSERT INTO review_spend VALUES (?,?)
+      ON CONFLICT(month) DO UPDATE SET micros=micros+excluded.micros WHERE micros+excluded.micros<=?`)
+      .run(month,reviewReservation,monthlyLimit);
+    if(!reserved.changes)throw new Invalid("Revisión pausada por el límite mensual. Conserva tu borrador.",429);
+    return month;
   }
   receipt(id:string,owner:string):Receipt {
     const row=this.db.prepare("SELECT id,state AS status,path,touched FROM reports WHERE id=? AND owner=?").get(id,owner);
@@ -61,26 +77,48 @@ export class Store {
     }
     this.limit("submit:"+owner,3600,10);
     this.limit("all",86400,500);
-    db.prepare(`INSERT INTO reports(id,owner,digest,state,attempt,touched,created) VALUES (?,?,?,'reviewing',?,?,?)
+    const claimed=db.prepare(`INSERT INTO reports(id,owner,digest,state,attempt,touched,created) VALUES (?,?,?,'reviewing',?,?,?)
       ON CONFLICT(id) DO UPDATE SET attempt=excluded.attempt,touched=excluded.touched
-      WHERE reports.state='reviewing' AND reports.touched<=excluded.touched-45`).run(id,owner,digest,attempt,time,time);
+      WHERE reports.state='reviewing' AND reports.touched<=excluded.touched-45
+        AND reports.owner=excluded.owner AND reports.digest=excluded.digest`).run(id,owner,digest,attempt,time,time);
+    if(!claimed.changes){
+      const match=db.prepare("SELECT 1 FROM reports WHERE id=? AND owner=? AND digest=?").get(id,owner,digest);
+      if(!match)throw new Invalid("El identificador ya se usó con otros datos.",409);
+      return this.receipt(id,owner);
+    }
     try {
       const photo=await sanitize(input.photo);
+      if(!db.prepare("SELECT 1 FROM reports WHERE id=? AND attempt=? AND state='reviewing'").get(id,attempt))return this.receipt(id,owner);
+      const month=this.reserveReview();
       const decision=await review(input,photo,apiKey);
+      // Failed or interrupted calls retain the full reservation, including after a process restart.
+      db.prepare("UPDATE review_spend SET micros=micros-? WHERE month=?").run(reviewReservation-decision.micros,month);
       const stamp=now();
       if(decision.publish) {
-        const place=byId.get(area)!;
+        const place=placeFor(area)!;
         const path=`/reportes/${topic}-${area}-${randomBytes(12).toString("hex")}`;
         const title=`${categories[topic]} en ${street}, ${place.name}`;
-        db.prepare(`UPDATE reports SET state='published',path=?,title=?,summary=?,public_place=?,topic=?,
-          published_at=?,updated_at=?,robots=?,area=?,observed=?,photo=?,attempt=NULL,touched=?
-          WHERE id=? AND attempt=? AND state='reviewing' AND NOT EXISTS (SELECT 1 FROM banned WHERE author=owner)`)
-          .run(path,title,summary,place.name,topic,stamp,stamp,decision.index?"index,follow":"noindex,follow",
-            area,observed,photo,stamp,id,attempt);
+        db.exec("BEGIN IMMEDIATE");
+        try{
+          const update=db.prepare(`UPDATE reports SET state='published',path=?,title=?,summary=?,public_place=?,topic=?,
+            published_at=?,updated_at=?,robots=?,area=?,observed=?,photo=?,attempt=NULL,touched=?
+            WHERE id=? AND attempt=? AND state='reviewing' AND NOT EXISTS (SELECT 1 FROM banned WHERE author=owner)`)
+            .run(path,title,summary,place.name,topic,stamp,stamp,decision.index?"index,follow":"noindex,follow",
+              area,observed,photo,stamp,id,attempt);
+          if(update.changes&&input.cell)db.prepare("INSERT INTO locations VALUES (?,?,?)").run(id,input.cell.x,input.cell.y);
+          db.exec("COMMIT");
+        }catch(error){
+          if(db.isTransaction)db.exec("ROLLBACK");
+          throw error;
+        }
       } else {
         db.prepare("UPDATE reports SET state='private',attempt=NULL,touched=? WHERE id=? AND attempt=? AND state='reviewing'").run(stamp,id,attempt);
       }
     } catch(error) {
+      if(error instanceof Invalid&&error.status===400){
+        db.prepare("DELETE FROM reports WHERE id=? AND attempt=? AND state='reviewing'").run(id,attempt);
+        throw error;
+      }
       db.prepare("UPDATE reports SET attempt=NULL,touched=0 WHERE id=? AND attempt=? AND state='reviewing'").run(id,attempt);
       if(error instanceof Invalid) throw error;
       throw new Invalid("No se completó la revisión. Conserva el borrador y vuelve a intentar.",503);
@@ -97,6 +135,11 @@ export class Store {
     return this.db.prepare(`SELECT ${projection} FROM approved WHERE (?='' OR area=?)
       AND NOT EXISTS (SELECT 1 FROM blocked WHERE viewer=? AND author=owner)
       ORDER BY published_at DESC,path LIMIT 21 OFFSET ?`).all(area,area,viewer,(page-1)*20) as unknown as CaseDetailBase[];
+  }
+  pins(viewer=""){
+    return this.db.prepare(`SELECT path,title,topic,observed,x,y FROM approved JOIN locations ON report=id
+      WHERE NOT EXISTS (SELECT 1 FROM blocked WHERE viewer=? AND author=owner)
+      ORDER BY published_at DESC,path LIMIT 501`).all(viewer) as unknown as CommunityPin[];
   }
   directory(page:number) {
     return this.db.prepare(`SELECT ${projection} FROM approved WHERE robots='index,follow'

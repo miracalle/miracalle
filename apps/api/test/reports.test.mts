@@ -23,7 +23,7 @@ const allow=async()=>Response.json({answers});
 let store:Store;
 
 beforeEach(()=>{
-  Object.assign(process.env,{MIRACALLE_ADMIN_TOKEN:admin,MIRACALLE_REPORTS:"enabled",MIRACALLE_PUBLISHER:"Prueba",MIRACALLE_ADDRESS:"Ficticia",MIRACALLE_DB:"/tmp/unused",OPENAI_API_KEY:"synthetic-test-only"});
+  Object.assign(process.env,{MIRACALLE_ADMIN_TOKEN:admin,MIRACALLE_REPORTS:"enabled",MIRACALLE_PUBLISHER:"Prueba",MIRACALLE_ADDRESS:"Ficticia",MIRACALLE_DB:"/tmp/unused",MIRACALLE_DECISIONS_KEY:"synthetic-test-only"});
   store=new Store(":memory:");
   globalThis.fetch=allow;
 });
@@ -53,6 +53,23 @@ test("rejects malformed, unconsented or unauthenticated submissions before AI",a
   assert.equal((await send()).status,503);
   assert.equal(calls,0);
   assert.equal(store.list().length,0);
+});
+
+test("a private draft stays editable after the service rejects an invalid photo",async()=>{
+  assert.equal((await send({...report,photo:"/9j/AAAA"})).status,400);
+  assert.equal((await req("me/reportes/"+report.id)).status,404);
+  assert.equal((await receipt(send())).status,"published");
+});
+
+test("a general API credential and blank legal fields cannot enable public posting",async()=>{
+  const fields=["MIRACALLE_DECISIONS_KEY","MIRACALLE_PUBLISHER","MIRACALLE_ADDRESS"];
+  for(const key of fields){
+    const before=process.env[key];
+    process.env[key]="  ";
+    assert.deepEqual(await (await req("estado")).json(),{accepting:false});
+    assert.equal((await send()).status,503);
+    process.env[key]=before;
+  }
 });
 
 test("retries and concurrent requests have one public URL, a scrubbed JPEG and a private receipt",async()=>{
@@ -118,11 +135,13 @@ test("withdrawing during review prevents stale approval",async()=>{
   let started!:()=>void;
   const ready=new Promise<void>(resolve=>{started=resolve;});
   globalThis.fetch=async()=>{started();await pending;return allow();};
-  const result=send();
+  const result=send({...report,cell:{x:3600,y:7900}});
   await ready;
   assert.equal((await req("me/reportes/"+report.id,"DELETE")).status,200);
   release();
   assert.equal((await receipt(result)).status,"withdrawn");
+  assert.deepEqual(store.pins(),[]);
+  assert.equal(store.db.prepare("SELECT * FROM locations").get(),undefined);
   assert.deepEqual(store.sitemap(),[]);
 });
 
@@ -150,10 +169,13 @@ test("noindex, user blocking and administrator enforcement use the same publicat
 });
 
 test("a privacy complaint takes the public copy down immediately",async()=>{
-  const {path}=await receipt(send());
+  const {path}=await receipt(send({...report,cell:{x:3600,y:7900}}));
   assert.ok(path);
+  assert.equal(store.pins()[0].path,path);
   store.flag(path,hash(other),"privacidad");
   assert.equal(store.one(path),undefined);
+  assert.deepEqual(store.pins(),[]);
+  assert.equal(store.db.prepare("SELECT * FROM locations").get(),undefined);
   assert.equal(store.sitemap().length,0);
 });
 
@@ -186,4 +208,99 @@ test("the paged directory and daily sitemaps contain the same searchable reports
   assert.deepEqual(found,paths);
   assert.deepEqual(store.sitemapDays().flatMap(d=>store.sitemap(d)).map(a=>a.path).sort(),paths);
   for(const path of ["/reportes/pagina/1","/reportes/pagina/3","/sitemap-reportes-2026-02-31.xml","/reportes/falso"])assert.equal((await web(path)).status,404);
+});
+
+
+test("only the consented grid cell reaches the map, never Decisions or a blocked viewer",async()=>{
+  const cell={x:11600,y:8200};
+  let calls=0;
+  globalThis.fetch=async(url,init)=>{
+    calls++;
+    assert.equal(url,"https://api.openai.com/v1/decisions");
+    assert.doesNotMatch(String(init?.body),/11600|8200|cell|latitud|longitud/);
+    return allow();
+  };
+  for(const value of [null,[],"",{},[11600,8200],{...cell,z:4},{...cell,x:11601},{...cell,y:8200.5},
+    {x:"11600",y:8200},{x:-25,y:0},{x:3600,y:7900},{x:8850,y:6450}]){
+    assert.equal((await send({...report,area:"chalco",cell:value})).status,400);
+  }
+  assert.equal((await send({...report,pin:cell})).status,400);
+  assert.equal(calls,0);
+  const item={...report,area:"chalco",cell};
+  const {path}=await receipt(send(item));
+  assert.ok(path);
+  assert.equal((await receipt(send({...item,cell:{y:cell.y,x:cell.x}}))).path,path);
+  assert.equal(calls,1);
+  const response=await req("public/mapa","GET",undefined,"");
+  assert.match(response.headers.get("cache-control")!,/no-store/);
+  assert.deepEqual(await response.json(),{items:[{path,...cell,topic:report.topic,observed:report.observed,
+    title:"Bache en "+report.street+", Chalco"}],more:false});
+  assert.equal((await req("public/casos?area=chalco")).status,200);
+  store.flag(path,hash(other),"bloquear");
+  assert.deepEqual(await (await req("public/mapa","GET",undefined,other)).json(),{items:[],more:false});
+  assert.equal(store.pins().length,1);
+  process.env.MIRACALLE_REPORTS="disabled";
+  assert.equal((await req("public/mapa")).status,404);
+  assert.equal((await req("me/reportes/"+report.id,"DELETE")).status,200);
+  assert.equal(store.pins().length,0);
+  assert.equal(store.db.prepare("SELECT * FROM locations").get(),undefined);
+});
+
+test("denied decisions, reports without a pin and revoked publishers have no map entry",async()=>{
+  const cell={x:3600,y:7900};
+  globalThis.fetch=async()=>Response.json({answers:answers.with(0,{...answers[0],probability:0.94})});
+  assert.equal((await receipt(send({...report,cell}))).status,"private");
+  globalThis.fetch=allow;
+  assert.equal((await receipt(send({...report,id:randomUUID()}))).status,"published");
+  assert.deepEqual(store.pins(),[]);
+  assert.equal(store.db.prepare("SELECT * FROM locations").get(),undefined);
+  const result=await receipt(send({...report,id:randomUUID(),cell}));
+  assert.equal(store.pins().length,1);
+  store.moderate(result.path!,true);
+  assert.deepEqual(store.pins(),[]);
+  assert.equal(store.db.prepare("SELECT * FROM locations").get(),undefined);
+});
+
+const currentMonth=()=>new Date().toISOString().slice(0,7);
+function spent(){return store.db.prepare("SELECT micros FROM review_spend WHERE month=?").get(currentMonth())?.micros;}
+
+test("the monthly limit reserves before calling the provider and settles once per idempotent receipt",async()=>{
+  store.db.prepare("INSERT INTO review_spend VALUES (?,?)").run(currentMonth(),8_200_000);
+  let release!:()=>void,started!:()=>void;
+  const pending=new Promise<void>(resolve=>{release=resolve;});
+  const ready=new Promise<void>(resolve=>{started=resolve;});
+  let calls=0;
+  globalThis.fetch=async()=>{
+    calls++;started();await pending;
+    return Response.json({answers,usage:{input_tokens:1070}});
+  };
+  const first=send();
+  await ready;
+  try{
+    assert.equal(spent(),8_500_000);
+    assert.equal((await receipt(send())).status,"reviewing");
+    assert.equal((await send({...report,id:randomUUID()},other)).status,429);
+    assert.equal(calls,1);
+  }finally{release();}
+  assert.equal((await receipt(first)).status,"published");
+  assert.equal(spent(),8_200_268);
+  assert.equal((await receipt(send())).status,"published");
+  assert.equal((await send({...report,id:randomUUID()})).status,429);
+  assert.equal(calls,1);
+});
+
+test("failed reviews retain a conservative reservation, invalid photos and stale months do not consume it",async()=>{
+  store.db.prepare("INSERT INTO review_spend VALUES ('2000-01',8500000)").run();
+  assert.equal((await send({...report,id:randomUUID(),photo:"/9j/AAAA"})).status,400);
+  assert.equal(spent(),undefined);
+  globalThis.fetch=async()=>{throw Error("timeout");};
+  assert.equal((await send()).status,503);
+  assert.equal(spent(),300_000);
+  for(const input_tokens of [undefined,"100",0,0.5,-1,1_050_001]){
+    globalThis.fetch=async()=>Response.json({answers,usage:{input_tokens}});
+    assert.equal((await receipt(send({...report,id:randomUUID()}))).status,"published");
+  }
+  assert.equal(spent(),2_100_000);
+  assert.equal((await receipt(send())).status,"published");
+  assert.equal(spent(),2_400_000);
 });

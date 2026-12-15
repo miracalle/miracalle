@@ -4,7 +4,8 @@ import {readFileSync} from "node:fs";
 import {areas,email} from "@miracalle/contracts/places.ts";
 import {regions,urbanCountry} from "@miracalle/contracts/urban.ts";
 import {serviceCountry} from "@miracalle/contracts/service-data.ts";
-import {grid} from "@miracalle/contracts/grid.ts";
+import {isChalco,recordCount,osmSource,streetSource,type Atlas} from "@miracalle/contracts/streets.ts";
+import archive from "@miracalle/contracts/cartography/requests.json" with {type:"json"};
 import refs from "@miracalle/contracts/references.json" with {type:"json"};
 import listing from "./es-MX/listing.json" with {type:"json"};
 
@@ -38,7 +39,20 @@ test("Both storefronts disclose sources and the private nature of a draft",()=>{
     assert.ok(copy.includes(requests.toLocaleString("es-MX")+" solicitudes"));
     assert.match(copy,/Compara dos municipios o alcaldías/);
   }
-  assert.ok(apple.promotionalText.includes(grid.cells.length+" zonas"));
+  const zones=(archive as Atlas).zones;
+  const total=(chalco:boolean)=>zones.filter(z=>isChalco(z)===chalco).reduce((n,z)=>n+recordCount(z,"all"),0).toLocaleString("es-MX");
+  for(const copy of [apple.description,play.fullDescription,apple.promotionalText]){
+    assert.ok(copy.includes(total(false)+" solicitudes"));
+    assert.ok(copy.includes(total(true)+" de"));
+  }
+  for(const copy of [apple.description,play.fullDescription]){
+    assert.ok(copy.includes(osmSource)&&copy.includes(streetSource));
+    assert.match(copy,/no se publican en internet/i);
+    assert.match(copy,/mapa de calor/i);
+  }
+  assert.ok(play.fullDescription.includes("https://miracalle.mx/terminos"));
+  assert.ok(apple.whatsNew.length<=4000&&play.releaseNotes.length<=500);
+  assert.equal(new Set(play.graphicsAltText.phoneScreenshots).size,8);
   assert.equal(listing.supportEmail,email);
   for(const url of [listing.marketingUrl,listing.privacyPolicyUrl,listing.supportUrl])assert.equal(new URL(url).origin,"https://miracalle.mx");
 });

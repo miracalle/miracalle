@@ -22,6 +22,11 @@ export const counts: Record<string, string> = {
   coladeras: "Coladeras", desazolve: "Desazolve", recoleccion: "Basura", via_publica: "Vía pública",
 };
 export const byId = new Map(areas.map(a => [a.id, a]));
+export type ReportArea=Pick<Area,"id"|"name"|"state"|"district"|"label"|"path">;
+export const reportPlaces:ReportArea[]=[
+  ...areas,{id:"chalco",path:"/mx/estado-de-mexico/chalco/alumbrado",name:"Chalco",district:null,state:"Estado de México",label:"Chalco, Estado de México"},
+];
+export const placeFor=(id:string)=>reportPlaces.find(area=>area.id===id);
 export const featured = ["toluca", "monterrey", "guadalajara"].map(id => byId.get(id)!);
 export const percent = (n: number) => n.toFixed(1) + " %";
 export const interval = (m: Metric) => `${m.low.toFixed(1)} a ${percent(m.high)}`;
@@ -51,7 +56,7 @@ export const channels = {
   guadalajara: {name:"Guadalajara", title:"Reporta Guadalajara",url:references.guadalajara.url, text:"Elige Crear reporte en el portal municipal. Después puedes buscar la solicitud por folio."},
 };
 export const water = {name:"Ciudad de México",title:"Línea H2O · *426",url:references.water.url,text:"Para fugas o problemas de suministro en CDMX, llama al *426. Indica el cruce y si el agua sale de la calle o de una toma."};
-export function channel(area:Area, topic?:string) {
+export function channel(area:ReportArea, topic?:string) {
   if (area.district) return topic === "agua" ? water : channels.cdmx;
   return Object.values(channels).find(c => c.name === area.name && (area.id !== "monterrey" || !topic || topic === "bache"));
 }

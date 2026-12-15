@@ -1,16 +1,19 @@
+import {MapExplorer} from "./map-credits";
 import {counts,format,locatel} from "@miracalle/contracts/places.ts";
 import {grid,gridTopics} from "@miracalle/contracts/grid.ts";
 import {districts} from "@miracalle/contracts/map.ts";
 import {serviceGrid,heat,archive,suac,methods} from "./site";
-import {Header,ReadMore} from "./components";
+import {Structured,ReadMore} from "./components";
 import {ServiceGrid} from "./grid";
 
 export function GridStory(){
   const shown=Object.values(grid.summary).reduce((n,s)=>n+s.shown,0);
   const total=Object.values(grid.summary).reduce((n,s)=>n+s.total,0);
   return <>
-    <Header page={serviceGrid} parents={[heat]} tag="Locatel · Junio de 2019 a diciembre de 2022" lead={<>En este mapa de calor puedes explorar <b>{format(shown)} solicitudes</b> de ocho servicios en {grid.cells.length} zonas. Toca una celda o elige una alcaldía para ampliar. Los colores más oscuros representan más solicitudes registradas.</>}/>
-    <p className="callout">Archivo histórico. El problema podría haberse resuelto. Para reportarlo hoy, consulta la <a href={suac.path}>guía del SUAC</a>.</p>
+    <Structured page={serviceGrid} parents={[heat]}/>
+    <MapExplorer title="Mapa de solicitudes"/>
+    <details className="map-credits"><summary>Archivo de Locatel · junio de 2019 a diciembre de 2022</summary>
+    <p>{format(shown)} solicitudes de ocho servicios en {grid.cells.length} zonas. <a href={suac.path}>Reportar al SUAC</a>.</p>
     <ServiceGrid/>
     <p className="note"><a href={locatel}>ADIP · Solicitudes *0311</a>. Selección y agrupación de Miracalle con licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Límites del <a href={districts.source}>INEGI · Marco Geoestadístico de diciembre de 2025</a>.</p>
     <section className="block">
@@ -37,5 +40,6 @@ export function GridStory(){
         <div className="stack"><ReadMore page={archive}/><ReadMore page={methods}/></div>
       </aside>
     </div>
+    </details>
   </>;
 }

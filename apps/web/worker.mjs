@@ -1,3 +1,25 @@
+const servicePath=/^\/v1\/(?:estado|reportes|me\/reportes\/[a-f0-9-]{36}|public\/(?:mapa|casos(?:\/[a-z0-9-]{1,160}(?:\/(?:avisar|foto))?)?))$/;
+const publicPath=/^\/(?:reportes(?:\/(?:[a-z0-9-]{1,160}|pagina\/\d{1,6}))?|sitemap-reportes(?:-\d{4}-\d\d-\d\d)?\.xml)$/;
+const headers={"Cache-Control":"private, no-store","X-Robots-Tag":"noindex","X-Content-Type-Options":"nosniff"};
+const unavailable=()=>Response.json({error:"No disponible."},{status:503,headers});
+
+async function reports(request,env,url){
+  const forward=new Headers();
+  if(servicePath.test(url.pathname)){
+    for(const key of ["authorization","content-type"]){
+      const value=request.headers.get(key);
+      if(value)forward.set(key,value);
+    }
+  }
+  try{
+    const req=new Request("https://miracalle.mx"+url.pathname+url.search,{
+      headers:forward,method:request.method,body:request.body,redirect:"manual",duplex:"half",
+    });
+    const response=await env.REPORTS.fetch(req);
+    if(response.status>=300&&response.status<400)return unavailable();
+    return response;
+  }catch{return unavailable();}
+}
 export default {
   async fetch(request,env){
     const url=new URL(request.url);
@@ -6,11 +28,13 @@ export default {
       url.protocol="https:";
       return Response.redirect(url,308);
     }
+    if(env.COMMUNITY==="enabled"&&env.REPORTS&&(servicePath.test(url.pathname)||publicPath.test(url.pathname))){
+      return reports(request,env,url);
+    }
     if(url.pathname.startsWith("/v1/")){
-      const headers={"Cache-Control":"no-store","X-Robots-Tag":"noindex","X-Content-Type-Options":"nosniff"};
       if(request.method==="GET"){
         if(url.pathname==="/v1/estado")return Response.json({accepting:false},{headers});
-        if(url.pathname==="/v1/public/casos")return Response.json({items:[],more:false},{headers});
+        if(url.pathname==="/v1/public/casos"||url.pathname==="/v1/public/mapa")return Response.json({items:[],more:false},{headers});
       }
       return Response.json({error:"No disponible."},{status:request.method==="POST"?503:404,headers});
     }

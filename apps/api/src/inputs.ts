@@ -1,5 +1,7 @@
 import {createHash} from "node:crypto";
 import sharp from "sharp";
+import {validCell} from "@miracalle/contracts/streets.ts";
+import atlas from "@miracalle/contracts/cartography/requests.json" with {type:"json"};
 import {uuid, validateReport, type Submission} from "@miracalle/contracts/reports.ts";
 
 export const hash = (text:string) => createHash("sha256").update(text).digest("hex");
@@ -27,16 +29,20 @@ export async function jsonBody(request:Request, limit=1_600_000) {
   throw new Invalid("Solicitud inválida.");
 }
 export function submission(body:Record<string,unknown>):Submission {
-  const {id,area,topic,street,summary,observed,photo,ai,publish,terms}=body;
+  const {id,area,topic,street,summary,observed,photo,ai,publish,terms,cell}=body;
   if (ai!==true || publish!==true || terms!==true) throw new Invalid("Confirma los tres permisos.");
   if (typeof id!=="string" || !uuid.test(id) || typeof area!=="string" || typeof topic!=="string" ||
-      typeof observed!=="string" || Object.keys(body).some(k=>!["id","area","topic","street","summary","observed","photo","ai","publish","terms"].includes(k)) ||
+      typeof observed!=="string" || Object.keys(body).some(k=>!["id","area","topic","street","summary","observed","photo","ai","publish","terms","cell"].includes(k)) ||
       (photo!==undefined && (typeof photo!=="string" || photo.length>1_500_000 || !/^\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(photo)))) {
     throw new Invalid("Verifica el reporte y el formato de la foto.");
   }
   const report={id,area,topic,street,summary,observed,photo,ai,publish,terms} as Submission;
   const error=validateReport(report);
   if(error) throw new Invalid(error);
+  if(cell!==undefined){
+    if(!validCell(atlas.limits,area,cell))throw new Invalid("Verifica el punto y la ciudad en el mapa.");
+    report.cell={x:cell.x,y:cell.y};
+  }
   return {...report,street:report.street.trim(),summary:report.summary.trim()};
 }
 export async function sanitize(photo?:string) {

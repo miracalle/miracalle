@@ -11,13 +11,13 @@ import Icon from "./icon";
 
 export function ServiceGrid(){
   const [table,showTable]=useState(false);
-  const [view,set]=useMapView(initialGrid,readGrid);
+  const [view,set,panel]=useMapView(initialGrid,readGrid);
   const {district,topic}=view;
   const city=district==="todas";
   const shapes=gridBoroughs.filter(b=>city||b.code===district);
   const {rows,selected,index,total}=visibleGrid(view);
   const move=(step:number)=>set({...view,cell:rows[(index+step+rows.length)%rows.length].id});
-  return <div className="atlas">
+  return <div className="atlas" ref={panel}>
     <div className="grid-pickers">
       <label>Servicio<select value={topic} onChange={e=>set({district,topic:e.target.value as GridTopic})}>
         {gridTopics.map(t=><option key={t} value={t}>{counts[t]}</option>)}
@@ -32,9 +32,9 @@ export function ServiceGrid(){
         <span className="compass" aria-hidden="true">N<span>↑</span></span>
         <svg className="grid-geometry" role="img" viewBox={gridView(district)} aria-label={counts[topic]+" en "+rows.length+" zonas. Usa la lista para recorrerlas."}>
           <defs>{shapes.map(b=><clipPath id={"area-"+b.code} key={b.code}><path d={b.path} fillRule="evenodd" clipRule="evenodd"/></clipPath>)}</defs>
-          {shapes.map(b=><path key={b.code} d={b.path} fill="#fffdf6" fillRule="evenodd" stroke="#7987a4" strokeWidth={city?1.7:.65}/>)}
+          {shapes.map(b=><path key={b.code} d={b.path} fill="#ffffff" fillRule="evenodd" stroke="#7987a4" strokeWidth={city?1.7:.65}/>)}
           {rows.map(cell=><rect key={cell.id} clipPath={"url(#area-"+cell.code+")"} x={cell.x-grid.width/2} y={cell.y-grid.height/2} width={grid.width} height={grid.height}
-            fill={gridColor(cell.value)} stroke="#fffaf0" strokeWidth={city?.75:.45}
+            fill={gridColor(cell.value)} stroke="#ffffff" strokeWidth={city?.75:.45}
             onClick={()=>set({district:cell.code,topic,cell:cell.id})}>
             <title>{cellLabel(cell)+" · "+format(cell.value)+" solicitudes"}</title>
           </rect>)}

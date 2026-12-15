@@ -5,7 +5,8 @@
     "catalogo": "https://datos.cdmx.gob.mx/dataset/0311",
     "licencia": "https://creativecommons.org/licenses/by/4.0/",
     "cobertura_archivo": ["2019-06-01", "2022-12-31"],
-    "transformacion": "Selección de ocho temas. Conteos por mes y alcaldía y por año y colonia con al menos diez folios por grupo. Sin registros individuales.",
+    "transformacion": "Selección de ocho temas. Conteos por mes y alcaldía y por año y colonia con al menos diez folios por grupo. Estos archivos de conteos no incluyen registros individuales.",
+    "mapa_de_calor": "Selección de 2022 con ubicación en la alcaldía de origen y al menos diez solicitudes por colonia y tema. Se conservan fecha, conclusión cuando existe y estado, con un único punto aproximado por colonia. Sin folios ni coordenadas individuales.",
     "archivos": {
       "locatel.csv": ["https://archivo.datos.cdmx.gob.mx/suac/locatel0311-completa.csv", "a9289656cecdae9c670754dbcb60f4bd6f500da34bbd053fd6de1aa4dce11598"]
     }

@@ -1,11 +1,20 @@
-import {Tabs} from "expo-router/js-tabs";
-import {Icon,c} from "@/ui";
+import {NativeTabs} from "expo-router/native-tabs";
+import {Platform} from "react-native";
+import {c} from "@/ui";
 
-export default function Layout() {
-  return <Tabs screenOptions={{headerShown:false,tabBarActiveTintColor:c.blue,tabBarInactiveTintColor:c.muted,
-    tabBarLabelStyle:{fontFamily:"DMB",fontSize:12},tabBarStyle:{backgroundColor:c.white,borderTopColor:c.line},
-    tabBarHideOnKeyboard:true}}>
-    {([["index","Explorar","home"],["mapa","Mapa","pin"],["comparar","Comparar","compare"],["reportar","Reportar","camera"],["actividad","Actividad","activity"]] as const).map(([name,title,icon])=>
-      <Tabs.Screen key={name} name={name} options={{title,tabBarButtonTestID:"tab-"+name,tabBarIcon:({focused})=><Icon name={icon} color={focused?c.blue:c.muted} size={23}/>}}/>)}
-  </Tabs>;
+export default function Layout(){
+  return <NativeTabs tintColor={c.blue} {...(Platform.OS==="android"?{backgroundColor:c.white,indicatorColor:c.pale,labelVisibilityMode:"labeled" as const}:{})}>
+    <NativeTabs.Trigger name="index" testID="tab-index" disableAutomaticContentInsets>
+      <NativeTabs.Trigger.Label>Mapa</NativeTabs.Trigger.Label>
+      <NativeTabs.Trigger.Icon sf={{default:"map",selected:"map.fill"}} md="map"/>
+    </NativeTabs.Trigger>
+    <NativeTabs.Trigger name="actividad" testID="tab-actividad" disableAutomaticContentInsets>
+      <NativeTabs.Trigger.Label>Mis reportes</NativeTabs.Trigger.Label>
+      <NativeTabs.Trigger.Icon sf={{default:"tray",selected:"tray.fill"}} md="inbox"/>
+    </NativeTabs.Trigger>
+    <NativeTabs.Trigger name="datos" testID="tab-datos" disableAutomaticContentInsets>
+      <NativeTabs.Trigger.Label>Datos</NativeTabs.Trigger.Label>
+      <NativeTabs.Trigger.Icon sf={{default:"chart.bar",selected:"chart.bar.fill"}} md="bar_chart"/>
+    </NativeTabs.Trigger>
+  </NativeTabs>;
 }

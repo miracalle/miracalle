@@ -9,7 +9,7 @@ import {labels,topics,interval,counts,locatel,format} from "@miracalle/contracts
 import Icon from "./icon";
 
 export function MapPanel({full=false}:{full?:boolean}){
-  const [view,set]=useMapView(initialDistrict,readDistrict);
+  const [view,set,panel]=useMapView(initialDistrict,readDistrict);
   const {archive,topic,code,period}=view;
   const select=(code:string)=>set({...view,code});
   const [preview,hover]=useState("");
@@ -18,7 +18,7 @@ export function MapPanel({full=false}:{full?:boolean}){
   const {area}=active;
   const metric=estimate(area,topic,period);
   const choices=archive?archiveTopics.map(t=>counts[t]):labels;
-  return <div className="atlas">
+  return <div className="atlas" ref={panel}>
     <div className="map-controls">
       <div className="switch" aria-label="Fuente de los datos" role="group">
         <button aria-pressed={!archive} onClick={()=>{if(archive)set({...view,archive:false,topic:1});}}>ENSU · 2025–26</button>

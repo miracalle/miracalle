@@ -28,9 +28,9 @@ export function Header({page,parents=[],tag,title,lead,items}:{page:PageInfo;par
     <Structured page={page} parents={parents} items={items}/>
     <nav className="crumbs" aria-label="Ruta de navegación"><a href="/">Miracalle</a>
       {parents.map(parent=><span key={parent.path}><Icon name="next" size={13}/><a href={parent.path}>{parent.title}</a></span>)}
-      <span aria-current="page"><Icon name="next" size={13}/>{title||page.title}</span>
+      <span aria-current="page"><Icon name="next" size={13}/>{tag}</span>
     </nav>
-    <header className="intro"><div className="eyebrow">{tag}</div><h1>{title||page.title}</h1>
+    <header className="intro"><h1>{title||page.title}</h1>
     {lead!==false&&<p className="lead">{lead??page.description}</p>}</header>
   </>;
 }

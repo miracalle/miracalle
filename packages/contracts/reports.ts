@@ -1,4 +1,4 @@
-import { byId } from "./places.ts";
+import { placeFor } from "./places.ts";
 
 export const categories = {
   bache:"Bache", agua:"Agua y drenaje", alumbrado:"Alumbrado", banqueta:"Banqueta",
@@ -6,7 +6,7 @@ export const categories = {
 };
 export type Category = keyof typeof categories;
 export type Report = { area:string; topic:Category; street:string; summary:string; observed:string; photo?:string };
-export type Submission = Report & { id:string; publish:true; ai:true; terms:true };
+export type Submission = Report & { id:string; publish:true; ai:true; terms:true; cell?:{x:number;y:number} };
 export type Status = "reviewing" | "private" | "published" | "withdrawn";
 export type Receipt = {id:string; status:Status; path?:string};
 export type PublicCase = {
@@ -16,19 +16,19 @@ export type PublicCase = {
 export type CaseDetail = PublicCase & { area:string; observed:string; hasPhoto:boolean };
 export const safety = "¿Hay peligro inmediato? Llama al 911 en México. Miracalle no envía ayuda de emergencia.";
 export const advice = "Describe solo el espacio público. Evita nombres, rostros, placas, domicilios, datos de contacto y acusaciones. No tomes fotos desde el arroyo vehicular.";
-export const aiConsent = "Autorizo enviar el texto, el área, la fecha y la foto que elegí a OpenAI para revisar el reporte automáticamente.";
-export const publicConsent = "Autorizo publicar estos datos y la foto en Miracalle y permitir su aparición en buscadores si pasan la revisión.";
-export const termsConsent = "Soy mayor de edad, tengo permiso para compartir el material y acepto los términos y el aviso de privacidad.";
+export const aiConsent = "Acepto que OpenAI revise el texto, la ciudad, la fecha y la foto.";
+export const publicConsent = "Autorizo la publicación del reporte, la ubicación aproximada y la foto en Miracalle y en buscadores.";
+export const termsConsent = "Tengo 18 años o más, tengo derechos sobre el material y acepto los términos y el aviso de privacidad.";
 export const statuses:Record<Status,string> = {reviewing:"En revisión",private:"Sin publicar",published:"Publicado",withdrawn:"Retirado"};
 export const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 export function reportText(report:Report){
   if(validateReport(report))return;
-  const place=byId.get(report.area)!;
+  const place=placeFor(report.area)!;
   return [categories[report.topic]+" en "+place.name+", "+place.state,
     report.street.trim(), "Observación del "+report.observed, report.summary.trim()].join("\n");
 }
 export function validateReport(report:Report) {
-  if (!byId.has(report.area)) return "Elige un área urbana.";
+  if (!placeFor(report.area)) return "Elige un área urbana.";
   if (!Object.hasOwn(categories,report.topic)) return "Elige un tema.";
   if (typeof report.street!=="string" || report.street.trim().length<4 || report.street.length>90) return "Indica la calle y el cruce en 4 a 90 caracteres.";
   if (typeof report.summary!=="string" || report.summary.trim().length<16 || report.summary.length>500) return "Describe lo que observaste en 16 a 500 caracteres.";

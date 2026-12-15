@@ -1,3 +1,4 @@
+import {osmSource,osmDataset,streetSource} from "@miracalle/contracts/streets.ts";
 import {Text,View} from "react-native";
 import {terms,privacy,privateTerms,privatePrivacy,dataPolicy} from "@miracalle/contracts/policy.ts";
 import {ensu,locatel,sourceNote,archiveNote,notice} from "@miracalle/contracts/places.ts";
@@ -14,6 +15,15 @@ export default function About(){
       {site&&<Source url={site+"/privacidad"} title="Aviso de privacidad completo"/>}
     </View>
     <View style={s.group}>
+      <Text style={s.h2}>Mapa de calles</Text>
+      <Text style={s.note}>Solicitudes por colonia en CDMX, 2022, y alumbrado en Chalco, 2025–2026. Se omiten grupos de menos de diez solicitudes por servicio. Cada punto representa una zona aproximada.</Text>
+      <Source url={streetSource} title="INEGI · Calles, localidades y límites"/>
+      <Source url={osmSource} title="© OpenStreetMap contributors"/>
+      <Source url={osmDataset} title="Parques, agua y colonias del centro de CDMX · ODbL"/>
+      <Source url={refs.chalcoLights.url} title="Chalco · Reparación de luminarias"/>
+      <Source url={locatel} title="ADIP CDMX · Solicitudes *0311"/>
+    </View>
+    <View style={s.card}>
       <Text style={s.h2}>Fuentes</Text>
       <Text style={s.body}>Los inventarios de luminarias y las solicitudes de alumbrado, fugas y pipas corresponden a 2024. Miracalle agrupó las cantidades publicadas y calculó los porcentajes con inventarios completos.</Text>
       <Source url={refs.government.url} title="INEGI · CNGMD 2025, datos abiertos"/>

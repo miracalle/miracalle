@@ -20,6 +20,8 @@
     "verify:services": "python3 apps/ingest/services.py --verify && uv run --no-project apps/ingest/urban_atlas.py --services --verify",
     "test:services": "python3 apps/ingest/test_services.py",
     "data:urban": "python3 apps/ingest/urban.py",
+    "verify:streets": "uv run --no-project apps/ingest/streets.py --verify",
+    "data:streets": "uv run --no-project apps/ingest/streets.py",
     "data:boundaries": "uv run --no-project apps/ingest/urban_atlas.py",
     "verify:urban": "python3 apps/ingest/urban.py --verify && uv run --no-project apps/ingest/urban_atlas.py --verify",
     "test:urban": "python3 apps/ingest/test_urban.py",
@@ -33,6 +35,6 @@
     "build:web": "bun run --cwd apps/web build",
     "mobile": "bun run --cwd apps/mobile start",
     "typecheck": "bun run --cwd apps/api typecheck && bun run --cwd apps/mobile typecheck && bun run --cwd apps/web typecheck",
-    "test:app": "node --experimental-strip-types --test apps/api/test/*.test.mts packages/contracts/*.test.mts apps/mobile/store/*.test.mts"
+    "test:app": "node --experimental-strip-types --test apps/api/test/*.test.mts packages/contracts/*.test.mts apps/mobile/store/*.test.mts apps/web/worker.test.mjs"
   }
 }

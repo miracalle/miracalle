@@ -1,58 +1,91 @@
-import {Image} from "expo-image";
-import {router,useFocusEffect} from "expo-router";
-import {useCallback,useState} from "react";
-import {Pressable,Text,View} from "react-native";
-import {byId,featured,notice,percent,orderedMetrics,labels,type Area} from "@miracalle/contracts/places.ts";
-import {load} from "@/data";
-import {PlacePicker} from "@/picker";
-import {Page, Circle, Row, Icon, c, s} from "@/ui";
+import {useMemo,useState} from "react";
+import {Platform,Pressable,Text,View} from "react-native";
+import {router} from "expo-router";
+import {useSafeAreaInsets} from "react-native-safe-area-context";
+import {Defs,LinearGradient,Rect,Stop,Svg} from "react-native-svg";
+import {center,codeAt,filters,mapPalette,periodFor,recordCount,zonesIn,type Camera,type Filter,type Zone} from "@miracalle/contracts/streets.ts";
+import {byId,format} from "@miracalle/contracts/places.ts";
+import {StreetLayer,atlas} from "@/street-layer";
+import {StreetSearch} from "@/street-search";
+import {usePublished} from "@/published";
+import {communityIn,reportTopic,type CommunityPin} from "@miracalle/contracts/drafts.ts";
+import {beginReport,community} from "@/data";
+import {Surface,Icon,Segments,Select,s,c} from "@/ui";
 
-function AreaRow({area}:{area:Area}){
-  const first=orderedMetrics(area)[0];
-  return <Pressable testID={"city-"+area.id} accessibilityRole="button" onPress={()=>router.push(area.path)} style={({pressed})=>[s.row,{paddingVertical:15,opacity:pressed?.6:1}]}>
-    <View style={s.grow}><Text style={[s.label,{fontSize:18}]}>{area.name}</Text><Text style={s.note}>{area.state}</Text></View>
-    <View style={{alignItems:"flex-end"}}><Text style={[s.label,{color:c.blue}]}>{percent(first.value)}</Text><Text style={s.note}>{labels[first.index]}</Text></View><Icon name="next" color={c.muted} size={17}/>
-  </Pressable>;
-}
+const keys=Object.keys(filters) as Filter[];
 export default function Home(){
-  const [saved,setSaved]=useState<string[]>([]);
-  useFocusEffect(useCallback(()=>setSaved(load("saved",[])),[]));
-  const places=[...new Set([...saved,...featured.map(a=>a.id)])].map(id=>byId.get(id)).filter(a=>!!a);
-  function open(id:string){
-    if(id.startsWith("servicio-"))router.push({pathname:"/servicios",params:{code:id.slice(9)}});
-    else if(id.startsWith("censo-"))router.push({pathname:"/entorno",params:{code:id.slice(6)}});
-    else router.push(byId.get(id)!.path);
+  const [frame,setFrame]=useState({width:0,height:0});
+  const [cam,setCam]=useState<Camera>(center);
+  const [mode,setMode]=useState(0);
+  const [filter,setFilter]=useState<Filter>("all");
+  const insets=useSafeAreaInsets();
+  const {result,error,retry}=usePublished();
+  const live=community&&mode===2;
+  const local=useMemo(()=>communityIn(result?.items??[],filter,cam,frame),[result,filter,cam,frame]);
+  const visible=useMemo(()=>zonesIn(atlas,cam,frame,filter),[cam,frame,filter]);
+  const count=live?local.visible.length:visible.reduce((n,z)=>n+recordCount(z,filter),0);
+  const toluca=!count&&codeAt(atlas,cam)==="15106";
+  const noResults=toluca?"Datos de Toluca":filter!=="all"?"Quitar filtro":"Ver cobertura";
+  function openResults(){
+    if(live){
+      if(error)retry();else published(local.visible);
+    }else if(count)show(visible);
+    else if(toluca)router.push(byId.get("toluca")!.path);
+    else if(filter!=="all")setFilter("all");
+    else router.push("/acerca");
   }
-  return <Page testID="explore" actions={<Circle label="Acerca de Miracalle" icon="info" onPress={()=>router.push("/acerca")}/>}>
-    <View style={{gap:14}}>
-      <Image accessibilityLabel="Ilustración de una calle mexicana con una jacaranda" source={require("../../../assets/calle.webp")} style={{width:"100%",aspectRatio:2.15,borderRadius:22}} contentFit="cover"/>
-      <View style={{gap:5}}><Text accessibilityRole="header" style={[s.h1,{fontSize:39,lineHeight:45,letterSpacing:-1.8}]}>Tu calle <Text style={{color:c.blue}}>cuenta.</Text></Text>
-        <Text style={s.body}>Conoce los servicios de tu zona y documenta lo que ves en la calle.</Text></View>
-      <PlacePicker label="Buscar ciudad o municipio" census="explore" search testID="explore-search" choose={open}/>
-    </View>
-    <View style={[s.card,{backgroundColor:"#e6eaff",paddingVertical:3,borderWidth:0,gap:0}]}>
-      <View style={s.row}>
-        <View style={s.grow}><Row testID="explore-map" label="Mapas" detail="Servicios" icon="pin" onPress={()=>router.navigate("/mapa")}/></View>
-        <View style={{width:1,height:40,backgroundColor:"#c8d0f4"}}/>
-        <View style={[s.grow,{flex:1.12}]}><Row testID="explore-census" label="Municipios" detail="Censo 2020" onPress={()=>router.push("/entorno")}/></View>
+  const bottom=Math.max(insets.bottom,Platform.OS==="ios"?88:106)+13;
+  function published(items:CommunityPin[]){
+    if(items.length===1){router.push(items[0].path);return;}
+    router.push({pathname:"/vecinales",params:{paths:items.map(pin=>pin.path.slice(10)).join(",")}});
+  }
+  function show(zones:Zone[]){
+    if(!zones.length)return;
+    router.push({pathname:"/solicitudes",params:{filter,zones:zones.map(z=>atlas.zones.indexOf(z)).join(",")}});
+  }
+  return <View style={[s.grow,{backgroundColor:c.white}]} testID="map-home">
+    <StreetLayer cam={cam} change={setCam} frame={frame} onFrame={setFrame}
+      safeTop={insets.top+113} safeBottom={bottom+64} filter={filter} visible={visible} showClusters={mode===1} heat={mode===0} choose={live?undefined:show}
+      shared={live?local.groups:undefined} chooseShared={published}/>
+    <View style={{position:"absolute",left:14,right:14,top:insets.top+7,gap:10}} pointerEvents="box-none">
+      <View style={[s.row,{gap:8}]}>
+        <Surface active style={{flex:1,borderRadius:25}}>
+          <StreetSearch short at={cam} choose={m=>setCam({x:m.x,y:m.y,scale:m.scale})}/>
+        </Surface>
+        <Surface active style={{borderRadius:25,maxWidth:"43%"}}>
+          <Select title="Servicio" compact icon="layers" options={Object.values(filters)}
+            index={keys.indexOf(filter)} onChange={i=>setFilter(keys[i])} testID="service-filter"/>
+        </Surface>
       </View>
-      <View style={[s.rule,{backgroundColor:"#c8d0f4"}]}/>
-      <View style={s.row}>
-        <View style={s.grow}><Row testID="explore-services" label="Luz y agua" detail="INEGI · 2024" icon="light" onPress={()=>router.push("/servicios")}/></View>
-        <View style={{width:1,height:40,backgroundColor:"#c8d0f4"}}/>
-        <View style={[s.grow,{flex:1.12}]}><Row testID="explore-grid" label="Zonas CDMX" detail="2019–2022" onPress={()=>router.push("/zonas")}/></View>
+      <Surface style={{width:community?310:222,maxWidth:"100%",borderRadius:24,alignSelf:"center",overflow:"hidden"}}>
+        <Segments testID="map-layer" options={community?["Calor","Archivo","Miracalle"]:["Calor","Reportes"]} index={mode} onChange={setMode}/>
+      </Surface>
+    </View>
+    {mode===0&&count>0&&<Surface style={{position:"absolute",left:14,bottom:bottom+94,borderRadius:19}}>
+      <View accessible accessibilityLabel="Concentración de solicitudes, de menor a mayor" style={[s.row,{gap:7,paddingHorizontal:12,paddingVertical:7}]}>
+        <Text style={{color:c.ink,fontSize:12,fontWeight:"500"}}>Menos</Text>
+        <Svg width={82} height={8}><Defs><LinearGradient id="heat">
+          {mapPalette.map((value,i)=><Stop key={value} offset={i/(mapPalette.length-1)} stopColor={value}/>)}
+        </LinearGradient></Defs><Rect width={82} height={8} rx={4} fill="url(#heat)"/></Svg>
+        <Text style={{color:c.ink,fontSize:12,fontWeight:"500"}}>Más</Text>
       </View>
+    </Surface>}
+    <View style={[s.row,{position:"absolute",left:14,right:14,bottom,gap:10}]}>
+      <Surface active style={{borderRadius:28,flex:1}}>
+        <Pressable accessibilityRole="button" testID="map-results" onPress={openResults}
+          style={({pressed})=>[s.row,{minHeight:58,paddingHorizontal:15,opacity:pressed?.6:1,gap:9}]}>
+          <Icon name="list" color={c.ink} size={20}/><View style={s.grow}>
+            <Text style={[s.label,{fontSize:15}]} numberOfLines={1} adjustsFontSizeToFit>{live?error?"Reintentar":count?format(count)+(count===1?" reporte":" reportes"):"Ver reportes":count?format(count)+(count===1?" solicitud":" solicitudes"):noResults}</Text>
+            <Text style={{fontSize:13,color:c.ink}}>{live?error?"Sin conexión":result?.more?"Últimos 500":"Miracalle":count?periodFor(visible,cam):"Sin registros aquí"}</Text>
+          </View>
+        </Pressable>
+      </Surface>
+      <Surface tint={c.blue} active style={{borderRadius:30}}>
+        <Pressable testID="report-start" accessibilityRole="button" accessibilityLabel="Reportar" onPress={()=>{beginReport(cam);router.push({pathname:"/reportar",params:{topic:reportTopic(filter)}});}}
+          style={[s.row,{gap:6,paddingHorizontal:20,minHeight:58,justifyContent:"center"}]}>
+          <Icon name="plus" size={21} color={c.white}/><Text style={[s.label,{fontSize:18,color:c.white}]}>Reportar</Text>
+        </Pressable>
+      </Surface>
     </View>
-    <View style={s.group}>
-      <Text style={s.h2}>{saved.length?"Tus zonas y otras ciudades":"¿Qué preocupa en cada ciudad?"}</Text>
-      <Text style={s.note}>Problema más mencionado por adultos entre diez temas de servicios. INEGI · ENSU, septiembre de 2026.</Text>
-      <View style={[s.card,{gap:0,paddingVertical:0}]}>{places.map((a,i)=><View key={a.id}>{i>0&&<View style={s.rule}/>}<AreaRow area={a}/></View>)}</View>
-    </View>
-    <View style={[s.card,{backgroundColor:"#ffedbd",borderWidth:0,gap:0}]}>
-      <Text style={s.h2}>Antes de mudarte</Text>
-      <Row label="Comparar dos zonas" detail="Ciudades, municipios y colonias" icon="compare" onPress={()=>router.navigate("/comparar")}/>
-      <Row label="Dónde reportar" detail="Consulta los canales oficiales" icon="book" onPress={()=>router.push("/guias")}/>
-    </View>
-    <Text style={s.note}>{notice}</Text>
-  </Page>;
+  </View>;
 }

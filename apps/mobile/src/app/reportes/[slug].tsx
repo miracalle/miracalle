@@ -5,11 +5,13 @@ import {useLocalSearchParams,router,useFocusEffect} from "expo-router";
 import type {CaseDetail} from "@miracalle/contracts/reports.ts";
 import {byId} from "@miracalle/contracts/places.ts";
 import {api,site} from "@/data";
-import {Button,Page,c,s} from "@/ui";
+import {ItemMenu} from "@/item-menu";
+import {Page,Row,c,s} from "@/ui";
 
 export default function CasePage(){
   const {slug}=useLocalSearchParams<{slug:string}>();
   const [item,setItem]=useState<CaseDetail>();
+  const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState("Consultando reporte…");
   const endpoint="public/casos/"+encodeURIComponent(slug);
   useFocusEffect(useCallback(()=>{
@@ -20,27 +22,33 @@ export default function CasePage(){
     return ()=>{active=false;};
   },[endpoint,slug]));
   async function flag(reason:string){
+    if(busy)return;
+    setBusy(true);
     try{
       await api(endpoint+"/avisar","POST",{reason});
       setItem(undefined);
       setMessage(reason==="bloquear"?"Bloqueaste al autor.":"Recibimos tu aviso y ocultamos los reportes del autor.");
     }catch{Alert.alert("No pudimos guardar el aviso","Vuelve a intentarlo o escribe a soporte@miracalle.mx.");}
+    finally{setBusy(false);}
   }
   if(!item) return <Page back><Text style={s.body}>{message}</Text></Page>;
-  return <Page back>
-    <Text style={s.tag}>Reporte vecinal · {item.observed}</Text><Text style={s.h1}>{item.title}</Text>
-    {item.hasPhoto&&<Image source={{uri:site+"/v1/"+endpoint+"/foto"}} cachePolicy="none" contentFit="contain" accessibilityLabel={"Foto aportada sobre "+item.title} style={{width:"100%",height:260,backgroundColor:c.white}}/>}
-    <Text style={s.body}>{item.summary}</Text>
-    <Text style={s.note}>Revisión automática de publicación. No hay verificación independiente ni acuse de una autoridad.</Text>
-    <Button label="Compartir enlace" icon="share" onPress={()=>void Share.share({message:site+item.path})}/>
-    <Button label={"Ver "+item.public_place} kind="light" onPress={()=>router.push(byId.get(item.area)!.path)}/>
-    <View style={s.card}>
-      <Text style={s.label}>¿Hay un problema?</Text>
-      <Text style={s.note}>Al avisar también ocultarás las publicaciones de este autor en tu dispositivo.</Text>
-      <Button label="Avisar sobre contenido o autor" icon="flag" kind="danger" onPress={()=>Alert.alert("Motivo del aviso","Si contiene datos personales se retirará de inmediato.",[
-        {text:"Datos personales",onPress:()=>void flag("privacidad")},{text:"Abuso o contenido ofensivo",onPress:()=>void flag("abuso")},{text:"Cancelar",style:"cancel"}
-      ])}/>
-      <Button label="Bloquear al autor" kind="plain" onPress={()=>void flag("bloquear")}/>
-    </View>
-  </Page>;
+  const area=byId.get(item.area);
+  return <>
+    <ItemMenu disabled={busy} items={[
+      {title:"Compartir enlace",icon:"square.and.arrow.up",run:()=>void Share.share({message:site+item.path}).catch(()=>Alert.alert("No se pudo compartir el enlace"))},
+      {title:"Avisar sobre el reporte",icon:"flag",run:()=>Alert.alert("Motivo del aviso","Se ocultarán los reportes del autor. Si hay datos personales, retiraremos este reporte de inmediato.",[
+        {text:"Datos personales",onPress:()=>void flag("privacidad")},{text:"Abuso o contenido ofensivo",onPress:()=>void flag("abuso")},{text:"Cancelar",style:"cancel"}])},
+      {title:"Bloquear al autor",icon:"hand.raised",destructive:true,run:()=>Alert.alert("¿Bloquear al autor?","Ya no verás sus publicaciones en este dispositivo.",[
+        {text:"Cancelar",style:"cancel"},{text:"Bloquear",style:"destructive",onPress:()=>void flag("bloquear")}])},
+    ]}/>
+    <Page back title="Reporte vecinal">
+      <View style={s.group}><Text style={s.h2}>{item.title}</Text>
+        <Text style={s.note}>Observado el {item.observed}</Text></View>
+      {item.hasPhoto&&<Image source={{uri:site+"/v1/"+endpoint+"/foto"}} cachePolicy="none" contentFit="contain"
+        accessibilityLabel={"Foto aportada sobre "+item.title} style={{width:"100%",height:260,backgroundColor:c.white,borderRadius:16}}/>}
+      <Text style={s.body}>{item.summary}</Text>
+      <Text style={s.note}>La revisión automática no verifica los hechos ni registra una solicitud oficial.</Text>
+      {area&&<Row label={"Ver "+item.public_place} onPress={()=>router.push(area.path)}/>}
+    </Page>
+  </>;
 }

@@ -8,7 +8,7 @@ import {urbanCountry,regions,ofRegion,regionFor,extents,amenities,measure,urbanP
   localBreaks,cutoffs,type UrbanMap} from "@miracalle/contracts/urban.ts";
 import maps from "@miracalle/contracts/urban-atlas.json";
 import refs from "@miracalle/contracts/references.json";
-import {Button,Circle,Page,Source,s} from "@/ui";
+import {Button,Page,Source,s} from "@/ui";
 import {CensusDefinition,CensusPicker,ExtentPicker} from "@/census";
 import {PlacePicker} from "@/picker";
 import {site} from "@/data";
@@ -31,7 +31,7 @@ export default function Urban(){
   const metric=measure(area,topic,extent);
   const url=site+urbanLink(region,{topic,extent,code:town?.code??""});
   const share=()=>Share.share({message:url}).catch(()=>Alert.alert("No se pudo compartir el mapa",url));
-  return <Page back testID="urban" actions={<Circle icon="share" label="Compartir mapa municipal" testID="share-urban" onPress={()=>void share()}/>}>
+  return <Page back testID="urban" menu={[{title:"Compartir mapa municipal",icon:"square.and.arrow.up",run:()=>void share()}]}>
     <View style={s.group}>
       <Text accessibilityRole="header" style={s.h1}>Por municipio</Text>
       <Text style={s.note}>INEGI · Censo 2020 · Entorno urbano</Text>

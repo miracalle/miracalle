@@ -1,5 +1,5 @@
 import sources from "@miracalle/contracts/references.json";
-import {app,series,environment,services,compareTowns,national,serviceGrid,catalog,chalco,suac,type PageInfo} from "./site";
+import {heat,app,series,environment,services,compareTowns,national,serviceGrid,catalog,chalco,suac,type PageInfo} from "./site";
 
 export type Publication={
   page:PageInfo;
@@ -11,6 +11,9 @@ export type Publication={
 };
 
 export const publications:Publication[]=[
+  {page:heat,published:"2026-12-15T03:16:00Z",title:"Mapa de calor y solicitudes por colonia",
+    summary:"Recorre las calles y abre los registros de 2022 en CDMX y de alumbrado en Chalco de 2025–2026. Puedes marcar un cruce, agregar una foto y guardar un borrador privado en este navegador.",
+    sources:["archive","chalcoLights","geo","osm"]},
   {page:services,published:"2026-12-14T22:47:43Z",title:"Alumbrado, fugas y pipas en 2,478 municipios y alcaldías",
     summary:"Explora los inventarios de luminarias y 4,186,627 solicitudes de tres servicios en 2024. El mapa distingue los ceros de los datos faltantes y explica qué inventarios permiten calcular un porcentaje.",
     sources:["government","governmentResults","lightingTable","requestsTable","municipalFrame"]},

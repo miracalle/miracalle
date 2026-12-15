@@ -1,4 +1,4 @@
-import {byId,email} from "@miracalle/contracts/places.ts";
+import {placeFor,email} from "@miracalle/contracts/places.ts";
 import {categories,type CaseDetail} from "@miracalle/contracts/reports.ts";
 import type {Store} from "./store.ts";
 
@@ -8,13 +8,13 @@ const iso=(time:number)=>new Date(time*1000).toISOString();
 const date=new Intl.DateTimeFormat("es-MX",{dateStyle:"long",timeZone:"America/Mexico_City"});
 const headers={"Cache-Control":"private, no-store, no-transform","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer"};
 const style=`
-*{box-sizing:border-box}body{margin:0;background:#fffaf0;color:#141d42;font:1.07rem/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#141d42;font:1.07rem/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
 a{color:#163bb9;text-underline-offset:.2em}a:focus-visible{outline:3px solid #a53521;outline-offset:4px}
 header,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:.9rem}
-header,footer{padding:1rem 0;border-bottom:1px solid #dbd6ce}header a:first-child{font-weight:900;text-decoration:none;font-size:1.35rem;margin-right:auto}
-footer{border-top:1px solid #dbd6ce;border-bottom:none;margin-top:2.5rem;padding-bottom:3rem;font-size:.94rem}
+header,footer{padding:1rem 0;border-bottom:1px solid #e1e6ef}header a:first-child{font-weight:900;text-decoration:none;font-size:1.35rem;margin-right:auto}
+footer{border-top:1px solid #e1e6ef;border-bottom:none;margin-top:2.5rem;padding-bottom:3rem;font-size:.94rem}
 .wrap{width:min(91%,760px);margin:auto}main{padding-top:2rem}h1,h2{line-height:1.14;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(2rem,5vw,3.15rem);margin:.75rem 0 1.4rem}
-h2{font-size:1.4rem}article,aside{padding:clamp(1rem,4vw,1.75rem);margin:1rem 0;border-radius:20px;border:1px solid #e4dfd3;background:white}
+h2{font-size:1.4rem}article,aside{padding:clamp(1rem,4vw,1.75rem);margin:1rem 0;border-radius:20px;background:#f4f6f9}
 header+main article>:first-child{margin-top:0}article>:last-child,aside>:last-child{margin-bottom:0}aside{background:#e6eaff;border:0}
 small,figcaption,.meta{color:#505978;font-size:.95rem}.tag{color:#173cb7;font-size:.81rem;text-transform:uppercase;font-weight:800;letter-spacing:.08em}
 figure{margin:1rem 0}img{display:block;max-width:100%;height:auto;max-height:80vh;border-radius:14px;margin:.8rem auto}
@@ -46,7 +46,7 @@ const gone=()=>html({path:"",title:"Reporte no disponible",description:"No hay u
   body:'<h1>Reporte no disponible</h1><p>Esta dirección no contiene un reporte público.</p><a href="/reportes">Ver reportes vecinales</a>'});
 
 function detail(row:CaseDetail){
-  const area=byId.get(row.area)!;
+  const area=placeFor(row.area)!;
   const photo="/v1/public/casos/"+row.path.slice("/reportes/".length)+"/foto";
   const posted=iso(row.published_at);
   const label=esc(categories[row.topic])+" en "+esc(area.name);
@@ -62,7 +62,7 @@ function detail(row:CaseDetail){
     </article>
     <aside><strong>Fuente · Aporte vecinal</strong>
       <p>Miracalle revisó el contenido de forma automática antes de publicarlo. El estado actual de la calle sigue sin verificar. Este reporte no abre un folio oficial.</p>
-      <p><a href="${help}">Avisar de un problema o solicitar retiro</a></p>
+      <p><a href="/#avisar-${esc(row.path.slice(10))}">Avisar o bloquear al autor</a> · <a href="${help}">Solicitar retiro</a></p>
     </aside>
     <nav><a href="${esc(area.path)}">Servicios en ${esc(area.name)}</a><a href="/reportes">Otros reportes</a></nav>`});
 }
