@@ -1,4 +1,6 @@
 "use client";
+import {finishFilter} from "./keyboard";
+import {MenuPicker} from "./menu-picker";
 import {useMemo,useState} from "react";
 import {normalize} from "@miracalle/contracts/places.ts";
 import {regionFor,describeRegion,type Region,type UrbanMap} from "@miracalle/contracts/urban.ts";
@@ -72,10 +74,8 @@ export function AreaTable<T extends Area>({rows,region,code,select,link,caption,
   return <section className="urban-list">
     <h2>{region?"Datos por "+(region.code==="09"?"alcaldía":"municipio"):"Explora las 32 entidades"}</h2>
     <div className="grid-pickers">
-      <label>Filtrar {name}<input type="search" autoComplete="off" value={term} placeholder="Nombre o clave" onChange={e=>filter(e.target.value)}/></label>
-      <label>Ordenar por<select value={sort} onChange={e=>order(e.target.value)}>
-        <option value="name">Nombre</option><option value="high">Mayor valor</option><option value="low">Menor valor</option>
-      </select></label>
+      <label>Filtrar {name}<input type="search" autoCorrect="off" enterKeyHint="done" onKeyDown={finishFilter} autoComplete="off" value={term} placeholder="Nombre o clave" onChange={e=>filter(e.target.value)}/></label>
+      <label>Ordenar por<MenuPicker label="Ordenar por" value={sort} options={[["name","Nombre"],["high","Mayor valor"],["low","Menor valor"]]} choose={order}/></label>
     </div>
     <div role="status" className="note">{data.length} de {rows.length} {name} · {caption}</div>
     {!data.length?<button className="arrow" onClick={()=>filter("")}>Borrar filtro</button>:

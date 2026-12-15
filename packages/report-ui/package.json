@@ -1,0 +1,12 @@
+{
+  "name": "@miracalle/report-ui",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "dependencies": {
+    "@miracalle/contracts": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  }
+}

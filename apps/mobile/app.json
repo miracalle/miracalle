@@ -67,7 +67,6 @@
           "backgroundColor": "#ffffff"
         }
       ],
-      "@react-native-community/datetimepicker",
       [
         "expo-location",
         {
@@ -92,6 +91,14 @@
       "eas": {
         "projectId": "8284c35f-eba6-4020-ab80-13537d8e0e87"
       }
+    },
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/8284c35f-eba6-4020-ab80-13537d8e0e87",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
     }
   }
 }

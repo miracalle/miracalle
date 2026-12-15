@@ -1,4 +1,5 @@
 "use client";
+import {MenuPicker} from "./menu-picker";
 import {useState} from "react";
 import {counts,format,normalize} from "@miracalle/contracts/places.ts";
 import history from "@miracalle/contracts/history.json";
@@ -13,8 +14,7 @@ export function Archive(){
   const max=Math.max(...rows.map(r=>r.count));
   const total=rows.reduce((acc,r)=>acc+r.count,0);
   return <>
-    <label>Tema de la solicitud<select value={topic} onChange={e=>set(e.target.value)}>
-      {Object.entries(counts).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
+    <label>Tema de la solicitud<MenuPicker label="Tema de la solicitud" value={topic} options={Object.entries(counts)} choose={set}/></label>
     <div className="table-wrap">
       <table><caption>{counts[topic]} · {format(total)} solicitudes en 43 meses</caption>
         <thead><tr><th>Mes</th><th>Solicitudes</th><th>Sin alcaldía</th></tr></thead>

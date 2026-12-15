@@ -81,7 +81,7 @@ export default function Home(){
         </Pressable>
       </Surface>
       <Surface tint={c.blue} active style={{borderRadius:30}}>
-        <Pressable testID="report-start" accessibilityRole="button" accessibilityLabel="Reportar" onPress={()=>{beginReport(cam);router.push({pathname:"/reportar",params:{topic:reportTopic(filter)}});}}
+        <Pressable testID="report-start" accessibilityRole="button" accessibilityLabel="Reportar" onPress={()=>{beginReport(cam);router.push({pathname:"/reportar",params:filter==="all"?{}:{topic:reportTopic(filter)}});}}
           style={[s.row,{gap:6,paddingHorizontal:20,minHeight:58,justifyContent:"center"}]}>
           <Icon name="plus" size={21} color={c.white}/><Text style={[s.label,{fontSize:18,color:c.white}]}>Reportar</Text>
         </Pressable>

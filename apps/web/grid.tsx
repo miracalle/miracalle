@@ -1,4 +1,5 @@
 "use client";
+import {MenuPicker} from "./menu-picker";
 import {useState} from "react";
 import {counts,format} from "@miracalle/contracts/places.ts";
 import {palette} from "@miracalle/contracts/map.ts";
@@ -19,13 +20,8 @@ export function ServiceGrid(){
   const move=(step:number)=>set({...view,cell:rows[(index+step+rows.length)%rows.length].id});
   return <div className="atlas" ref={panel}>
     <div className="grid-pickers">
-      <label>Servicio<select value={topic} onChange={e=>set({district,topic:e.target.value as GridTopic})}>
-        {gridTopics.map(t=><option key={t} value={t}>{counts[t]}</option>)}
-      </select></label>
-      <label>Acercar a una alcaldía<select value={district} onChange={e=>set({district:e.target.value,topic})}>
-        <option value="todas">Toda la CDMX</option>
-        {gridBoroughs.map(b=><option key={b.code} value={b.code}>{b.area.name}</option>)}
-      </select></label>
+      <label>Servicio<MenuPicker label="Servicio" value={topic} options={gridTopics.map(t=>[t,counts[t]] as const)} choose={topic=>set({district,topic})}/></label>
+      <label>Acercar a una alcaldía<MenuPicker label="Acercar a una alcaldía" value={district} options={[["todas","Toda la CDMX"],...gridBoroughs.map(b=>[b.code,b.area.name] as const)]} choose={district=>set({district,topic})}/></label>
     </div>
     <div className="map-layout service-grid">
       <div className="map-surface">

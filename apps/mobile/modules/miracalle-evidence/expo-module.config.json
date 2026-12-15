@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["MiracalleEvidenceModule"]
+  },
+  "android": {
+    "modules": ["mx.miracalle.evidence.MiracalleEvidenceModule"]
+  }
+}

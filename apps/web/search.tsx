@@ -1,5 +1,6 @@
 "use client";
-import {useEffect,useMemo,useState} from "react";
+import {useEffect,useMemo,useRef,useState} from "react";
+import {useVisibleResults} from "./keyboard";
 import {findAreas,areaLabel,normalize} from "@miracalle/contracts/places.ts";
 import {baseView,regionFor,regions,regionPath,searchTowns,urbanLink,type UrbanView} from "@miracalle/contracts/urban.ts";
 import directory from "@miracalle/contracts/town-index.json";
@@ -40,6 +41,8 @@ export function Search({view,service}:{view?:UrbanView;service?:ServiceView}){
   const [active,setActive]=useState(-1);
   const matches=useMemo(()=>options(text,view,service),[text,view,service]);
   const shown=open&&!!text.trim();
+  const results=useRef<HTMLDivElement>(null);
+  useVisibleResults(results,shown);
   const label=service?"Buscar municipio, alcaldía o clave de 2024":view?"Buscar municipio, localidad o clave":"Buscar ciudad, municipio o alcaldía";
   useEffect(()=>{
     if(shown&&active>=0)document.getElementById("option-"+active)?.scrollIntoView({block:"nearest"});
@@ -55,11 +58,12 @@ export function Search({view,service}:{view?:UrbanView;service?:ServiceView}){
     else setOpen(true);
   }} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))end();}}>
     <Icon name="search" size={23}/>
-    <input type="search" aria-label={label} autoComplete="off" placeholder={service?"Municipio, alcaldía o clave":view?"Municipio, localidad o clave":"Busca tu ciudad o municipio"} value={text}
+    <input type="search" autoCorrect="off" enterKeyHint="search" aria-label={label} autoComplete="off" placeholder={service?"Municipio, alcaldía o clave":view?"Municipio, localidad o clave":"Busca tu ciudad o municipio"} value={text}
       role="combobox" aria-controls="results" aria-expanded={shown} aria-autocomplete="list"
       aria-activedescendant={shown&&active>=0?"option-"+active:undefined}
       onFocus={()=>setOpen(true)} onChange={e=>{setText(e.target.value);setOpen(true);setActive(-1);}}
       onKeyDown={e=>{
+        if(e.nativeEvent.isComposing)return;
         if(e.key==="Escape"){e.preventDefault();end();}
         if(["ArrowDown","ArrowUp"].includes(e.key)&&matches.length){
           e.preventDefault();setOpen(true);
@@ -67,7 +71,7 @@ export function Search({view,service}:{view?:UrbanView;service?:ServiceView}){
         }
       }}/>
     <button aria-label="Buscar"><Icon name="arrow"/></button>
-    <div id="results" role="listbox" aria-label="Lugares encontrados" hidden={!shown}>
+    <div id="results" ref={results} role="listbox" aria-label="Lugares encontrados" hidden={!shown}>
       {matches.length?matches.map((a,i)=><a id={"option-"+i} role="option" tabIndex={-1} aria-selected={i===active} key={a.path} href={a.path}
         onMouseDown={e=>e.preventDefault()} onClick={end} onMouseMove={()=>setActive(i)}>
         <div>{a.label}<small>{a.context}</small></div><Icon name="next" size={15}/></a>):

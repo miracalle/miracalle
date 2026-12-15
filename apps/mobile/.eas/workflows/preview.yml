@@ -1,0 +1,24 @@
+name: Vista previa de Miracalle
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        type: choice
+        description: Elige una compilación de prueba sin publicar en tiendas
+        options: [android, ios]
+        required: true
+jobs:
+  android:
+    if: ${{ inputs.platform == 'android' }}
+    type: build
+    environment: preview
+    params:
+      platform: android
+      profile: preview
+  ios:
+    if: ${{ inputs.platform == 'ios' }}
+    type: build
+    environment: preview
+    params:
+      platform: ios
+      profile: simulator

@@ -3,6 +3,7 @@ import type {ReactNode} from "react";
 import localFont from "next/font/local";
 import "./style.css";
 import "./city.css";
+import "./menu.css";
 import {notice} from "@miracalle/contracts/places.ts";
 import {origin,repository} from "@/site";
 import Icon from "@/icon";
@@ -13,7 +14,7 @@ const dmSans=localFont({
   weight:"100 1000",display:"swap",adjustFontFallback:"Arial",variable:"--font-dm"
 });
 
-export const viewport:Viewport={themeColor:"#183dc7"};
+export const viewport:Viewport={themeColor:"#183dc7",interactiveWidget:"resizes-content"};
 export const metadata:Metadata={
   metadataBase:new URL(origin),applicationName:"Miracalle",appleWebApp:{capable:true,title:"Miracalle",statusBarStyle:"default"},
   icons:{icon:[{url:"/favicon.png",type:"image/png",sizes:"96x96"},{url:"/miracalle.svg",type:"image/svg+xml"}],apple:"/apple-touch-icon.png"},

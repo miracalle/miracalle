@@ -1,4 +1,5 @@
 "use client";
+import {MenuPicker,numbered} from "./menu-picker";
 import {useCallback,useRef} from "react";
 import {format} from "@miracalle/contracts/places.ts";
 import {regionFor,describeRegion,type Region,type UrbanMap} from "@miracalle/contracts/urban.ts";
@@ -57,9 +58,7 @@ export function ServiceExplorer({area,region,map,rows}:Props){
     <div className="urban-toolbar" ref={surface} tabIndex={-1}>
       <div className="urban-head"><Search service={view}/></div>
       <div className="urban-controls">
-        <label>Indicador de 2024<select value={topic} onChange={e=>set({...view,topic:Number(e.target.value)})}>
-          {serviceTopics.map((t,i)=><option key={t.id} value={i}>{t.label}</option>)}
-        </select></label>
+        <label>Indicador de 2024<MenuPicker label="Indicador de 2024" value={topic} options={numbered(serviceTopics.map(t=>t.label))} choose={topic=>set({...view,topic})}/></label>
       </div>
     </div>
     <div className="map-layout urban-layout">
