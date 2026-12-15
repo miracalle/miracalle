@@ -28,7 +28,11 @@ test("Mexican Spanish storefront copy fits both providers",()=>{
 });
 test("Both storefronts disclose sources and the private nature of a draft",()=>{
   for(const copy of [apple.description,play.fullDescription]){
-    for(const ref of [refs.tables,refs.geo,refs.environment,refs.censusBounds,refs.government,refs.governmentResults,refs.municipalFrame,refs.archive,refs.chalcoLights])assert.ok(copy.includes(ref.url));
+    const lines=new Set(copy.split("\n"));
+    for(const ref of [refs.tables,refs.geo,refs.environment,refs.censusBounds,refs.government,refs.governmentResults,refs.municipalFrame,refs.archive,refs.chalcoLights]){
+      assert.ok(lines.has(ref.url),ref.url);
+    }
+    assert.ok(lines.has(osmSource)&&lines.has(streetSource));
     assert.match(copy,/No representa a ninguna entidad de gobierno/);
     assert.match(copy,/borradores se guardan en el dispositivo/);
     assert.ok(copy.includes(areas.length+" áreas urbanas"));
@@ -46,11 +50,10 @@ test("Both storefronts disclose sources and the private nature of a draft",()=>{
     assert.ok(copy.includes(total(true)+" de"));
   }
   for(const copy of [apple.description,play.fullDescription]){
-    assert.ok(copy.includes(osmSource)&&copy.includes(streetSource));
     assert.match(copy,/no se publican en internet/i);
     assert.match(copy,/mapa de calor/i);
   }
-  assert.ok(play.fullDescription.includes("https://miracalle.mx/terminos"));
+  assert.equal(play.fullDescription.split("\n").at(-1),"https://miracalle.mx/terminos");
   assert.ok(apple.whatsNew.length<=4000&&play.releaseNotes.length<=500);
   assert.equal(new Set(play.graphicsAltText.phoneScreenshots).size,8);
   assert.equal(listing.supportEmail,email);
