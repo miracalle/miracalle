@@ -1,10 +1,11 @@
 "use client";
 
 import {useEffect,useMemo,useRef,useState} from "react";
-import {channel,placeFor,reportPlaces} from "@miracalle/contracts/places.ts";
+import {channel,placeFor,reportPlaces,serviceDirectory} from "@miracalle/contracts/places.ts";
+import {regions} from "@miracalle/contracts/urban.ts";
 import {draftLocation,draftTopic,DraftError,forReview,localToday,readReceipt,type Draft} from "@miracalle/contracts/drafts.ts";
 import {categories,reportText,statuses,validateReport,aiConsent,publicConsent,termsConsent,type Category} from "@miracalle/contracts/reports.ts";
-import {approximate,cities,codeAt,reportAreaId,nearbyCrossing,type Junction,type Camera} from "@miracalle/contracts/streets.ts";
+import {approximate,codeAt,reportAreaId,reportCenter,nearbyCrossing,type Junction,type Camera} from "@miracalle/contracts/streets.ts";
 import {webGrant} from "./integrity";
 import {createDraft,drafts,preparePhoto,removeDraft,reportAPI} from "./browser-store";
 import {StreetMap,StreetSearch,type Cartography} from "./street-map";
@@ -21,6 +22,27 @@ const title={
   write:"Nuevo reporte",review:"Revisar reporte",list:"Mis reportes",detail:"Mi reporte",delete:"¿Eliminar borrador?",
   withdraw:"¿Retirar el reporte?",discard:"¿Descartar los cambios?",
 };
+function ReportPlace({value,region,choose}:{value:string;region:string;choose:(id:string,state:string)=>void}){
+  const towns=useMemo(()=>region?serviceDirectory.filter(t=>t.code.startsWith(region))
+    .sort((a,b)=>a.name.localeCompare(b.name,"es-MX")):[],[region]);
+  return <>
+    <label>{region?"Estado":"Ciudad o alcaldía"}<select value={region?"estado-"+region:value} onChange={e=>{
+      const id=e.target.value;
+      if(id.startsWith("estado-"))choose("",id.slice(7));
+      else choose(id,"");
+    }}>
+      <option value="">Elegir ciudad o alcaldía</option>
+      {reportPlaces.map(a=><option key={a.id} value={a.id}>{a.name} · {a.district?"CDMX":a.state}</option>)}
+      <optgroup label="Otros municipios por estado">
+        {regions.filter(r=>r.code!=="09").map(r=><option key={r.code} value={"estado-"+r.code}>{r.name}</option>)}
+      </optgroup>
+    </select></label>
+    {region&&<label>Municipio<select value={value} onChange={e=>choose(e.target.value,region)}>
+      <option value="">Elegir municipio</option>
+      {towns.map(t=><option key={t.code} value={t.area}>{t.name}</option>)}
+    </select></label>}
+  </>;
+}
 function newDraft(topic:Category,area=""):Draft{
   return {id:crypto.randomUUID(),topic,street:"",summary:"",area,observed:localToday()};
 }
@@ -36,6 +58,8 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
   const [saved,setSaved]=useState<Draft[]>([]);
   const [stage,setStage]=useState<Stage>(start==="reportar"?"write":"list");
   const [fromList,setFromList]=useState(start==="mis-reportes");
+  const [stateFilter,filterByState]=useState("");
+  const region=item.area.startsWith("mx-")?item.area.slice(3,5):stateFilter;
   const [chosen,setMap]=useState<Camera>();
   const [junctions,setJunctions]=useState<Junction[]>([]);
   const [checks,setChecks]=useState(blankChecks);
@@ -49,15 +73,14 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
   const area=placeFor(item.area);
   const map=useMemo<Camera>(()=>{
     if(chosen)return chosen;
-    const spot=area?.district?data?.atlas.zones.find(z=>z.code===area.district&&codeAt(data.atlas,z)===area.district)
-      :cities.find(city=>city.name===area?.name);
+    const spot=area&&reportCenter(data?.atlas,area.id);
     return spot?{x:spot.x,y:spot.y,scale:1.5}:{...cam,scale:Math.max(2.4,cam.scale)};
   },[area,chosen,cam,data?.atlas]);
   const contact=!item.unclassified&&area&&channel(area,item.topic);
   const share=!item.unclassified&&reportText(item);
   const receipt=item.receipt;
   const needsUpdate=item.pending||receipt?.status==="published";
-  const showMap=!area||!!area.district||area.id==="toluca"||area.id==="chalco";
+  const showMap=area?!!area.district||area.id==="toluca"||area.id==="chalco":!region;
   const displayedPin=enabled&&stage==="review"&&item.pin?approximate(item.pin):item.pin;
   const canEdit=!receipt&&!item.pending;
   const updating=stage==="write"||stage==="review";
@@ -126,13 +149,13 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
     if(file)void run(async()=>patch({photo:await preparePhoto(file)}));
   }
   function point(next:Camera,street?:string){
-    setTouched(true);setMap(next);
+    filterByState("");setTouched(true);setMap(next);
     const code=data&&codeAt(data.atlas,next);
     const area=code&&reportAreaId(code);
     patch(draftLocation(item,area||"",next,street));
   }
   function openDraft(d:Draft){
-    setItem(d);setChecks(blankChecks());setChanged(false);setFromList(true);
+    filterByState("");setItem(d);setChecks(blankChecks());setChanged(false);setFromList(true);
     setMap(d.pin?{...d.pin,scale:3}:undefined);setTouched(!!d.pin);
     step("detail");
   }
@@ -203,7 +226,7 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
           :stage==="review"?<button className="submit-report" disabled={busy||(enabled?!checks.every(Boolean):item.pending)}
             onClick={()=>void run(()=>enabled?submit():keep(item))}>{enabled?"Publicar":"Guardar"}</button>
           :stage==="list"?<button className="icon-act" disabled={busy} aria-label="Nuevo reporte" onClick={()=>{
-            setItem(newDraft(initialTopic));setMap(undefined);setTouched(false);setChecks(blankChecks());setChanged(false);setFromList(false);step("write");
+            filterByState("");setItem(newDraft(initialTopic));setMap(undefined);setTouched(false);setChecks(blankChecks());setChanged(false);setFromList(false);step("write");
           }}><Icon name="plus"/></button>
           :stage==="detail"?<details className="item-menu">
             <summary aria-label="Más opciones"><Icon name="more"/></summary>
@@ -255,12 +278,9 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
               {!touched&&<button className="use-center" onClick={()=>point(map)}>Usar este punto</button>}
               {touched&&!item.pin&&<p>Fuera de cobertura. Elige la ciudad y escribe la calle.</p>}
             </div>}
-            <label>Ciudad o alcaldía<select value={item.area} onChange={e=>{
-              setMap(undefined);setTouched(false);patch(draftLocation(item,e.target.value));
-            }}>
-              <option value="">Elegir ciudad o alcaldía</option>
-              {reportPlaces.map(a=><option key={a.id} value={a.id}>{a.name} · {a.district?"CDMX":a.state}</option>)}
-            </select></label>
+            <ReportPlace value={item.area} region={region} choose={(id,state)=>{
+              filterByState(state);setMap(undefined);setTouched(false);patch(draftLocation(item,id));
+            }}/>
             <label>Calle y cruce<input autoCorrect="off" enterKeyHint="next" onKeyDown={e=>{
               if(e.key==="Enter"&&!e.nativeEvent.isComposing){e.preventDefault();description.current?.focus();}
             }} value={item.street} placeholder="Sin número de casa" autoComplete="off" maxLength={90}
@@ -273,7 +293,7 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
         {(stage==="review"||stage==="detail")&&<div className="report-preview">
           <p className="report-state">{stage==="review"?"Vista previa":receipt?statuses[receipt.status]:item.pending?"Envío por confirmar":"Borrador privado"}</p>
           <h3>{draftTopic(item)}{item.street&&" · "+item.street}</h3>
-          <p>{[area?.name,item.observed].filter(Boolean).join(" · ")}</p>
+          <p>{[area?.label,item.observed].filter(Boolean).join(" · ")}</p>
           <p>{item.summary}</p>
           {data&&displayedPin&&<div className="preview-location"><StreetMap data={data} cam={map} onCamera={setMap} selected={displayedPin} locate={false}/></div>}
           {displayedPin&&enabled&&stage==="review"&&<p>El punto público se redondea a una cuadrícula de 250 m.</p>}

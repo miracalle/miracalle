@@ -110,7 +110,15 @@ def map_sheet(code, shapes):
     else:
         raise ValueError("Revisar la simplificación de "+code)
     print(code,len(keys),grid,round(tol),shapely.count_coordinates(simplified),f"{delta:.2%}",flush=True)
-    return dict(grid=grid, view=bounds(frame,grid), parts=[vector(k,g,grid) for k,g in zip(keys,simplified)])
+    parts = [vector(k,g,grid) for k,g in zip(keys,simplified)]
+    anchors = {}
+    for item, geom in zip(parts, simplified):
+        x,y,w,h = item["box"]
+        piece = largest(geom)
+        if not piece.contains(shapely.Point((x+w/2)*grid, -(y+h/2)*grid)):
+            point = piece.representative_point()
+            anchors[item["code"]] = [round(point.x/grid, 3), round(-point.y/grid, 3)]
+    return dict(grid={"meters":grid, "anchors":anchors}, view=bounds(frame,grid), parts=parts)
 
 
 def render(services=False):
@@ -137,6 +145,7 @@ if __name__ == "__main__":
     cli.add_argument("--services",action="store_true")
     args=cli.parse_args()
     maps = render(args.services)
-    # Scale in metres per SVG unit for local lookup in Mexico ITRF2008 / LCC.
+    # Metres per SVG unit and interior label points for nonconvex municipalities.
     grids = {code: sheet.pop("grid") for code, sheet in maps.items()}
+    del grids["00"]
     save({"service-atlas": maps, "service-grid": grids} if args.services else {"urban-atlas": maps}, args.verify)

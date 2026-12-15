@@ -1,5 +1,9 @@
 import references from "./references.json" with { type:"json" };
 import catalog from "./catalog.json" with { type: "json" };
+import country from "./mexico.json" with {type:"json"};
+import historic from "./town-index.json" with {type:"json"};
+import changes from "./service-names.json" with {type:"json"};
+import snapshot from "./environment.json" with {type:"json"};
 
 export const { areas, topics, ensu, locatel, revision } = catalog;
 export type Area = typeof areas[number];
@@ -26,7 +30,19 @@ export type ReportArea=Pick<Area,"id"|"name"|"state"|"district"|"label"|"path">;
 export const reportPlaces:ReportArea[]=[
   ...areas,{id:"chalco",path:"/mx/estado-de-mexico/chalco/alumbrado",name:"Chalco",district:null,state:"Estado de México",label:"Chalco, Estado de México"},
 ];
-export const placeFor=(id:string)=>reportPlaces.find(area=>area.id===id);
+const names=new Map(historic.map(row=>[row.code,row.name]));
+for(const [code,name] of Object.entries(changes))names.set(code,name);
+const areaIds=new Map(country.points.map(p=>[p.code.slice(0,5),p.id]));
+areaIds.set("15025","chalco");
+export const serviceDirectory=Array.from(names,([code,name])=>({code,name,aliases:[],area:areaIds.get(code)??"mx-"+code}));
+const reportIndex=new Map(reportPlaces.map(place=>[place.id,place]));
+for(const {code,name,area} of serviceDirectory){
+  if(reportIndex.has(area))continue;
+  const region=snapshot.regions.find(r=>r.code===code.slice(0,2))!;
+  reportIndex.set(area,{id:area,name,state:region.name,district:null,label:name+", "+region.name,
+    path:"/servicios/"+region.slug+"#luminarias/"+code});
+}
+export const placeFor=(id:string)=>reportIndex.get(id);
 export const featured = ["toluca", "monterrey", "guadalajara"].map(id => byId.get(id)!);
 export const percent = (n: number) => n.toFixed(1) + " %";
 export const interval = (m: Metric) => `${m.low.toFixed(1)} a ${percent(m.high)}`;
@@ -58,5 +74,6 @@ export const channels = {
 export const water = {name:"Ciudad de México",title:"Línea H2O · *426",url:references.water.url,text:"Para fugas o problemas de suministro en CDMX, llama al *426. Indica el cruce y si el agua sale de la calle o de una toma."};
 export function channel(area:ReportArea, topic?:string) {
   if (area.district) return topic === "agua" ? water : channels.cdmx;
+  if(area.id.startsWith("mx-"))return;
   return Object.values(channels).find(c => c.name === area.name && (area.id !== "monterrey" || !topic || topic === "bache"));
 }

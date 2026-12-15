@@ -8,6 +8,7 @@
   .menu-picker select,.select-service .menu-picker select,.menu-picker select::picker(select){appearance:base-select}
   .menu-picker select::picker(select){padding:5px;border:1px solid #101d3314;box-shadow:0 6px 30px #14243e24;border-radius:17px;max-height:min(68dvh,470px);min-width:min(230px,85vw);max-width:calc(100vw - 20px);margin-block:4px;color:var(--ink);font-family:inherit;background:white}
   .menu-picker select::picker-icon{color:var(--muted)}
+  .select-service .menu-picker select{display:flex;align-items:center}
   .select-service .menu-picker select::picker-icon{display:none}
   .menu-picker option{display:flex;align-items:center;gap:12px;min-height:44px;white-space:normal;font-size:16px;font-weight:500;line-height:1.35;padding:9px 13px;border-radius:11px}
   .menu-picker option:checked{color:var(--blue);font-weight:620}

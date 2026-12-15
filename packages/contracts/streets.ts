@@ -1,5 +1,5 @@
 import type {Regional} from "./regional.ts";
-import {areas, normalize} from "./places.ts";
+import {areas, normalize, placeFor} from "./places.ts";
 import type {IconName} from "./icons.ts";
 import refs from "./references.json" with {type:"json"};
 
@@ -158,6 +158,12 @@ export function codeAt(atlas:Atlas,p:Point){
   }
   return "";
 }
+export function reportCenter(atlas:Atlas|undefined,area:string):Point|undefined{
+  if(area==="toluca")return cities[2];
+  if(area==="chalco")return cities[1];
+  const code=placeFor(area)?.district;
+  return code?atlas?.zones.find(z=>z.code===code&&codeAt(atlas,z)===code):undefined;
+}
 export function validCell(limits:Atlas["limits"],area:string,value:unknown):value is Point{
   if(!value||typeof value!=="object"||Array.isArray(value)||Object.keys(value).length!==2)return false;
   const p=value as Point;
@@ -229,8 +235,9 @@ export function nearZone(list:Zone[],cam:Camera,frame:Frame,at:Point){
   return best;
 }
 const readable=(name:string)=>normalize(name).replace(/[.,()-]/g," ").replace(/\s+/g," ").trim();
-export function suggestions(atlas:Atlas,base:Base|undefined,query:string,from:Point):Match[]{
+export function suggestions(atlas:Atlas,base:Base|undefined,query:string,from:Point & Pick<Camera,"regional"|"indicator">):Match[]{
   const input=readable(query);
+  if(from.regional)return from.regional.suggest(input,from,from.indicator);
   if(!input)return cities;
   const words=input.split(" ");
   const choices=new Map<string,Match & {rank:number}>();
@@ -268,6 +275,10 @@ export function labelsFor(base:Base,cam:Camera,frame:Frame,occupied:Box[]=[],zon
   const labels:MapLabel[]=[];
   const box=bounds(cam,frame);
   const filled=occupied.slice();
+  if(cam.origin){
+    const p=position(cam.origin,cam,frame);
+    filled.push([p.x-10,p.y-10,p.x+10,p.y+10]);
+  }
   function add(x:number,y:number,title:string,type:MapLabel["type"],angle:number,size:number){
     const pixel=position({x,y},cam,frame);
     const width=title.length*size*(type==="place"?.6:.54);
@@ -278,8 +289,16 @@ export function labelsFor(base:Base,cam:Camera,frame:Frame,occupied:Box[]=[],zon
     labels.push({...pixel,title,type,size,angle});filled.push(area);
   }
   if(cam.regional){
+    const current=cam.regional.at(cam);
+    if(current){
+      add(current.x,current.y,current.name,"place",0,14);
+      if(!labels.length&&cam.origin&&current.inside(cam.origin)){
+        const above={x:cam.origin.x,y:cam.origin.y-30/cam.scale};
+        if(current.inside(above))add(above.x,above.y,current.name,"place",0,14);
+      }
+    }
     for(const town of cam.regional.visible(box)){
-      if(within(town.x,town.y,box))add(town.x,town.y,town.name,"place",0,13);
+      if(town!==current&&within(town.x,town.y,box))add(town.x,town.y,town.name,"place",0,13);
     }
     return labels;
   }

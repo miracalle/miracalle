@@ -4,7 +4,7 @@ import {useSafeAreaInsets} from "react-native-safe-area-context";
 import {findAreas,areaLabel,normalize} from "@miracalle/contracts/places.ts";
 import {findNeighborhoods,neighborhoodLabel,neighborhoods} from "@miracalle/contracts/neighborhood.ts";
 import {censusPlaces,municipalMatches} from "@miracalle/contracts/municipal.ts";
-import {servicePlaces,serviceMatches} from "@miracalle/contracts/service-directory.ts";
+import {servicePlaces,serviceMatches,additionalReportPlaces} from "@miracalle/contracts/service-directory.ts";
 import {Circle, Icon, c, s} from "@/ui";
 
 function exploreMatches(query:string){
@@ -23,6 +23,7 @@ export function PlacePicker({label,value,choose,local=false,testID,search=false,
   const matches=!visible?[]:census==="services"?servicePlaces(query,within):census==="map"?censusPlaces(query,within):census==="compare"?municipalMatches(query):local?findNeighborhoods(query).map(n=>({id:String(neighborhoods.indexOf(n)),title:neighborhoodLabel(n)})):[
     ...(report&&"chalco estado de mexico".includes(normalize(query))?[{id:"chalco",title:"Chalco · Estado de México"}]:[]),
     ...findAreas(query).filter(a=>!onlyDistricts||!!a.district).map(a=>({id:a.id,title:areaLabel(a)})),
+    ...(report&&query.trim()?additionalReportPlaces(query):[]),
     ...(census==="explore"&&query.trim()?exploreMatches(query):[]),
   ];
   const candidates=matches.filter(row=>row.id!==exclude);

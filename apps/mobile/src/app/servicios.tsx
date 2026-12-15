@@ -39,12 +39,12 @@ function ServiceDetail({row,topic}:{row:ServiceSummary;topic:number}){
 }
 
 export default function Services(){
-  const params=useLocalSearchParams<{code?:string}>();
+  const params=useLocalSearchParams<{code?:string;topic?:string}>();
   const [code,select]=useState(()=>{
     const initial=params.code??"00";
     return validCodes.has(initial)||regionFor(initial)?.code===initial?initial:"00";
   });
-  const [topic,choose]=useState(0);
+  const [topic,choose]=useState(()=>serviceTopics[Number(params.topic)]?Number(params.topic):0);
   const region=regionFor(code);
   const rows=useMemo(()=>serviceRows(region),[region]);
   const lookup=useMemo(()=>new Map(rows.map(r=>[r.code,r])),[rows]);
