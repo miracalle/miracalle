@@ -21,7 +21,7 @@
   "devDependencies": {
     "@expo-google-fonts/dm-sans": "^0.4.2",
     "@types/dom-chromium-ai": "^0.0.18",
-    "@types/node": "24",
+    "@types/node": "26",
     "@types/react": "~19.3.0",
     "@types/react-dom": "19",
     "sharp": "0.35.6",
