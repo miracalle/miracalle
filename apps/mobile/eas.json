@@ -15,6 +15,14 @@
       },
       "channel": "production"
     },
+    "community": {
+      "extends": "production",
+      "channel": "community",
+      "env": {
+        "EXPO_PUBLIC_COMMUNITY": "enabled",
+        "EXPO_PUBLIC_SITE_URL": "https://miracalle.mx"
+      }
+    },
     "simulator": {
       "extends": "preview",
       "ios": {

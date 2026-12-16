@@ -2,9 +2,14 @@ import {channels,water,notice,byId,ensu,locatel,email,archiveNote,sourceNote} fr
 import refs from "@miracalle/contracts/references.json";
 import {localitySource,osmSource,osmDataset,streetSource} from "@miracalle/contracts/streets.ts";
 import {safety} from "@miracalle/contracts/reports.ts";
-import {privatePrivacy,privateTerms} from "@miracalle/contracts/policy.ts";
+import {privatePrivacy,privateTerms,privacy,terms,dataPolicy} from "@miracalle/contracts/policy.ts";
 import {privacyPage,termsPage,help,correctionForm,methods,compare,suac,guides,serviceGrid,guidePages,archive,toluca,rain,type PageInfo} from "./site";
 import {Header,Official,ReadMore} from "./components";
+
+const publishing=process.env.MIRACALLE_REPORTS==="enabled";
+const publisher=process.env.MIRACALLE_PUBLISHER?.trim();
+const address=process.env.MIRACALLE_ADDRESS?.trim();
+if(publishing&&(!publisher||!address))throw Error("Faltan los datos del responsable para el aviso de privacidad.");
 
 const official=[channels.cdmx,channels.toluca,channels.guadalajara,channels.monterrey];
 const steps=[
@@ -128,7 +133,7 @@ export function Methods(){
       <h2>Alumbrado en Chalco</h2><p>El <a href="/mx/estado-de-mexico/chalco/alumbrado">mapa de luminarias de Chalco</a> usa una cuadrícula de 0.01 grados y agrupa al menos diez reportes por zona. Mostramos por separado las filas sin ubicación, las que quedan fuera del límite y las que no alcanzan el mínimo.</p><h2>Obra pública y lluvia</h2>
       <p>El análisis de <a href={toluca.path}>Toluca</a> distingue pagos reportados y estado actual. El de <a href={rain.path}>Monterrey</a> contrasta dos modelos meteorológicos con los avisos de baches y deja visibles los datos faltantes.</p>
       <h2>Qué revisamos en los reportes</h2>
-      <p>Los reportes vecinales todavía no se publican. Cuando se habiliten, con autorización del autor, OpenAI evaluará la pertinencia del texto y la foto, indicios de datos personales, contenido dañino y manipulación. Ante duda no se publica. Una revisión automática puede fallar y no acredita el hecho, la ubicación ni una respuesta oficial.</p>
+      <p>Si el autor decide publicar, OpenAI revisa el texto y la foto para detectar datos personales, contenido dañino y manipulación. Ante dudas, el reporte queda sin publicar. Esta revisión puede fallar y no acredita el hecho, la ubicación ni una respuesta oficial.</p>
       <p>Los antecedentes del catálogo se revisaron el 13 de diciembre de 2026. Para correcciones, consulta el <a href="/ayuda">centro de ayuda</a>.</p>
     </article></>;
 }
@@ -136,19 +141,29 @@ export function Info({page}:{page:PageInfo}){
   const isPrivacy=page===privacyPage;
   return <><Header page={page} tag={page===help?"Soporte":"Información de Miracalle"} lead={false}/>
     <article className="prose">
-      {page===help?<><p className="lead">Para recibir ayuda con la app o los mapas, escribe a <a href={"mailto:"+email}>{email}</a>. Para solicitar un servicio municipal, consulta los <a href="/guias">canales oficiales</a>. Los reportes vecinales aún no están habilitados.</p>
-        <h2>¿Cómo preparo un reporte?</h2><p>Abre <a href="/#reportar">Reportar</a>, elige el problema y mueve el mapa hasta el cruce. Si el punto ya está en el lugar correcto, toca Usar este punto. Revisa la referencia. También puedes elegir la ciudad y escribir el cruce sin dar acceso a tu ubicación. Añade una descripción, revisa y guarda el borrador.</p>
-        <h2>¿Qué significa el color?</h2><p>El <a href="/mapa">mapa de calor</a> muestra dónde se concentraron las solicitudes históricas. Toca Reportes y elige una zona para ver el estado registrado y el origen. <a href="/fuentes#calor">Consulta la cobertura y el método</a>.</p>
+      {page===help?<><p className="lead">Para recibir ayuda con la app o los mapas, escribe a <a href={"mailto:"+email}>{email}</a>. Para solicitar un servicio municipal, consulta los <a href="/guias">canales oficiales</a>.</p>
+        <h2>¿Cómo preparo un reporte?</h2><p>Abre <a href="/#reportar">Reportar</a>, elige el problema y mueve el mapa hasta el cruce. Si el punto ya está en el lugar correcto, toca Usar este punto. Revisa la referencia. También puedes elegir la ciudad y escribir el cruce sin dar acceso a tu ubicación. Añade una descripción y, si quieres, una foto. Toca Revisar para ver cómo quedó.</p>
+        {publishing&&<><h2>¿Cómo publico o retiro mi reporte?</h2>
+          <p>En la web, revisa la vista previa. Para publicar en <a href="/reportes">Miracalle</a>, confirma los tres permisos y toca Publicar. Si prefieres mantenerlo privado, elige Guardar como borrador. La versión 1.0 de la app solo permite guardar borradores.</p>
+          <p>Para retirarlo, ve a <a href="/#mis-reportes">Mis reportes</a> en el mismo dispositivo y navegador. Abre la ficha y elige Más opciones y Retirar de Miracalle. Si perdiste acceso, envíanos el enlace por correo.</p>
+          <p>Para denunciar una publicación, usa Avisar o bloquear al autor en su ficha. Si ves datos personales, elige Datos personales para retirarla de inmediato.</p></>}
+        <h2>¿Qué significa el color?</h2><p>El <a href="/mapa">mapa de calor</a> muestra dónde se concentraron las solicitudes históricas. Toca {publishing?"Archivo":"Reportes"} y elige una zona para ver el estado registrado y el origen. {publishing&&"En Miracalle verás los puntos aproximados de los reportes vecinales. "}<a href="/fuentes#calor">Consulta la cobertura y el método</a>.</p>
         <h2>¿Cómo leo los mapas del INEGI?</h2><p>Selecciona el tema y la zona. En el Censo 2020, los porcentajes describen manzanas. En el mapa de 2024 describen luminarias con inventario completo. En la ENSU, expresan lo que percibieron los adultos. Los mapas de reportes cuentan solicitudes registradas. Elige Copiar enlace a esta vista si quieres conservar la selección.</p><ReadMore page={methods}/>
         <h2>¿Puedo usar el mapa sin internet?</h2><p>Abre <a href="/app">Instalar y guardar mapas</a> y toca Guardar mapas. Vuelve al mismo lugar para actualizar o eliminar la copia.</p>
         <h2>¿Cómo pido una corrección?</h2><p>Indica la página, la fuente original y el periodo del dato. Puedes escribirnos por correo o <a href={correctionForm}>pedir una revisión en GitHub</a>. El formulario de GitHub es público. Omite folios, fotos, domicilios e información personal.</p>
         <h2>¿Dónde se guardan los borradores?</h2><p>Abre <a href="/#mis-reportes">Mis reportes</a> en el navegador donde guardaste la copia o en la misma app. Si tu versión muestra Actividad, busca ahí. Puedes editar, copiar o compartir el texto y eliminar el borrador desde el menú de opciones. Las copias del navegador y de la app son independientes.</p>
         <h2>¿Llega al municipio?</h2><p>No hay envío automático. Necesitas acudir al canal oficial y conservar su folio.</p><ReadMore page={guides}/></>:
-        <><p>Actualización del 14 de diciembre de 2026.</p>
-          {isPrivacy&&<><p>Para consultas sobre privacidad o el ejercicio de tus derechos, escribe a <a href={"mailto:"+email}>{email}</a>. Los envíos de reportes no están habilitados.</p>
+        <><p>Actualización del 15 de diciembre de 2026.</p>
+          {isPrivacy&&<>{publishing&&<><h2>Responsable del tratamiento</h2>
+            <p>{publisher}<br/>{address}</p>
+            <p>En la web puedes publicar con tu autorización. La versión 1.0 de la app solo guarda borradores privados. Nunca publicamos un borrador de forma automática.</p></>}
+            <p>Para consultas sobre privacidad o el ejercicio de tus derechos, escribe a <a href={"mailto:"+email}>{email}</a>.{!publishing&&" Los envíos de reportes no están habilitados."}</p>
             <h2>Navegación web</h2><p>El servidor recibe la dirección IP, la ruta solicitada y datos técnicos del navegador para entregar la página y proteger el servicio. Este sitio no incorpora publicidad ni seguimiento de las zonas que eliges en el comparador. Los enlaces externos se rigen por las políticas de cada sitio.</p>
             <h2>Mapas sin conexión</h2><p>Si decides <a href="/app">guardar mapas</a>, el navegador descarga páginas y recursos públicos en tu dispositivo. La copia no contiene tus búsquedas ni tus selecciones. Puedes eliminarla en esa misma página con Borrar copia o al borrar los datos del sitio.</p></>}
-          {(isPrivacy?privatePrivacy:privateTerms).map(([title,text])=><section key={title}><h2>{title}</h2><p>{text}</p></section>)}
+          {(isPrivacy?(publishing?privacy:privatePrivacy):(publishing?terms:privateTerms)).map(([title,text])=><section key={title}><h2>{title}</h2><p>{text}</p></section>)}
+          {isPrivacy&&publishing&&<><h2>Proveedores y respaldo</h2>
+            <p>Cloudflare aloja el sitio, procesa las imágenes y conserva las publicaciones en su infraestructura. El procesamiento puede ocurrir fuera de México. Las copias de recuperación pueden conservarse hasta 30 días después de un retiro y no son públicas.</p>
+            <p><a href={dataPolicy}>Tratamiento de datos por OpenAI</a> · <a href="https://www.cloudflare.com/es-es/privacypolicy/">Privacidad de Cloudflare</a></p></>}
           <p>Consulta el <a href="/ayuda">centro de ayuda y contacto</a>.</p>
           <ReadMore page={isPrivacy?termsPage:privacyPage}/></>}
     </article></>;

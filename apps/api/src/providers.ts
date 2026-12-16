@@ -1,4 +1,3 @@
-import {GoogleAuth,Impersonated} from "google-auth-library";
 import {verifyAssertion,verifyAttestation} from "node-app-attest";
 import {appPackage,uploadAction,type Platform} from "@miracalle/contracts/integrity.ts";
 import {Invalid} from "./inputs.ts";
@@ -12,16 +11,18 @@ export type Providers={
 };
 export const siteKey="0x4AAAAAAGwS_bB1U9DtBPCH";
 const lifetime=240_000;
-const targetPrincipal="play-integrity@miracalle-mx.iam.gserviceaccount.com";
-const playScope="https://www.googleapis.com/auth/playintegrity";
+export const targetPrincipal="play-integrity@miracalle-mx.iam.gserviceaccount.com";
+export const playScope="https://www.googleapis.com/auth/playintegrity";
 
 const fresh=(time:number,created:number)=>{
   const now=Date.now();
   return Number.isSafeInteger(time)&&time>=created-10_000&&time<=now+10_000&&now-time<lifetime;
 };
-function certificate(){
-  const sha=process.env.MIRACALLE_PLAY_SHA256?.replaceAll(":","");
-  return sha&&/^[a-fA-F0-9]{64}$/.test(sha)?Buffer.from(sha,"hex").toString("base64url"):undefined;
+function playSigners(){
+  // Play uses a separate classical key before Android 17 and a hybrid pair on newer devices.
+  const fingerprints=process.env.MIRACALLE_PLAY_SHA256?.split(",").map(value=>value.trim());
+  if(!fingerprints?.every(sha=>/^(?:[a-f\d]{64}|(?:[a-f\d]{2}:){31}[a-f\d]{2})$/i.test(sha)))return;
+  return new Set(fingerprints.map(sha=>Buffer.from(sha.replaceAll(":",""),"hex").toString("base64url")));
 }
 export const refused=()=>new Invalid("Verificación inválida o vencida. Vuelve a intentarlo.",412);
 const offline=()=>new Invalid("La verificación no está disponible. Conserva tu borrador.",428);
@@ -39,31 +40,20 @@ type Verdict={
   accountDetails?:{appLicensingVerdict?:string};
   testingDetails?:{isTestingResponse?:boolean};
 };
-export function validPlay(verdict:Verdict,binding:Binding,signer=certificate()){
+export function validPlay(verdict:Verdict,binding:Binding){
+  const signers=playSigners();
   const r=verdict?.requestDetails,a=verdict?.appIntegrity;
   const devices=verdict?.deviceIntegrity?.deviceRecognitionVerdict;
   const certs=a?.certificateSha256Digest;
-  return !!signer&&verdict?.testingDetails?.isTestingResponse!==true&&
+  return !!signers&&verdict?.testingDetails?.isTestingResponse!==true&&
     r?.requestPackageName===appPackage&&r.requestHash===binding.nonce&&fresh(Number(r.timestampMillis),binding.created)&&
     a?.appRecognitionVerdict==="PLAY_RECOGNIZED"&&a.packageName===appPackage&&
     typeof a.versionCode==="string"&&/^[1-9]\d{0,9}$/.test(a.versionCode)&&Number(a.versionCode)>=4&&
-    Array.isArray(certs)&&certs.some(value=>typeof value==="string"&&value.replace(/=$/,"")===signer)&&
+    Array.isArray(certs)&&certs.length>0&&certs.every(value=>typeof value==="string"&&signers.has(value.replace(/=$/,"")))&&
     Array.isArray(devices)&&devices.includes("MEETS_DEVICE_INTEGRITY")&&verdict.accountDetails?.appLicensingVerdict==="LICENSED";
 }
-let google:Impersonated|undefined;
-async function googleToken(){
-  if(!google){
-    const credentials=new GoogleAuth({scopes:["https://www.googleapis.com/auth/cloud-platform"]});
-    const sourceClient=await credentials.getClient();
-    sourceClient.quotaProjectId="miracalle-mx";
-    google=new Impersonated({sourceClient,targetPrincipal,targetScopes:[playScope],lifetime:900});
-  }
-  const {token}=await google.getAccessToken();
-  if(!token)throw offline();
-  return token;
-}
-
-async function verifyOnline({binding,proof}:Params){
+type GoogleToken=(signal:AbortSignal)=>Promise<string>;
+async function verifyOnline({binding,proof}:Params,googleToken:GoogleToken){
   const {token}=proof;
   const web=binding.platform==="web";
   if(typeof token!=="string"||!token.trim()||token.length>(web?2048:24_576))throw refused();
@@ -75,7 +65,7 @@ async function verifyOnline({binding,proof}:Params){
     }):await fetch(`https://playintegrity.googleapis.com/v1/${appPackage}:decodeIntegrityToken`,{
       method:"POST",redirect:"error",signal,
       headers:{"Content-Type":"application/json",Authorization:"Bearer "+await Promise.race([
-        googleToken(),new Promise<never>((_,reject)=>signal.addEventListener("abort",()=>reject(offline()),{once:true})),
+        googleToken(signal),new Promise<never>((_,reject)=>signal.addEventListener("abort",()=>reject(offline()),{once:true})),
       ])},
       body:JSON.stringify({integrity_token:token}),
     });
@@ -111,8 +101,8 @@ export function verifyApple({binding,proof,key}:Params):AppleKey{
   }catch{throw refused();}
 }
 
-export const providers:Providers={
-  ready:()=>!!(certificate()&&/^[A-Z0-9]{10}$/.test(process.env.MIRACALLE_APPLE_TEAM??"")&&
+export const createProviders=(googleToken:GoogleToken):Providers=>({
+  ready:()=>!!(playSigners()&&/^[A-Z0-9]{10}$/.test(process.env.MIRACALLE_APPLE_TEAM??"")&&
     /^0x[A-Za-z0-9_-]{20,100}$/.test(process.env.MIRACALLE_TURNSTILE_SECRET??"")),
-  async check(params){return params.binding.platform==="ios"?verifyApple(params):verifyOnline(params);},
-};
+  async check(params){return params.binding.platform==="ios"?verifyApple(params):verifyOnline(params,googleToken);},
+});

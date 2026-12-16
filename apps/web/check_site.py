@@ -1,12 +1,14 @@
 """Check the actual public HTTP responses, including all sitemap and internal links."""
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
+from html import escape
 from datetime import datetime, timezone
 import base64
 import hashlib
 import csv
 import io
 import json
+import os
 from pathlib import Path
 import struct
 import sys
@@ -354,5 +356,16 @@ if __name__ == "__main__":
         assert len(set(pool.map(verify_image,previews))) == len(previews)
     assert get("/calle.webp")[:4] == b"RIFF"
     assert b"ftypavif" in get("/previews/calle-800.avif")[:24]
-    assert json.loads(get("/v1/estado"))["accepting"] is False
+    state = json.loads(get("/v1/estado"))
+    publishing = os.getenv("MIRACALLE_REPORTS") == "enabled"
+    assert state["accepting"] is publishing
+    if publishing:
+        notice = state["notice"]
+        privacy = get("/privacidad").decode()
+        assert all(escape(notice[k]) in privacy for k in ("publisher", "address"))
+        assert "Responsable del tratamiento" in privacy and "Decisions" in privacy
+        assert ORIGIN + "/sitemap-reportes.xml" in get("/robots.txt").decode()
+        assert fromstring(get("/sitemap-reportes.xml")).tag.endswith("sitemapindex")
+    else:
+        assert "notice" not in state
     print(base, len(pages), "indexable URLs,", entries, "Atom entries,",len(previews),"distinct previews, unique titles and descriptions, all internal links, structured data, offline resources, 6 verified CSVs, 404, report gate OK")
