@@ -19,6 +19,8 @@ from urllib.parse import urlsplit
 ORIGIN = "https://miracalle.mx"
 APP_STORE_ID = "6847357785"
 APP_STORE_URL = "https://apps.apple.com/mx/app/miracalle-servicios-urbanos/id" + APP_STORE_ID
+PLAY_ID = "mx.miracalle.app"
+PLAY_URL = "https://play.google.com/store/apps/details?id=" + PLAY_ID
 ORGANIZATION = "https://github.com/miracalle"
 REPOSITORY = ORGANIZATION + "/miracalle"
 base = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://127.0.0.1:3214"
@@ -122,7 +124,8 @@ def check(path):
     assert f'href="{REPOSITORY}"' in data, path
     if path == "/app":
         assert f'href="{APP_STORE_URL}"' in data and 'src="/app-store-mx.svg"' in data
-        assert any(n.get("significantLink") == APP_STORE_URL for n in page.graph)
+        assert f'href="{PLAY_URL}"' in data and 'src="/google-play-mx.png"' in data
+        assert any(n.get("significantLink") == [APP_STORE_URL, PLAY_URL] for n in page.graph)
         assert 'href="/#reportar"' in data and 'id="sin-conexion"' in data
     if path in ("/", "/mapa", "/mapa/cdmx/solicitudes"):
         assert "/previews/mapa-celular.webp" in data and 'src="/previews/mapa.webp"' in data and 'href="/#reportar"' in data, path
@@ -145,6 +148,7 @@ def check(path):
 def offline_bundle(pages):
     manifest = json.loads(get("/manifest.webmanifest"))
     assert {"platform":"itunes","id":APP_STORE_ID,"url":APP_STORE_URL} in manifest["related_applications"]
+    assert {"platform":"play","id":PLAY_ID,"url":PLAY_URL} in manifest["related_applications"]
     assert not manifest.get("prefer_related_applications")
     assert manifest["display"] == "standalone" and manifest["scope"] == manifest["start_url"] == "/"
     assert {"192x192","512x512"} <= {icon["sizes"] for icon in manifest["icons"] if icon["purpose"] == "any"}
@@ -164,10 +168,10 @@ def offline_bundle(pages):
     assert {"/previews/map/" + name for name in ("all.png", "requests.json", "inegi.json", "vialidades.json",
             "junctions.json", "openstreetmap.json")} <= urls.keys()
     assert {i["src"] for i in manifest["icons"]} <= urls.keys()
-    assert "/app-store-mx.svg" in urls
+    assert {"/app-store-mx.svg","/google-play-mx.png"} <= urls.keys()
     for path in urls:
         assert path in pages or path.startswith(("/previews/","/_next/static/")) or path in {
-            "/manifest.webmanifest","/miracalle.svg","/favicon.png","/apple-touch-icon.png","/calle.webp","/app-store-mx.svg"}
+            "/manifest.webmanifest","/miracalle.svg","/favicon.png","/apple-touch-icon.png","/calle.webp","/app-store-mx.svg","/google-play-mx.png"}
         assert "?" not in path and ".." not in path and not path.startswith(("/descargas/","/v1/","/reportes"))
 
     def resource(item):

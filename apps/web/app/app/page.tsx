@@ -1,4 +1,4 @@
-import {app,appStoreUrl,metadata,services,environment,compareTowns,serviceGrid,national,series,compare,heat,chalco,guides} from "@/site";
+import {app,appStoreUrl,googlePlayUrl,metadata,services,environment,compareTowns,serviceGrid,national,series,compare,heat,chalco,guides} from "@/site";
 import {Header,ReadMore} from "@/components";
 import {Offline} from "@/offline";
 import {Sources} from "@/references";
@@ -9,15 +9,18 @@ export default function AppPage(){
     <Header page={app} tag="Instalar" title="Miracalle en tu celular" lead="Guarda el cruce, la fecha y una foto del problema. Tus borradores se quedan en tu dispositivo."/>
     <div className="app-layout">
       <div className="prose">
-        <section className="iphone-download">
-          <img src="/previews/icon-192.png" width="88" height="88" alt=""/>
+        <div className="app-download">
+          <img src="/previews/icon-192.png" width="64" height="64" alt=""/>
           <div>
-            <h2>App para iPhone</h2>
-            <p>Gratis en México · 18+ · iOS 16.4 o posterior</p>
-            <a href={appStoreUrl}><img src="/app-store-mx.svg" width="144" height="48" alt="Descargar Miracalle en el App Store"/></a>
+            <h2>iPhone y Android™</h2>
+            <p>Gratis en México · 18+</p>
           </div>
-        </section>
-        <h2>Android y versión web</h2>
+        </div>
+        <div className="links store-links">
+          <a href={appStoreUrl}><img src="/app-store-mx.svg" width="144" height="48" alt="Descargar Miracalle en el App Store"/></a>
+          <a href={googlePlayUrl}><img src="/google-play-mx.png" width="162" height="63" alt="Descargar Miracalle en Google Play"/></a>
+        </div>
+        <h2>Usar sin instalar</h2>
         <a className="btn" href="/#reportar">Preparar reporte en la web</a>
         <details className="app-install">
           <summary>Agregar a la pantalla de inicio</summary>
@@ -41,6 +44,6 @@ export default function AppPage(){
       <div className="stack">{[services,environment,serviceGrid,heat,national,series,chalco,compare,compareTowns,guides].map(item=><ReadMore page={item} key={item.path}/>)}</div>
     </section>
     <Sources page={app}/>
-    <small>Apple, el logotipo de Apple, iPhone y Safari son marcas de Apple Inc. App Store es una marca de servicio de Apple Inc.</small>
+    <small>Apple, el logotipo de Apple, iPhone y Safari son marcas de Apple Inc. App Store es una marca de servicio de Apple Inc. Android, Google Play y el logotipo de Google Play son marcas de Google LLC.</small>
   </>;
 }

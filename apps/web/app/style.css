@@ -411,12 +411,13 @@ table small{display:block;color:var(--muted);font-weight:450}
 .app-layout .prose>h2:first-child,.app-layout .offline h2{margin-top:0}
 .app-layout aside h2{margin:0;font-size:1.7rem}
 .app-layout aside{gap:12px}
-.iphone-download{display:flex;align-items:flex-start;gap:clamp(14px,3vw,24px)}
-.iphone-download>img{width:clamp(64px,17vw,88px);height:auto;border-radius:22%}
-.iphone-download h2{margin:0 0 6px}
-.iphone-download p{font-size:.96rem;line-height:1.45;margin-bottom:16px}
-.iphone-download a{display:block;width:fit-content}
-.iphone-download a img{display:block}
+.app-download{display:flex;align-items:center;gap:16px}
+.app-download img{border-radius:22%}
+.app-download h2{margin:0 0 6px}
+.app-download p{font-size:.96rem;margin:0}
+.store-links{flex-wrap:nowrap;gap:16px}
+.store-links a{display:flex;align-items:center;min-width:0;min-height:44px}
+.store-links img{height:auto}
 .app-install{margin-top:14px}
 .app-install summary{gap:12px;padding:9px 0;min-height:44px;line-height:1.4}
 .app-install p{margin:10px 0}

@@ -35,7 +35,7 @@ const features=new Map<PageInfo,Feature>([
   [compare,{heading:"Compara dos zonas",subtitle:"Ciudades y colonias de CDMX",credit:"INEGI · ENSU y ADIP · Locatel",icon:"compare",offset:44,color:sun}],
   [compareTowns,{heading:"Compara municipios",subtitle:"Ocho indicadores de la calle",credit:"INEGI · Censo 2020 · Cálculos de Miracalle",icon:"compare",offset:320,color:mint}],
   [guides,{heading:"Dónde reportar",subtitle:"Guías de servicios públicos",credit:"Baches, fugas de agua y alumbrado",icon:"book",offset:55,color:pink}],
-  [app,{heading:"Mapas sin conexión",subtitle:"Para iPhone y Android",credit:"Guarda una copia en tu celular",icon:"download",offset:310,color:mint}],
+  [app,{heading:"Descarga Miracalle",subtitle:"Para iPhone y Android",credit:"Gratis en México · App Store y Google Play",icon:"download",offset:310,color:mint}],
   [catalog,{heading:"Datos abiertos",subtitle:"Archivos CSV para descargar",credit:"Datos de INEGI y ADIP · Locatel",icon:"chart",offset:13,color:lilac}],
   [methods,{heading:"Fuentes y metodología",subtitle:"Cómo se hicieron los mapas",credit:"Cifras originales, cálculos y límites",icon:"book",offset:180,color:mint}],
   [help,{heading:"Centro de ayuda",subtitle:"Preguntas frecuentes",credit:"Mapas, comparaciones y correcciones",icon:"info",offset:352,color:sun}],

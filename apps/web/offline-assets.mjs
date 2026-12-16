@@ -5,7 +5,7 @@ const states=(await readdir("out/entorno")).filter(name=>name.endsWith(".html"))
 if(states.length!==32)throw Error("Faltan mapas de entidades");
 const pages=["/","/app","/servicios",...states.map(state=>state.replace("/entorno/","/servicios/")),"/entorno",...states,"/mapa","/mapa/mexico","/mapa/cdmx/solicitudes","/comparar","/comparar/municipios","/datos/locatel-cdmx","/datos/ensu",
   "/mx/estado-de-mexico/chalco/alumbrado","/guias","/fuentes","/privacidad","/ayuda"];
-const resources=["/manifest.webmanifest","/miracalle.svg","/favicon.png","/apple-touch-icon.png","/app-store-mx.svg"];
+const resources=["/manifest.webmanifest","/miracalle.svg","/favicon.png","/apple-touch-icon.png","/app-store-mx.svg","/google-play-mx.png"];
 for(const dir of ["_next/static","previews"]){
   for(const file of (await readdir("out/"+dir,{recursive:true})).sort()){
     if(/\.(css|js|woff2|png|webp|json)$/.test(file))resources.push("/"+dir+"/"+file);
