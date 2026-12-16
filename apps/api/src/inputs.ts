@@ -1,5 +1,4 @@
 import {createHash} from "node:crypto";
-import sharp from "sharp";
 import {validCell} from "@miracalle/contracts/streets.ts";
 import atlas from "@miracalle/contracts/cartography/requests.json" with {type:"json"};
 import {uuid, validateReport, type Submission} from "@miracalle/contracts/reports.ts";
@@ -46,15 +45,4 @@ export function submission(body:Record<string,unknown>):Submission {
     report.cell={x:cell.x,y:cell.y};
   }
   return {...report,street:report.street.trim(),summary:report.summary.trim()};
-}
-export async function sanitize(photo?:string) {
-  if(!photo) return null;
-  try {
-    const image=sharp(Buffer.from(photo,"base64"),{limitInputPixels:4_000_000, failOn:"warning"});
-    const {format,width,height}=await image.metadata();
-    if(format!=="jpeg" || Math.min(width,height)<100) throw new Error();
-    return await image.autoOrient().resize(1280,1280,{fit:"inside",withoutEnlargement:true}).jpeg({quality:82}).toBuffer();
-  } catch {
-    throw new Invalid("No se pudo procesar la foto. Elige otra imagen.");
-  }
 }

@@ -150,6 +150,9 @@ body:has(dialog[open]){overflow:hidden}
 .report-dialog .invalid,.report-dialog .destructive{color:#a01621}
 .report-dialog .invalid{background:#fff0f1;font-size:15px;line-height:1.35;padding:12px 20px;margin:0}
 .permissions,.private-state{margin-top:14px}
+.permissions legend{font-weight:700;padding:0;margin-bottom:10px}
+.permissions p{overflow-wrap:anywhere}
+.permissions a{display:inline-block;color:var(--blue);text-decoration:underline;padding-block:10px}
 .permissions label{display:flex;flex-direction:row;gap:12px;align-items:flex-start;font-weight:500;cursor:pointer;min-height:44px}
 .permissions input{width:20px;height:20px;min-height:20px;margin:2px 0 0;padding:0;flex:none;accent-color:var(--blue)}
 .detail-action,.permissions button,.official-source{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;background:var(--surface);font-size:16px;border-radius:14px;padding:12px;font-weight:650;min-height:46px}

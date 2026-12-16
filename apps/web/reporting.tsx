@@ -7,6 +7,8 @@ import {draftLocation,draftTopic,DraftError,forReview,localToday,readReceipt,typ
 import {categories,reportText,statuses,validateReport,aiConsent,publicConsent,termsConsent,type Category} from "@miracalle/contracts/reports.ts";
 import {approximate,codeAt,reportAreaId,reportCenter,nearbyCrossing,type Junction,type Camera} from "@miracalle/contracts/streets.ts";
 import {webGrant} from "./integrity";
+import {uploadNotice,type UploadNotice} from "@miracalle/contracts/integrity.ts";
+import {uploadSummary} from "@miracalle/contracts/policy.ts";
 import {createDraft,drafts,preparePhoto,removeDraft,reportAPI} from "./browser-store";
 import {StreetMap,StreetSearch,type Cartography} from "./street-map";
 import {usePhotoMode} from "@miracalle/report-ui/photo";
@@ -64,7 +66,8 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
   const [junctions,setJunctions]=useState<Junction[]>([]);
   const [checks,setChecks]=useState(blankChecks);
   const [error,setError]=useState("");
-  const [enabled,setEnabled]=useState(false);
+  const [notice,setNotice]=useState<UploadNotice>();
+  const enabled=!!notice;
   const [busy,setBusy]=useState(false);
   const [changed,setChanged]=useState(false);
   const [touched,setTouched]=useState(false);
@@ -91,7 +94,7 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
     el.showModal();
     let active=true;
     if(process.env.NODE_ENV==="development")return ()=>{el.close();};
-    reportAPI<{accepting:boolean}>("estado").then(r=>{if(active)setEnabled(r.accepting===true);}).catch(()=>{});
+    reportAPI("estado").then(r=>{if(active)setNotice(uploadNotice(r));}).catch(()=>{});
     return ()=>{active=false;el.close();};
   },[]);
   useEffect(()=>{
@@ -301,9 +304,12 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
         {item.photo&&(stage==="review"||stage==="detail")&&<figure className="entry-photo">
           <img alt="Foto de tu reporte" src={"data:image/jpeg;base64,"+item.photo}/>
         </figure>}
-        {stage==="review"&&(enabled?<fieldset className="permissions" disabled={busy}>
+        {stage==="review"&&(notice?<fieldset className="permissions" disabled={busy}>
+          <legend>Antes de publicar</legend>
+          <p><b>Responsable del tratamiento</b><br/>{notice.publisher} · {notice.address}</p>
+          <p>{uploadSummary}</p>
+          <p><a href="/privacidad" target="_blank" rel="noreferrer">Aviso de privacidad completo</a> · <a href="/terminos" target="_blank" rel="noreferrer">Términos</a></p>
           {permissions.map((label,i)=><label key={i}><input type="checkbox" checked={checks[i]} onChange={e=>setChecks(checks.map((v,n)=>n===i?e.target.checked:v))}/>{label}</label>)}
-          <p><a href="/terminos" target="_blank">Términos</a> · <a href="/privacidad" target="_blank">Aviso de privacidad</a></p>
           {!item.pending&&<button onClick={()=>void run(()=>keep(item))}>Guardar como borrador</button>}
         </fieldset>:<p className="private-state">{item.pending?"Envío sin confirmar. Tu copia sigue disponible.":"Guarda este borrador en tu navegador. Aún no se puede publicar."}</p>)}
         {stage==="detail"&&<>

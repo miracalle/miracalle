@@ -3,12 +3,13 @@ import assert from "node:assert/strict";
 import {once} from "node:events";
 import {randomUUID} from "node:crypto";
 import {createApiServer} from "../src/server.ts";
+import {noticeVersion} from "@miracalle/contracts/integrity.ts";
 import type {CaseDetail,Receipt} from "@miracalle/contracts/reports.ts";
 import {hash} from "../src/inputs.ts";
-import {Store} from "../src/store.ts";
+import {openStore} from "../src/local.ts";
 
 test("the loopback server enforces consent, size, owner and withdrawal with a synthetic decision",async t=>{
-  const store=new Store(":memory:");
+  const store=openStore(":memory:");
   const server=createApiServer(store,{ready:()=>true,check:async({binding,proof})=>{
     assert.equal(proof.token,"test-"+binding.nonce);
     return undefined;
@@ -16,7 +17,7 @@ test("the loopback server enforces consent, size, owner and withdrawal with a sy
   t.after(async()=>{
     server.close();
     await once(server,"close");
-    store.db.close();
+    store.close();
   });
   server.listen(0,"127.0.0.1");
   await once(server,"listening");
@@ -34,7 +35,7 @@ test("the loopback server enforces consent, size, owner and withdrawal with a sy
   });
   const headers={"Content-Type":"application/json",Authorization:"Bearer "+"f".repeat(64)};
   const post=async(body:string)=>{
-    const start=await local(root+"desafio",{method:"POST",headers,body:JSON.stringify({digest:hash(body),platform:"web"})});
+    const start=await local(root+"desafio",{method:"POST",headers,body:JSON.stringify({digest:hash(body),platform:"web",noticeVersion})});
     if(!start.ok)return start;
     const {nonce}=await start.json() as {nonce:string};
     const proof=await local(root+"verificar",{method:"POST",headers,body:JSON.stringify({nonce,token:"test-"+nonce})});
@@ -46,7 +47,7 @@ test("the loopback server enforces consent, size, owner and withdrawal with a sy
   assert.deepEqual(await (await local(root+"estado")).json(),{accepting:false});
   assert.equal((await post("{}")).status,503);
   process.env.MIRACALLE_REPORTS="enabled";
-  assert.deepEqual(await (await local(root+"estado")).json(),{accepting:true});
+  assert.deepEqual(await (await local(root+"estado")).json(),{accepting:true,notice:{publisher:"Prueba",address:"Prueba",version:noticeVersion}});
   assert.equal((await local(root+"reportes",{method:"POST",body:"{}"})).status,401);
   assert.equal((await post("{}")).status,400);
   assert.equal((await post("x".repeat(1_600_001))).status,413);

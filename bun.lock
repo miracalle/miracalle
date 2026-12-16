@@ -16,9 +16,12 @@
         "sharp": "0.35.6",
       },
       "devDependencies": {
+        "@cloudflare/workers-types": "5.20261208.1",
         "@types/node": "24",
         "cbor2": "2.4.2",
+        "miniflare": "5.20261208.1",
         "typescript": "~6.0.3",
+        "wrangler": "4.173.1",
       },
     },
     "apps/ingest": {

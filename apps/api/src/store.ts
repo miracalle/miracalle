@@ -1,8 +1,7 @@
 import { randomBytes, randomUUID } from "node:crypto";
-import { DatabaseSync } from "node:sqlite";
 import { placeFor } from "@miracalle/contracts/places.ts";
 import { categories, type CaseDetail, type Receipt, type Submission } from "@miracalle/contracts/reports.ts";
-import { hash, Invalid, sanitize } from "./inputs.ts";
+import { hash, Invalid } from "./inputs.ts";
 import type {CommunityPin} from "@miracalle/contracts/drafts.ts";
 import {initializeUploads} from "./uploads.ts";
 import { review, reviewReservation } from "./decisions.ts";
@@ -13,13 +12,25 @@ const projection = "path,title,summary,public_place,topic,published_at,updated_a
 const detail = projection + ",area,observed,photo IS NOT NULL AS hasPhoto";
 const missing = () => new Invalid("No disponible.",404);
 
+type Value=string|number|Uint8Array|null;
+export type Database={
+  exec:(sql:string)=>void;
+  prepare:(sql:string)=>{
+    run:(...params:Value[])=>{changes:number|bigint};
+    get:(...params:Value[])=>Record<string,unknown>|undefined;
+    all:(...params:Value[])=>Record<string,unknown>[];
+  };
+  transaction:(apply:()=>void)=>void;
+};
+type Sanitize=(photo?:string)=>Promise<Buffer|null>;
+
 export class Store {
-  db:DatabaseSync;
-  constructor(file:string) {
-    this.db=new DatabaseSync(file,{timeout:5000});
+  db:Database;
+  private sanitize:Sanitize;
+  constructor(database:Database,sanitize:Sanitize) {
+    this.db=database;
+    this.sanitize=sanitize;
     this.db.exec(`
-      PRAGMA journal_mode=WAL;
-      PRAGMA secure_delete=ON;
       CREATE TABLE IF NOT EXISTS reports(
         id TEXT PRIMARY KEY, owner TEXT NOT NULL, digest TEXT NOT NULL, state TEXT NOT NULL,
         attempt TEXT, touched INTEGER NOT NULL, created INTEGER NOT NULL,
@@ -39,6 +50,7 @@ export class Store {
       CREATE TABLE IF NOT EXISTS flags(path TEXT, viewer TEXT, reason TEXT, created INTEGER, PRIMARY KEY(path,viewer)) STRICT;
       CREATE TABLE IF NOT EXISTS banned(author TEXT PRIMARY KEY) STRICT;
       CREATE TABLE IF NOT EXISTS limits(bucket TEXT PRIMARY KEY, expires INTEGER, hits INTEGER) STRICT;
+      CREATE INDEX IF NOT EXISTS limit_expiry ON limits(expires);
       CREATE VIEW IF NOT EXISTS approved AS SELECT * FROM reports
         WHERE state='published' AND path IS NOT NULL AND published_at IS NOT NULL
           AND robots IN ('index,follow','noindex,follow') AND NOT EXISTS (SELECT 1 FROM banned WHERE author=owner);
@@ -89,7 +101,7 @@ export class Store {
       return this.receipt(id,owner);
     }
     try {
-      const photo=await sanitize(input.photo);
+      const photo=await this.sanitize(input.photo);
       if(!db.prepare("SELECT 1 FROM reports WHERE id=? AND attempt=? AND state='reviewing'").get(id,attempt))return this.receipt(id,owner);
       const month=this.reserveReview();
       const decision=await review(input,photo,apiKey);
@@ -100,19 +112,14 @@ export class Store {
         const place=placeFor(area)!;
         const path=`/reportes/${topic}-${area}-${randomBytes(12).toString("hex")}`;
         const title=`${categories[topic]} en ${street}, ${place.name}`;
-        db.exec("BEGIN IMMEDIATE");
-        try{
+        db.transaction(()=>{
           const update=db.prepare(`UPDATE reports SET state='published',path=?,title=?,summary=?,public_place=?,topic=?,
             published_at=?,updated_at=?,robots=?,area=?,observed=?,photo=?,attempt=NULL,touched=?
             WHERE id=? AND attempt=? AND state='reviewing' AND NOT EXISTS (SELECT 1 FROM banned WHERE author=owner)`)
             .run(path,title,summary,place.name,topic,stamp,stamp,decision.index?"index,follow":"noindex,follow",
               area,observed,photo,stamp,id,attempt);
           if(update.changes&&input.cell)db.prepare("INSERT INTO locations VALUES (?,?,?)").run(id,input.cell.x,input.cell.y);
-          db.exec("COMMIT");
-        }catch(error){
-          if(db.isTransaction)db.exec("ROLLBACK");
-          throw error;
-        }
+        });
       } else {
         db.prepare("UPDATE reports SET state='private',attempt=NULL,touched=? WHERE id=? AND attempt=? AND state='reviewing'").run(stamp,id,attempt);
       }
@@ -163,14 +170,15 @@ export class Store {
     if(row) return {...row,hasPhoto:!!row.hasPhoto} as unknown as CaseDetail;
   }
   photo(path:string) {
-    return this.db.prepare("SELECT photo FROM approved WHERE path=?").get(path)?.photo as Uint8Array|undefined;
+    const bytes=this.db.prepare("SELECT photo FROM approved WHERE path=?").get(path)?.photo;
+    return bytes instanceof ArrayBuffer?new Uint8Array(bytes):bytes instanceof Uint8Array?bytes:undefined;
   }
   flag(path:string,viewer:string,reason:string) {
     if(!["privacidad","abuso","erroneo","bloquear"].includes(reason)) throw new Invalid("Motivo desconocido.");
     const row=this.db.prepare("SELECT owner,id FROM approved WHERE path=?").get(path);
     if(!row || row.owner===viewer) throw missing();
     this.limit("flags:"+viewer,3600,20);
-    this.db.prepare("INSERT OR IGNORE INTO blocked VALUES (?,?)").run(viewer,row.owner);
+    this.db.prepare("INSERT OR IGNORE INTO blocked VALUES (?,?)").run(viewer,String(row.owner));
     if(reason==="bloquear") return;
     this.db.prepare("INSERT OR REPLACE INTO flags VALUES (?,?,?,?)").run(path,viewer,reason,now());
     if(reason==="privacidad") this.withdraw(String(row.id),String(row.owner));
@@ -183,8 +191,8 @@ export class Store {
     const row=this.db.prepare("SELECT owner,id FROM reports WHERE path=?").get(path);
     if(!row) throw missing();
     if(ban) {
-      this.db.prepare("INSERT OR IGNORE INTO banned VALUES (?)").run(row.owner);
-      for(const report of this.db.prepare("SELECT id FROM reports WHERE owner=?").all(row.owner))
+      this.db.prepare("INSERT OR IGNORE INTO banned VALUES (?)").run(String(row.owner));
+      for(const report of this.db.prepare("SELECT id FROM reports WHERE owner=?").all(String(row.owner)))
         this.withdraw(String(report.id),String(row.owner));
     } else this.withdraw(String(row.id),String(row.owner));
     this.db.prepare("DELETE FROM flags WHERE path=?").run(path);

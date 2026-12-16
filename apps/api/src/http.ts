@@ -1,22 +1,15 @@
 import { timingSafeEqual } from "node:crypto";
-import { isAbsolute } from "node:path";
 import { placeFor } from "@miracalle/contracts/places.ts";
 import { uuid } from "@miracalle/contracts/reports.ts";
+import {noticeVersion} from "@miracalle/contracts/integrity.ts";
 import { hash, Invalid, jsonBody, submission } from "./inputs.ts";
 import { pages } from "./pages.ts";
-import { Store } from "./store.ts";
+import type { Store } from "./store.ts";
 import {challenge,consumeGrant,verifyUpload} from "./uploads.ts";
-import {providers} from "./providers.ts";
+import type {Providers} from "./providers.ts";
 
-let db:Store|undefined;
-export function storage() {
-  const file=process.env.MIRACALLE_DB;
-  if (!file) return;
-  if (!isAbsolute(file)) throw new Error("MIRACALLE_DB debe ser una ruta absoluta en almacenamiento persistente.");
-  return db ??= new Store(file);
-}
-export function accepting(verifiers=providers) {
-  return !!(process.env.MIRACALLE_DB && process.env.MIRACALLE_DECISIONS_KEY?.trim() && process.env.MIRACALLE_PUBLISHER?.trim() &&
+function accepting(verifiers:Providers,persistent:boolean) {
+  return !!(persistent && process.env.MIRACALLE_DECISIONS_KEY?.trim() && process.env.MIRACALLE_PUBLISHER?.trim() &&
     process.env.MIRACALLE_ADDRESS?.trim() && process.env.MIRACALLE_ADMIN_TOKEN?.match(/^[a-f0-9]{64}$/) &&
     verifiers.ready() && process.env.MIRACALLE_REPORTS==="enabled");
 }
@@ -29,10 +22,13 @@ const tokenFor=(request:Request)=>{
   if(!token) throw unauthorized();
   return token;
 };
-export async function handle(request:Request,store=storage(),verifiers=providers) {
+export async function handle(request:Request,store:Store|undefined,verifiers:Providers) {
   try {
     const url=new URL(request.url), path=url.pathname, method=request.method;
-    if(method==="GET" && path==="/v1/estado") return json({accepting:accepting(verifiers)});
+    const open=accepting(verifiers,!!store);
+    if(method==="GET" && path==="/v1/estado") return json(open?{accepting:true,notice:{
+      version:noticeVersion,publisher:process.env.MIRACALLE_PUBLISHER,address:process.env.MIRACALLE_ADDRESS,
+    }}:{accepting:false});
     if(!store) {
       if(!path.startsWith("/v1/"))throw notFound();
       if((path==="/v1/public/casos"||path==="/v1/public/mapa") && method==="GET") return json({items:[],more:false});
@@ -40,7 +36,7 @@ export async function handle(request:Request,store=storage(),verifiers=providers
       throw new Invalid("Los envíos aún no están disponibles.",503);
     }
     if(!path.startsWith("/v1/")){
-      if(!accepting(verifiers)||method!=="GET")throw notFound();
+      if(!open||method!=="GET")throw notFound();
       return pages(path,store);
     }
     if(path==="/v1/moderacion") {
@@ -55,9 +51,13 @@ export async function handle(request:Request,store=storage(),verifiers=providers
       }
     }
     if(["/v1/desafio","/v1/verificar","/v1/reportes"].includes(path) && method==="POST") {
-      if(!accepting(verifiers)) throw new Invalid("No se están recibiendo reportes. Conserva tu borrador.",503);
+      if(!open) throw new Invalid("No se están recibiendo reportes. Conserva tu borrador.",503);
       const owner=hash(tokenFor(request));
-      if(path==="/v1/desafio")return json(challenge(store,owner,await jsonBody(request,512)));
+      if(path==="/v1/desafio"){
+        const input=await jsonBody(request,512);
+        if(input.noticeVersion!==noticeVersion)throw new Invalid("Actualiza Miracalle y vuelve a revisar el aviso antes de publicar.",412);
+        return json(challenge(store,owner,input));
+      }
       if(path==="/v1/verificar")return json(await verifyUpload(store,owner,await jsonBody(request,40_000),verifiers));
       const digest=consumeGrant(store.db,owner,request);
       const report=submission(await jsonBody(request,1_600_000,digest));
@@ -69,7 +69,7 @@ export async function handle(request:Request,store=storage(),verifiers=providers
       if(method==="GET") return json(store.receipt(id,owner));
       if(method==="DELETE") return json(store.withdraw(id,owner));
     }
-    if(method==="GET"&&!accepting(verifiers))throw notFound();
+    if(method==="GET"&&!open)throw notFound();
     const viewer=request.headers.has("authorization")?hash(tokenFor(request)):"";
     if(method==="GET" && path==="/v1/public/mapa"){
       const pins=store.pins(viewer);
