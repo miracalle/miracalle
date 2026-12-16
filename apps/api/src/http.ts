@@ -1,17 +1,17 @@
 import { timingSafeEqual } from "node:crypto";
 import { placeFor } from "@miracalle/contracts/places.ts";
 import { uuid } from "@miracalle/contracts/reports.ts";
-import {noticeVersion} from "@miracalle/contracts/integrity.ts";
+import {noticeVersion,zoneVersion} from "@miracalle/contracts/integrity.ts";
 import { hash, Invalid, jsonBody, submission } from "./inputs.ts";
 import { pages } from "./pages.ts";
 import type { Store } from "./store.ts";
 import {challenge,consumeGrant,verifyUpload} from "./uploads.ts";
 import type {Providers} from "./providers.ts";
 
-function accepting(verifiers:Providers,persistent:boolean) {
-  return !!(persistent && process.env.MIRACALLE_DECISIONS_KEY?.trim() && process.env.MIRACALLE_PUBLISHER?.trim() &&
-    process.env.MIRACALLE_ADDRESS?.trim() && process.env.MIRACALLE_ADMIN_TOKEN?.match(/^[a-f0-9]{64}$/) &&
-    verifiers.ready() && process.env.MIRACALLE_REPORTS==="enabled");
+function accepting(verifiers:Providers,persistent:boolean,zones:boolean) {
+  const full=process.env.MIRACALLE_REPORTS==="enabled"&&process.env.MIRACALLE_PUBLISHER?.trim()&&process.env.MIRACALLE_ADDRESS?.trim();
+  return !!(persistent&&(zones||full)&&process.env.MIRACALLE_DECISIONS_KEY?.trim()&&
+    process.env.MIRACALLE_ADMIN_TOKEN?.match(/^[a-f0-9]{64}$/)&&verifiers.ready());
 }
 const headers={"Cache-Control":"private, no-store","X-Robots-Tag":"noindex","X-Content-Type-Options":"nosniff"};
 const json=(data:unknown,status=200)=>Response.json(data,{status,headers});
@@ -25,8 +25,10 @@ const tokenFor=(request:Request)=>{
 export async function handle(request:Request,store:Store|undefined,verifiers:Providers) {
   try {
     const url=new URL(request.url), path=url.pathname, method=request.method;
-    const open=accepting(verifiers,!!store);
-    if(method==="GET" && path==="/v1/estado") return json(open?{accepting:true,notice:{
+    const zones=process.env.MIRACALLE_REPORTS==="zones";
+    if(request.headers.get("x-miracalle-mode")==="zones"&&!zones)throw new Invalid("Publicación por zona en pausa.",503);
+    const open=accepting(verifiers,!!store,zones);
+    if(method==="GET" && path==="/v1/estado") return json(open?{accepting:true,notice:zones?{mode:"zones",version:zoneVersion}:{
       version:noticeVersion,publisher:process.env.MIRACALLE_PUBLISHER,address:process.env.MIRACALLE_ADDRESS,
     }}:{accepting:false});
     if(!store) {
@@ -37,7 +39,7 @@ export async function handle(request:Request,store:Store|undefined,verifiers:Pro
     }
     if(!path.startsWith("/v1/")){
       if(!open||method!=="GET")throw notFound();
-      return pages(path,store);
+      return pages(path,store,zones);
     }
     if(path==="/v1/moderacion") {
       const admin=process.env.MIRACALLE_ADMIN_TOKEN;
@@ -55,13 +57,18 @@ export async function handle(request:Request,store:Store|undefined,verifiers:Pro
       const owner=hash(tokenFor(request));
       if(path==="/v1/desafio"){
         const input=await jsonBody(request,512);
-        if(input.noticeVersion!==noticeVersion)throw new Invalid("Actualiza Miracalle y vuelve a revisar el aviso antes de publicar.",412);
+        if(input.noticeVersion!==(zones?zoneVersion:noticeVersion))throw new Invalid("Actualiza Miracalle y vuelve a revisar el aviso antes de publicar.",412);
+        if(zones&&(input.platform!=="web"||Object.keys(input).some(k=>!["platform","digest","noticeVersion"].includes(k))))throw new Invalid("Verifica el envío desde la web.");
         return json(challenge(store,owner,input));
       }
-      if(path==="/v1/verificar")return json(await verifyUpload(store,owner,await jsonBody(request,40_000),verifiers));
+      if(path==="/v1/verificar"){
+        const proof=await jsonBody(request,zones?2_500:40_000);
+        if(zones&&Object.keys(proof).some(k=>k!=="nonce"&&k!=="token"))throw new Invalid("Verificación inválida.");
+        return json(await verifyUpload(store,owner,proof,verifiers));
+      }
       const digest=consumeGrant(store.db,owner,request);
-      const report=submission(await jsonBody(request,1_600_000,digest));
-      return json(await store.submit(report,owner,process.env.MIRACALLE_DECISIONS_KEY!));
+      const report=submission(await jsonBody(request,zones?512:1_600_000,digest),zones);
+      return json(await store.submit(report,owner,process.env.MIRACALLE_DECISIONS_KEY!,zones));
     }
     const id=path.match(/^\/v1\/me\/reportes\/([^/]+)$/)?.[1];
     if(id && uuid.test(id)) {
@@ -86,8 +93,9 @@ export async function handle(request:Request,store:Store|undefined,verifiers:Pro
       const target="/reportes/"+match[1];
       if(method==="POST" && match[2]==="avisar") {
         if(!viewer) throw unauthorized();
-        const {reason}=await jsonBody(request,256);
-        store.flag(target,viewer,reason);
+        const flag=await jsonBody(request,256);
+        if(zones&&Object.keys(flag).length!==1)throw new Invalid("Elige solo el motivo del aviso.");
+        store.flag(target,viewer,flag.reason);
         return json({ok:true});
       }
       const item=store.one(target,viewer);

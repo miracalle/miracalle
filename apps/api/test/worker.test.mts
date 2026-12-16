@@ -8,7 +8,7 @@ import {fileURLToPath} from "node:url";
 import {test} from "node:test";
 import {Miniflare,Response} from "miniflare";
 import sharp from "sharp";
-import {noticeVersion,uploadHeader} from "@miracalle/contracts/integrity.ts";
+import {noticeVersion,uploadHeader,zoneVersion} from "@miracalle/contracts/integrity.ts";
 import {hash} from "../src/inputs.ts";
 import {withoutMetadata} from "../src/worker.ts";
 import config from "../wrangler.json" with {type:"json"};
@@ -29,7 +29,7 @@ test("strip JPEG application markers even if the image transformer kept them",as
   }
 });
 
-test("private Worker persists a reviewed photo, consumes the grant once and withdraws all public copies",async t=>{
+test("private Worker isolates zone reports from photos, persists across restarts and consumes grants once",async t=>{
   const dir=mkdtempSync(join(tmpdir(),"miracalle-worker-"));
   const cli=fileURLToPath(new URL("bin/wrangler.js",import.meta.resolve("wrangler/package.json")));
   execFileSync(process.execPath,[cli,"deploy","--dry-run","--outdir",dir],{
@@ -66,7 +66,9 @@ test("private Worker persists a reviewed photo, consumes the grant once and with
         }
         assert.equal(request.url,"https://api.openai.com/v1/decisions");
         const data=await request.json() as {input:{content:{image_url:string}[]}[];questions:{name:string}[]};
-        reviewed.push(Buffer.from(data.input[1].content[1].image_url.split(",")[1],"base64"));
+        if(settings.MIRACALLE_REPORTS==="zones"){
+          assert.deepEqual(data.input[1].content,[{type:"input_json",data:{tema:"Bache",problema:"Bache en la calle"}}]);
+        }else reviewed.push(Buffer.from(data.input[1].content[1].image_url.split(",")[1],"base64"));
         return Response.json({usage:{input_tokens:800},answers:data.questions.map(({name})=>({
           name,type:"predicate",probability:["civic","searchable","evidence"].includes(name)?1:0,
         }))});
@@ -81,19 +83,41 @@ test("private Worker persists a reviewed photo, consumes the grant once and with
   });
   const report={id:randomUUID(),area:"chalco",topic:"bache",street:"Cruce de prueba",observed:"2026-01-01",
     summary:"Bache en el carril lateral del cruce.",cell:{x:11600,y:8200},photo:(await photo()).toString("base64"),ai:true,terms:true,publish:true};
-  const {nonce}=await (await send("/v1/desafio",{digest:hash(JSON.stringify(report)),platform:"web",noticeVersion})).json() as {nonce:string};
-  assert.match(nonce,/^[a-f0-9]{64}$/);
-  const {grant}=await (await send("/v1/verificar",{nonce,token:nonce})).json() as {grant:string};
-  assert.match(grant,/^[a-f0-9]{64}$/);
+  async function authorize(body:object,version:string){
+    const {nonce}=await (await send("/v1/desafio",{digest:hash(JSON.stringify(body)),platform:"web",noticeVersion:version})).json() as {nonce:string};
+    assert.match(nonce,/^[a-f0-9]{64}$/);
+    const {grant}=await (await send("/v1/verificar",{nonce,token:nonce})).json() as {grant:string};
+    assert.match(grant,/^[a-f0-9]{64}$/);
+    return grant;
+  }
+  const grant=await authorize(report,noticeVersion);
   const {path}=await (await send("/v1/reportes",report,grant)).json() as {path:string};
   assert.match(path,/^\/reportes\/bache-chalco-/);
   assert.equal((await send("/v1/reportes",report,grant)).status,412);
   assert.equal(reviewed.length,1);
   assert.equal(reviewed[0].includes("private-metadata"),false);
   assert.equal((await sharp(reviewed[0]).metadata()).width,319);
+  const image="/v1/public/casos/"+path.slice(10)+"/foto";
+  const full={...settings};
+  await worker.dispose();
+  Object.assign(settings,{MIRACALLE_REPORTS:"zones",MIRACALLE_PUBLISHER:"",MIRACALLE_ADDRESS:""});
+  worker=start();
+  assert.deepEqual(await (await send("/v1/estado")).json(),{accepting:true,notice:{mode:"zones",version:zoneVersion}});
+  assert.equal((await send(image)).status,404);
+  assert.equal((await send(path)).status,404);
+  assert.deepEqual(await (await send("/v1/public/mapa")).json(),{items:[],more:false});
+  const zone={id:report.id,area:report.area,topic:report.topic,observed:report.observed,problem:0,ai:true,terms:true,publish:true};
+  const posted=await send("/v1/reportes",zone,await authorize(zone,zoneVersion));
+  const {path:zonePath}=await posted.json() as {path:string};
+  assert.match(zonePath,/^\/reportes\/bache-chalco-/);
   await worker.dispose();
   worker=start();
-  const image="/v1/public/casos/"+path.slice(10)+"/foto";
+  assert.match(await (await send(zonePath)).text(),/Sin punto en el mapa/);
+  assert.equal((await send("/v1/public/casos/"+zonePath.slice(10)+"/foto")).status,404);
+  await worker.dispose();
+  Object.assign(settings,full);
+  worker=start();
+  assert.equal((await send(zonePath)).status,404);
   assert.deepEqual(Buffer.from(await (await send(image)).arrayBuffer()),reviewed[0]);
   assert.ok((await (await send("/v1/public/mapa")).text()).includes(path));
   assert.equal((await send(path)).status,200);

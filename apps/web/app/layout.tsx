@@ -5,6 +5,7 @@ import "./style.css";
 import "./city.css";
 import "./menu.css";
 import {notice} from "@miracalle/contracts/places.ts";
+import {zoneVersion} from "@miracalle/contracts/integrity.ts";
 import {appStoreId,origin,repository} from "@/site";
 import Icon from "@/icon";
 import {ReportLink} from "@/report-link";
@@ -25,7 +26,7 @@ function Brand(){
   return <a href="/" className="brand"><img alt="" src="/miracalle.svg" width="38" height="42"/>Miracalle</a>;
 }
 export default function Layout({children}:{children:ReactNode}){
-  return <html lang="es-MX" className={dmSans.variable}><body>
+  return <html lang="es-MX" className={dmSans.variable} data-zones={process.env.MIRACALLE_REPORTS==="zones"?zoneVersion:undefined}><body>
     <a href="#principal" className="skip">Saltar al contenido</a>
     <header className="top"><div className="wrap mast">
       <Brand/>

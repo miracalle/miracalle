@@ -361,9 +361,18 @@ if __name__ == "__main__":
     assert get("/calle.webp")[:4] == b"RIFF"
     assert b"ftypavif" in get("/previews/calle-800.avif")[:24]
     state = json.loads(get("/v1/estado"))
-    publishing = os.getenv("MIRACALLE_REPORTS") == "enabled"
-    assert state["accepting"] is publishing
-    if publishing:
+    mode = os.getenv("MIRACALLE_REPORTS")
+    assert state["accepting"] is (mode in ("enabled", "zones"))
+    if mode == "zones":
+        assert state["notice"] == {"mode":"zones","version":"zona-2026-12-16"}
+        privacy = get("/privacidad").decode()
+        assert 'data-zones="' + state["notice"]["version"] + '"' in privacy
+        assert "Reportes por zona" in privacy and "Turnstile" in privacy and "Decisions" in privacy
+        assert "Los envíos de reportes no están habilitados" not in privacy
+        assert "Responsable del tratamiento" not in privacy
+        assert "Reportar en mi zona" in get("/reportes").decode()
+        assert ORIGIN + "/sitemap-reportes.xml" not in get("/robots.txt").decode()
+    elif mode == "enabled":
         notice = state["notice"]
         privacy = get("/privacidad").decode()
         assert all(escape(notice[k]) in privacy for k in ("publisher", "address"))

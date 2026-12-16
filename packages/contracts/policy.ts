@@ -12,13 +12,27 @@ export const privacy = [
   ["Control y retiro","En Mis reportes, abre el reporte y selecciona Retirar de Miracalle. La ficha y la imagen dejan de estar disponibles en el sitio. Elimina también la copia local si así lo deseas. Las copias de buscadores o de terceros pueden persistir. Si cambias de dispositivo o borras los datos del navegador, puedes solicitar el retiro por correo."],
   ["Soporte y derechos","Para solicitar acceso, rectificación, cancelación u oposición, revocar tu autorización, limitar el uso de tus datos o cuestionar una revisión, escribe a soporte@miracalle.mx con la referencia o la URL y tu solicitud. No adjuntes identificaciones ni imágenes sensibles. El correo que nos envíes se usará para atender tu petición. Publicaremos aquí cualquier cambio al aviso."],
 ];
-export const privatePrivacy = [
+const localPrivacy = [
   privacy[0],
   ["Fotos y permisos","La cámara y la galería son opcionales. Usamos la foto que eliges para preparar una copia de menor tamaño en tu dispositivo."],
   locationPrivacy,photoPrivacy,appPrivacy,
-  ["Sin envíos de reportes","En esta versión no recibimos ni publicamos tus borradores. No enviamos el contenido a una autoridad ni a un servicio de inteligencia artificial en la nube. Cuando eliges compartir texto, decides qué otra aplicación lo recibe."],
+];
+const localControl=[
   ["Cómo borrar tus datos locales","En Mis reportes, abre el borrador y elige Más opciones y luego Eliminar copia local. Para quitar una zona guardada, abre su ficha y elige Quitar de guardados en el mismo menú. En la versión 1.0, los borradores están en Actividad y las zonas se quitan con el marcador. La eliminación no afecta las fotos originales de tu galería, las copias de seguridad ni los mensajes que ya compartiste."],
   ["Enlaces y soporte","Los enlaces externos abren sitios con sus propias políticas. Si contactas a soporte, usaremos tu dirección y mensaje para atender tu solicitud. Evita enviar identificaciones o imágenes sensibles. Consulta en Ayuda los canales disponibles para solicitar acceso, rectificación, cancelación u oposición al uso de tus datos."],
+];
+export const privatePrivacy = [
+  ...localPrivacy,
+  ["Sin envíos de reportes","En esta versión no recibimos ni publicamos tus borradores. No enviamos el contenido a una autoridad ni a un servicio de inteligencia artificial en la nube. Cuando eliges compartir texto, decides qué otra aplicación lo recibe."],
+  ...localControl,
+];
+export const zonePrivacy = [
+  ["Reportes por zona","En la web puedes publicar sin cuenta. Al tocar Publicar compartes la categoría, el problema del catálogo, el día de observación y la ciudad o municipio. Si marcaste un punto, el navegador lo redondea a una cuadrícula de 250 m antes de enviarlo. La foto, la calle escrita, las notas y el punto preciso se quedan en tu dispositivo. La app 1.0 solo guarda borradores privados."],
+  ["Revisión con OpenAI","Decisions revisa solo la categoría y el problema elegido. No recibe la zona, la fecha, las claves, la foto ni tus notas. El procesamiento puede ocurrir fuera de México. OpenAI puede conservar registros de seguridad hasta 30 días, salvo excepciones legales o de seguridad. La revisión puede equivocarse."],
+  ["Verificación y alojamiento","Cloudflare aloja la web y las publicaciones. Al publicar, Turnstile procesa señales como la IP y datos del navegador para frenar abusos. El servicio de reportes no guarda esas señales con la publicación. El procesamiento puede ocurrir fuera de México."],
+  ["Publicación y retiro","Las fichas aprobadas aparecen en el directorio y los puntos aproximados en el mapa. Pedimos a los buscadores que no indexen las fichas. Cualquier persona puede verlas o copiarlas. Las retiras desde Mis reportes en el mismo navegador o enviando el enlace a soporte. Las copias de recuperación de Cloudflare pueden persistir hasta 30 días tras el retiro."],
+  ["Claves de acceso","El navegador guarda una clave distinta para cada publicación. Conservamos su huella, el estado y registros técnicos para verificar el envío, evitar duplicados y permitir retiros. Los avisos para ocultar contenido usan otra clave."],
+  ...localPrivacy,...localControl,
 ];
 export const terms = [
   ["Uso responsable","Miracalle es un proyecto independiente. No representa a gobiernos, no atiende emergencias, no inicia trámites y no garantiza una reparación. Ante peligro inmediato en México, llama al 911."],
@@ -31,5 +45,10 @@ export const privateTerms = [
   ["Guías y mapas","Consulta la fecha, la unidad y la fuente de cada cifra. Los datos históricos pueden tener faltantes. Confirma el canal y la competencia del municipio antes de enviar una solicitud."],
   ["Borradores privados","Documenta solo el espacio público desde un lugar seguro. Evita rostros, placas, domicilios y datos de contacto. Tú eliges si compartes el texto. Miracalle no registra tu solicitud ante el municipio ni asigna un folio oficial."],
   ["Correcciones","En Ayuda encontrarás información para solicitar una corrección. Indica la página y el dato que quieres revisar sin reproducir datos personales."],
+];
+export const zoneTerms=[
+  ...privateTerms,
+  ["Publicar en Miracalle","Debes tener 18 años o más. Elige un problema del catálogo que refleje lo que observaste en un espacio público. Al publicar, autorizas la revisión automática y la difusión del problema, la zona y la fecha hasta que se retire el reporte. La revisión no verifica los hechos."],
+  ["Avisos y retiro","No se admiten delitos, emergencias, acusaciones, datos personales ni envíos engañosos. Podemos rechazar o retirar contenido por seguridad o abuso. Para avisar de un problema usa Avisar u ocultar. Para apelar, escribe a soporte@miracalle.mx."],
 ];
 export const dataPolicy="https://developers.openai.com/api/docs/guides/your-data";

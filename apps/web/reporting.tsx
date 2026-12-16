@@ -4,21 +4,23 @@ import {useEffect,useMemo,useRef,useState} from "react";
 import {channel,placeFor,reportPlaces,serviceDirectory} from "@miracalle/contracts/places.ts";
 import {regions} from "@miracalle/contracts/urban.ts";
 import {draftLocation,draftTopic,DraftError,forReview,localToday,readReceipt,type Draft} from "@miracalle/contracts/drafts.ts";
-import {categories,reportText,statuses,validateReport,aiConsent,publicConsent,termsConsent,type Category} from "@miracalle/contracts/reports.ts";
+import {categories,reportText,statuses,validateObservation,validateReport,aiConsent,publicConsent,termsConsent,type Category} from "@miracalle/contracts/reports.ts";
+import {forZone,problems,zoneSummary} from "@miracalle/contracts/zones.ts";
 import {approximate,codeAt,reportAreaId,reportCenter,nearbyCrossing,type Junction,type Camera} from "@miracalle/contracts/streets.ts";
 import {webGrant} from "./integrity";
-import {uploadNotice,type UploadNotice} from "@miracalle/contracts/integrity.ts";
+import {uploadNotice,zoneNotice,zoneVersion,type UploadNotice} from "@miracalle/contracts/integrity.ts";
 import {uploadSummary} from "@miracalle/contracts/policy.ts";
-import {createDraft,drafts,preparePhoto,removeDraft,reportAPI} from "./browser-store";
+import {createDraft,drafts,newToken,preparePhoto,removeDraft,reportAPI} from "./browser-store";
 import {StreetMap,StreetSearch,type Cartography} from "./street-map";
 import {usePhotoMode} from "@miracalle/report-ui/photo";
 import {browserPhotos} from "./photo";
-import {MenuPicker} from "./menu-picker";
+import {MenuPicker,numbered} from "./menu-picker";
 import Icon from "./icon";
 import {useDialogViewport} from "./keyboard";
 
 type Stage="write"|"review"|"list"|"detail"|"delete"|"withdraw"|"discard";
 const permissions=[aiConsent,publicConsent,termsConsent];
+const zonePermissions=["Acepto que OpenAI revise la categoría y el problema elegido.","Autorizo publicar el problema, la zona y la fecha en Miracalle.","Tengo 18 años o más y acepto los términos y el aviso de privacidad."];
 const blankChecks=()=>[false,false,false];
 const title={
   write:"Nuevo reporte",review:"Revisar reporte",list:"Mis reportes",detail:"Mi reporte",delete:"¿Eliminar borrador?",
@@ -67,7 +69,10 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
   const [checks,setChecks]=useState(blankChecks);
   const [error,setError]=useState("");
   const [notice,setNotice]=useState<UploadNotice>();
-  const enabled=!!notice;
+  const [zones,setZones]=useState(false);
+  const enabled=zones||!!notice&&!item.zoneKey;
+  const zonePreview=zones&&stage==="review";
+  const problem=zoneSummary(item.topic,item.zoneProblem??-1);
   const [busy,setBusy]=useState(false);
   const [changed,setChanged]=useState(false);
   const [touched,setTouched]=useState(false);
@@ -84,7 +89,7 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
   const receipt=item.receipt;
   const needsUpdate=item.pending||receipt?.status==="published";
   const showMap=area?!!area.district||area.id==="toluca"||area.id==="chalco":!region;
-  const displayedPin=enabled&&stage==="review"&&item.pin?approximate(item.pin):item.pin;
+  const displayedPin=item.pin&&(enabled&&stage==="review"||item.zoneKey&&stage==="detail")?approximate(item.pin):item.pin;
   const canEdit=!receipt&&!item.pending;
   const updating=stage==="write"||stage==="review";
   const confirm=stage==="discard"||stage==="delete"||stage==="withdraw";
@@ -94,7 +99,12 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
     el.showModal();
     let active=true;
     if(process.env.NODE_ENV==="development")return ()=>{el.close();};
-    reportAPI("estado").then(r=>{if(active)setNotice(uploadNotice(r));}).catch(()=>{});
+    reportAPI("estado").then(r=>{
+      if(!active)return;
+      const version=document.documentElement.dataset.zones;
+      if(version)setZones(version===zoneVersion&&zoneNotice(r));
+      else setNotice(uploadNotice(r));
+    }).catch(()=>{});
     return ()=>{active=false;el.close();};
   },[]);
   useEffect(()=>{
@@ -133,7 +143,7 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
   }
   function patch(values:Partial<Draft>){
     setChecks(blankChecks());setError("");setChanged(true);
-    setItem(old=>({...old,...values}));
+    setItem(old=>({...old,...values,...(values.topic&&values.topic!==old.topic?{zoneProblem:undefined}:{})}));
   }
   const smart=usePhotoMode(browserPhotos,item,automatic&&!fromList,patch,stage==="write");
   const issueOptions:[Category|"smart"|"pending",string][]=(Object.keys(categories) as Category[]).map(key=>[key,categories[key]]);
@@ -159,7 +169,7 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
   }
   function openDraft(d:Draft){
     filterByState("");setItem(d);setChecks(blankChecks());setChanged(false);setFromList(true);
-    setMap(d.pin?{...d.pin,scale:3}:undefined);setTouched(!!d.pin);
+    setMap(d.pin?{...(d.zoneKey?approximate(d.pin):d.pin),scale:3}:undefined);setTouched(!!d.pin);
     step("detail");
   }
   async function run(action:()=>Promise<void>){
@@ -175,12 +185,13 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
   }
   async function submit(){
     if(!enabled||!checks.every(Boolean)||item.receipt&&item.receipt.status!=="reviewing")return;
-    const body=forReview(item,checks);
-    const grant=await webGrant(body,verification.current);
-    const pending=await createDraft({...item,pending:true});
+    const body=zones?forZone(item,checks):forReview(item,checks);
+    const zoneKey=zones?item.zoneKey??newToken():undefined;
+    const grant=await webGrant(body,verification.current,zoneKey);
+    const pending=await createDraft({...item,pending:true,zoneKey});
     setChanged(false);setItem(pending);
     try{
-      const receipt=readReceipt(await reportAPI("reportes","POST",body,grant),item.id);
+      const receipt=readReceipt(await reportAPI("reportes","POST",body,grant,zoneKey),item.id);
       await keep({...pending,receipt,pending:receipt.status==="reviewing"});
     }catch(e){
       if(e instanceof DraftError&&!item.pending){
@@ -192,7 +203,7 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
     }
   }
   async function update(method:"GET"|"DELETE"){
-    const receipt=readReceipt(await reportAPI("me/reportes/"+item.id,method),item.id);
+    const receipt=readReceipt(await reportAPI("me/reportes/"+item.id,method,undefined,undefined,item.zoneKey),item.id);
     await keep({...item,receipt,pending:receipt.status==="reviewing"});
   }
   function review(){
@@ -201,7 +212,7 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
       dialog.current?.querySelector(".compose-content")?.scrollTo(0,0);
       return;
     }
-    const issue=validateReport(item);
+    const issue=zones?validateObservation(item):validateReport(item);
     if(issue){setError(issue);return;}
     smart.confirmCategory();
     if(item.pin)setMap({...(enabled?approximate(item.pin):item.pin),scale:1.55});
@@ -226,8 +237,8 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
           <Icon name={stage==="list"||stage==="write"&&!fromList?"close":"back"}/></button>
         <h2 id="report-title">{stage==="write"&&fromList?"Editar reporte":title[stage]}</h2>
         {stage==="write"?<button className="submit-report" disabled={busy} onClick={review}>Revisar</button>
-          :stage==="review"?<button className="submit-report" disabled={busy||(enabled?!checks.every(Boolean):item.pending)}
-            onClick={()=>void run(()=>enabled?submit():keep(item))}>{enabled?"Publicar":"Guardar"}</button>
+          :stage==="review"?<button className="submit-report" disabled={busy||(enabled?!checks.every(Boolean)||zones&&!problem:item.pending)}
+            onClick={()=>void run(()=>enabled?submit():keep(item))}>{busy&&enabled?"Enviando…":enabled?"Publicar":"Guardar"}</button>
           :stage==="list"?<button className="icon-act" disabled={busy} aria-label="Nuevo reporte" onClick={()=>{
             filterByState("");setItem(newDraft(initialTopic));setMap(undefined);setTouched(false);setChecks(blankChecks());setChanged(false);setFromList(false);step("write");
           }}><Icon name="plus"/></button>
@@ -264,6 +275,7 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
               <label className="upload" hidden={!!item.photo}><Icon name={canCapture?"image":"camera"}/>{canCapture?"Fototeca":"Agregar foto"}
                 <input ref={library} type="file" accept="image/jpeg,image/png,image/webp" onChange={pickPhoto}/></label>
             </div>
+            {zones&&<p className="photo-hint">Tu foto y tus notas se quedan en este dispositivo.</p>}
             <label>Problema<MenuPicker label="Problema" smart={smart.available} value={smart.active?"smart":item.unclassified?"pending":item.topic}
               options={issueOptions} choose={value=>{
                 if(value==="smart")smart.choose();
@@ -279,37 +291,42 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
               <StreetSearch cam={map} data={data} pick={next=>point(next,next.street)}/>
               <StreetMap data={data} cam={map} onCamera={point} choosing/>
               {!touched&&<button className="use-center" onClick={()=>point(map)}>Usar este punto</button>}
-              {touched&&!item.pin&&<p>Fuera de cobertura. Elige la ciudad y escribe la calle.</p>}
+              {touched&&!item.pin&&<p>Fuera de cobertura. Elige la ciudad{zones?" para publicar sin punto":" y escribe la calle"}.</p>}
             </div>}
             <ReportPlace value={item.area} region={region} choose={(id,state)=>{
               filterByState(state);setMap(undefined);setTouched(false);patch(draftLocation(item,id));
             }}/>
-            <label>Calle y cruce<input autoCorrect="off" enterKeyHint="next" onKeyDown={e=>{
+            <label>Calle y cruce{zones&&" · Privado, opcional"}<input autoCorrect="off" enterKeyHint="next" onKeyDown={e=>{
               if(e.key==="Enter"&&!e.nativeEvent.isComposing){e.preventDefault();description.current?.focus();}
             }} value={item.street} placeholder="Sin número de casa" autoComplete="off" maxLength={90}
               onChange={e=>patch({street:e.target.value,streetSource:undefined})}/></label>
-            <label>¿Qué pasó?<textarea ref={description} value={item.summary} rows={3} placeholder="Describe el problema sin incluir datos personales" maxLength={500}
+            <label>{zones?"Notas privadas · Opcional":"¿Qué pasó?"}<textarea ref={description} value={item.summary} rows={3} placeholder="Describe el problema sin incluir datos personales" maxLength={500}
               onChange={e=>patch({summary:e.target.value})}/></label>
             <label>Fecha<input type="date" value={item.observed} min="2000-01-01" max={localToday()} onChange={e=>patch({observed:e.target.value})}/></label>
           </fieldset>
         </>}
         {(stage==="review"||stage==="detail")&&<div className="report-preview">
-          <p className="report-state">{stage==="review"?"Vista previa":receipt?statuses[receipt.status]:item.pending?"Envío por confirmar":"Borrador privado"}</p>
-          <h3>{draftTopic(item)}{item.street&&" · "+item.street}</h3>
+          <p className="report-state">{zonePreview?"Vista pública":stage==="review"?"Vista previa":receipt?statuses[receipt.status]:item.pending?"Envío por confirmar":"Borrador privado"}</p>
+          <h3>{draftTopic(item)}{!zonePreview&&!item.zoneKey&&item.street&&" · "+item.street}</h3>
           <p>{[area?.label,item.observed].filter(Boolean).join(" · ")}</p>
-          <p>{item.summary}</p>
+          {zonePreview&&!item.pending?<fieldset className="entry-fields" disabled={busy}>
+            <label>Problema que se publicará<MenuPicker label="Problema que se publicará" value={item.zoneProblem??-1}
+              options={[[-1,"Elegir problema"],...numbered(problems[item.topic])]} choose={value=>patch({zoneProblem:value})}/></label>
+          </fieldset>:<>{problem&&<p>{problem}</p>}{!item.zoneKey&&item.summary&&<p>{item.summary}</p>}</>}
           {data&&displayedPin&&<div className="preview-location"><StreetMap data={data} cam={map} onCamera={setMap} selected={displayedPin} locate={false}/></div>}
-          {displayedPin&&enabled&&stage==="review"&&<p>El punto público se redondea a una cuadrícula de 250 m.</p>}
+          {zonePreview?<p className="private-state">{displayedPin?"Zona aproximada de 250 m.":"Se mostrará solo la ciudad o el municipio."} La foto, la calle escrita y tus notas son privadas.</p>:
+            displayedPin&&enabled&&stage==="review"&&<p>El punto público se redondea a una cuadrícula de 250 m.</p>}
+          {item.zoneKey&&stage==="detail"&&(item.street||item.summary||item.photo)&&<><p className="report-state">Solo en este dispositivo</p>{item.street&&<p>{item.street}</p>}{item.summary&&<p>{item.summary}</p>}</>}
         </div>}
-        {item.photo&&(stage==="review"||stage==="detail")&&<figure className="entry-photo">
+        {item.photo&&(!zonePreview&&stage==="review"||stage==="detail")&&<figure className="entry-photo">
           <img alt="Foto de tu reporte" src={"data:image/jpeg;base64,"+item.photo}/>
         </figure>}
-        {stage==="review"&&(notice?<fieldset className="permissions" disabled={busy}>
+        {stage==="review"&&(enabled?<fieldset className="permissions" disabled={busy}>
           <legend>Antes de publicar</legend>
-          <p><b>Responsable del tratamiento</b><br/>{notice.publisher} · {notice.address}</p>
-          <p>{uploadSummary}</p>
+          {notice&&<p><b>Responsable del tratamiento</b><br/>{notice.publisher} · {notice.address}</p>}
+          <p>{zones?"Cloudflare verifica tu navegador y conexión. Puedes retirar el reporte desde Mis reportes.":uploadSummary}</p>
           <p><a href="/privacidad" target="_blank" rel="noreferrer">Aviso de privacidad completo</a> · <a href="/terminos" target="_blank" rel="noreferrer">Términos</a></p>
-          {permissions.map((label,i)=><label key={i}><input type="checkbox" checked={checks[i]} onChange={e=>setChecks(checks.map((v,n)=>n===i?e.target.checked:v))}/>{label}</label>)}
+          {(zones?zonePermissions:permissions).map((label,i)=><label key={i}><input type="checkbox" checked={checks[i]} onChange={e=>setChecks(checks.map((v,n)=>n===i?e.target.checked:v))}/>{label}</label>)}
           {!item.pending&&<button onClick={()=>void run(()=>keep(item))}>Guardar como borrador</button>}
         </fieldset>:<p className="private-state">{item.pending?"Envío sin confirmar. Tu copia sigue disponible.":"Guarda este borrador en tu navegador. Aún no se puede publicar."}</p>)}
         {stage==="detail"&&<>
@@ -322,11 +339,11 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
         </>}
         {stage==="list"&&(!saved.length?<div className="empty-reports"><h3>No tienes reportes guardados</h3></div>:
           <ul className="request-list">{saved.map(d=><li key={d.id}><button onClick={()=>openDraft(d)}>
-            <span className="request-copy"><strong>{draftTopic(d)} · {d.street||"Sin calle"}</strong>
+            <span className="request-copy"><strong>{draftTopic(d)} · {d.street||placeFor(d.area)?.label||"Sin calle"}</strong>
               <span>{d.receipt?statuses[d.receipt.status]:d.pending?"Envío por confirmar":"Borrador privado"} · {d.observed}</span>
             </span><Icon name="next"/></button></li>)}</ul>)}
         {confirm&&<div className="permissions">
-          <p>{stage==="withdraw"?"La publicación y su foto dejarán de estar disponibles. Tu copia local se conserva.":stage==="delete"?"Se borrarán el texto y la foto de este navegador.":"Perderás los cambios sin guardar."}</p>
+          <p>{stage==="withdraw"?"Se retirará la publicación. Tu copia local se conserva.":stage==="delete"?"Se borrarán el texto y la foto de este navegador.":"Perderás los cambios sin guardar."}</p>
           {stage==="discard"&&<button disabled={busy} onClick={()=>void run(()=>keep(item))}>Guardar borrador</button>}
           <button className="destructive" disabled={busy} onClick={()=>{
             if(stage==="discard")close();

@@ -80,6 +80,24 @@ test("the reports binding only receives supported paths and credentials for the 
   assert.equal(seen.at(-1).method,"DELETE");
 });
 
+test("the zone relay pins the mode and strips query, visitor headers and photo routes",async()=>{
+  const seen=[];
+  const env={COMMUNITY:"zones",REPORTS:{fetch(request){
+    seen.push(request);
+    return Response.json({accepting:true});
+  }}};
+  await worker.fetch(new Request(site+"/v1/reportes?extra=private",{method:"POST",body:"{}",
+    headers:{...auth,"x-miracalle-mode":"enabled","cf-connecting-ip":"192.0.2.1","user-agent":"example",referer:site+"/?extra=private"}}),env);
+  assert.equal(seen[0].url,site+"/v1/reportes");
+  assert.deepEqual(Object.fromEntries(seen[0].headers),{
+    authorization:auth.authorization,"content-type":"application/json","x-miracalle-mode":"zones",
+  });
+  assert.equal((await send(env,"/v1/public/casos/uno/foto")).status,404);
+  assert.equal(seen.length,1);
+  await send(env,"/v1/public/casos?area=chalco&extra=private&pagina=2");
+  assert.equal(seen[1].url,site+"/v1/public/casos?area=chalco&pagina=2");
+});
+
 test("failed or redirecting service requests cannot send a draft or credential to another destination",async()=>{
   for(const fetch of [()=>{throw Error("unreachable");},()=>Response.redirect("https://example.org/",307)]){
     const response=await send({COMMUNITY:"enabled",REPORTS:{fetch}},"/v1/reportes","POST");

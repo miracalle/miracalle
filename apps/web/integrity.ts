@@ -1,4 +1,5 @@
-import {authorizeUpload,uploadAction,unavailable,type Challenge} from "@miracalle/contracts/integrity.ts";
+import {authorizeUpload,uploadAction,unavailable,zoneVersion,type Challenge} from "@miracalle/contracts/integrity.ts";
+import type {ZoneSubmission} from "@miracalle/contracts/zones.ts";
 import type {Submission} from "@miracalle/contracts/reports.ts";
 import {reportAPI} from "./browser-store";
 
@@ -57,10 +58,11 @@ function answer(dialog:HTMLDialogElement,challenge:Challenge){
   });
 }
 
-export async function webGrant(body:Submission,dialog:HTMLDialogElement|null){
+export async function webGrant(body:Submission|ZoneSubmission,dialog:HTMLDialogElement|null,zoneKey?:string){
   if(!dialog)throw Error(unavailable);
   const bytes=new TextEncoder().encode(JSON.stringify(body));
   const digest=await crypto.subtle.digest("SHA-256",bytes);
   const hex=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,"0")).join("");
-  return authorizeUpload(reportAPI,"web",hex,challenge=>answer(dialog,challenge));
+  return authorizeUpload((path,method,input)=>reportAPI(path,method,input,undefined,zoneKey),
+    "web",hex,challenge=>answer(dialog,challenge),undefined,zoneKey?zoneVersion:undefined);
 }

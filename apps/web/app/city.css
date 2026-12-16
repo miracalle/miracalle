@@ -145,6 +145,8 @@ body:has(dialog[open]){overflow:hidden}
 .entry-photo img{height:auto;max-height:270px;object-fit:contain;width:100%;border-radius:14px;background:var(--surface)}
 .entry-photo button{position:absolute;top:10px;right:10px;border-radius:22px;width:44px;height:44px;background:white;display:grid;place-items:center}
 .report-preview{overflow-wrap:anywhere}
+.report-preview .entry-fields{margin-bottom:14px}
+.report-preview .menu-picker select{height:auto}
 .report-preview p{margin:10px 0;white-space:pre-wrap}
 .report-preview .report-state{font-weight:650;font-size:14px;color:var(--blue);margin:0 0 7px}
 .report-dialog .invalid,.report-dialog .destructive{color:#a01621}

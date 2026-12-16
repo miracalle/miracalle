@@ -5,6 +5,12 @@ const unavailable=()=>Response.json({error:"No disponible."},{status:503,headers
 
 async function reports(request,env,url){
   const forward=new Headers();
+  if(env.COMMUNITY==="zones"){
+    forward.set("x-miracalle-mode","zones");
+    if(url.pathname.endsWith("/foto"))return new Response(null,{status:404,headers});
+    if(url.pathname!=="/v1/public/casos")url.search="";
+    else for(const key of [...url.searchParams.keys()])if(key!=="area"&&key!=="pagina")url.searchParams.delete(key);
+  }
   if(servicePath.test(url.pathname)){
     if(url.pathname==="/v1/reportes"&&request.method==="POST"){
       const grant=request.headers.get("x-miracalle-upload");
@@ -38,7 +44,7 @@ export default {
       const covered=country==="MX"&&lat>=14.3&&lat<=32.9&&lon>=-118.5&&lon<=-86.4;
       return Response.json(covered?{latitude:+lat.toFixed(2),longitude:+lon.toFixed(2)}:{},{headers});
     }
-    if(env.COMMUNITY==="enabled"&&env.REPORTS&&(servicePath.test(url.pathname)||publicPath.test(url.pathname))){
+    if((env.COMMUNITY==="enabled"||env.COMMUNITY==="zones")&&env.REPORTS&&(servicePath.test(url.pathname)||publicPath.test(url.pathname))){
       return reports(request,env,url);
     }
     if(url.pathname.startsWith("/v1/")){

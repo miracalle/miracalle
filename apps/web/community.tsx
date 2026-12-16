@@ -57,6 +57,7 @@ export function NeighborList({rows,more,error,ready,selection,reset,retry}:{rows
 }
 
 export function FlagDialog({slug,close}:{slug:string;close:()=>void}){
+  const zones=typeof document!=="undefined"&&!!document.documentElement.dataset.zones;
   const ref=useRef<HTMLDialogElement>(null);
   const [busy,setBusy]=useState(false);
   const [title,setTitle]=useState("");
@@ -76,7 +77,8 @@ export function FlagDialog({slug,close}:{slug:string;close:()=>void}){
     try{
       await reportAPI("public/casos/"+slug+"/avisar","POST",{reason});
       setTitle("");
-      setMessage(reason==="bloquear"?"Autor bloqueado.":"Aviso recibido. Ocultamos los reportes del autor en este navegador.");
+      const hidden=zones?"Reporte oculto en el mapa de este navegador.":"Autor bloqueado en este navegador.";
+      setMessage(reason==="bloquear"?hidden:"Aviso recibido. "+hidden);
     }catch{setMessage("No se pudo guardar el aviso. Escríbenos a soporte@miracalle.mx.");}
     finally{setBusy(false);}
   }
@@ -84,15 +86,15 @@ export function FlagDialog({slug,close}:{slug:string;close:()=>void}){
     <div className="compose-frame">
       <div className="compose-bar">
         <button className="icon-act" disabled={busy} aria-label="Cerrar" onClick={close}><Icon name="close"/></button>
-        <h2 id="flag-title">Avisar o bloquear</h2>
+        <h2 id="flag-title">{zones?"Avisar u ocultar":"Avisar o bloquear"}</h2>
         {title&&<button className="submit-report" disabled={!reason||busy} onClick={()=>void submit()}>Confirmar</button>}
       </div>
       <div className="compose-content">
         {message&&<p role="status">{message}</p>}
         {title&&<fieldset className="permissions" disabled={busy}>
           <legend>{title}</legend>
-          <p>Ocultarás los reportes del autor en este navegador. Los avisos de privacidad retiran el reporte de inmediato.</p>
-          {Object.entries({privacidad:"Datos personales",abuso:"Abuso o contenido ofensivo",erroneo:"Información incorrecta",bloquear:"Solo bloquear al autor"})
+          <p>Ocultarás {zones?"este reporte en el mapa":"los reportes del autor"} en este navegador. Los avisos de privacidad retiran el reporte de inmediato.</p>
+          {Object.entries({privacidad:"Datos personales",abuso:"Abuso o contenido ofensivo",erroneo:"Información incorrecta",bloquear:zones?"Solo ocultar el reporte":"Solo bloquear al autor"})
             .map(([key,label])=><label key={key}><input name="reason" type="radio" checked={reason===key} onChange={()=>setReason(key)}/>{label}</label>)}
         </fieldset>}
       </div>
