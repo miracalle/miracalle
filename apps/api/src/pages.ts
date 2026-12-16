@@ -45,7 +45,7 @@ function html({path,title,description,body,robots="noindex,follow",status=200}:P
 const gone=()=>html({path:"",title:"Reporte no disponible",description:"No hay un reporte público en esta dirección.",status:404,
   body:'<h1>Reporte no disponible</h1><p>Esta dirección no contiene un reporte público.</p><a href="/reportes">Ver reportes vecinales</a>'});
 
-function detail(row:CaseDetail){
+function detail(row:CaseDetail,zones:boolean,point?:Record<string,unknown>){
   const area=placeFor(row.area)!;
   const photo="/v1/public/casos/"+row.path.slice("/reportes/".length)+"/foto";
   const posted=iso(row.published_at);
@@ -56,29 +56,31 @@ function detail(row:CaseDetail){
     <h1>${esc(row.title)}</h1>
     <article>
       <p>${esc(row.summary)}</p>
+      ${zones?(point?`<a href="/#zona-${Number(point.x)}-${Number(point.y)}">Ver zona en el mapa · 250 m</a>`:"<p>Sin punto en el mapa.</p>"):""}
       ${row.hasPhoto?`<figure><img src="${esc(photo)}" alt="Foto aportada para el reporte de ${label}"><figcaption>Imagen del reporte vecinal.</figcaption></figure>`:""}
       <p class="meta">Observación del <time datetime="${esc(row.observed)}">${esc(row.observed)}</time><br>
       Publicado el <time datetime="${posted}">${date.format(row.published_at*1000)}</time></p>
     </article>
     <aside><strong>Fuente · Aporte vecinal</strong>
       <p>Miracalle revisó el contenido de forma automática antes de publicarlo. El estado actual de la calle sigue sin verificar. Este reporte no abre un folio oficial.</p>
-      <p><a href="/#avisar-${esc(row.path.slice(10))}">Avisar o bloquear al autor</a> · <a href="${help}">Solicitar retiro</a></p>
+      <p><a href="/#avisar-${esc(row.path.slice(10))}">${zones?"Avisar u ocultar":"Avisar o bloquear al autor"}</a> · <a href="${help}">Solicitar retiro</a></p>
     </aside>
     <nav><a href="${esc(area.path)}">Servicios en ${esc(area.name)}</a><a href="/reportes">Otros reportes</a></nav>`});
 }
 
 const pagePath=(n:number)=>n>1?"/reportes/pagina/"+n:"/reportes";
-function directory(store:Store,n:number){
-  const rows=store.directory(n);
+function directory(store:Store,n:number,zones:boolean){
+  const rows=zones?store.list("",n):store.directory(n);
   if(n>1&&!rows.length)return gone();
   const title="Reportes vecinales en México"+(n>1?" · Página "+n:"");
   const description="Observaciones de la comunidad sobre las calles y los servicios públicos de México.";
   return html({path:pagePath(n),title,description,body:`
     <div class="tag">Miracalle · Comunidad</div><h1>${title}</h1>
     <p>${description} La revisión automática no verifica los hechos ni envía reportes a una autoridad.</p>
+    ${zones?'<p><a href="/#reportar">Reportar en mi zona</a></p>':""}
     ${rows.length?rows.slice(0,20).map(r=>`<article>
       <div class="tag">${esc(r.public_place)}</div><h2><a href="${esc(r.path)}">${esc(r.title)}</a></h2>
-      <p>${esc(r.summary)}</p><time class="meta" datetime="${iso(r.published_at)}">${date.format(r.published_at*1000)}</time></article>`).join(""):"<p>Sin muestra. Aún no hay reportes para este listado.</p>"}
+      <p>${esc(r.summary)}</p><time class="meta" datetime="${iso(r.published_at)}">${date.format(r.published_at*1000)}</time></article>`).join(""):"<p>Aún no hay reportes para este listado.</p>"}
     <nav>${n>1?`<a rel="prev" href="${pagePath(n-1)}">Más recientes</a>`:""}
     ${rows.length>20?`<a rel="next" href="${pagePath(n+1)}">Anteriores</a>`:""}</nav>`});
 }
@@ -89,13 +91,13 @@ function xml(tag:"sitemapindex"|"urlset",content:string){
     {headers:{...headers,"Content-Type":"application/xml; charset=utf-8","X-Robots-Tag":"noindex"}});
 }
 
-export function pages(path:string,store:Store):Response{
-  if(path==="/reportes")return directory(store,1);
+export function pages(path:string,store:Store,zones=false):Response{
+  if(path==="/reportes")return directory(store,1,zones);
   const cursor=path.match(/^\/reportes\/pagina\/([1-9][0-9]{0,5})$/);
-  if(cursor&&Number(cursor[1])>1)return directory(store,Number(cursor[1]));
+  if(cursor&&Number(cursor[1])>1)return directory(store,Number(cursor[1]),zones);
   if(/^\/reportes\/[a-z0-9-]{1,160}$/.test(path)){
     const row=store.one(path);
-    return row?detail(row):gone();
+    return row?detail(row,zones,zones?store.location(path):undefined):gone();
   }
   if(path==="/sitemap-reportes.xml"){
     return xml("sitemapindex",store.sitemapDays().map(day=>`<sitemap><loc>${origin}/sitemap-reportes-${day}.xml</loc></sitemap>`).join("\n"));

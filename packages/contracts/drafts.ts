@@ -6,7 +6,7 @@ export function requestError(path:string,status:number,reason?:string){
   const message=reason||"No se pudo completar la solicitud.";
   return path==="reportes"&&[400,412,413,415,428].includes(status)?new DraftError(message):new Error(message);
 }
-export type Draft = Report & {id:string;revision?:number; unclassified?:boolean; pin?:Point; streetSource?:"search"|"pin";receipt?:Receipt;pending?:boolean};
+export type Draft = Report & {id:string;revision?:number; unclassified?:boolean; pin?:Point; streetSource?:"search"|"pin";receipt?:Receipt;pending?:boolean;zoneProblem?:number;zoneKey?:string};
 export const draftTopic=(draft:Pick<Draft,"unclassified"|"topic">)=>draft.unclassified?"Por clasificar":categories[draft.topic];
 type LocationFields=Pick<Draft,"area"|"pin"|"street"|"streetSource">;
 export function draftLocation(draft:LocationFields,area:string,point?:Point,street?:string):LocationFields{

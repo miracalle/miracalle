@@ -111,6 +111,6 @@ export class Reports {
 
 export default {
   fetch(request:Request,env:Env){
-    return env.REPORTS.getByName("miracalle").fetch(request);
+    return env.REPORTS.getByName(process.env.MIRACALLE_REPORTS==="zones"?"miracalle-zones":"miracalle").fetch(request);
   },
 };

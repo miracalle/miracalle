@@ -74,6 +74,7 @@ export async function preparePhoto(file:File){
   }finally{image.close();}
 }
 
+export const newToken=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,"0")).join("");
 function credential(create:boolean){
   return access<string|undefined>("acceso",create?"readwrite":"readonly",(store,done,abort)=>{
     const current=store.get("autor");
@@ -82,20 +83,20 @@ function credential(create:boolean){
       if(saved&&/^[a-f0-9]{64}$/.test(saved)){done(saved);return;}
       if(!create){done(undefined);return;}
       if(current.result){abort("No se pudo verificar el acceso a tus reportes.");return;}
-      const token=Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,"0")).join("");
+      const token=newToken();
       store.add({id:"autor",token});done(token);
     };
   });
 }
 
-export async function reportAPI<T>(path:string,method="GET",body?:unknown,grant?:string):Promise<T>{
+export async function reportAPI<T>(path:string,method="GET",body?:unknown,grant?:string,zoneKey?:string):Promise<T>{
   if(path==="reportes"&&method==="POST"&&!grant)throw Error("Falta verificar el envío.");
-  const token=path==="estado"?undefined:await credential(method==="POST");
+  const token=path==="estado"?undefined:zoneKey??await credential(method==="POST");
   if(!token&&path.startsWith("me/"))throw Error("Esta copia no tiene acceso a la publicación.");
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),25000);
   try{
-    const result=await fetch("/v1/"+path,{method,redirect:"error",cache:"no-store",signal:controller.signal,
+    const result=await fetch("/v1/"+path,{method,redirect:"error",cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:controller.signal,
       headers:token?{"Content-Type":"application/json",Authorization:"Bearer "+token,...(grant&&path==="reportes"?{[uploadHeader]:grant}:{})}:undefined,
       body:body?JSON.stringify(body):undefined});
     if(!result.ok)throw requestError(path,result.status,(await result.json().catch(()=>null))?.error);

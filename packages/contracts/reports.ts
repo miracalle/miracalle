@@ -27,13 +27,17 @@ export function reportText(report:Report){
   return [categories[report.topic]+" en "+place.name+", "+place.state,
     report.street.trim(), "Observación del "+report.observed, report.summary.trim()].join("\n");
 }
-export function validateReport(report:Report) {
+export function validateObservation(report:Pick<Report,"area"|"topic"|"observed">) {
   if (!placeFor(report.area)) return "Elige un área urbana.";
-  if (!Object.hasOwn(categories,report.topic)) return "Elige un tema.";
-  if (typeof report.street!=="string" || report.street.trim().length<4 || report.street.length>90) return "Indica la calle y el cruce en 4 a 90 caracteres.";
-  if (typeof report.summary!=="string" || report.summary.trim().length<16 || report.summary.length>500) return "Describe lo que observaste en 16 a 500 caracteres.";
-  if (!/^\d{4}-\d\d-\d\d$/.test(report.observed) || !Number.isFinite(Date.parse(report.observed)) ||
+  if (typeof report.topic!=="string"||!Object.hasOwn(categories,report.topic)) return "Elige un tema.";
+  if (typeof report.observed!=="string"||!/^\d{4}-\d\d-\d\d$/.test(report.observed) || !Number.isFinite(Date.parse(report.observed)) ||
       new Date(report.observed).toISOString().slice(0,10)!==report.observed || Date.parse(report.observed)>Date.now() ||
       report.observed<"2000-01-01") return "Revisa la fecha de observación (AAAA-MM-DD).";
+}
+export function validateReport(report:Report) {
+  const issue=validateObservation(report);
+  if(issue)return issue;
+  if (typeof report.street!=="string" || report.street.trim().length<4 || report.street.length>90) return "Indica la calle y el cruce en 4 a 90 caracteres.";
+  if (typeof report.summary!=="string" || report.summary.trim().length<16 || report.summary.length>500) return "Describe lo que observaste en 16 a 500 caracteres.";
   if (/(?:@|https?:|www\.|(?:\d[\s.()\-]*){7}|[\u0000-\u0008\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069])/i.test(report.street+" "+report.summary)) return "Quita enlaces, datos de contacto o caracteres de control.";
 }

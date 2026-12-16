@@ -78,7 +78,7 @@ export class Store {
     const status=row.status as Receipt["status"];
     return {id,status,...(status==="published"?{path:String(row.path)}:{})};
   }
-  async submit(input:Submission, owner:string, apiKey:string):Promise<Receipt> {
+  async submit(input:Submission, owner:string, apiKey:string,zones=false):Promise<Receipt> {
     const db=this.db;
     if(db.prepare("SELECT 1 FROM banned WHERE author=?").get(owner)) throw new Invalid("No se permiten envíos.",403);
     const {id,topic,area,observed,street,summary}=input;
@@ -104,19 +104,21 @@ export class Store {
       const photo=await this.sanitize(input.photo);
       if(!db.prepare("SELECT 1 FROM reports WHERE id=? AND attempt=? AND state='reviewing'").get(id,attempt))return this.receipt(id,owner);
       const month=this.reserveReview();
-      const decision=await review(input,photo,apiKey);
+      const decision=await review(input,photo,apiKey,zones);
       // Failed or interrupted calls retain the full reservation, including after a process restart.
       db.prepare("UPDATE review_spend SET micros=micros-? WHERE month=?").run(reviewReservation-decision.micros,month);
       const stamp=now();
       if(decision.publish) {
         const place=placeFor(area)!;
         const path=`/reportes/${topic}-${area}-${randomBytes(12).toString("hex")}`;
-        const title=`${categories[topic]} en ${street}, ${place.name}`;
+        const title=zones?`${categories[topic]} en ${place.label}`:`${categories[topic]} en ${street}, ${place.name}`;
+        // Publish only the day, starting at midnight in Mexico City (UTC−6).
+        const published=zones?stamp-(stamp-6*3600)%86400:stamp;
         db.transaction(()=>{
           const update=db.prepare(`UPDATE reports SET state='published',path=?,title=?,summary=?,public_place=?,topic=?,
             published_at=?,updated_at=?,robots=?,area=?,observed=?,photo=?,attempt=NULL,touched=?
             WHERE id=? AND attempt=? AND state='reviewing' AND NOT EXISTS (SELECT 1 FROM banned WHERE author=owner)`)
-            .run(path,title,summary,place.name,topic,stamp,stamp,decision.index?"index,follow":"noindex,follow",
+            .run(path,title,summary,place.name,topic,published,published,decision.index?"index,follow":"noindex,follow",
               area,observed,photo,stamp,id,attempt);
           if(update.changes&&input.cell)db.prepare("INSERT INTO locations VALUES (?,?,?)").run(id,input.cell.x,input.cell.y);
         });
@@ -143,16 +145,19 @@ export class Store {
   list(viewer="",page=1,area="") {
     return this.db.prepare(`SELECT ${projection} FROM approved WHERE (?='' OR area=?)
       AND NOT EXISTS (SELECT 1 FROM blocked WHERE viewer=? AND author=owner)
-      ORDER BY published_at DESC,path LIMIT 21 OFFSET ?`).all(area,area,viewer,(page-1)*20) as unknown as CaseDetailBase[];
+      ORDER BY published_at DESC,created DESC,path LIMIT 21 OFFSET ?`).all(area,area,viewer,(page-1)*20) as unknown as CaseDetailBase[];
   }
   pins(viewer=""){
     return this.db.prepare(`SELECT path,title,topic,observed,x,y FROM approved JOIN locations ON report=id
       WHERE NOT EXISTS (SELECT 1 FROM blocked WHERE viewer=? AND author=owner)
-      ORDER BY published_at DESC,path LIMIT 501`).all(viewer) as unknown as CommunityPin[];
+      ORDER BY published_at DESC,created DESC,path LIMIT 501`).all(viewer) as unknown as CommunityPin[];
   }
   directory(page:number) {
     return this.db.prepare(`SELECT ${projection} FROM approved WHERE robots='index,follow'
       ORDER BY published_at DESC,path LIMIT 21 OFFSET ?`).all((page-1)*20) as unknown as CaseDetailBase[];
+  }
+  location(path:string) {
+    return this.db.prepare("SELECT x,y FROM approved JOIN locations ON report=id WHERE path=?").get(path);
   }
   sitemapDays() {
     return this.db.prepare(`SELECT DISTINCT strftime('%Y-%m-%d',published_at,'unixepoch') AS day

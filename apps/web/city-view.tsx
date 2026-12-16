@@ -8,7 +8,7 @@ import {useEffect,useMemo,useRef,useState,type ReactNode} from "react";
 import {format,placeFor} from "@miracalle/contracts/places.ts";
 import {categories,type Category} from "@miracalle/contracts/reports.ts";
 import {
-  attribution,center,clusters,codeAt,district,filters,isChalco,labelFor,nearZone,periodFor,recordPage,
+  attribution,center,clusters,codeAt,district,extent,filters,isChalco,labelFor,nearZone,periodFor,recordPage,within,
   requestDate,serviceIcons,services,states,zonesIn,type Camera,type Filter,type Frame,
   type Mode,type ReportEntry,type Zone,
 } from "@miracalle/contracts/streets.ts";
@@ -102,6 +102,13 @@ export function CityView({title="Reportes de tu calle",defaultMode="heat",childr
   useEffect(()=>{
     function check(){
       const name=window.location.hash.slice(1);
+      const zone=/^zona-(\d{4,5})-(\d{4,5})$/.exec(name);
+      if(zone){
+        const x=Number(zone[1]),y=Number(zone[2]);
+        if(x%25===0&&y%25===0&&within(x,y,extent)){
+          stop();setMode("neighbors");setFilter("all");setCam({x,y,scale:1.6});
+        }
+      }
       setFlag(/^avisar-[a-z0-9-]{1,160}$/.test(name)?name.slice(7):"");
       if(name==="reportar"||name.startsWith("reportar?")||name==="mis-reportes"){
         document.querySelector(".mobile-nav")?.removeAttribute("open");

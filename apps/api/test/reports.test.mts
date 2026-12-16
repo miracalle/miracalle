@@ -8,7 +8,8 @@ import {openStore} from "../src/local.ts";
 import {hash} from "../src/inputs.ts";
 import type {Receipt,PublicCase} from "@miracalle/contracts/reports.ts";
 import {verdict} from "../src/decisions.ts";
-import {noticeVersion,uploadNotice} from "@miracalle/contracts/integrity.ts";
+import {noticeVersion,uploadNotice,zoneNotice,zoneVersion} from "@miracalle/contracts/integrity.ts";
+import {forZone,problems} from "@miracalle/contracts/zones.ts";
 
 const token="c".repeat(64), other="d".repeat(64), admin="a".repeat(64);
 const answers=["civic","private","harm","manipulation","searchable"].map((name,i)=>({name,type:"predicate",probability:i===0 || i===4?0.999:0.001}));
@@ -19,9 +20,9 @@ const req = (path:string,method="GET",body?:unknown,key=token,grant="")=>handle(
   body:body===undefined?undefined:JSON.stringify(body)
 }),store,synthetic);
 const web = (path:string)=>handle(new Request("https://miracalle.mx"+path),store,synthetic);
-const send=async(item:object=report,key=token)=>{
+const send=async(item:object=report,key=token,version=noticeVersion)=>{
   const owner=hash(key);
-  const request=await req("desafio","POST",{platform:"web",noticeVersion,digest:hash(JSON.stringify(item))},key);
+  const request=await req("desafio","POST",{platform:"web",noticeVersion:version,digest:hash(JSON.stringify(item))},key);
   if(!request.ok)return request;
   const {nonce}=await request.json() as {nonce:string};
   const {grant}=await verifyUpload(store,owner,{nonce},synthetic);
@@ -38,6 +39,91 @@ beforeEach(()=>{
   globalThis.fetch=allow;
 });
 afterEach(()=>{store.close();globalThis.fetch=savedFetch;});
+
+const localDraft={...report,topic:"bache" as const,zoneProblem:0,street:"Privado 1",summary:"Nota de prueba privada",photo:"/9j/PRIVADA",
+  zoneKey:"e".repeat(64),pin:{x:3603,y:7907}};
+const zone=forZone(localDraft,[true,true,true]);
+
+test("zone publication projects only the confirmed issue, area, day and a rounded cell",async()=>{
+  assert.deepEqual(zone,{id:report.id,topic:"bache",problem:0,area:"toluca",observed:"2026-01-01",
+    cell:{x:3600,y:7900},publish:true,terms:true,ai:true});
+  for(const partial of [{unclassified:true},{zoneProblem:999},{zoneProblem:undefined},{area:"inventado"}]){
+    assert.throws(()=>forZone({...localDraft,...partial},[true,true,true]));
+  }
+  assert.throws(()=>forZone(localDraft,[true,false,true]));
+  process.env.MIRACALLE_REPORTS="zones";
+  const state=await (await req("estado")).json();
+  assert.deepEqual(state,{accepting:true,notice:{mode:"zones",version:zoneVersion}});
+  assert.ok(zoneNotice(state));
+  assert.ok(!zoneNotice({accepting:true,notice:{mode:"zones",version:noticeVersion}}));
+  assert.equal(uploadNotice(state),undefined);
+  assert.equal((await send(report)).status,412);
+  for(const platform of ["ios","android"])assert.equal((await req("desafio","POST",{platform,noticeVersion:zoneVersion,digest:hash("test")})).status,400);
+  let calls=0;
+  globalThis.fetch=async(url,options)=>{
+    calls++;
+    assert.equal(url,"https://api.openai.com/v1/decisions");
+    const body=JSON.parse(String(options?.body));
+    assert.deepEqual(body.input[1].content,[{type:"input_json",data:{tema:"Bache",problema:problems.bache[0]}}]);
+    return Response.json({answers:answers.slice(0,4),usage:{input_tokens:1200}});
+  };
+  const result=await receipt(send(zone,token,zoneVersion));
+  const path=result.path!;
+  assert.equal(result.status,"published");
+  assert.deepEqual(await receipt(send(zone,token,zoneVersion)),result);
+  assert.equal(calls,1);
+  const detail=store.one(path)!;
+  assert.equal(detail.summary,problems.bache[0]);
+  assert.equal(detail.hasPhoto,false);
+  assert.equal(detail.robots,"noindex,follow");
+  assert.equal(detail.published_at%86400,21600);
+  assert.equal(store.sitemap().length,0);
+  assert.equal(store.pins()[0].path,path);
+  assert.ok((await (await web("/reportes")).text()).includes(path));
+  const html=await (await web(path)).text();
+  assert.ok(html.includes("/#zona-3600-7900"));
+  const flag="public/casos/"+path.slice(10)+"/avisar";
+  assert.equal((await req(flag,"POST",{reason:"privacidad",summary:"privado"},other)).status,400);
+  assert.equal((await web(path)).status,200);
+  for(const field of [localDraft.street,localDraft.summary,localDraft.photo,localDraft.zoneKey,report.id,token]){
+    assert.ok(!html.includes(field));
+  }
+  const target="me/reportes/"+zone.id;
+  assert.equal((await req(target,"DELETE",undefined,other)).status,404);
+  assert.equal((await req(target,"DELETE")).status,200);
+  assert.equal((await web(path)).status,404);
+  assert.equal(store.pins().length,0);
+  assert.ok(!(await (await web("/reportes")).text()).includes(path));
+});
+
+test("zones reject arbitrary input and fail closed on review or configuration errors",async()=>{
+  const mismatch=await handle(new Request("https://miracalle.mx/v1/estado",{headers:{"x-miracalle-mode":"zones"}}),store,synthetic);
+  assert.equal(mismatch.status,503);
+  delete process.env.MIRACALLE_PUBLISHER;
+  delete process.env.MIRACALLE_ADDRESS;
+  assert.deepEqual(await (await req("estado")).json(),{accepting:false});
+  process.env.MIRACALLE_REPORTS="zones";
+  assert.ok(zoneNotice(await (await req("estado")).json()));
+  for(const key of ["MIRACALLE_ADMIN_TOKEN","MIRACALLE_DECISIONS_KEY"]){
+    const value=process.env[key]!;
+    delete process.env[key];
+    assert.deepEqual(await (await req("estado")).json(),{accepting:false});
+    process.env[key]=value;
+  }
+  let calls=0;
+  globalThis.fetch=async()=>{calls++;return Response.json({answers:answers.slice(0,4).with(1,{...answers[1],probability:0.1})});};
+  for(const extra of [{photo:"/9j/AAAA"},{summary:"private"},{street:"private"},{key:"secret"},{problem:"1"},{problem:-1},
+    {problem:0.2},{topic:"__proto__"},{area:"inexistente"},{observed:"2026-02-31"},{cell:localDraft.pin},
+    {cell:{...zone.cell,extra:"private"}},{ai:false},{publish:false},{terms:false}]){
+    assert.equal((await send({...zone,...extra},token,zoneVersion)).status,400);
+  }
+  assert.equal((await send({...zone,photo:"A".repeat(513)},token,zoneVersion)).status,413);
+  assert.equal(calls,0);
+  assert.equal((await receipt(send(zone,token,zoneVersion))).status,"private");
+  globalThis.fetch=async()=>Response.json({answers:[]});
+  assert.equal((await send({...zone,id:randomUUID()},token,zoneVersion)).status,503);
+  assert.equal(store.list().length,0);
+});
 
 test("only complete, unique, high-confidence predicates can publish",()=>{
   assert.deepEqual(verdict({answers:answers.toReversed()}),{publish:true,index:true});
