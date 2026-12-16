@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import {appPackage} from "@miracalle/contracts/integrity.ts";
 import {servicePath} from "@miracalle/contracts/services.ts";
 import {regions,regionPath,environmentPath,measure,urbanPercent,inRegion,describeRegion,type Region} from "@miracalle/contracts/urban.ts";
 import { areas, labels, orderedMetrics, percent, type Area } from "@miracalle/contracts/places.ts";
@@ -9,6 +10,9 @@ if(base.pathname!=="/" || base.search || base.hash || base.username || base.pass
 export const origin=base.origin;
 export const organization="https://github.com/miracalle";
 export const repository=organization+"/miracalle";
+export const appStoreId="6847357785";
+export const appStoreUrl="https://apps.apple.com/mx/app/miracalle-servicios-urbanos/id"+appStoreId;
+export const googlePlayUrl="https://play.google.com/store/apps/details?id="+appPackage;
 export const correctionForm=repository+"/issues/new?template=corregir-datos.yml";
 export const production=base.protocol==="https:" && process.env.MIRACALLE_INDEX==="enabled";
 export const url=(path:string)=>new URL(path,origin).href;
@@ -44,7 +48,7 @@ export const methods:PageInfo={path:"/fuentes",title:"Fuentes y metodología",de
 export const help:PageInfo={path:"/ayuda",title:"Ayuda y contacto de Miracalle",description:"Aprende a leer los mapas de Miracalle, comparte una vista, administra tus borradores privados y consulta cómo corregir un dato o canal.",kind:"ContactPage"};
 export const privacyPage:PageInfo={path:"/privacidad",title:"Aviso de privacidad de Miracalle",description:"Consulta qué datos se quedan en tu dispositivo, cómo eliminar borradores y qué ocurre cuando compartes el texto o visitas un sitio externo."};
 export const termsPage:PageInfo={path:"/terminos",title:"Términos de uso de Miracalle",description:"Consulta las condiciones de uso de Miracalle, los límites de las cifras históricas y cómo documentar un problema sin exponer datos personales."};
-export const app:PageInfo={path:"/app",title:"App de reportes y mapas sin conexión",description:"Instala Miracalle y guarda borradores con foto. Consulta sin conexión el mapa de solicitudes de CDMX y Chalco y los datos del INEGI de los 32 estados."};
+export const app:PageInfo={path:"/app",title:"Descarga la app para iPhone y Android",description:"Descarga Miracalle gratis en México desde el App Store o Google Play. Guarda reportes con foto y consulta mapas sin conexión en la versión web."};
 export const catalog:PageInfo={path:"/datos",title:"Datos abiertos de servicios públicos en México",description:"Descarga en CSV los datos de alumbrado y agua de 2024, el entorno urbano del Censo 2020, cinco trimestres de la ENSU y las solicitudes de Locatel en CDMX.",kind:"CollectionPage"};
 export const archive:PageInfo={path:"/datos/locatel-cdmx",title:"Reportes a Locatel en CDMX de 2019 a 2022",description:"Consulta las 675,613 solicitudes de servicios urbanos de ocho temas. Explora la serie mensual de bacheo, agua, alumbrado y otros servicios de CDMX."};
 export const toluca:PageInfo={path:"/mx/estado-de-mexico/toluca/baches",title:"Baches en Toluca y 66 obras de pavimentación",description:"Busca tu calle en 66 obras de pavimentación de Toluca de 2024. Consulta cuánto se pagó, qué percibieron los vecinos en 2026 y cómo reportar un bache."};

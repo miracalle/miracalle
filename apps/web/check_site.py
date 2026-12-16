@@ -17,6 +17,10 @@ from xml.etree.ElementTree import fromstring
 from urllib.parse import urlsplit
 
 ORIGIN = "https://miracalle.mx"
+APP_STORE_ID = "6847357785"
+APP_STORE_URL = "https://apps.apple.com/mx/app/miracalle-servicios-urbanos/id" + APP_STORE_ID
+PLAY_ID = "mx.miracalle.app"
+PLAY_URL = "https://play.google.com/store/apps/details?id=" + PLAY_ID
 ORGANIZATION = "https://github.com/miracalle"
 REPOSITORY = ORGANIZATION + "/miracalle"
 base = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://127.0.0.1:3214"
@@ -105,6 +109,7 @@ def check(path):
     assert "noindex" not in page.meta["robots"], path
     assert page.meta["atom"] == ORIGIN + "/novedades.xml"
     assert page.meta["manifest"] == "/manifest.webmanifest", path
+    assert page.meta["apple-itunes-app"] == "app-id=" + APP_STORE_ID, path
     for name in ("canonical", "og:url"):
         assert page.meta[name] == ORIGIN + path or (path == "/" and page.meta[name] == ORIGIN), path
     assert page.meta["og:image"].startswith(ORIGIN + "/"), path
@@ -117,6 +122,11 @@ def check(path):
     assert editor["@type"] == "Organization" and ORGANIZATION in editor["sameAs"], path
     assert editor["contactPoint"]["email"] == "soporte@miracalle.mx", path
     assert f'href="{REPOSITORY}"' in data, path
+    if path == "/app":
+        assert f'href="{APP_STORE_URL}"' in data and 'src="/app-store-mx.svg"' in data
+        assert f'href="{PLAY_URL}"' in data and 'src="/google-play-mx.png"' in data
+        assert any(n.get("significantLink") == [APP_STORE_URL, PLAY_URL] for n in page.graph)
+        assert 'href="/#reportar"' in data and 'id="sin-conexion"' in data
     if path in ("/", "/mapa", "/mapa/cdmx/solicitudes"):
         assert "/previews/mapa-celular.webp" in data and 'src="/previews/mapa.webp"' in data and 'href="/#reportar"' in data, path
         assert "Solicitudes por colonia" in data and "Locatel · 2022" in data, path
@@ -137,6 +147,9 @@ def check(path):
 
 def offline_bundle(pages):
     manifest = json.loads(get("/manifest.webmanifest"))
+    assert {"platform":"itunes","id":APP_STORE_ID,"url":APP_STORE_URL} in manifest["related_applications"]
+    assert {"platform":"play","id":PLAY_ID,"url":PLAY_URL} in manifest["related_applications"]
+    assert not manifest.get("prefer_related_applications")
     assert manifest["display"] == "standalone" and manifest["scope"] == manifest["start_url"] == "/"
     assert {"192x192","512x512"} <= {icon["sizes"] for icon in manifest["icons"] if icon["purpose"] == "any"}
     plan = json.loads(get("/mapas-offline.json"))
@@ -155,9 +168,10 @@ def offline_bundle(pages):
     assert {"/previews/map/" + name for name in ("all.png", "requests.json", "inegi.json", "vialidades.json",
             "junctions.json", "openstreetmap.json")} <= urls.keys()
     assert {i["src"] for i in manifest["icons"]} <= urls.keys()
+    assert {"/app-store-mx.svg","/google-play-mx.png"} <= urls.keys()
     for path in urls:
         assert path in pages or path.startswith(("/previews/","/_next/static/")) or path in {
-            "/manifest.webmanifest","/miracalle.svg","/favicon.png","/apple-touch-icon.png","/calle.webp"}
+            "/manifest.webmanifest","/miracalle.svg","/favicon.png","/apple-touch-icon.png","/calle.webp","/app-store-mx.svg","/google-play-mx.png"}
         assert "?" not in path and ".." not in path and not path.startswith(("/descargas/","/v1/","/reportes"))
 
     def resource(item):
@@ -286,6 +300,8 @@ def verify_urban(rows, pages):
 def verify_feed(pages):
     ns = "{http://www.w3.org/2005/Atom}"
     feed = fromstring(get("/novedades.xml"))
+    sitemap = fromstring(get("/sitemap-paginas.xml"))
+    modified = {row.findtext("{*}loc"): row.findtext("{*}lastmod") for row in sitemap}
     assert feed.tag == ns + "feed"
     assert feed.findtext(ns + "id") == ORIGIN + "/novedades.xml"
     assert feed.find(ns + "link[@rel='self']").attrib["href"] == feed.findtext(ns + "id")
@@ -300,10 +316,12 @@ def verify_feed(pages):
         assert sources and all(s.attrib["href"].startswith("https://") and s.attrib["title"] for s in sources)
         published, updated = (datetime.fromisoformat(entry.findtext(ns + tag)) for tag in ("published", "updated"))
         assert published <= updated <= datetime.now(timezone.utc)
+        assert modified[link] == entry.findtext(ns + "updated"), path
         identifiers.add(link)
         changes.append(updated)
     assert len(identifiers) >= 8 and changes == sorted(changes,reverse=True)
     assert changes[0] == datetime.fromisoformat(feed.findtext(ns + "updated"))
+    assert modified[ORIGIN + "/novedades"] == feed.findtext(ns + "updated")
     return len(identifiers)
 
 
