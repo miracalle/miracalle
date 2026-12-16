@@ -21,4 +21,9 @@ for(const path of [...pages,...resources]){
 }
 const version=createHash("sha256").update(JSON.stringify(files)).digest("hex").slice(0,20);
 await writeFile("out/mapas-offline.json",JSON.stringify({version,bytes,files}));
+// A wildcard also caches 404s during rollout. Cloudflare allows 100 rules per _headers file.
+const headers=(await readFile("public/_headers","utf8")).trimEnd();
+const remaining=Math.max(0,100-headers.split("\n").filter(line=>line.startsWith("/")).length);
+const immutable=resources.filter(path=>path.startsWith("/_next/static/")).slice(0,remaining);
+await writeFile("out/_headers",headers+"\n"+immutable.map(path=>path+"\n  Cache-Control: public, max-age=31536000, immutable\n").join(""));
 console.log(pages.length,"páginas y",resources.length,"recursos para consulta sin conexión,",bytes,"bytes");

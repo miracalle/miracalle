@@ -155,6 +155,11 @@ def offline_bundle(pages):
     plan = json.loads(get("/mapas-offline.json"))
     urls = {f["path"]:f["integrity"] for f in plan["files"]}
     assert len(urls)==len(plan["files"])
+    script = next(path for path in urls if path.startswith("/_next/static/") and path.endswith(".js"))
+    for path, expected in [(script, "200"), ("/_next/static/chunks/no-existe.js", "404")]:
+        status, _, policy = subprocess.check_output(["curl", "-sS", "--retry", "2", "--max-time", "25", "-o",
+            os.devnull, "-w", "%{http_code} %header{cache-control}", base + path], text=True).partition(" ")
+        assert status == expected and ("immutable" in policy) == (expected == "200"), (path, status, policy)
     assert {"/","/app","/entorno","/comparar/municipios","/mapa","/mapa/mexico","/mapa/cdmx/solicitudes","/comparar","/guias","/datos/ensu",
             "/mx/estado-de-mexico/chalco/alumbrado"} <= urls.keys()
     for prefix in ("/entorno", "/servicios"):

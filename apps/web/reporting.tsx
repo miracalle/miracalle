@@ -324,7 +324,7 @@ export function Reporting({start,initialTopic,initialArea,cam,data,close,automat
         {stage==="review"&&(enabled?<fieldset className="permissions" disabled={busy}>
           <legend>Antes de publicar</legend>
           {notice&&<p><b>Responsable del tratamiento</b><br/>{notice.publisher} · {notice.address}</p>}
-          <p>{zones?"Cloudflare verifica tu navegador y conexión. Puedes retirar el reporte desde Mis reportes.":uploadSummary}</p>
+          <p>{zones?"Cloudflare Turnstile usa tu IP y datos del navegador para frenar abusos. Puedes retirar el reporte desde Mis reportes.":uploadSummary}</p>
           <p><a href="/privacidad" target="_blank" rel="noreferrer">Aviso de privacidad completo</a> · <a href="/terminos" target="_blank" rel="noreferrer">Términos</a></p>
           {(zones?zonePermissions:permissions).map((label,i)=><label key={i}><input type="checkbox" checked={checks[i]} onChange={e=>setChecks(checks.map((v,n)=>n===i?e.target.checked:v))}/>{label}</label>)}
           {!item.pending&&<button onClick={()=>void run(()=>keep(item))}>Guardar como borrador</button>}
