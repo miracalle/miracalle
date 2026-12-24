@@ -30,9 +30,9 @@ def merge(graph, data):
         nodes.append({"id": rfc, "type": "empresa", "name": s["name"], "role": f"RFC {rfc}",
                       "registered": s["registered"], "sat69b": s["sat69b"], "total": s["total"], "others": s["others"]})
     for c in data["contracts"]:
-        edges.append({"a": c["buyer"], "b": c["rfc"], "rel": c["title"].capitalize(), "cat": "contrato", "status": "oficial",
+        edges.append({"a": c["buyer"], "b": c["rfc"], "rel": c["title"], "cat": "contrato", "status": "oficial",
                       "url": c["url"], "source": "Compras MX", "date": c["award"], "amount": c["amount"],
-                      "procedure": c["procedure"].capitalize(), "number": c["number"]})
+                      "procedure": c["procedure"], "number": c["number"]})
     return {"updated": graph["updated"], "nodes": nodes, "edges": edges}
 
 
