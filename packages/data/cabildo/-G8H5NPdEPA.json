@@ -1,0 +1,81 @@
+{
+  "schema": "cabildo-session.v1",
+  "videoId": "-G8H5NPdEPA",
+  "sourceUrl": "https://www.youtube.com/watch?v=-G8H5NPdEPA",
+  "municipio": "Toluca",
+  "title": "Décima Segunda Sesión de Cabildo Abierto de Toluca",
+  "type": "abierta",
+  "sessionNumber": 12,
+  "date": "2026-12-16",
+  "durationMin": 112.4,
+  "agendaPoints": 6,
+  "votes": [
+    {
+      "t": 382,
+      "outcome": "unanimidad",
+      "context": "favor. Muchísimas gracias. Le informo, señor presidente, que el contenido del orden del día ha sido aprobado por unanimidad de votos. Continúe, la secretaría, por favor. Claro, presidente. Le informo a usted que el cuarto"
+    },
+    {
+      "t": 1387,
+      "outcome": "unanimidad",
+      "context": "su mano, por favor. Muchísimas gracias. Le informo, señor presidente, que el punto de acuerdo ha sido aprobado por unanimidad de votos. Continúa con el siguiente punto, por favor. Con gusto. El séptimo punto del orden del"
+    },
+    {
+      "t": 1540,
+      "outcome": "unanimidad",
+      "context": "manifestarlo levantando su mano. Muchas gracias. Le informo, señor presidente, que el punto de acuerdo ha sido aprobado por unanimidad de votos. Continúa con el siguiente punto, por favor. El octavo punto del orden del día"
+    },
+    {
+      "t": 1612,
+      "outcome": "unanimidad",
+      "context": "levantando su mano, por favor. Muchas gracias. Le informo, señor presidente, que el punto de acuerdo ha sido aprobado por unanimidad. Perdón, ¿usted en contra? Gracias. Ha sido aprobado por mayoría de votos. Gracias. Continúe, por"
+    },
+    {
+      "t": 1618,
+      "outcome": "mayoria",
+      "context": "que el punto de acuerdo ha sido aprobado por unanimidad. Perdón, ¿usted en contra? Gracias. Ha sido aprobado por mayoría de votos. Gracias. Continúe, por favor, la secretaría con el siguiente punto. Gracias, presidente."
+    },
+    {
+      "t": 1683,
+      "outcome": "unanimidad",
+      "context": "levantando su mano, por favor. Muchas gracias. Le informo, señor presidente, que el punto de acuerdo ha sido aprobado por unanimidad de votos. Continúe con el siguiente punto. Gracias. El este el el décimo punto del orden del día,"
+    },
+    {
+      "t": 1819,
+      "outcome": "unanimidad",
+      "context": "levantando su mano, por favor. Muchas gracias. Le informo, señor presidente, que el dictamen ha sido aprobado por unanimidad de votos. Continúe con el siguiente punto. Presidente, le informo a usted que el décimo segundo"
+    },
+    {
+      "t": 1887,
+      "outcome": "unanimidad",
+      "context": "levantando su mano, por favor. Muchas gracias. Le informo, señor presidente, que su propuesta ha sido aprobada por unanimidad de votos. Muchas gracias. En ese sentido, solicito a la cuarta regidora, Belén Garay Garduño, en"
+    },
+    {
+      "t": 2842,
+      "outcome": "mayoria",
+      "context": "levantando su mano, por favor. ¿En contra? Muchas gracias. Le informo, señor presidente, que ha sido aprobado por mayoría de votos los dos dictámenes marcados con el número 12 inciso C e inciso F. Muy bien, muchas"
+    },
+    {
+      "t": 3099,
+      "outcome": "unanimidad",
+      "context": "su mano, por favor. Muchísimas gracias. Le informo, señor presidente, que el punto de acuerdo ha sido aprobado por unanimidad de votos. Continúe, la secretaria, por favor. Señor presidente, le informo que el décimo quinto"
+    }
+  ],
+  "money": [],
+  "topics": {
+    "ingresos": 1,
+    "predial": 1,
+    "obra": 24,
+    "dictamen": 18,
+    "comisión": 31,
+    "contrato": 1,
+    "agua": 27,
+    "seguridad": 7,
+    "tarifa": 1,
+    "deuda": 1,
+    "laboral": 2
+  },
+  "transcriptChars": 91839,
+  "fetchedAt": "2026-12-24T20:04:22+00:00",
+  "provenance": "youtube auto-caption (es), fetched via youtube-transcript-api"
+}

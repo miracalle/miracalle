@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://miracalle.mx/contracts/cabildo-session.v1.schema.json",
+  "title": "CabildoSession",
+  "description": "One municipal council (cabildo) session ingested from the official recording. Figures spoken in session are statements on the record, not audited facts.",
+  "type": "object",
+  "required": ["schema", "videoId", "sourceUrl", "municipio", "title", "type", "date", "durationMin", "agendaPoints", "votes", "money", "topics", "fetchedAt"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "cabildo-session.v1" },
+    "videoId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{11}$" },
+    "sourceUrl": { "type": "string", "format": "uri" },
+    "municipio": { "type": "string" },
+    "title": { "type": "string" },
+    "type": {
+      "type": "string",
+      "enum": ["ordinaria", "extraordinaria", "abierta", "solemne", "otra"]
+    },
+    "sessionNumber": { "type": ["integer", "null"], "minimum": 1 },
+    "date": { "type": "string", "format": "date" },
+    "durationMin": { "type": "number", "minimum": 0 },
+    "agendaPoints": { "type": ["integer", "null"], "minimum": 0 },
+    "votes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["t", "outcome"],
+        "additionalProperties": false,
+        "properties": {
+          "t": { "type": "integer", "minimum": 0, "description": "seconds into the video" },
+          "outcome": { "type": "string", "enum": ["unanimidad", "mayoria", "desechado", "otro"] },
+          "context": { "type": "string" }
+        }
+      }
+    },
+    "money": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["t", "raw", "context"],
+        "additionalProperties": false,
+        "properties": {
+          "t": { "type": "integer", "minimum": 0 },
+          "raw": { "type": "string", "description": "amount as spoken, verbatim" },
+          "context": { "type": "string" }
+        }
+      }
+    },
+    "topics": {
+      "type": "object",
+      "description": "keyword -> mention count in the transcript",
+      "additionalProperties": { "type": "integer", "minimum": 1 }
+    },
+    "transcriptChars": { "type": "integer", "minimum": 0 },
+    "fetchedAt": { "type": "string", "format": "date-time" },
+    "provenance": {
+      "type": "string",
+      "description": "how the transcript was obtained",
+      "default": "youtube auto-caption (es), fetched via youtube-transcript-api"
+    }
+  }
+}

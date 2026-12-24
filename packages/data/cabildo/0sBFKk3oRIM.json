@@ -1,0 +1,24 @@
+{
+  "schema": "cabildo-session.v1",
+  "videoId": "0sBFKk3oRIM",
+  "sourceUrl": "https://www.youtube.com/watch?v=0sBFKk3oRIM",
+  "municipio": "Toluca",
+  "title": "Novena Sesión Solemne de Cabildo de Toluca.",
+  "type": "solemne",
+  "sessionNumber": 9,
+  "date": "2026-12-08",
+  "durationMin": 20.6,
+  "agendaPoints": null,
+  "votes": [
+    {
+      "t": 756,
+      "outcome": "unanimidad",
+      "context": "favor. Muchísimas gracias. Le informo, señor presidente, que el contenido del orden del día ha sido aprobado por unanimidad de votos. Continúe la secretaria con el siguiente punto, por favor. Presidente, le informo que el"
+    }
+  ],
+  "money": [],
+  "topics": {},
+  "transcriptChars": 8738,
+  "fetchedAt": "2026-12-24T20:04:23+00:00",
+  "provenance": "youtube auto-caption (es), fetched via youtube-transcript-api"
+}

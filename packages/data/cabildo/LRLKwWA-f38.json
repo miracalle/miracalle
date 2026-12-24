@@ -1,0 +1,93 @@
+{
+  "schema": "cabildo-session.v1",
+  "videoId": "LRLKwWA-f38",
+  "sourceUrl": "https://www.youtube.com/watch?v=LRLKwWA-f38",
+  "municipio": "Toluca",
+  "title": "Sexagésima Segunda Sesión de Cabildo Ordinario",
+  "type": "ordinaria",
+  "sessionNumber": 62,
+  "date": "2026-11-05",
+  "durationMin": 130.5,
+  "agendaPoints": 9,
+  "votes": [
+    {
+      "t": 480,
+      "outcome": "unanimidad",
+      "context": "por favor. Muchas gracias. Le informo, señor presidente, que el contenido del orden del día ha sido aprobado por unanimidad de votos. Continúe con el siguiente punto. Presidente, le informo que el cuarto punto del orden"
+    },
+    {
+      "t": 552,
+      "outcome": "unanimidad",
+      "context": "mano, por favor. El regidor Armando. Muchas gracias. Le informo, señor presidente, que el acta ha sido aprobada por unanimidad de votos. Continúe con el siguiente punto, por favor. Gracias, señor presidente. El quinto punto"
+    },
+    {
+      "t": 629,
+      "outcome": "mayoria",
+      "context": "por favor. ¿En contra? Muchas gracias. Le informo, señor presidente, que el punto de acuerdo ha sido aprobado por mayoría de votos. Continúe con el siguiente asunto, la secretaría. Señor presidente, el sexto punto del"
+    }
+  ],
+  "money": [
+    {
+      "t": 1703,
+      "raw": "3,500 millones de pesos",
+      "context": "puede calcular que se invirtieron 74 millones más o menos, que fue lo que usted dijo ayer, con más de 3,500 millones de pesos? O sea, ¿cómo cómo hace ese cálculo? Sí quisiera que me lo responda, por favor. Eso por un lado."
+    },
+    {
+      "t": 1943,
+      "raw": "3,000 3,050 millones de pesos",
+      "context": "fueron más de 2,000 encuestas durante toda la festividad. A partir de eso se pudo estimar una derrama de 3,000 3,050 millones de pesos. El gasto promedio de las personas oriundas de Toluca fue de alrededor de de pesos. De las o"
+    },
+    {
+      "t": 1965,
+      "raw": "575 pesos",
+      "context": "pesos. De las o personas que nos visitaron de otros puntos del Estado de México fue de alrededor de 575 pesos. Y de las personas que nos visitaron de otras entidades federativas fue mayor. No recuerdo en este"
+    },
+    {
+      "t": 3749,
+      "raw": "7 pesos",
+      "context": "visitantes y costó 74 millones, calculándole los 279,000 asistentes, pues te toca básicamente como que de a 7 pesos por cada persona que disfrutó de este evento. Luego entonces, si alguien que tiene una familia de"
+    },
+    {
+      "t": 4375,
+      "raw": "222 pesos",
+      "context": "hacemos el cálculo de 4 millones entre las 18,000 macetas, nos da una cantidad de precio unitario de 222 pesos. ¿Es en serio que 222 pesos costó una maceta? ¿Es en serio? ¿Por qué no se las compran a las"
+    },
+    {
+      "t": 4375,
+      "raw": "222 pesos",
+      "context": "millones entre las 18,000 macetas, nos da una cantidad de precio unitario de 222 pesos. ¿Es en serio que 222 pesos costó una maceta? ¿Es en serio? ¿Por qué no se las compran a las artesanas? ¿Por qué no se las"
+    },
+    {
+      "t": 4386,
+      "raw": "50 pesos",
+      "context": "se las compran a las artesanas? ¿Por qué no se las compran a los de los mercados que las venden a 40 50 pesos? Eso es la cifra que ustedes manifestaron ayer. Entonces, si no las quieren transparentar, mi"
+    },
+    {
+      "t": 4611,
+      "raw": "10 pesos",
+      "context": "que cada flor de cempasúchil ni yo la compraría en ese costo. Creo que andan en el mercado entre 8 y 10 pesos ya al final de la temporada. Al principio tienen otro costo, regularmente más caro. O sea, estoy"
+    }
+  ],
+  "topics": {
+    "presupuesto": 4,
+    "ingresos": 1,
+    "egresos": 1,
+    "predial": 1,
+    "obra": 17,
+    "dictamen": 1,
+    "comisión": 6,
+    "convenio": 6,
+    "licitación": 3,
+    "contrato": 3,
+    "agua": 13,
+    "seguridad": 10,
+    "cuenta pública": 2,
+    "transparencia": 11,
+    "feria": 13,
+    "festival": 25,
+    "laboral": 10
+  },
+  "transcriptChars": 102570,
+  "fetchedAt": "2026-12-24T17:49:03+00:00",
+  "provenance": "youtube auto-caption (es), fetched via youtube-transcript-api"
+}

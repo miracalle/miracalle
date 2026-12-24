@@ -10,6 +10,8 @@
   "scripts": {
     "seed": "python3 apps/ingest/seed.py",
     "data:prepare": "python3 apps/ingest/prepare.py",
+    "data:contracts": "python3 apps/ingest/contracts.py --fetch",
+    "test:scout": "uv run --no-project --with jsonschema apps/ingest/test_cabildo.py && python3 apps/ingest/test_contracts.py",
     "test:data": "python3 apps/ingest/test_seed.py",
     "test:seo": "uv run --no-project apps/web/test_discovery.py",
     "data:surveys": "python3 apps/ingest/surveys.py",
@@ -28,7 +30,7 @@
     "test:sources": "python3 apps/ingest/test_sources.py",
     "test:maps": "uv run --no-project apps/ingest/test_maps.py",
     "verify:grid": "uv run --no-project apps/ingest/grid.py --verify",
-    "check": "bun run typecheck && bun run test:app && bun run test:data && bun run test:sources && bun run test:urban && bun run test:services && bun run test:seo && python3 referencia/verify_pilots.py && python3 referencia/verify_observations.py && uv run --no-project referencia/verify.py",
+    "check": "bun run typecheck && bun run test:app && bun run test:data && bun run test:sources && bun run test:urban && bun run test:services && bun run test:scout && bun run test:seo && python3 referencia/verify_pilots.py && python3 referencia/verify_observations.py && uv run --no-project referencia/verify.py",
     "catalog": "python3 apps/ingest/public_catalog.py",
     "api": "bun run --cwd apps/api start",
     "web": "bun run --cwd apps/web dev",
