@@ -1,0 +1,728 @@
+{
+ "schema": "toluca-contracts.v1",
+ "source": "https://comprasmx.buengobierno.gob.mx/datos-abiertos",
+ "years": [
+  2024,
+  2025,
+  2026
+ ],
+ "contracts": [
+  {
+   "id": "C-2025-00102669",
+   "number": "MT/DGOP/PROAGUA-FAISMUN/LPN-033/2025",
+   "buyer": "ayuntamiento",
+   "title": "CONSTRUCCIÓN DE POZO PROFUNDO DE AGUA ENTUBADA TORRES CHICAS",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2025-09-04",
+   "amount": 13061409.49,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "ESC091022JV3",
+   "supplier": "ESCARPIO SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/351c78b54c09454491f56d869ad2d5eb/procedimiento"
+  },
+  {
+   "id": "C-2025-00102675",
+   "number": "MT/DGOP/PROAGUA-FAISMUN/LPN-034/2025",
+   "buyer": "ayuntamiento",
+   "title": "CONSTRUCCIÓN DE POZO PROFUNDO DE AGUA ENTUBADA CARLOS HANK",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2025-09-04",
+   "amount": 13399468.38,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "PCT1411258F1",
+   "supplier": "PAVIMENTOS Y CONCRETOS DE TOLUCA SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/93d73069a45a42dc83b9dd902e3bc9c9/procedimiento"
+  },
+  {
+   "id": "C-2025-00102677",
+   "number": "MT/DGOP/PROAGUA-FAISMUN/LPN-035/2025",
+   "buyer": "ayuntamiento",
+   "title": "CONSTRUCCIÓN DE POZO PROFUNDO DE AGUA ENTUBADA LA ESTACIÓN",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2025-09-04",
+   "amount": 13446352.09,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "JCO170726LB3",
+   "supplier": "JUMALU CONSTRUCCIONES S DE RL DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/5d24e69c64524f9fb1956d5264336638/procedimiento"
+  },
+  {
+   "id": "C-2025-00102687",
+   "number": "MT/DGOP/PROAGUA-FAISMUN/LPN-036/2025",
+   "buyer": "ayuntamiento",
+   "title": "CONSTRUCCIÓN DE POZO PROFUNDO DE AGUA ENTUBADA LA NORMAL",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2025-09-04",
+   "amount": 13446996.1,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "VIN220930I53",
+   "supplier": "HIDRAXA INGENIERIA SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/b1525666683749238a109d2ae841609b/procedimiento"
+  },
+  {
+   "id": "C-2025-00102696",
+   "number": "MT/DGOP/PROAGUA-FAISMUN/LPN-037/2025",
+   "buyer": "ayuntamiento",
+   "title": "CONSTRUCCIÓN (REHABILITACIÓN) DE POZO PROFUNDO DE AGUA ENTUBADA EN SAN JUAN DE L",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2025-09-05",
+   "amount": 13446386.32,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "CAT020712ML7",
+   "supplier": "CONCRETOS Y ASFALTOS TAYCAR SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/d5587635edec4a15a0081611fd847437/procedimiento"
+  },
+  {
+   "id": "C-2025-00102703",
+   "number": "MT/DGOP/PROAGUA-FAISMUN/LPN-038/2025",
+   "buyer": "ayuntamiento",
+   "title": "CONSTRUCCIÓN (REHABILITACIÓN) DE POZO PROFUNDO DE AGUA ENTUBADA EN BARRIO MAGDAL",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2025-09-05",
+   "amount": 13444507.14,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "ICD200218571",
+   "supplier": "INOVA 52400 CONSTRUCCIONES SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/15cb7791b9d34758a3a712a88c0e5b8a/procedimiento"
+  },
+  {
+   "id": "C-2025-00102709",
+   "number": "MT/DGOP/PROAGUA-FAISMUN/LPN-039/2025",
+   "buyer": "ayuntamiento",
+   "title": "CONSTRUCCIÓN DE POZO PROFUNDO DE AGUA ENTUBADA LODO PRIETO III",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2025-09-05",
+   "amount": 13275489.95,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "COP080326T25",
+   "supplier": "COPEM SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/ac5baa60f26045d4af90d984fb68c3ce/procedimiento"
+  },
+  {
+   "id": "C-2025-00102711",
+   "number": "MT/DGOP/PROAGUA-FAISMUN/LPN-040/2025",
+   "buyer": "ayuntamiento",
+   "title": "REHABILITACIÓN DEL TANQUE EL CALVARIO",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2025-09-05",
+   "amount": 5561723.92,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "UGZ231017DP0",
+   "supplier": "URBANIZACIONES GZALEZ SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/20a142e930094d92b4e7065ff1f74172/procedimiento"
+  },
+  {
+   "id": "C-2025-00103159",
+   "number": "MT/DGOP/PROAGUA-FAISMUN/LPN-041/2025",
+   "buyer": "ayuntamiento",
+   "title": "REHABILITACIÓN DEL POZO HÉROES 2ª SECCIÓN",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2025-09-12",
+   "amount": 3110756.41,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "IIS960912IA8",
+   "supplier": "INMOBILIARIA INGENIERIA Y SERVICIOS SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/b0b918fb94964dc2aa304515d392a8c1/procedimiento"
+  },
+  {
+   "id": "C-2025-00103162",
+   "number": "MT/DGOP/PROAGUA-FAISMUN/LPN-042/2025",
+   "buyer": "ayuntamiento",
+   "title": "REHABILITACIÓN DEL POZO INFONAVIT LA CRESPA",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2025-09-12",
+   "amount": 3153307.09,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "DIC000223LJA",
+   "supplier": "DESARROLLADORA INMOBILIARIA Y CONSTRUCTORA AZTLAN SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/542575815bd345d5b47906f1fc34b52b/procedimiento"
+  },
+  {
+   "id": "C-2025-00103166",
+   "number": "MT/DGOP/PROAGUA-FAISMUN/LPN-043/2025",
+   "buyer": "ayuntamiento",
+   "title": "REHABILITACIÓN DEL POZO SAN DIEGO DE LOS PADRES OTZACATIPAN",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2025-09-12",
+   "amount": 3190233.0,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "JCS181121JK3",
+   "supplier": "JOSADAN CONSTRUCCIONES Y SUMINISTROS SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/e8201ee97fd141e8873e9373b48d95c6/procedimiento"
+  },
+  {
+   "id": "C-2025-00103171",
+   "number": "MT/DGOP/PROAGUA-FAISMUN/LPN-044/2025",
+   "buyer": "ayuntamiento",
+   "title": "REHABILITACIÓN DEL POZO SAN PEDRO TOTOLTEPEC CENTRO",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2025-09-12",
+   "amount": 3190178.38,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "JCS181121JK3",
+   "supplier": "JOSADAN CONSTRUCCIONES Y SUMINISTROS SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/0d6d226c456748988c1601ed08f6c6d8/procedimiento"
+  },
+  {
+   "id": "C-2025-00131970",
+   "number": "AYST-CO-LO-OP-PRODDER-RF-08-2025",
+   "buyer": "agua",
+   "title": "SUSTITUCIÓN DE EQUIPOS DE BOMBEO DE AGUA POTABLE",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2025-12-11",
+   "amount": 9288134.66,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "PER180323CWA",
+   "supplier": "PERBOR S DE RL DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/883628ec84bd4c509daeefeec7c72a8d/procedimiento"
+  },
+  {
+   "id": "C-2025-00131975",
+   "number": "AYST-CO-LO-OP-PROSANEAR-RF-09-2025",
+   "buyer": "agua",
+   "title": "CONSTRUCCIÓN DE COLECTOR EN AV. PASEO VICENTE GUERRERO",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2025-12-11",
+   "amount": 9516304.57,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "SEC2404053K8",
+   "supplier": "SERVICIOS ESPECIALIZADOS EN CONSTRUCCION ARPLEX SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/b0eab946f549400284ca080a4d1dc30e/procedimiento"
+  },
+  {
+   "id": "C-2025-00134190",
+   "number": "AYST-CO-IO-OP-PRODDER-RF-10-2025",
+   "buyer": "agua",
+   "title": "REHABILITACIÓN DEL POZO REAL DE SAN PABLO",
+   "procedure": "INVITACIÓN A CUANDO MENOS 3 PERSONAS POR MONTOS MÁXIMOS PARA EXCEPCIÓN",
+   "award": "2025-12-17",
+   "amount": 2977473.87,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "DIC000223LJA",
+   "supplier": "DESARROLLADORA INMOBILIARIA Y CONSTRUCTORA AZTLAN SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/0543e3017ec34ab7bab37c16a0430701/procedimiento"
+  },
+  {
+   "id": "C-2025-00134192",
+   "number": "AYST-CO-IO-OP-PRODDER-RF-11-2025",
+   "buyer": "agua",
+   "title": "SUSTITUCIÓN DE LÍNEA DE CONDUCCIÓN EN LA CALLE PABLO SIDAR",
+   "procedure": "INVITACIÓN A CUANDO MENOS 3 PERSONAS POR MONTOS MÁXIMOS PARA EXCEPCIÓN",
+   "award": "2025-12-17",
+   "amount": 1698277.37,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "OES150716HT7",
+   "supplier": "OPERADORA ESUASA SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/ae8966543e0f4854ab6618aaf5c67481/procedimiento"
+  },
+  {
+   "id": "C-2025-00134193",
+   "number": "AYST-CO-AO-OP-PROSANEAR-RF-12-2025",
+   "buyer": "agua",
+   "title": "CONSTRUCCIÓN DE RED DE DRENAJE SANITARIO",
+   "procedure": "ADJUDICACIÓN DIRECTA POR MONTOS MÁXIMOS POR EXCEPCIÓN",
+   "award": "2025-12-17",
+   "amount": 426162.82,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "AAD140211SZ5",
+   "supplier": "ARQZEP ARQUITECTURA Y DISEÑO SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/209efd085f364253b9b14bf0d9c4c5bd/procedimiento"
+  },
+  {
+   "id": "C-2025-00134194",
+   "number": "AYST-CO-AO-OP-PRODDER-RF-13-2025",
+   "buyer": "agua",
+   "title": "INTRODUCCIÓN DE LÍNEA DE CONDUCCIÓN DEL POZO URAWA",
+   "procedure": "ADJUDICACIÓN DIRECTA POR MONTOS MÁXIMOS POR EXCEPCIÓN",
+   "award": "2025-12-17",
+   "amount": 740304.7,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "RBE220616RW4",
+   "supplier": "ROYAL BC EDIF CONSTRUCCIONES SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/666c7d6aef734916b02a6756ec1b72a9/procedimiento"
+  },
+  {
+   "id": "C-2025-00134195",
+   "number": "AYST-CO-AO-OP-PROSANEAR-RF-14-2025",
+   "buyer": "agua",
+   "title": "CONSTRUCCIÓN DE RED DE DRENAJE SANITARIO EN LA CALLE PROLONGACIÓN TECÁMAC",
+   "procedure": "ADJUDICACIÓN DIRECTA POR MONTOS MÁXIMOS POR EXCEPCIÓN",
+   "award": "2025-12-17",
+   "amount": 340731.13,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "EAN231024RPA",
+   "supplier": "EDIFICACIONES ANAKHAN SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/aa91ce14ba8e403bb914e6555eeb6389/procedimiento"
+  },
+  {
+   "id": "C-2025-00134196",
+   "number": "AYST-CO-AO-OP-PROSANEAR-RF-15-2025",
+   "buyer": "agua",
+   "title": "CONSTRUCCIÓN DE RED DE DRENAJE SANITARIO EN CALLE ÚLTIMA PRIV DE BENITO JUÁREZ",
+   "procedure": "ADJUDICACIÓN DIRECTA POR MONTOS MÁXIMOS POR EXCEPCIÓN",
+   "award": "2025-12-17",
+   "amount": 494373.5,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "VIN220930I53",
+   "supplier": "HIDRAXA INGENIERIA SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/7b43cf81bc344e3eb48f69e217c69bec/procedimiento"
+  },
+  {
+   "id": "C-2025-00136325",
+   "number": "AYST-CO-LO-OP-PROSANEAR-RF-16-2025",
+   "buyer": "agua",
+   "title": "CONSTRUCCIÓN DE COLECTOR EN CALZADA AL PACIFICO",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2025-12-22",
+   "amount": 4704672.17,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "PCT1411258F1",
+   "supplier": "PAVIMENTOS Y CONCRETOS DE TOLUCA SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/0184fc7c2a6b452aae7df4bb535dad34/procedimiento"
+  },
+  {
+   "id": "C-2025-00136327",
+   "number": "AYST-CO-LO-OP-PROSANEAR-RF-17-2025",
+   "buyer": "agua",
+   "title": "ELABORACIÓN DEL ESTUDIO Y PROYECTO PARA LA EVALUACIÓN DEL COMPORTAMIENTO HIDRÁ.",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2025-12-22",
+   "amount": 6399261.66,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "DDI0909281D9",
+   "supplier": "DESARROLLADORA DE INFRAESTRUCTURA AMILCO SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/cab87d159271446cab505ce005b815dc/procedimiento"
+  },
+  {
+   "id": "C-2025-00136329",
+   "number": "AYST-CO-IO-OP-PRODDER-RF-18-2025",
+   "buyer": "agua",
+   "title": "REHABILITACIÓN DEL POZO TEMASCALTEPEC 2",
+   "procedure": "INVITACIÓN A CUANDO MENOS 3 PERSONAS POR MONTOS MÁXIMOS PARA EXCEPCIÓN",
+   "award": "2025-12-22",
+   "amount": 2950442.54,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "CIC9511221SA",
+   "supplier": "CONSTRUCCIONES ICI SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/8345e0c0789a436d8da10935e3a78ce7/procedimiento"
+  },
+  {
+   "id": "C-2025-00136825",
+   "number": "AYST-CO-AO-OP-PROSANEAR-RF-20-2025",
+   "buyer": "agua",
+   "title": "CONSTRUCCIÓN DE RED DE DRENAJE SANITARIO EN LA CALLE NÁPOLES",
+   "procedure": "ADJUDICACIÓN DIRECTA POR INVITACIONES A 3 PERSONAS DESIERTAS",
+   "award": "2025-12-23",
+   "amount": 1761166.07,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "IAP030901CP6",
+   "supplier": "INGENIERIA ALTERNATIVA Y PROYECTOS SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/26880a32424e41799aa4408da99f14de/procedimiento"
+  },
+  {
+   "id": "C-2025-00136922",
+   "number": "AYST-CO-IO-OP-PRODDER-RF-19-2025",
+   "buyer": "agua",
+   "title": "PERFORACIÓN, DESARROLLO, EQUIPAMIENTO Y OBRA CIVIL DEL POZO CAPULTITLÁN",
+   "procedure": "INVITACIÓN A CUANDO MENOS 3 PERSONAS POR LICITACIONES PÚBLICAS DESIERTAS",
+   "award": "2025-12-23",
+   "amount": 13400917.42,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "VIN220930I53",
+   "supplier": "HIDRAXA INGENIERIA SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/a7f771cf781a49f8aed7cfa0cc2f2722/procedimiento"
+  },
+  {
+   "id": "C-2025-00137461",
+   "number": "AYST-CO-AO-OP-PROSANEAR-RF-22-2025",
+   "buyer": "agua",
+   "title": "CONSTRUCCIÓN DE RED DE DRENAJE SANITARIO JOSÉ MARÍA MARROQUI",
+   "procedure": "ADJUDICACIÓN DIRECTA POR MONTOS MÁXIMOS POR EXCEPCIÓN",
+   "award": "2025-12-24",
+   "amount": 329217.47,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "CPS210803647",
+   "supplier": "CONSTRUCCION Y PROYECTOS SOFER SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/7a1b32eeedea4e6cb71df018709de878/procedimiento"
+  },
+  {
+   "id": "C-2025-00137469",
+   "number": "AYST-CO-AO-OP-PRODDER-RF-21-2025",
+   "buyer": "agua",
+   "title": "SUSTITUCIÓN DE LÍNEAS FRANCISCO SARABIA",
+   "procedure": "ADJUDICACIÓN DIRECTA POR INVITACIONES A 3 PERSONAS DESIERTAS",
+   "award": "2025-12-24",
+   "amount": 2295750.43,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "CDS1802167F9",
+   "supplier": "CONSTRUCTORA DEEP SOUTH SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/7675132c905a44ce96b76ede55d51f64/procedimiento"
+  },
+  {
+   "id": "C-2025-00137955",
+   "number": "AYST-CO-AO-OP-PRODDER-RF-23-2025",
+   "buyer": "agua",
+   "title": "INTRODUCCIÓN DE LÍNEA DE CONDUCCIÓN DEL POZO TORRES CHICAS",
+   "procedure": "ADJUDICACIÓN DIRECTA POR INVITACIONES A 3 PERSONAS DESIERTAS",
+   "award": "2025-12-27",
+   "amount": 1050388.49,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "CMG231113R99",
+   "supplier": "CONSTRUCTORA METALICA GYMALI SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/e233d85f5dc3435a9ddbc1aa24d97e57/procedimiento"
+  },
+  {
+   "id": "C-2026-00076838",
+   "number": "MT/DGOP/PROAGUA-FAISMUN/LPN-096/2026",
+   "buyer": "ayuntamiento",
+   "title": "REHABILITACIÓN DEL POZO REAL DE SAN PABLO",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2026-08-06",
+   "amount": 3167683.04,
+   "currency": "MXN",
+   "status": "FORMALIZADO",
+   "rfc": "HMO170204138",
+   "supplier": "HIDRAULICA MODERNA SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/6131c2171e064b839153f5aaa64577c4/procedimiento"
+  },
+  {
+   "id": "C-2026-00076844",
+   "number": "MT/DGOP/PROAGUA-FAISMUN/LPN-097/2026",
+   "buyer": "ayuntamiento",
+   "title": "CONSTRUCCIÓN DE COLECTOR DE AGUAS RESIDUALES LAS JARAS (BARRANCA GRANDE)",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2026-08-06",
+   "amount": 43077504.52,
+   "currency": "MXN",
+   "status": "PUBLICADO",
+   "rfc": "CPE0109205R5",
+   "supplier": "CONSTRUCCIONES PEREIRA SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/a31484350d01473fbbfb53e004d49f06/procedimiento"
+  },
+  {
+   "id": "C-2026-00084034",
+   "number": "MT/DGOP/PROAGUA-FAISMUN/LPN-101/2026",
+   "buyer": "ayuntamiento",
+   "title": "CONSTRUCCIÓN DE DRENAJE SANITARIO",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2026-08-27",
+   "amount": 27877577.25,
+   "currency": "MXN",
+   "status": "PUBLICADO",
+   "rfc": "SEC2404053K8",
+   "supplier": "SERVICIOS ESPECIALIZADOS EN CONSTRUCCION ARPLEX SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/bb73cd4c3fd54cceb3248c831fec03ac/procedimiento"
+  },
+  {
+   "id": "C-2026-00084037",
+   "number": "MT/DGOP/PROAGUA-FAISMUN/LPN-102/2026",
+   "buyer": "ayuntamiento",
+   "title": "CONSTRUCCIÓN DE RED DE DRENAJE SANITARIO",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2026-08-27",
+   "amount": 4221733.13,
+   "currency": "MXN",
+   "status": "PUBLICADO",
+   "rfc": "RCM221031R58",
+   "supplier": "RASECA CONSTRUCCIONES MEXICO SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/79aacd1c0f5445119106549aa3065419/procedimiento"
+  },
+  {
+   "id": "C-2026-00088754",
+   "number": "MT/DGOP/PROAGUA-FAISMUN/LPN-103/2026",
+   "buyer": "ayuntamiento",
+   "title": "CONSTRUCC OBRA CIVIL, EQUIP ELÉCTRICO Y ELECTROMECÁNICO POZO SAN JUAN TILAPA",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2026-09-18",
+   "amount": 7288790.52,
+   "currency": "MXN",
+   "status": "PUBLICADO",
+   "rfc": "CCL200923DU4",
+   "supplier": "CONSTRUCTORA Y COMERCIALIZADORA LOMAS DE TOLUCA SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/b05f5330ca17412f9b02d73fd3a58d72/procedimiento"
+  }
+ ],
+ "suppliers": {
+  "ESC091022JV3": {
+   "name": "ESCARPIO SA DE CV",
+   "registered": "2009-10-22",
+   "sat69b": null,
+   "others": {
+    "CAMINOS Y PUENTES FEDERALES DE INGRESOS Y SERVICIOS CONEXOS": 1
+   },
+   "total": 13061409.49,
+   "contracts": 1
+  },
+  "PCT1411258F1": {
+   "name": "PAVIMENTOS Y CONCRETOS DE TOLUCA SA DE CV",
+   "registered": "2014-11-25",
+   "sat69b": null,
+   "others": {},
+   "total": 18104140.55,
+   "contracts": 2
+  },
+  "JCO170726LB3": {
+   "name": "JUMALU CONSTRUCCIONES S DE RL DE CV",
+   "registered": "2017-07-26",
+   "sat69b": null,
+   "others": {},
+   "total": 13446352.09,
+   "contracts": 1
+  },
+  "VIN220930I53": {
+   "name": "HIDRAXA INGENIERIA SA DE CV",
+   "registered": "2022-09-30",
+   "sat69b": null,
+   "others": {
+    "COMISIÓN DEL AGUA DEL ESTADO DE MÉXICO": 1
+   },
+   "total": 27342287.02,
+   "contracts": 3
+  },
+  "CAT020712ML7": {
+   "name": "CONCRETOS Y ASFALTOS TAYCAR SA DE CV",
+   "registered": "2002-07-12",
+   "sat69b": null,
+   "others": {},
+   "total": 13446386.32,
+   "contracts": 1
+  },
+  "ICD200218571": {
+   "name": "INOVA 52400 CONSTRUCCIONES SA DE CV",
+   "registered": "2020-02-18",
+   "sat69b": null,
+   "others": {
+    "RAYÓN (MEX)": 3,
+    "TEXCALYACAC": 1
+   },
+   "total": 13444507.14,
+   "contracts": 1
+  },
+  "COP080326T25": {
+   "name": "COPEM SA DE CV",
+   "registered": "2008-03-26",
+   "sat69b": null,
+   "others": {
+    "ORGANISMO DESCENTRALIZADO DEL AGUA POTABLE DE NEZAHUALCOYOTL": 2,
+    "SECRETARÍA DE ORDENAMIENTO TERRITORIAL Y OBRAS PÚBLICAS (TAB)": 2,
+    "COMISIÓN DEL AGUA DEL ESTADO DE MÉXICO": 1
+   },
+   "total": 13275489.95,
+   "contracts": 1
+  },
+  "UGZ231017DP0": {
+   "name": "URBANIZACIONES GZALEZ SA DE CV",
+   "registered": "2023-10-17",
+   "sat69b": null,
+   "others": {},
+   "total": 5561723.92,
+   "contracts": 1
+  },
+  "IIS960912IA8": {
+   "name": "INMOBILIARIA INGENIERIA Y SERVICIOS SA DE CV",
+   "registered": "1996-09-12",
+   "sat69b": null,
+   "others": {
+    "COMISION NACIONAL DEL AGUA": 3,
+    "COMISIÓN DEL AGUA DEL ESTADO DE MÉXICO": 1
+   },
+   "total": 3110756.41,
+   "contracts": 1
+  },
+  "DIC000223LJA": {
+   "name": "DESARROLLADORA INMOBILIARIA Y CONSTRUCTORA AZTLAN SA DE CV",
+   "registered": "2000-02-23",
+   "sat69b": null,
+   "others": {
+    "INSTITUTO MEXICANO DEL SEGURO SOCIAL": 2,
+    "CAMINOS Y PUENTES FEDERALES DE INGRESOS Y SERVICIOS CONEXOS": 2
+   },
+   "total": 6130780.96,
+   "contracts": 2
+  },
+  "JCS181121JK3": {
+   "name": "JOSADAN CONSTRUCCIONES Y SUMINISTROS SA DE CV",
+   "registered": "2018-11-21",
+   "sat69b": null,
+   "others": {
+    "SECRETARIA DE BIENESTAR": 7
+   },
+   "total": 6380411.38,
+   "contracts": 2
+  },
+  "PER180323CWA": {
+   "name": "PERBOR S DE RL DE CV",
+   "registered": "2018-03-23",
+   "sat69b": null,
+   "others": {
+    "SERVICIO DE ADMINISTRACION TRIBUTARIA": 4,
+    "ADMINISTRACION DEL SISTEMA PORTUARIO NACIONAL VERACRUZ, S.A. DE C.V.": 1
+   },
+   "total": 9288134.66,
+   "contracts": 1
+  },
+  "SEC2404053K8": {
+   "name": "SERVICIOS ESPECIALIZADOS EN CONSTRUCCION ARPLEX SA DE CV",
+   "registered": "2024-04-05",
+   "sat69b": null,
+   "others": {},
+   "total": 37393881.82,
+   "contracts": 2
+  },
+  "OES150716HT7": {
+   "name": "OPERADORA ESUASA SA DE CV",
+   "registered": "2015-07-16",
+   "sat69b": null,
+   "others": {},
+   "total": 1698277.37,
+   "contracts": 1
+  },
+  "AAD140211SZ5": {
+   "name": "ARQZEP ARQUITECTURA Y DISEÑO SA DE CV",
+   "registered": "2014-02-11",
+   "sat69b": null,
+   "others": {},
+   "total": 426162.82,
+   "contracts": 1
+  },
+  "RBE220616RW4": {
+   "name": "ROYAL BC EDIF CONSTRUCCIONES SA DE CV",
+   "registered": "2022-06-16",
+   "sat69b": null,
+   "others": {
+    "ATIZAPÁN": 2
+   },
+   "total": 740304.7,
+   "contracts": 1
+  },
+  "EAN231024RPA": {
+   "name": "EDIFICACIONES ANAKHAN SA DE CV",
+   "registered": "2023-10-24",
+   "sat69b": null,
+   "others": {
+    "HOSPITAL INFANTIL DE MÉXICO FEDERICO GÓMEZ": 1,
+    "INSTITUTO MEXIQUENSE DE LA INFRAESTRUCTURA FÍSICA EDUCATIVA": 2
+   },
+   "total": 340731.13,
+   "contracts": 1
+  },
+  "DDI0909281D9": {
+   "name": "DESARROLLADORA DE INFRAESTRUCTURA AMILCO SA DE CV",
+   "registered": "2009-09-28",
+   "sat69b": null,
+   "others": {
+    "COMISION NACIONAL DEL AGUA": 1
+   },
+   "total": 6399261.66,
+   "contracts": 1
+  },
+  "CIC9511221SA": {
+   "name": "CONSTRUCCIONES ICI SA DE CV",
+   "registered": "1995-11-22",
+   "sat69b": null,
+   "others": {
+    "INSTITUTO POLITECNICO NACIONAL": 6,
+    "INSTITUTO MEXICANO DEL SEGURO SOCIAL": 1,
+    "INFRAESTRUCTURA, COMUNICACIONES Y TRANSPORTES": 1
+   },
+   "total": 2950442.54,
+   "contracts": 1
+  },
+  "IAP030901CP6": {
+   "name": "INGENIERIA ALTERNATIVA Y PROYECTOS SA DE CV",
+   "registered": "2003-09-01",
+   "sat69b": null,
+   "others": {},
+   "total": 1761166.07,
+   "contracts": 1
+  },
+  "CPS210803647": {
+   "name": "CONSTRUCCION Y PROYECTOS SOFER SA DE CV",
+   "registered": "2021-08-03",
+   "sat69b": null,
+   "others": {},
+   "total": 329217.47,
+   "contracts": 1
+  },
+  "CDS1802167F9": {
+   "name": "CONSTRUCTORA DEEP SOUTH SA DE CV",
+   "registered": "2018-02-16",
+   "sat69b": null,
+   "others": {},
+   "total": 2295750.43,
+   "contracts": 1
+  },
+  "CMG231113R99": {
+   "name": "CONSTRUCTORA METALICA GYMALI SA DE CV",
+   "registered": "2023-11-13",
+   "sat69b": null,
+   "others": {
+    "INSTITUTO MEXIQUENSE DE LA INFRAESTRUCTURA FÍSICA EDUCATIVA": 2
+   },
+   "total": 1050388.49,
+   "contracts": 1
+  },
+  "HMO170204138": {
+   "name": "HIDRAULICA MODERNA SA DE CV",
+   "registered": "2017-02-04",
+   "sat69b": null,
+   "others": {},
+   "total": 3167683.04,
+   "contracts": 1
+  },
+  "CPE0109205R5": {
+   "name": "CONSTRUCCIONES PEREIRA SA DE CV",
+   "registered": "2001-09-20",
+   "sat69b": null,
+   "others": {},
+   "total": 43077504.52,
+   "contracts": 1
+  },
+  "RCM221031R58": {
+   "name": "RASECA CONSTRUCCIONES MEXICO SA DE CV",
+   "registered": "2022-10-31",
+   "sat69b": null,
+   "others": {},
+   "total": 4221733.13,
+   "contracts": 1
+  },
+  "CCL200923DU4": {
+   "name": "CONSTRUCTORA Y COMERCIALIZADORA LOMAS DE TOLUCA SA DE CV",
+   "registered": "2020-09-23",
+   "sat69b": null,
+   "others": {
+    "INSTITUTO MEXIQUENSE DE LA INFRAESTRUCTURA FÍSICA EDUCATIVA": 2
+   },
+   "total": 7288790.52,
+   "contracts": 1
+  }
+ }
+}

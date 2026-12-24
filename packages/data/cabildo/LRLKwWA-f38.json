@@ -1,0 +1,73 @@
+{
+  "schema": "cabildo-session.v1",
+  "videoId": "LRLKwWA-f38",
+  "sourceUrl": "https://www.youtube.com/watch?v=LRLKwWA-f38",
+  "municipio": "Toluca",
+  "title": "Sexagésima Segunda Sesión de Cabildo Ordinario",
+  "type": "ordinaria",
+  "sessionNumber": 62,
+  "date": "2026-11-05",
+  "durationMin": 130.5,
+  "agendaPoints": 9,
+  "votes": [
+    {
+      "t": 480,
+      "outcome": "unanimidad",
+      "context": "del día ha sido aprobado por unanimidad"
+    },
+    {
+      "t": 629,
+      "outcome": "mayoria",
+      "context": "sido aprobado por mayoría de votos."
+    }
+  ],
+  "money": [
+    {
+      "t": 1703,
+      "raw": "3,500 millones de pesos",
+      "context": "usted dijo ayer, con más de 3,500 millones de pesos? O sea, ¿cómo cómo hace ese cálculo? Sí quisiera que"
+    },
+    {
+      "t": 4375,
+      "raw": "222 pesos",
+      "context": "da una cantidad de precio unitario de 222 pesos. ¿Es en serio que 222 pesos costó una maceta?"
+    },
+    {
+      "t": 4375,
+      "raw": "222 pesos",
+      "context": "da una cantidad de precio unitario de 222 pesos. ¿Es en serio que 222 pesos costó una maceta?"
+    },
+    {
+      "t": 4386,
+      "raw": "50 pesos",
+      "context": "compran a los de los mercados que las venden a 40 50 pesos? Eso es la cifra que ustedes manifestaron ayer. Entonces,"
+    },
+    {
+      "t": 4611,
+      "raw": "10 pesos",
+      "context": "Creo que andan en el mercado entre 8 y 10 pesos ya al final de la temporada. Al principio tienen otro costo,"
+    }
+  ],
+  "topics": {
+    "presupuesto": 4,
+    "ingresos": 1,
+    "egresos": 1,
+    "predial": 1,
+    "obra": 17,
+    "dictamen": 1,
+    "comisión": 6,
+    "convenio": 6,
+    "licitación": 3,
+    "contrato": 3,
+    "agua": 13,
+    "seguridad": 10,
+    "cuenta pública": 2,
+    "transparencia": 11,
+    "feria": 13,
+    "festival": 25,
+    "laboral": 10
+  },
+  "transcriptChars": 102570,
+  "fetchedAt": "2026-12-24T17:49:03+00:00",
+  "provenance": "youtube auto-caption (es), fetched via youtube-transcript-api"
+}

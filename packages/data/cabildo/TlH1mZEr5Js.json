@@ -1,0 +1,45 @@
+{
+  "schema": "cabildo-session.v1",
+  "videoId": "TlH1mZEr5Js",
+  "sourceUrl": "https://www.youtube.com/watch?v=TlH1mZEr5Js",
+  "municipio": "Toluca",
+  "title": "Sexagésima Quinta Sesión Ordinaria de Cabildo",
+  "type": "ordinaria",
+  "sessionNumber": 65,
+  "date": "2026-12-03",
+  "durationMin": 77.2,
+  "agendaPoints": 8,
+  "votes": [
+    {
+      "t": 422,
+      "outcome": "unanimidad",
+      "context": "del día ha sido aprobado por unanimidad"
+    },
+    {
+      "t": 1156,
+      "outcome": "unanimidad",
+      "context": "sido aprobado por unanimidad de votos."
+    }
+  ],
+  "money": [
+    {
+      "t": 3976,
+      "raw": "10 pesos",
+      "context": "sustentable, pues debería de haber sido gratuito y no, se cobró de 5 a 10 pesos. Entonces también eso podría eh juntarse"
+    }
+  ],
+  "topics": {
+    "presupuesto": 4,
+    "ingresos": 2,
+    "predial": 18,
+    "obra": 12,
+    "comisión": 1,
+    "convenio": 1,
+    "seguridad": 1,
+    "transparencia": 2,
+    "feria": 1
+  },
+  "transcriptChars": 59237,
+  "fetchedAt": "2026-12-24T17:48:37+00:00",
+  "provenance": "youtube auto-caption (es), fetched via youtube-transcript-api"
+}
