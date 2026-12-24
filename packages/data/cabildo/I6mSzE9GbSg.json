@@ -13,44 +13,49 @@
     {
       "t": 447,
       "outcome": "unanimidad",
-      "context": "del día ha sido aprobado por unanimidad"
+      "context": "mano, por favor. Muchísimas gracias. Le informo, presidente, que el contenido del orden del día ha sido aprobado por unanimidad de votos. Muchas gracias. Continúe con el siguiente punto. Señor Presidente, le informo que el"
     },
     {
       "t": 1153,
       "outcome": "unanimidad",
-      "context": "sido aprobado por unanimidad de votos."
+      "context": "levantando su mano. Muchísimas gracias. Le informo, señor presidente, que el punto de acuerdo ha sido aprobado por unanimidad de votos. Muchas gracias. Continúe, por favor. Presidente, el sexto punto del orden del día"
     },
     {
       "t": 2054,
       "outcome": "unanimidad",
-      "context": "sido aprobado por unanimidad de votos."
+      "context": "levantando su mano. Muchísimas gracias. Le informo, señor presidente, que el punto de acuerdo ha sido aprobado por unanimidad de votos. Muchas gracias. [se aclara la garganta] Continúe con el siguiente punto, por favor."
     },
     {
       "t": 2572,
       "outcome": "unanimidad",
-      "context": "sido aprobado por unanimidad de votos."
+      "context": "su mano, por favor. Muchísimas gracias. Le informo, señor presidente, que el punto de acuerdo ha sido aprobado por unanimidad de votos. Continúe, por favor. Presidente, el octavo punto del orden del día es el referente a la"
     }
   ],
   "money": [
     {
       "t": 1428,
       "raw": "60,000 pesos",
-      "context": "que ha pagado puntualmente tendrá derecho hasta 60,000 pesos por parte de la aseguradora respectiva."
+      "context": "esta naturaleza suceda en una propiedad, en un predio que ha pagado puntualmente tendrá derecho hasta 60,000 pesos por parte de la aseguradora respectiva. Esa es la prima que se paga por una situación o una"
+    },
+    {
+      "t": 1487,
+      "raw": "215,000 pesos",
+      "context": "médica de primer contacto, consultas médicas en en términos generales. La suma asegurada es hasta por 215,000 pesos en todos estos años y se desgrana en cada una de las primas que se establecen en la tabla. Es en"
     },
     {
       "t": 1606,
       "raw": "60,000 pesos",
-      "context": "porque bueno, ahorita usted maneja un un monto de hasta 60,000 pesos dependiendo pues el caso que que refiera cada uno de"
+      "context": "existen reglas de operación o los criterios, porque bueno, ahorita usted maneja un un monto de hasta 60,000 pesos dependiendo pues el caso que que refiera cada uno de pues del seguro que se va a tener. Entonces,"
     },
     {
       "t": 1881,
       "raw": "215,000 pesos",
-      "context": "total que va a estar asegurada, presidente, son 215,000 pesos. Eso es lo que podría alcanzar la suma"
+      "context": "causa. Y qué mejor decir como tal, la suma en promedio y total que va a estar asegurada, presidente, son 215,000 pesos. Eso es lo que podría alcanzar la suma asegurada. Hasta 215,000 pesos. Por eso es necesario que la"
     },
     {
       "t": 1889,
       "raw": "215,000 pesos",
-      "context": "asegurada. Hasta 215,000 pesos. Por eso es necesario que la ciudadanía"
+      "context": "estar asegurada, presidente, son 215,000 pesos. Eso es lo que podría alcanzar la suma asegurada. Hasta 215,000 pesos. Por eso es necesario que la ciudadanía conozca, sepa y por supuesto que todos nosotros seamos"
     }
   ],
   "topics": {
@@ -61,6 +66,6 @@
     "seguridad": 1
   },
   "transcriptChars": 32415,
-  "fetchedAt": "2026-12-24T17:48:34+00:00",
+  "fetchedAt": "2026-12-24T20:04:21+00:00",
   "provenance": "youtube auto-caption (es), fetched via youtube-transcript-api"
 }

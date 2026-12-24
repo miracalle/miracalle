@@ -109,6 +109,9 @@ def build(paths, listed):
                 "title": r["Título del contrato"], "procedure": r["Tipo Procedimiento"], "award": day(r["Fecha de fallo"]),
                 "amount": float(r["Importe DRC"]), "currency": r["Moneda"], "status": r["Estatus Contrato"] or r["Estatus DRC"],
                 "rfc": r["rfc"], "supplier": r["Proveedor o contratista"], "url": r["Dirección del anuncio"]})
+    foreign = [c["number"] for c in contracts if c["currency"] != "MXN"]
+    if foreign:
+        raise ValueError(f"Contratos en otra moneda, no se pueden sumar: {foreign}")
     contracts.sort(key=lambda c: (c["award"] or "", c["id"]))
     suppliers = {}
     for c in contracts:

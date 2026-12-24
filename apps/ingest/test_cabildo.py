@@ -43,6 +43,17 @@ def test_extract_session_62():
     return rec
 
 
+def test_split_captions_and_amounts():
+    segs = [{"start": 5.0, "text": "se aprueba el acta de la sesión extraordinaria aprobado por"},
+            {"start": 9.0, "text": "unanimidad se gastaron 3 mil 500 millones"},
+            {"start": 14.0, "text": "de pesos otros $20 millones y $5 millones más 1,250.50 pesos en 2026"}]
+    rec = extract({"videoId": "x", "title": "Décima Sesión de Cabildo Ordinario", "published": "2026-01-01"}, segs)
+    assert rec["type"] == "ordinaria"
+    assert [(v["t"], v["outcome"]) for v in rec["votes"]] == [(5, "unanimidad")]
+    assert [(m["t"], m["raw"]) for m in rec["money"]] == [
+        (9, "3 mil 500 millones de pesos"), (14, "$20 millones"), (14, "$5 millones"), (14, "1,250.50 pesos")], rec["money"]
+
+
 def test_schema_valid():
     import jsonschema
 

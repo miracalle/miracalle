@@ -13,19 +13,39 @@
     {
       "t": 422,
       "outcome": "unanimidad",
-      "context": "del día ha sido aprobado por unanimidad"
+      "context": "por favor. Muchas gracias. Le informo, señor presidente, que el contenido del orden del día ha sido aprobado por unanimidad de votos. Muchas gracias. Y continúe con el siguiente punto, por favor. Señor presidente, le"
+    },
+    {
+      "t": 497,
+      "outcome": "unanimidad",
+      "context": "manifestarlo levantando su mano, por favor. Muchas gracias. Le informo, señor presidente, que el acta ha sido aprobada por unanimidad de votos. Continúe la secretaría. Presidente, le informo que el quinto punto del orden del día"
     },
     {
       "t": 1156,
       "outcome": "unanimidad",
-      "context": "sido aprobado por unanimidad de votos."
+      "context": "levantando su mano. Muchísimas gracias. Le informo, señor presidente, que este punto de acuerdo ha sido aprobado por unanimidad de votos. Continúe, por favor. Presidente, le informo que el sexto punto del orden del día"
     }
   ],
   "money": [
     {
+      "t": 3628,
+      "raw": "684 millones de pesos",
+      "context": "tengo aquí un dato relevante que compartir. En Toluca la recaudación del impuesto predial supera los 684 millones de pesos y pesa en la distribución de participaciones federales y estatales. Mientras que el Centro de"
+    },
+    {
+      "t": 3659,
+      "raw": "684 millones de pesos",
+      "context": "ingreso. En la recaudación del impuesto predial en Toluca, monto y desempeño reciente, Toluca supera los 684 millones de pesos en recaudación predial. En el primer trimestre del 2026 reportó esto un aumento del 3% respecto al"
+    },
+    {
+      "t": 3689,
+      "raw": "123,000 millones de pesos",
+      "context": "del 3% respecto al mismo periodo del año anterior, atendiendo 131,139 claves catastrales y otorgando 123,000 millones de pesos en descuentos a grupos vulnerables. Este estímulo y actualización catastral para este 2026 se"
+    },
+    {
       "t": 3976,
       "raw": "10 pesos",
-      "context": "sustentable, pues debería de haber sido gratuito y no, se cobró de 5 a 10 pesos. Entonces también eso podría eh juntarse"
+      "context": "menos de que tuviera un efecto sustentable, pues debería de haber sido gratuito y no, se cobró de 5 a 10 pesos. Entonces también eso podría eh juntarse para la rehabilitación del mercado Juárez en específico"
     }
   ],
   "topics": {
@@ -40,6 +60,6 @@
     "feria": 1
   },
   "transcriptChars": 59237,
-  "fetchedAt": "2026-12-24T17:48:37+00:00",
+  "fetchedAt": "2026-12-24T20:04:24+00:00",
   "provenance": "youtube auto-caption (es), fetched via youtube-transcript-api"
 }

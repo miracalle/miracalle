@@ -17,6 +17,7 @@ Depende solo de la librería stdlib + youtube-transcript-api.
 """
 from __future__ import annotations
 
+import bisect
 import datetime as dt
 import html
 import json
@@ -58,6 +59,12 @@ _TOPIC_WORDS = [
     "reglamento", "cuenta pública", "transparencia", "tarifa", "deuda",
     "feria", "festival", "laboral",
 ]
+
+_VOTE = re.compile(r"aprobad[oa]\s+por\s+(unanimidad|mayor[ií]a)|se\s+desecha|queda\s+desechad", re.I)
+_NUM = r"\d+(?:[.,]\d+)*"
+_UNIT = r"(?:mil(?:l[oó]n(?:es)?)?\b)"
+_AMOUNT = rf"{_NUM}(?:\s+(?:{_UNIT}|{_NUM}(?=\s+{_UNIT})))*"
+_MONEY = re.compile(rf"\$\s?{_AMOUNT}(?:\s+(?:de\s+)?pesos)?|\b{_AMOUNT}\s+(?:de\s+)?pesos", re.I)
 
 
 def _get(url: str, timeout: int = 30) -> bytes:
@@ -112,16 +119,8 @@ def extract(session: dict, segs: list[dict]) -> dict:
 
     # session type + number from the title or opening line
     title_low = session["title"].lower()
-    if "extraordinaria" in title_low or "extraordinaria" in low[:400]:
-        stype = "extraordinaria"
-    elif "abierto" in title_low or "abierta" in title_low:
-        stype = "abierta"
-    elif "solemne" in title_low:
-        stype = "solemne"
-    elif "ordinaria" in title_low or "ordinario" in title_low:
-        stype = "ordinaria"
-    else:
-        stype = "otra"
+    kinds = (("extraordinaria", "extraordinari"), ("abierta", "abiert"), ("solemne", "solemne"), ("ordinaria", "ordinari"))
+    stype = next((k for where in (title_low, low[:400]) for k, stem in kinds if stem in where), "otra")
     m = re.search(r"([\wáéíóú]+(?:\s+[\wáéíóú]+)?)\s+sesi[oó]n\s+(?:ordinaria|extraordinaria|solemne|de cabildo|abierto)", session["title"], re.I)
     snum = _ordinal(m.group(1).split()) if m else None
 
@@ -137,25 +136,21 @@ def extract(session: dict, segs: list[dict]) -> dict:
     if md and md.group(2) in _MONTHS:
         date = f"{int(md.group(3)):04d}-{_MONTHS[md.group(2)]:02d}-{int(md.group(1)):02d}"
 
-    # votes with timestamps
-    votes = []
-    for s in segs:
-        t = int(s["start"])
-        sl = s["text"].lower()
-        vm = re.search(r"aprobad[oa]\s+por\s+(unanimidad|mayor[ií]a)", sl)
-        if vm:
-            votes.append({"t": t, "outcome": "unanimidad" if "unan" in vm.group(1) else "mayoria",
-                          "context": s["text"].strip()[:200]})
-        elif re.search(r"se\s+desecha|queda\s+desechad", sl):
-            votes.append({"t": t, "outcome": "desechado", "context": s["text"].strip()[:200]})
+    # Auto-captions cut phrases anywhere: match on the joined text, then map back to the second.
+    starts, pos = [], 0
+    for seg in segs:
+        starts.append(pos)
+        pos += len(seg["text"]) + 1
 
-    # money mentions with one-segment context
-    money = []
-    for i, s in enumerate(segs):
-        for mm in re.finditer(r"\$?\s?[0-9][0-9.,]*\s*(?:mil\s+millones|millones|mil)?\s*(?:de\s+)?pesos|\$\s?[0-9][0-9.,]+", s["text"], re.I):
-            raw = re.sub(r"\s+", " ", mm.group(0)).strip()
-            ctx = " ".join(x["text"] for x in segs[max(0, i - 1): i + 2]).strip()
-            money.append({"t": int(s["start"]), "raw": raw, "context": ctx[:240]})
+    def at(m):
+        return int(segs[bisect.bisect_right(starts, m.start()) - 1]["start"])
+
+    def around(m):
+        return text[text.rfind(" ", 0, max(1, m.start() - 100)) + 1:m.end() + 100].rsplit(" ", 1)[0].strip()
+
+    votes = [{"t": at(m), "outcome": {"u": "unanimidad", "m": "mayoria"}.get((m[1] or "")[:1].lower(), "desechado"),
+              "context": around(m)} for m in _VOTE.finditer(text)]
+    money = [{"t": at(m), "raw": re.sub(r"\s+", " ", m[0]).strip(), "context": around(m)} for m in _MONEY.finditer(text)]
 
     topics = {}
     for w in _TOPIC_WORDS:
