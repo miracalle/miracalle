@@ -1,0 +1,1053 @@
+{
+ "schema": "toluca-graph.v1",
+ "updated": "2026-12-24",
+ "nodes": [
+  {
+   "id": "ayuntamiento",
+   "type": "institucion",
+   "name": "Ayuntamiento de Toluca",
+   "role": "Gobierno municipal 2025-2027"
+  },
+  {
+   "id": "agua",
+   "type": "institucion",
+   "name": "Agua y Saneamiento de Toluca",
+   "role": "Organismo municipal de agua"
+  },
+  {
+   "id": "osfem",
+   "type": "institucion",
+   "name": "OSFEM",
+   "role": "Órgano Superior de Fiscalización del Estado de México"
+  },
+  {
+   "id": "junta",
+   "type": "institucion",
+   "name": "Junta de Caminos",
+   "role": "Gobierno del Estado de México"
+  },
+  {
+   "id": "asf",
+   "type": "institucion",
+   "name": "ASF",
+   "role": "Auditoría Superior de la Federación"
+  },
+  {
+   "id": "morena",
+   "type": "grupo",
+   "name": "Morena-PT-PVEM",
+   "role": "Planilla de 2024"
+  },
+  {
+   "id": "prian",
+   "type": "grupo",
+   "name": "PRI-PAN-PRD-NA",
+   "role": "Planilla de 2024"
+  },
+  {
+   "id": "mc",
+   "type": "grupo",
+   "name": "Movimiento Ciudadano",
+   "role": "Planilla de 2024"
+  },
+  {
+   "id": "feria",
+   "type": "grupo",
+   "name": "Feria del Alfeñique 2026",
+   "role": "Evento municipal"
+  },
+  {
+   "id": "moreno",
+   "type": "persona",
+   "name": "Ricardo Moreno Bastida",
+   "role": "Presidente municipal"
+  },
+  {
+   "id": "najera",
+   "type": "persona",
+   "name": "Yazmín Nájera Romero",
+   "role": "Primera síndica"
+  },
+  {
+   "id": "lopez",
+   "type": "persona",
+   "name": "Jaime Amado López Gómez",
+   "role": "Segundo síndico"
+  },
+  {
+   "id": "magno",
+   "type": "persona",
+   "name": "Mario Magno Díaz",
+   "role": "Primer regidor"
+  },
+  {
+   "id": "pliego",
+   "type": "persona",
+   "name": "Ana Victoria Pliego Tapia",
+   "role": "Segunda regidora"
+  },
+  {
+   "id": "rebollar",
+   "type": "persona",
+   "name": "Edgardo Rebollar Pérez",
+   "role": "Tercer regidor"
+  },
+  {
+   "id": "garay",
+   "type": "persona",
+   "name": "Belem Garay Garduño",
+   "role": "Cuarta regidora"
+  },
+  {
+   "id": "diaz",
+   "type": "persona",
+   "name": "Víctor Armando Díaz Rodríguez",
+   "role": "Quinto regidor"
+  },
+  {
+   "id": "flores",
+   "type": "persona",
+   "name": "Edna Viridiana Flores Santa Olalla",
+   "role": "Sexta regidora"
+  },
+  {
+   "id": "terrazas",
+   "type": "persona",
+   "name": "Ana Lilia del Socorro Terrazas Vázquez",
+   "role": "Séptima regidora desde febrero de 2025"
+  },
+  {
+   "id": "zepeda",
+   "type": "persona",
+   "name": "Shantall Zepeda Escobar",
+   "role": "Octava regidora"
+  },
+  {
+   "id": "santana",
+   "type": "persona",
+   "name": "José Ramón Santana López",
+   "role": "Noveno regidor"
+  },
+  {
+   "id": "mendoza",
+   "type": "persona",
+   "name": "Araceli Mendoza Flores",
+   "role": "Novena regidora suplente, 2025"
+  },
+  {
+   "id": "alvarez",
+   "type": "persona",
+   "name": "Irma Carolina Álvarez Mendoza",
+   "role": "Décima regidora"
+  },
+  {
+   "id": "garcia",
+   "type": "persona",
+   "name": "Luis Felipe García Chávez",
+   "role": "Undécimo regidor"
+  },
+  {
+   "id": "sierra",
+   "type": "persona",
+   "name": "Cristina Sierra Castillo",
+   "role": "Duodécima regidora"
+  },
+  {
+   "id": "nunez",
+   "type": "persona",
+   "name": "Justo Núñez Skinfill",
+   "role": "Secretario del Ayuntamiento"
+  },
+  {
+   "id": "valladares",
+   "type": "persona",
+   "name": "Florencio Valladares Zambrano",
+   "role": "Tesorero municipal"
+  },
+  {
+   "id": "marquez",
+   "type": "persona",
+   "name": "Rosario Selene Márquez Hernández",
+   "role": "Directora de Administración"
+  },
+  {
+   "id": "bueno",
+   "type": "persona",
+   "name": "Maximino Bueno Gutiérrez",
+   "role": "Director de Obras Públicas"
+  },
+  {
+   "id": "ramirez",
+   "type": "persona",
+   "name": "Jesús Ramírez Saucedo",
+   "role": "Director del DIF municipal"
+  },
+  {
+   "id": "mmedina",
+   "type": "persona",
+   "name": "Mario Alberto Medina Peralta",
+   "role": "Director de Gobierno"
+  },
+  {
+   "id": "emedina",
+   "type": "persona",
+   "name": "Eliud Gabriel Medina Peralta",
+   "role": "Funcionario municipal"
+  },
+  {
+   "id": "agl",
+   "type": "persona",
+   "name": "Alejandro Gutiérrez Luna",
+   "role": "Jefe de oficina del alcalde, según Excélsior"
+  },
+  {
+   "id": "sgl",
+   "type": "persona",
+   "name": "Sergio Gutiérrez Luna",
+   "role": "Diputado federal"
+  },
+  {
+   "id": "luna",
+   "type": "persona",
+   "name": "Miguel Ángel Luna",
+   "role": "Comunicación Social de Toluca"
+  },
+  {
+   "id": "celfa",
+   "type": "persona",
+   "name": "Celfa Vázquez González",
+   "role": "Instituto Municipal de la Mujer"
+  },
+  {
+   "id": "jrsg",
+   "type": "persona",
+   "name": "Juan Rodolfo Sánchez Gómez",
+   "role": "Alcalde de Toluca en 2019-2020"
+  },
+  {
+   "id": "higinio",
+   "type": "persona",
+   "name": "Higinio Martínez Miranda",
+   "role": "Senador titular en 2019"
+  },
+  {
+   "id": "zamora",
+   "type": "persona",
+   "name": "Fernando Zamora Morales",
+   "role": "Exalcalde de Toluca (PRI)"
+  },
+  {
+   "id": "vega",
+   "type": "persona",
+   "name": "Luis Vega Aguilar",
+   "role": "Finanzas del CEN del PRI"
+  },
+  {
+   "id": "duarte",
+   "type": "persona",
+   "name": "Horacio Duarte Olivares",
+   "role": "Secretario general de Gobierno estatal"
+  },
+  {
+   "id": "raymundo",
+   "type": "persona",
+   "name": "Raymundo Martínez Carbajal",
+   "role": "Exalcalde de Toluca"
+  },
+  {
+   "id": "azar",
+   "type": "persona",
+   "name": "Anuar Azar Figueroa",
+   "role": "Dirigente estatal del PAN en 2022"
+  },
+  {
+   "id": "couttolenc",
+   "type": "persona",
+   "name": "Pepe Couttolenc",
+   "role": "Partido Verde"
+  },
+  {
+   "id": "rosas",
+   "type": "persona",
+   "name": "Arturo Rosas Barrientos",
+   "role": "Apoderado de EMCV"
+  },
+  {
+   "id": "rolivares",
+   "type": "persona",
+   "name": "Cohinta Berenice Rodríguez Olivares",
+   "role": "Apoderada de EMCV"
+  },
+  {
+   "id": "ovr",
+   "type": "persona",
+   "name": "Olegario Vázquez Raña",
+   "role": "Empresario"
+  },
+  {
+   "id": "riviera",
+   "type": "empresa",
+   "name": "Riviera Entertaiment Audio Visual",
+   "role": "Nombre impreso en la factura; sin razón social ni RFC visibles"
+  },
+  {
+   "id": "emcv",
+   "type": "empresa",
+   "name": "EMCV",
+   "role": "Empresa Mexiquense Conservadora de Vialidades, S.A. de C.V."
+  },
+  {
+   "id": "prodemex",
+   "type": "empresa",
+   "name": "Prodemex",
+   "role": "Promotora y Desarrolladora Mexicana"
+  },
+  {
+   "id": "gps",
+   "type": "empresa",
+   "name": "GPS Ingeniería",
+   "role": "Contratista de obra"
+  },
+  {
+   "id": "reto",
+   "type": "empresa",
+   "name": "Reto Mexiquense",
+   "role": "Contratista en administraciones anteriores"
+  },
+  {
+   "id": "masa",
+   "type": "empresa",
+   "name": "Construcciones Masa y Asociados",
+   "role": "Contratista"
+  }
+ ],
+ "edges": [
+  {
+   "a": "moreno",
+   "b": "ayuntamiento",
+   "rel": "preside",
+   "cat": "trabajo",
+   "status": "oficial",
+   "url": "https://www2.toluca.gob.mx/cabildo2025_2027/",
+   "source": "Ayuntamiento de Toluca"
+  },
+  {
+   "a": "agua",
+   "b": "ayuntamiento",
+   "rel": "organismo del municipio",
+   "cat": "trabajo",
+   "status": "oficial",
+   "url": "https://www2.toluca.gob.mx/directorio/",
+   "source": "Ayuntamiento de Toluca"
+  },
+  {
+   "a": "ayuntamiento",
+   "b": "feria",
+   "rel": "organiza y paga",
+   "cat": "dinero",
+   "status": "prensa",
+   "url": "https://adnoticias.mx/costo-feria-alfenique-2026-toluca/",
+   "source": "AD Noticias",
+   "quote": "la inversión fue de entre 73 y 74 millones de pesos, pero aún faltan por cuantificar gastos de seguridad y casas de cultura",
+   "date": "2026-11-04",
+   "note": "Meganoticias reportó 69 millones el mismo día."
+  },
+  {
+   "a": "moreno",
+   "b": "morena",
+   "rel": "electo por",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://adnoticias.mx/integrantes-ayuntamiento-toluca/",
+   "source": "AD Noticias",
+   "date": "2024"
+  },
+  {
+   "a": "najera",
+   "b": "morena",
+   "rel": "electo por",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://adnoticias.mx/integrantes-ayuntamiento-toluca/",
+   "source": "AD Noticias",
+   "date": "2024"
+  },
+  {
+   "a": "magno",
+   "b": "morena",
+   "rel": "electo por",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://adnoticias.mx/integrantes-ayuntamiento-toluca/",
+   "source": "AD Noticias",
+   "date": "2024"
+  },
+  {
+   "a": "pliego",
+   "b": "morena",
+   "rel": "electo por",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://adnoticias.mx/integrantes-ayuntamiento-toluca/",
+   "source": "AD Noticias",
+   "date": "2024"
+  },
+  {
+   "a": "rebollar",
+   "b": "morena",
+   "rel": "electo por",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://adnoticias.mx/integrantes-ayuntamiento-toluca/",
+   "source": "AD Noticias",
+   "date": "2024"
+  },
+  {
+   "a": "garay",
+   "b": "morena",
+   "rel": "electo por",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://adnoticias.mx/integrantes-ayuntamiento-toluca/",
+   "source": "AD Noticias",
+   "date": "2024"
+  },
+  {
+   "a": "diaz",
+   "b": "morena",
+   "rel": "electo por",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://adnoticias.mx/integrantes-ayuntamiento-toluca/",
+   "source": "AD Noticias",
+   "date": "2024"
+  },
+  {
+   "a": "flores",
+   "b": "morena",
+   "rel": "electo por",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://adnoticias.mx/integrantes-ayuntamiento-toluca/",
+   "source": "AD Noticias",
+   "date": "2024"
+  },
+  {
+   "a": "lopez",
+   "b": "prian",
+   "rel": "electo por",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://adnoticias.mx/integrantes-ayuntamiento-toluca/",
+   "source": "AD Noticias",
+   "date": "2024"
+  },
+  {
+   "a": "zepeda",
+   "b": "prian",
+   "rel": "electo por",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://adnoticias.mx/integrantes-ayuntamiento-toluca/",
+   "source": "AD Noticias",
+   "date": "2024"
+  },
+  {
+   "a": "santana",
+   "b": "prian",
+   "rel": "electo por",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://adnoticias.mx/integrantes-ayuntamiento-toluca/",
+   "source": "AD Noticias",
+   "date": "2024"
+  },
+  {
+   "a": "mendoza",
+   "b": "prian",
+   "rel": "electo por",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://adnoticias.mx/integrantes-ayuntamiento-toluca/",
+   "source": "AD Noticias",
+   "date": "2024"
+  },
+  {
+   "a": "alvarez",
+   "b": "prian",
+   "rel": "electo por",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://adnoticias.mx/integrantes-ayuntamiento-toluca/",
+   "source": "AD Noticias",
+   "date": "2024"
+  },
+  {
+   "a": "sierra",
+   "b": "prian",
+   "rel": "electo por",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://adnoticias.mx/integrantes-ayuntamiento-toluca/",
+   "source": "AD Noticias",
+   "date": "2024"
+  },
+  {
+   "a": "terrazas",
+   "b": "morena",
+   "rel": "suplente que asumió la séptima regiduría",
+   "cat": "politica",
+   "status": "oficial",
+   "url": "https://www2.toluca.gob.mx/wp-content/uploads/2025/09/Ana-Lilia-del-Socorro-Terrazas-Vazquez-Septima-Regidora-.pdf",
+   "source": "Ayuntamiento de Toluca",
+   "quote": "cargo que asumió el 14 de febrero de 2025 tras rendir protesta",
+   "date": "2025-02-14"
+  },
+  {
+   "a": "garcia",
+   "b": "mc",
+   "rel": "electo por",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://adnoticias.mx/integrantes-ayuntamiento-toluca/",
+   "source": "AD Noticias",
+   "date": "2024"
+  },
+  {
+   "a": "mendoza",
+   "b": "santana",
+   "rel": "lo suplió en el Cabildo",
+   "cat": "politica",
+   "status": "oficial",
+   "url": "https://www2.toluca.gob.mx/wp-content/uploads/2025/01/01-Gaceta-06-enero-2025.pdf",
+   "source": "Gaceta Municipal",
+   "quote": "licencia temporal presentada por el Noveno Regidor, José Ramón Fernando Santana López, por el período comprendido del 06 de enero del 2025 al 15 de enero del 2026",
+   "date": "2025-01-06"
+  },
+  {
+   "a": "agl",
+   "b": "moreno",
+   "rel": "suplente en la candidatura",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://adnoticias.mx/integrantes-ayuntamiento-toluca/",
+   "source": "AD Noticias",
+   "quote": "Suplente: Alejandro Gutiérrez Luna",
+   "date": "2024"
+  },
+  {
+   "a": "celfa",
+   "b": "najera",
+   "rel": "suplente en la candidatura",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://adnoticias.mx/integrantes-ayuntamiento-toluca/",
+   "source": "AD Noticias",
+   "quote": "Suplente: Celfa Vázquez González",
+   "date": "2024"
+  },
+  {
+   "a": "agl",
+   "b": "moreno",
+   "rel": "jefe de oficina",
+   "cat": "trabajo",
+   "status": "prensa",
+   "url": "https://www.excelsior.com.mx/nacional/lazos-de-gutierrez-luna-se-extienden-a-toluca/1727812",
+   "source": "Excélsior",
+   "quote": "Ricardo Moreno Bastida, quien tiene como jefe de oficina al hermano del legislador, Alejandro Gutiérrez Luna",
+   "date": "2025-07-17",
+   "note": "El directorio municipal consultado no lo incluye."
+  },
+  {
+   "a": "agl",
+   "b": "sgl",
+   "rel": "hermanos",
+   "cat": "familia",
+   "status": "prensa",
+   "url": "https://www.excelsior.com.mx/nacional/lazos-de-gutierrez-luna-se-extienden-a-toluca/1727812",
+   "source": "Excélsior",
+   "quote": "Ricardo Moreno Bastida, quien tiene como jefe de oficina al hermano del legislador, Alejandro Gutiérrez Luna",
+   "date": "2025-07-17"
+  },
+  {
+   "a": "luna",
+   "b": "sgl",
+   "rel": "tío, según un periodista",
+   "cat": "familia",
+   "status": "alegacion",
+   "url": "https://www.mvsnoticias.com/entrevistas/2025/8/21/tlalnepantla-entre-las-ciudades-mas-violentas-de-edomex-alcalde-se-enfoca-en-2027-daniel-camargo-700680.html",
+   "source": "MVS Noticias",
+   "quote": "Miguel Ángel Luna, también tiene parentesco, es el tío de Sergio y de Alejandro",
+   "date": "2025-08-21",
+   "note": "Una sola voz lo afirma. No hay documento que lo confirme."
+  },
+  {
+   "a": "luna",
+   "b": "agl",
+   "rel": "tío, según un periodista",
+   "cat": "familia",
+   "status": "alegacion",
+   "url": "https://www.mvsnoticias.com/entrevistas/2025/8/21/tlalnepantla-entre-las-ciudades-mas-violentas-de-edomex-alcalde-se-enfoca-en-2027-daniel-camargo-700680.html",
+   "source": "MVS Noticias",
+   "quote": "Miguel Ángel Luna, también tiene parentesco, es el tío de Sergio y de Alejandro",
+   "date": "2025-08-21",
+   "note": "Una sola voz lo afirma. No hay documento que lo confirme."
+  },
+  {
+   "a": "mmedina",
+   "b": "emedina",
+   "rel": "hermanos",
+   "cat": "familia",
+   "status": "prensa",
+   "url": "https://planamayor.com.mx/conoce-el-gabinete-de-ricardo-moreno-en-toluca-expriistas-experredistas-y-deportistas/",
+   "source": "Plana Mayor",
+   "quote": "Los hermanos Medina Peralta alcanzaron posiciones de privilegio en el gabinete",
+   "date": "2025-01-01"
+  },
+  {
+   "a": "moreno",
+   "b": "nunez",
+   "rel": "lo nombró secretario",
+   "cat": "trabajo",
+   "status": "prensa",
+   "url": "https://planamayor.com.mx/conoce-el-gabinete-de-ricardo-moreno-en-toluca-expriistas-experredistas-y-deportistas/",
+   "source": "Plana Mayor",
+   "date": "2025-01-01"
+  },
+  {
+   "a": "moreno",
+   "b": "valladares",
+   "rel": "lo nombró tesorero",
+   "cat": "trabajo",
+   "status": "prensa",
+   "url": "https://planamayor.com.mx/conoce-el-gabinete-de-ricardo-moreno-en-toluca-expriistas-experredistas-y-deportistas/",
+   "source": "Plana Mayor",
+   "date": "2025-01-01"
+  },
+  {
+   "a": "moreno",
+   "b": "marquez",
+   "rel": "la nombró en Administración",
+   "cat": "trabajo",
+   "status": "prensa",
+   "url": "https://planamayor.com.mx/conoce-el-gabinete-de-ricardo-moreno-en-toluca-expriistas-experredistas-y-deportistas/",
+   "source": "Plana Mayor",
+   "date": "2025-01-01"
+  },
+  {
+   "a": "moreno",
+   "b": "bueno",
+   "rel": "lo nombró en Obras Públicas",
+   "cat": "trabajo",
+   "status": "prensa",
+   "url": "https://planamayor.com.mx/conoce-el-gabinete-de-ricardo-moreno-en-toluca-expriistas-experredistas-y-deportistas/",
+   "source": "Plana Mayor",
+   "date": "2025-01-01"
+  },
+  {
+   "a": "moreno",
+   "b": "ramirez",
+   "rel": "lo nombró en el DIF",
+   "cat": "trabajo",
+   "status": "prensa",
+   "url": "https://planamayor.com.mx/conoce-el-gabinete-de-ricardo-moreno-en-toluca-expriistas-experredistas-y-deportistas/",
+   "source": "Plana Mayor",
+   "date": "2025-01-01"
+  },
+  {
+   "a": "moreno",
+   "b": "mmedina",
+   "rel": "lo nombró en Gobierno",
+   "cat": "trabajo",
+   "status": "prensa",
+   "url": "https://planamayor.com.mx/conoce-el-gabinete-de-ricardo-moreno-en-toluca-expriistas-experredistas-y-deportistas/",
+   "source": "Plana Mayor",
+   "date": "2025-01-01"
+  },
+  {
+   "a": "moreno",
+   "b": "emedina",
+   "rel": "lo incorporó al gabinete",
+   "cat": "trabajo",
+   "status": "prensa",
+   "url": "https://planamayor.com.mx/conoce-el-gabinete-de-ricardo-moreno-en-toluca-expriistas-experredistas-y-deportistas/",
+   "source": "Plana Mayor",
+   "date": "2025-01-01"
+  },
+  {
+   "a": "moreno",
+   "b": "celfa",
+   "rel": "la nombró en el Instituto de la Mujer",
+   "cat": "trabajo",
+   "status": "prensa",
+   "url": "https://planamayor.com.mx/conoce-el-gabinete-de-ricardo-moreno-en-toluca-expriistas-experredistas-y-deportistas/",
+   "source": "Plana Mayor",
+   "date": "2025-01-01"
+  },
+  {
+   "a": "moreno",
+   "b": "jrsg",
+   "rel": "coordinó su campaña y fue su secretario",
+   "cat": "trabajo",
+   "status": "prensa",
+   "url": "https://alertatoluca.com/2020/08/14/ricardo-moreno-deja-por-segunda-ocasion-la-posicion-de-secretario-del-ayuntamiento-de-toluca/",
+   "source": "Alerta Toluca",
+   "quote": "fue el coordinador de campaña de Juan Rodolfo Sánchez Gómez, quien tras levantarse con la victoria electoral y asumir el cargo, lo nombró secretario del Ayuntamiento",
+   "date": "2020-08-14"
+  },
+  {
+   "a": "moreno",
+   "b": "higinio",
+   "rel": "suplente en el Senado",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://alertatoluca.com/2020/08/14/ricardo-moreno-deja-por-segunda-ocasion-la-posicion-de-secretario-del-ayuntamiento-de-toluca/",
+   "source": "Alerta Toluca",
+   "quote": "para asumir, en su calidad de suplente, la senaduría",
+   "date": "2020-08-14"
+  },
+  {
+   "a": "garcia",
+   "b": "jrsg",
+   "rel": "dirigió Desarrollo Económico en su gobierno",
+   "cat": "trabajo",
+   "status": "oficial",
+   "url": "https://www2.toluca.gob.mx/wp-content/uploads/2025/09/Semblanza-Luis-Felipe-Garcia-Chavez-ONCEAVAREGIDURIA-TOLUCA.pdf",
+   "source": "Ayuntamiento de Toluca",
+   "quote": "Entre 2019 y 2020 encabecé la Dirección General de Desarrollo Económico del Ayuntamiento de Toluca",
+   "date": "2019",
+   "note": "Coincidió con Moreno en ese gobierno; ninguna fuente documenta trato personal."
+  },
+  {
+   "a": "celfa",
+   "b": "jrsg",
+   "rel": "trabajó en su gobierno",
+   "cat": "trabajo",
+   "status": "prensa",
+   "url": "https://planamayor.com.mx/conoce-el-gabinete-de-ricardo-moreno-en-toluca-expriistas-experredistas-y-deportistas/",
+   "source": "Plana Mayor",
+   "quote": "ya había trabajado en áreas de gobierno del Ayuntamiento de Toluca, en el trienio de Juan Rodolfo Sánchez"
+  },
+  {
+   "a": "nunez",
+   "b": "zamora",
+   "rel": "fue su secretario",
+   "cat": "trabajo",
+   "status": "prensa",
+   "url": "https://planamayor.com.mx/conoce-el-gabinete-de-ricardo-moreno-en-toluca-expriistas-experredistas-y-deportistas/",
+   "source": "Plana Mayor",
+   "quote": "una posición que ya había ocupado en la administración municipal encabezada por el priísta Fernando Zamora Morales"
+  },
+  {
+   "a": "valladares",
+   "b": "vega",
+   "rel": "trabajó bajo su dirección",
+   "cat": "trabajo",
+   "status": "prensa",
+   "url": "https://planamayor.com.mx/conoce-el-gabinete-de-ricardo-moreno-en-toluca-expriistas-experredistas-y-deportistas/",
+   "source": "Plana Mayor",
+   "quote": "subsecretario de Finanzas en el CEN del PRI, bajo la dirección del mexiquense Luis Vega Aguilar"
+  },
+  {
+   "a": "marquez",
+   "b": "prian",
+   "rel": "representante legal del PRI",
+   "cat": "trabajo",
+   "status": "prensa",
+   "url": "https://planamayor.com.mx/conoce-el-gabinete-de-ricardo-moreno-en-toluca-expriistas-experredistas-y-deportistas/",
+   "source": "Plana Mayor",
+   "quote": "quien también se identifica como representante legal del PRI en diversos instrumentos jurídicos",
+   "note": "El vínculo documentado es con el PRI, antes de la coalición."
+  },
+  {
+   "a": "ramirez",
+   "b": "duarte",
+   "rel": "delegado en su secretaría",
+   "cat": "trabajo",
+   "status": "prensa",
+   "url": "https://planamayor.com.mx/conoce-el-gabinete-de-ricardo-moreno-en-toluca-expriistas-experredistas-y-deportistas/",
+   "source": "Plana Mayor",
+   "quote": "delegado administrativo en la Secretaría General de Gobierno, bajo la titularidad de Horacio Duarte Olivares"
+  },
+  {
+   "a": "bueno",
+   "b": "gps",
+   "rel": "representante legal, antes del cargo",
+   "cat": "dinero",
+   "status": "prensa",
+   "url": "https://planamayor.com.mx/conoce-el-gabinete-de-ricardo-moreno-en-toluca-expriistas-experredistas-y-deportistas/",
+   "source": "Plana Mayor",
+   "quote": "se ostentaba como representante legal de la empresa GPS Ingeniería, que incluso realizó obras en ayuntamientos morenistas como Tenango del Valle",
+   "note": "No aparece con contratos en Compras MX de 2024 a 2026."
+  },
+  {
+   "a": "lopez",
+   "b": "raymundo",
+   "rel": "dirigió Medio Ambiente en su gobierno",
+   "cat": "trabajo",
+   "status": "prensa",
+   "url": "https://planamayor.com.mx/queda-definido-gabinete-de-toluca-con-exfuncionarios-estatales-y-municipales/",
+   "source": "Plana Mayor",
+   "quote": "Como director del Medio Ambiente fue nombrado Jaime Amado López Gómez",
+   "date": "2022-01-01"
+  },
+  {
+   "a": "azar",
+   "b": "lopez",
+   "rel": "lo recomendó para ese cargo",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://mvt.com.mx/se-queda-toluca-sin-director-de-medio-ambiente-suspendido-por-falta-administrativa-210467/",
+   "source": "MVT",
+   "quote": "fue recomendado para desempeñar esa responsabilidad por el actual líder estatal",
+   "date": "2022-09-14"
+  },
+  {
+   "a": "osfem",
+   "b": "lopez",
+   "rel": "lo inhabilitó tres meses",
+   "cat": "conflicto",
+   "status": "prensa",
+   "url": "https://mvt.com.mx/se-queda-toluca-sin-director-de-medio-ambiente-suspendido-por-falta-administrativa-210467/",
+   "source": "MVT",
+   "quote": "fue inhabilitado por tres meses por el Órgano Superior de Fiscalización del Estado de México",
+   "date": "2022-09-14",
+   "note": "Por no presentar a tiempo su declaración patrimonial. El medio publicó también su versión."
+  },
+  {
+   "a": "couttolenc",
+   "b": "rebollar",
+   "rel": "lo invitó al Partido Verde",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://diarioportal.com/nacional/2023-10-18-edgardo-rebollar-se-incorpora-al-partido-verde-afirma-que-pri-perdio-el-rumbo",
+   "source": "Diario Portal",
+   "quote": "aceptar la invitación del maestro Pepe Couttolenc para incorporarme a las filas del Partido Verde",
+   "date": "2023-10-18"
+  },
+  {
+   "a": "zepeda",
+   "b": "alvarez",
+   "rel": "mismo observatorio de participación política",
+   "cat": "politica",
+   "status": "oficial",
+   "url": "https://www2.toluca.gob.mx/wp-content/uploads/2025/09/CV-SZE-Shantall-Zepeda-Escobar.pdf",
+   "source": "Ayuntamiento de Toluca",
+   "quote": "Observatorio de Participación Política de las Mujeres en el Estado de México"
+  },
+  {
+   "a": "garay",
+   "b": "moreno",
+   "rel": "respalda su continuidad",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://lacallelibre.com.mx/2026/09/17/en-tolucaregidoras-del-pt-respaldan-continuidad-de-ricardo-moreno-2/",
+   "source": "La Calle Libre",
+   "quote": "expresaron públicamente su respaldo a la continuidad del proyecto",
+   "date": "2026-09-17"
+  },
+  {
+   "a": "flores",
+   "b": "moreno",
+   "rel": "respalda su continuidad",
+   "cat": "politica",
+   "status": "prensa",
+   "url": "https://lacallelibre.com.mx/2026/09/17/en-tolucaregidoras-del-pt-respaldan-continuidad-de-ricardo-moreno-2/",
+   "source": "La Calle Libre",
+   "quote": "expresaron públicamente su respaldo a la continuidad del proyecto",
+   "date": "2026-09-17"
+  },
+  {
+   "a": "pliego",
+   "b": "moreno",
+   "rel": "abandonó su sesión de Cabildo",
+   "cat": "conflicto",
+   "status": "prensa",
+   "url": "https://edomex.quadratin.com.mx/abandonan-a-ricardo-moreno-y-cancelan-sesion-de-cabildo/",
+   "source": "Quadratín",
+   "quote": "abandonaron la reunión durante el apartado de asuntos generales",
+   "date": "2026-05-29"
+  },
+  {
+   "a": "rebollar",
+   "b": "moreno",
+   "rel": "abandonó su sesión de Cabildo",
+   "cat": "conflicto",
+   "status": "prensa",
+   "url": "https://edomex.quadratin.com.mx/abandonan-a-ricardo-moreno-y-cancelan-sesion-de-cabildo/",
+   "source": "Quadratín",
+   "quote": "abandonaron la reunión durante el apartado de asuntos generales",
+   "date": "2026-05-29"
+  },
+  {
+   "a": "santana",
+   "b": "moreno",
+   "rel": "abandonó su sesión de Cabildo",
+   "cat": "conflicto",
+   "status": "prensa",
+   "url": "https://edomex.quadratin.com.mx/abandonan-a-ricardo-moreno-y-cancelan-sesion-de-cabildo/",
+   "source": "Quadratín",
+   "quote": "abandonaron la reunión durante el apartado de asuntos generales",
+   "date": "2026-05-29"
+  },
+  {
+   "a": "garcia",
+   "b": "mmedina",
+   "rel": "pidió atender su caso; la Contraloría investigó",
+   "cat": "conflicto",
+   "status": "prensa",
+   "url": "https://adnoticias.mx/contraloria-toluca/",
+   "source": "AD Noticias",
+   "quote": "La investigación surgió a raíz de la intervención del regidor de Movimiento Ciudadano, Luis Felipe Chávez",
+   "note": "No encontramos el resultado de la investigación."
+  },
+  {
+   "a": "najera",
+   "b": "mmedina",
+   "rel": "criticó su área",
+   "cat": "conflicto",
+   "status": "prensa",
+   "url": "https://diarioportal.com/sociedad/ineficiencia-del-servicio-publico-de-toluca-por-personal-sin-preparacion-denuncia-yazmin-najera",
+   "source": "Diario Portal"
+  },
+  {
+   "a": "lopez",
+   "b": "moreno",
+   "rel": "criticó su trato al Cabildo",
+   "cat": "conflicto",
+   "status": "prensa",
+   "url": "https://edomex.quadratin.com.mx/crecen-senalamientos-de-regidores-contra-ricardo-moreno-por-gasto-en-alfenique/",
+   "source": "Quadratín",
+   "quote": "también criticó la actitud del alcalde ante las críticas de integrantes del Cabildo",
+   "date": "2026-10-30"
+  },
+  {
+   "a": "zepeda",
+   "b": "moreno",
+   "rel": "cuestiona el gasto en cempasúchil",
+   "cat": "conflicto",
+   "status": "prensa",
+   "url": "https://diarioportal.com/politica/no-cuadra-el-gasto-de-toluca-en-cempasuchil-promedio-por-maceta-fue-casi-5-veces-superior-al-precio-mas-alto-zepeda",
+   "source": "Diario Portal",
+   "quote": "aproximadamente cada maceta costó 222 pesos",
+   "date": "2026-11-12",
+   "note": "El alcalde lo rechaza: “debe ser probada”."
+  },
+  {
+   "a": "riviera",
+   "b": "feria",
+   "rel": "beneficiaria impresa en la factura de 768,000 pesos",
+   "cat": "dinero",
+   "status": "inferencia",
+   "url": "https://edomexahora.com/2026/11/14/ricardo-moreno-facturas-cempasuchil-toluca-precio/",
+   "source": "Edomex Ahora",
+   "quote": "PLANTA DE ORNATO DE FLOR DE CEMPASÚCHIL PARA EVENTOS DEL 29 DE SEPTIEMBRE AL 02 DE NOVIEMBRE 2026",
+   "date": "2026-10-15",
+   "note": "El emisor está tachado. Que quien cobra sea quien facturó es una inferencia nuestra."
+  },
+  {
+   "a": "osfem",
+   "b": "ayuntamiento",
+   "rel": "revisó 51 contratos",
+   "cat": "conflicto",
+   "status": "prensa",
+   "url": "https://www.diarioevolucion.com.mx/detecta-osfem-constancias-presuntamente-apocrifas-y-gastos-sin-comprobar-en-contratos-de-toluca/",
+   "source": "Diario Evolución",
+   "quote": "los proveedores involucrados presentaron Constancias de Cumplimiento de Obligaciones Fiscales presuntamente apócrifas o modificadas",
+   "date": "2026-11-21",
+   "note": "Son 11 adjudicaciones directas. La nota no nombra a los proveedores."
+  },
+  {
+   "a": "junta",
+   "b": "emcv",
+   "rel": "contrato de vialidades hasta 2032",
+   "cat": "contrato",
+   "status": "prensa",
+   "url": "https://www.rotativodemexico.com/noticias/edomex/2026/11/10/baches-y-millones-el-contrato-que-obliga-a-conservar-las-avenidas-del-valle-de-toluca-hasta-2032/",
+   "source": "Rotativo de México",
+   "quote": "La contratista es Empresa Mexiquense Conservadora de Vialidades, S.A. de C.V.",
+   "date": "2026-11-10",
+   "note": "Incluye tramos de Paseo Tollocan. Es un contrato estatal, no municipal."
+  },
+  {
+   "a": "asf",
+   "b": "emcv",
+   "rel": "pidió aclarar 860.6 millones",
+   "cat": "conflicto",
+   "status": "prensa",
+   "url": "https://www.rotativodemexico.com/noticias/edomex/2026/11/10/baches-y-millones-el-contrato-que-obliga-a-conservar-las-avenidas-del-valle-de-toluca-hasta-2032/",
+   "source": "Rotativo de México",
+   "quote": "faltaban elementos suficientes para comprobar la aplicación de $860,580,585.88",
+   "date": "2026-11-10",
+   "note": "“La solicitud no equivale a una sentencia por fraude”."
+  },
+  {
+   "a": "rosas",
+   "b": "emcv",
+   "rel": "firmó como apoderado",
+   "cat": "dinero",
+   "status": "oficial",
+   "url": "https://jcem.edomex.gob.mx/sites/jcem.edomex.gob.mx/files/files/pdf/PPS/Sexto%20Convenio%20Modificatorio.pdf",
+   "source": "Junta de Caminos",
+   "date": "2025-05-30",
+   "note": "Ser apoderado no equivale a ser dueño."
+  },
+  {
+   "a": "rolivares",
+   "b": "emcv",
+   "rel": "firmó como apoderada",
+   "cat": "dinero",
+   "status": "oficial",
+   "url": "https://jcem.edomex.gob.mx/sites/jcem.edomex.gob.mx/files/files/pdf/PPS/Sexto%20Convenio%20Modificatorio.pdf",
+   "source": "Junta de Caminos",
+   "date": "2025-05-30",
+   "note": "Ser apoderado no equivale a ser dueño."
+  },
+  {
+   "a": "prodemex",
+   "b": "emcv",
+   "rel": "integró el grupo ganador en 2010",
+   "cat": "dinero",
+   "status": "prensa",
+   "url": "https://www.portalautomotriz.com/noticias/servicios/prodemex-gana-licitacion-para-conservacion-de-carreteras-en-el-edomex",
+   "source": "Portal Automotriz",
+   "quote": "dictaminar el fallo a favor de la empresa integrada por las compañías Promotora y Desarrolladora Mexicana",
+   "date": "2010-12-22",
+   "note": "No encontramos quiénes son hoy los accionistas de EMCV."
+  },
+  {
+   "a": "ovr",
+   "b": "prodemex",
+   "rel": "empresa atribuida a él",
+   "cat": "dinero",
+   "status": "prensa",
+   "url": "https://planamayor.com.mx/pide-diputada-renscindir-contrato-de-pps-de-vialidades-en-edomex-complicadisimo-responde-secretario-de-finanzas1/",
+   "source": "Plana Mayor",
+   "quote": "un consorcio entre Prodemex, de Olegario Vázquez Raña",
+   "date": "2025-12-03"
+  },
+  {
+   "a": "reto",
+   "b": "ayuntamiento",
+   "rel": "obras por adjudicación directa en 2019",
+   "cat": "contrato",
+   "status": "alegacion",
+   "url": "https://poderedomex.com/denuncia-chavarria-conflicto-de-intereses-en-contratos-otorgados-por-el-ayuntamiento-de-toluca-a-la-empresa-reto-mexiquense-s-a-de-c-v/",
+   "source": "Poder Edomex",
+   "quote": "en 2019 se adjudicaron de manera directa cinco obras a la empresa Reto Mexiquense",
+   "date": "2019",
+   "note": "Denuncia de un regidor por conflicto de interés. No encontramos resolución."
+  },
+  {
+   "a": "reto",
+   "b": "masa",
+   "rel": "mismo domicilio, según la denuncia",
+   "cat": "dinero",
+   "status": "alegacion",
+   "url": "https://poderedomex.com/denuncia-chavarria-conflicto-de-intereses-en-contratos-otorgados-por-el-ayuntamiento-de-toluca-a-la-empresa-reto-mexiquense-s-a-de-c-v/",
+   "source": "Poder Edomex",
+   "quote": "se acredita la misma dirección y teléfono que la empresa",
+   "date": "2019"
+  }
+ ]
+}

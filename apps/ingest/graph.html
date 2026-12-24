@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conexiones de Toluca</title>
+<meta name="claude:search" content="Mapa interactivo de relaciones del gobierno de Toluca: personas, empresas, instituciones, contratos, familia y conflictos, cada uno con su fuente. Se filtra por tipo de relación, se busca un nombre y se abre su ficha. Incluye contratos federales, preguntas abiertas y cronología.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101114);--ink:light-dark(#191919,#efefef);--mute:light-dark(#5f5f5f,#a3a3a3);--soft:light-dark(#f1f3f6,#1b1d22);--top:light-dark(#0b1f4b,#0a1838);--persona:light-dark(#257de0,#338ced);--empresa:light-dark(#f47230,#e76624);--institucion:light-dark(#00b894,#00a888);--grupo:light-dark(#8a8f98,#8a8f98);--link:light-dark(#1757ac,#84b9f3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Helvetica,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+header{background:var(--top);color:#fff}header.band{padding-block:clamp(22px,3vw,36px)}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;margin:0 0 10px;letter-spacing:-.02em}h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 0 10px;letter-spacing:-.015em}h3{font-size:18px;margin:0 0 4px;line-height:1.3}
+p{margin:0 0 12px;max-width:68ch}.mute{color:var(--mute)}a{color:var(--link)}
+.nums{display:flex;flex-wrap:wrap;gap:6px 28px;margin:0}.nums b{font-size:22px;margin-right:6px}
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button,input{font:inherit;color:inherit;border:0;background:var(--soft);border-radius:22px;min-height:44px;padding:0 16px}button{cursor:pointer}button[aria-pressed=true]{background:light-dark(#0b1f4b,#1b64be);color:#fff}
+input{flex:1 1 220px;max-width:320px}:focus-visible{outline:3px solid var(--persona);outline-offset:2px}
+.map{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+svg{display:block;width:100%;height:clamp(460px,68vh,680px);background:var(--soft);border-radius:12px}
+svg text{font-size:12px;fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+svg g{cursor:pointer}.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;margin-top:10px}.key i{display:inline-block;width:11px;height:11px;margin-right:6px}.key u{display:inline-block;width:24px;border-top:2px solid var(--ink);margin:0 6px 4px 0}
+aside{max-height:680px;overflow:auto}aside ul,.plain{list-style:none;padding:0;margin:0}aside li{padding:10px 0}aside li button{min-height:0;padding:0;background:none;font-weight:600;text-align:start;color:var(--link)}
+q{quotes:"“" "”"}.s{font-size:14px}.tag{font-size:13px;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}.alt{background:var(--soft)}
+.w{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) 110px;gap:12px;align-items:center;padding:5px 0;font-size:14px}.w div div{height:18px;border-radius:0 4px 4px 0;background:var(--empresa)}.w b{text-align:end;font-variant-numeric:tabular-nums}
+.t{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:7px 0}.t time{color:var(--mute);font-size:14px;padding-top:2px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:start;font-weight:600}td,th{padding:8px 10px 8px 0;vertical-align:top}td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(max-width:900px){.map,.two{grid-template-columns:minmax(0,1fr)}aside{max-height:none}}
+@media(max-width:600px){.w{grid-template-columns:minmax(0,1fr) 100px}.w>div{grid-column:1/-1;grid-row:2}.t{grid-template-columns:minmax(0,1fr);gap:0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{padding:1px 0}}
+</style></head><body>
+<header class="band"><div class="in"><h1>Las conexiones del gobierno de Toluca</h1><p class="nums" id="nums"></p></div></header>
+<main>
+<section class="band"><div class="in">
+<div class="bar"><div class="bar" id="views" style="margin:0"></div><input id="find" list="names" placeholder="Buscar persona o empresa" aria-label="Buscar persona o empresa"><datalist id="names"></datalist></div>
+<div class="map"><div><svg id="net" role="group" aria-label="Mapa de relaciones"></svg>
+<div class="key"><span><i style="background:var(--persona);border-radius:50%"></i>Persona</span><span><i style="background:var(--empresa)"></i>Empresa</span><span><i style="background:var(--institucion);transform:rotate(45deg)"></i>Institución</span><span><i style="background:var(--grupo);border-radius:4px"></i>Planilla o evento</span><span><u></u>Documento o prensa</span><span><u style="border-top-style:dashed"></u>Alegación o inferencia</span></div></div>
+<aside id="card" aria-live="polite"></aside></div>
+</div></section>
+
+<section class="band alt"><div class="in"><h2>Siete pozos, siete empresas, casi el mismo precio</h2>
+<p>El Ayuntamiento adjudicó siete pozos profundos por licitación pública el 4 y 5 de septiembre de 2025. Cuatro montos caben en una diferencia de 2,489 pesos. Un presupuesto base idéntico podría explicarlo; las propuestas de los perdedores lo aclararían.</p>
+<div id="wells"></div></div></section>
+
+<section class="band"><div class="in"><h2>Lo que falta responder</h2><div class="two">
+<div><h3>¿Por qué el pozo Real de San Pablo se contrató dos veces?</h3><p>Agua y Saneamiento adjudicó su rehabilitación a Aztlán en diciembre de 2025 por 2.98 millones. El Ayuntamiento la adjudicó a Hidráulica Moderna en agosto de 2026 por 3.17 millones. Pueden ser etapas distintas.</p></div>
+<div><h3>¿Quién vendió las flores?</h3><p>La factura que difundió el alcalde tacha al emisor, pero deja impreso “Riviera Entertaiment Audio Visual” como beneficiario del pagaré. No la encontramos en Compras MX.</p></div>
+<div><h3>¿Qué experiencia acreditó Arplex?</h3><p>Su RFC indica que se constituyó el 5 de abril de 2024. Suma 37.4 millones en dos licitaciones públicas de Toluca, y ningún otro contrato en Compras MX de 2024 a 2026.</p></div>
+<div><h3>¿Por qué todo en diciembre?</h3><p>Los 16 contratos de Agua y Saneamiento en la base se adjudicaron entre el 11 y el 27 de diciembre de 2025: 58.4 millones en 17 días.</p></div>
+<div><h3>¿Quiénes son los 11 proveedores que observó el OSFEM?</h3><p>Diario Evolución reporta constancias fiscales presuntamente apócrifas en 11 adjudicaciones directas. No publica los nombres.</p></div>
+<div><h3>¿Quién es dueño de EMCV?</h3><p>Los convenios muestran a sus apoderados. La prensa atribuye la empresa a Prodemex y Teya, sin documento de accionistas.</p></div>
+</div></div></section>
+
+<section class="band alt"><div class="in"><h2>Alfeñique: qué dijo cada quien</h2><div class="two">
+<div><h3>El precio de la flor</h3><p>La regidora Shantall Zepeda dividió 4 millones entre 18,000 macetas y <a href="https://www.youtube.com/watch?v=LRLKwWA-f38&t=4345s">obtuvo 222 pesos</a>. El alcalde <a href="https://www.youtube.com/watch?v=LRLKwWA-f38&t=4528s">negó haber dicho eso</a>: los 4 o 5 millones incluían otras actividades. Después <a href="https://edomexahora.com/2026/11/14/ricardo-moreno-facturas-cempasuchil-toluca-precio/">difundió una factura</a> de 25,000 plantas a 30.72 pesos: 768,000 en total.</p></div>
+<div><h3>La derrama económica</h3><p>En la sesión se cuestionó <a href="https://www.youtube.com/watch?v=LRLKwWA-f38&t=1693s">una cifra de más de 3,500 millones</a> que atribuyó al alcalde. Él respondió que la estimación es de <a href="https://www.youtube.com/watch?v=LRLKwWA-f38&t=1935s">3,000 a 3,050 millones</a>, con base en más de 2,000 encuestas.</p></div>
+<div><h3>El costo</h3><p>El alcalde estimó <a href="https://adnoticias.mx/costo-feria-alfenique-2026-toluca/">entre 73 y 74 millones</a>, con gastos aún por sumar. Meganoticias reportó 69 millones.</p></div>
+<div><h3>Los artistas</h3><p>En la sesión se pidió por tercera vez <a href="https://www.youtube.com/watch?v=LRLKwWA-f38&t=1776s">el costo de cada artista y su proveedor</a>. No encontramos ese desglose publicado.</p></div>
+</div></div></section>
+
+<section class="band"><div class="in"><h2>Cronología</h2><ul class="plain" id="time"></ul></div></section>
+
+<section class="band alt"><div class="in"><h2>Contratos</h2><p>Ningún proveedor aparece en la lista 69-B del SAT con corte al 31 de diciembre de 2025.</p><details><summary>Ver los 33 contratos</summary><table class="stack"><thead><tr><th>Fecha</th><th>Obra</th><th>Empresa</th><th>Contrata</th><th>Monto</th></tr></thead><tbody id="rows"></tbody></table></details></div></section>
+
+<section class="band"><div class="in"><h2>Alcance</h2><p>Los contratos son solo los registrados en Compras MX de 2024 a 2026, donde se publica sobre todo lo pagado con recursos federales. Los contratos con dinero municipal se consultan en IPOMEX, que exige una verificación humana en cada consulta.</p><p>No encontramos parentescos documentados entre integrantes del Cabildo, ni entre ellos y los proveedores. Compartir apellido no se tomó como vínculo. La fecha de constitución se deduce del RFC. Las citas de sesión vienen de subtítulos automáticos.</p><p class="mute" id="upd"></p></div></section>
+</main>
+<script>{
+const D=/*DATA*/null,$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const by=Object.fromEntries(D.nodes.map(n=>[n.id,n])),mxn=v=>'$'+Math.round(v).toLocaleString('es-MX');
+const short=n=>n.name.replace(/,? (S\.?A\.?|S DE RL) DE C\.?V\.?$/i,'').replace(/^(.{26})\S*.*$/,'$1…');
+const fd=d=>{if(!d)return'';const p=d.split('-');return p.length<3?d:(+p[2])+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][p[1]-1]+' '+p[0]};
+const ST={oficial:'Documento oficial',prensa:'Prensa',alegacion:'Alegación',inferencia:'Inferencia'};
+const V=[['todo','Todo'],['familia','Familia'],['politica','Política'],['trabajo','Trayectoria'],['dinero','Dinero'],['contrato','Contratos'],['conflicto','Conflictos']];
+let view='todo',sel='moreno',P={},shown=[],links=[];
+const con=D.edges.filter(e=>e.amount);
+$('nums').innerHTML=[[D.nodes.filter(n=>n.type=='persona').length,'personas'],[D.nodes.filter(n=>n.type=='empresa').length,'empresas'],[D.edges.length,'relaciones con fuente'],[(con.reduce((a,e)=>a+e.amount,0)/1e6).toFixed(1)+' M','de pesos en contratos']].map(x=>`<span><b>${x[0]}</b>${x[1]}</span>`).join('');
+$('views').innerHTML=V.map(v=>`<button id="v-${v[0]}" data-v="${v[0]}" aria-pressed="${v[0]==view}">${v[1]}</button>`).join('');
+$('names').innerHTML=D.nodes.map(n=>`<option value="${esc(n.name)}">`).join('');
+$('upd').textContent='Actualizado el '+fd(D.updated)+'.';
+const svg=$('net');
+function layout(){
+  links=D.edges.filter(e=>view=='todo'||e.cat==view);const ids=new Set(links.flatMap(e=>[e.a,e.b]));shown=D.nodes.filter(n=>ids.has(n.id));
+  const W=svg.clientWidth,H=svg.clientHeight,N=shown.length,k=Math.min(150,Math.sqrt(W*H/N)*.72),g=2.4*N*k*k/(W*H*.52);P={};
+  shown.forEach((n,i)=>{const a=i*2.39996,r=Math.sqrt((i+.5)/N)*.45;P[n.id]={x:W/2+Math.cos(a)*r*W,y:H/2+Math.sin(a)*r*H,d:0}});
+  links.forEach(e=>{P[e.a].d++;P[e.b].d++});
+  const L=Object.values(P);
+  for(let t=0;t<420;t++){const T=(1-t/420)*k*.35+.5;L.forEach(p=>{p.u=(W/2-p.x)*g*H/W;p.v=(H/2-p.y)*g*W/H});
+    for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=L[i],b=L[j];let x=a.x-b.x||.1,y=a.y-b.y||.1;const q=k*k/(x*x+y*y);x*=q;y*=q;a.u+=x;a.v+=y;b.u-=x;b.v-=y}
+    links.forEach(e=>{const a=P[e.a],b=P[e.b],x=b.x-a.x,y=b.y-a.y,f=Math.hypot(x,y)/k/Math.sqrt(Math.min(a.d,b.d));a.u+=x*f;a.v+=y*f;b.u-=x*f;b.v-=y*f});
+    L.forEach(p=>{const m=Math.hypot(p.u,p.v)||1,s=Math.min(m,T)/m;p.x=Math.max(18,Math.min(W-18,p.x+p.u*s));p.y=Math.max(18,Math.min(H-26,p.y+p.v*s))})}
+  draw()}
+function draw(){
+  const W=svg.clientWidth,near=new Set([sel]);links.forEach(e=>{if(e.a==sel)near.add(e.b);if(e.b==sel)near.add(e.a)});const on=P[sel],few=shown.length<25;
+  const R=n=>6+Math.min(12,Math.sqrt(P[n.id].d)*2.2);
+  let h=links.map(e=>{const a=P[e.a],b=P[e.b],hot=on&&(e.a==sel||e.b==sel);return`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="var(--ink)" stroke-opacity="${hot?.75:on&&!few?.12:.3}" stroke-width="${hot?2:1.3}"${e.status=='alegacion'||e.status=='inferencia'?' stroke-dasharray="5 4"':''}/>`}).join('');
+  h+=shown.map(n=>{const p=P[n.id],r=R(n),c=`fill="var(--${n.type})" stroke="var(--soft)" stroke-width="2"`,dim=on&&!few&&!near.has(n.id)?.38:1;
+    const m=n.type=='persona'?`<circle cx="${p.x}" cy="${p.y}" r="${r}" ${c}/>`:`<rect x="${p.x-r}" y="${p.y-r}" width="${2*r}" height="${2*r}" rx="${n.type=='grupo'?5:1}" ${c}${n.type=='institucion'?` transform="rotate(45 ${p.x} ${p.y})"`:''}/>`;
+    return`<g data-n="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(n.name)}" opacity="${dim}"><title>${esc(n.name)} · ${esc(n.role)}</title><circle cx="${p.x}" cy="${p.y}" r="${Math.max(16,r)}" fill="transparent"/>${m}</g>`}).join('');
+  const boxes=shown.map(n=>{const p=P[n.id],r=R(n);return[p.x-r,p.y-r,p.x+r,p.y+r]});
+  [...shown].sort((a,b)=>(b.id==sel)-(a.id==sel)||near.has(b.id)-near.has(a.id)||P[b.id].d-P[a.id].d).forEach(n=>{
+    if(on&&!few&&!near.has(n.id)&&P[n.id].d<5)return;const p=P[n.id],r=R(n),s=short(n),w=s.length*6.7;
+    for(const[x,y]of[[p.x-w/2,p.y+r+13],[p.x-w/2,p.y-r-5],[p.x+r+4,p.y+4],[p.x-r-4-w,p.y+4]]){const b=[x,y-11,x+w,y+3];if(b[0]<4||b[2]>W-4||b[1]<2||b[3]>svg.clientHeight-2)continue;
+      if(n.id!=sel&&boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;boxes.push(b);h+=`<text x="${x}" y="${y}"${n.id==sel?' font-weight="700"':''}>${esc(s)}</text>`;break}});
+  svg.innerHTML=h;card()}
+function card(){
+  const n=by[sel],E=D.edges.filter(e=>(e.a==sel||e.b==sel)&&(view=='todo'||e.cat==view)).sort((a,b)=>(b.cat=='familia')-(a.cat=='familia')||(b.amount||0)-(a.amount||0));
+  let x='';if(n.total)x+=`<p class="s">Constituida el ${fd(n.registered)||'—'} · ${mxn(n.total)} en Toluca</p>`;
+  const o=Object.entries(n.others||{});if(o.length)x+=`<p class="s">También contrata con ${o.map(([k,v])=>esc(k)+' ('+v+')').join(', ')}.</p>`;
+  $('card').innerHTML=`<h3>${esc(n.name)}</h3><p class="mute">${esc(n.role)}</p>${x}<ul>${E.map(e=>{const t=by[e.a==sel?e.b:e.a];
+    return`<li><button data-n="${esc(t.id)}">${esc(t.name)}</button><div>${e.a==sel||e.rel=='hermanos'?'':esc(by[e.a].name)+': '}${esc(e.rel)}${e.amount?' · <b>'+mxn(e.amount)+'</b>':''}</div>${e.quote?`<div class="s mute"><q>${esc(e.quote)}</q></div>`:''}${e.note?`<div class="s">${esc(e.note)}</div>`:''}<div class="s"><span class="tag">${ST[e.status]}</span> · <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.source)}</a>${e.date?' · '+fd(e.date):''}</div></li>`}).join('')||'<li class="mute">Sin relaciones en esta vista.</li>'}</ul>`}
+function pick(id){if(!by[id])return;sel=id;if(P[id])draw();else setView('todo')}
+function setView(v){view=v;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));
+  const L=D.edges.filter(e=>v=='todo'||e.cat==v);if(v!='todo'){const c={};L.forEach(e=>{c[e.a]=(c[e.a]||0)+1;c[e.b]=(c[e.b]||0)+1});sel=Object.keys(c).sort((a,b)=>c[b]-c[a])[0]}layout()}
+document.addEventListener('click',e=>{const v=e.target.closest('[data-v]'),n=e.target.closest('[data-n]');if(v)setView(v.dataset.v);else if(n)pick(n.dataset.n)});
+svg.addEventListener('keydown',e=>{if(e.key!='Enter'&&e.key!=' ')return;const n=e.target.closest('[data-n]');if(!n)return;e.preventDefault();const id=n.dataset.n;pick(id);svg.querySelector(`[data-n="${CSS.escape(id)}"]`)?.focus()});
+$('find').addEventListener('change',e=>{const s=e.target.value.toLowerCase(),n=s&&(D.nodes.find(n=>n.name.toLowerCase()==s)||D.nodes.find(n=>n.name.toLowerCase().includes(s)));if(n)pick(n.id)});
+const wells=con.filter(e=>/pozo profundo/i.test(e.rel)).sort((a,b)=>b.amount-a.amount);
+$('wells').innerHTML=wells.map(e=>`<div class="w"><span>${esc(short(by[e.b]))}</span><div><div style="width:${e.amount/wells[0].amount*100}%"></div></div><b>${mxn(e.amount)}</b></div>`).join('');
+$('time').innerHTML=D.edges.filter(e=>!e.amount&&e.date?.length==10&&e.source!='Alerta Toluca').sort((a,b)=>b.date.localeCompare(a.date)).filter((e,i,A)=>!i||!(A[i-1].date==e.date&&A[i-1].url==e.url)).map(e=>`<li class="t"><time>${fd(e.date)}</time><div>${esc(by[e.a].name)} → ${esc(by[e.b].name)}: ${esc(e.rel)}. <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.source)}</a></div></li>`).join('');
+$('rows').innerHTML=[...con].sort((a,b)=>b.amount-a.amount).map(e=>`<tr><td class="n">${fd(e.date)}</td><td><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.rel)}</a></td><td>${esc(by[e.b].name)}</td><td>${esc(by[e.a].name)}</td><td class="n">${mxn(e.amount)}</td></tr>`).join('');
+let w0=0;new ResizeObserver(()=>{if(svg.clientWidth!=w0){w0=svg.clientWidth;layout()}}).observe(svg);
+}</script></body></html>
