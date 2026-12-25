@@ -14,7 +14,8 @@ import {Locatel,Toluca,Monterrey} from "@/data";
 import {CountryMap} from "@/national";
 import {Sources} from "@/references";
 import {Chalco} from "@/works";
-import {national,chalco,type PageInfo} from "@/site";
+import {Watch} from "@/watch";
+import {national,chalco,watch,type PageInfo} from "@/site";
 import {MapPanel} from "@/map";
 
 export const dynamicParams=false;
@@ -52,6 +53,7 @@ function Content({page}:{page:PageInfo}){
   if(guidePages.includes(page))return <Guide page={page}/>;
   if(page===archive)return <Locatel/>;
   if(page===toluca)return <Toluca/>;
+  if(page===watch)return <Watch/>;
   if(page===rain)return <Monterrey/>;
   if(page===reports)return <><Structured page={reports}/><MapExplorer defaultMode="pins" title="Reportes por colonia"/></>;
   return <Info page={page}/>;

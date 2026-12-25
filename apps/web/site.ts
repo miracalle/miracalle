@@ -52,6 +52,7 @@ export const app:PageInfo={path:"/app",title:"Descarga la app para iPhone y Andr
 export const catalog:PageInfo={path:"/datos",title:"Datos abiertos de servicios públicos en México",description:"Descarga en CSV los datos de alumbrado y agua de 2024, el entorno urbano del Censo 2020, cinco trimestres de la ENSU y las solicitudes de Locatel en CDMX.",kind:"CollectionPage"};
 export const archive:PageInfo={path:"/datos/locatel-cdmx",title:"Reportes a Locatel en CDMX de 2019 a 2022",description:"Consulta las 675,613 solicitudes de servicios urbanos de ocho temas. Explora la serie mensual de bacheo, agua, alumbrado y otros servicios de CDMX."};
 export const toluca:PageInfo={path:"/mx/estado-de-mexico/toluca/baches",title:"Baches en Toluca y 66 obras de pavimentación",description:"Busca tu calle en 66 obras de pavimentación de Toluca de 2024. Consulta cuánto se pagó, qué percibieron los vecinos en 2026 y cómo reportar un bache."};
+export const watch:PageInfo={path:"/investigaciones/toluca",title:"Contratos y sesiones de Cabildo en Toluca",description:"Consulta los contratos que Toluca adjudicó según Compras MX y las votaciones de cada sesión de Cabildo, con enlaces a los registros y las grabaciones.",kind:"CollectionPage"};
 export const rain:PageInfo={path:"/investigaciones/lluvia-y-baches-en-monterrey",title:"Lluvia y baches en Monterrey durante 2019",description:"Compara nueve meses de avisos de baches de Civix con dos estimaciones de lluvia en Monterrey. Cambia el desfase y revisa cómo varía la relación."};
 export const suac:PageInfo={path:"/guias/suac-cdmx",title:"SUAC CDMX · Cómo reportar y consultar tu folio",description:"Consulta tu folio SUAC en el portal de Locatel o inicia una solicitud en CDMX. Prepara el cruce, identifica el servicio y guarda la respuesta."};
 export const guidePages:PageInfo[]=[
@@ -65,7 +66,7 @@ export const cityInfo=(area:Area):PageInfo=>{
     description:`En ${area.name}, el ${percent(first.value)} mencionó ${labels[first.index].toLowerCase()} y el ${percent(second.value)} señaló ${labels[second.index].toLowerCase()}. Compara diez temas con la ENSU de septiembre de 2026.`};
 };
 export const cities=areas.map(cityInfo);
-export const general=[home,national,series,updates,heat,serviceGrid,chalco,mx,compare,guides,app,catalog,methods,help,privacyPage,termsPage,archive,toluca,rain,suac,...guidePages];
+export const general=[home,national,series,updates,heat,serviceGrid,chalco,mx,compare,guides,app,catalog,methods,help,privacyPage,termsPage,archive,toluca,watch,rain,suac,...guidePages];
 export function preview(page:PageInfo) {
   const local=regions.find(r=>servicePath(r)===page.path);
   if(page.path===services.path||local)return {path:"/tarjetas/servicios-"+(local?.slug??"mexico")+".png",alt:"Luminarias fuera de servicio en "+(local?.name??"México")+" para inventarios completos de 2024, con datos del INEGI"};
