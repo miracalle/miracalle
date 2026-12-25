@@ -11,7 +11,7 @@ auditadas. Scout no afirma incumplimiento: expone la grabación con recibos
 
 Uso:
     uv run --no-project --with youtube-transcript-api apps/ingest/cabildo.py [N]
-    # N = cuántas sesiones recientes procesar (default 3)
+    # N = cuántas sesiones recientes revisar (default 3); omite las ya guardadas
 
 Depende solo de la librería stdlib + youtube-transcript-api.
 """
@@ -183,13 +183,15 @@ def main(limit: int = 3) -> None:
     sessions = list_sessions()[:limit]
     print(f"cabildo sessions found: {len(sessions)}")
     for s in sessions:
+        path = os.path.join(OUT_DIR, f"{s['videoId']}.json")
+        if os.path.exists(path):
+            continue
         try:
             segs = fetch_transcript(s["videoId"])
         except Exception as e:  # no captions yet, rate-limit, etc.
             print(f"  skip {s['videoId']} ({s['title'][:40]}): {e}")
             continue
         rec = extract(s, segs)
-        path = os.path.join(OUT_DIR, f"{s['videoId']}.json")
         json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         print(f"  {rec['date']} · {rec['type']} #{rec['sessionNumber']} · "
               f"{rec['durationMin']}min · {len(rec['votes'])} votos · "

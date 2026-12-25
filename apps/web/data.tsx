@@ -1,6 +1,6 @@
 import {byId,channels,locatel,ensu,counts,format} from "@miracalle/contracts/places.ts";
 import history from "@miracalle/contracts/history.json";
-import {archive,heat,suac,serviceGrid,compare,toluca,rain,mx,cityInfo,guidePages} from "./site";
+import {archive,heat,suac,serviceGrid,compare,toluca,watch,rain,mx,cityInfo,guidePages} from "./site";
 import {Header,Official,ReadMore} from "./components";
 import {laterLocatel} from "./references";
 import {Pavements,Archive,Rain} from "./explorers";
@@ -37,7 +37,7 @@ export function Toluca(){
       <p>De 112 folios del informe definitivo de recursos federales transferidos, 66 describen pavimentaciones. Las 33 construcciones y las 33 rehabilitaciones suman <b>$207,588,318.73 MXN</b> reportados. La meta conjunta fue de 231,263 m².</p>
       <p>El Ayuntamiento de Toluca declaró un avance físico del 100 % en estos tramos. No hemos verificado en calle su estado actual ni auditado los pagos. Es una selección del informe y no incluye todo el gasto municipal.</p>
       <p>En la <a href={ensu}>ENSU del INEGI de septiembre de 2026</a>, el 96.3 % de los adultos del <a href={area.path}>área urbana de Toluca</a> mencionó baches, con intervalo al 90 % de 93.7 a 99.0 %. La encuesta no identifica tramos ni evalúa esas obras.</p>
-    </div><aside><Official contact={channels.toluca}/><ReadMore page={guidePages[0]} label="Cómo reportar un bache"/></aside></div>
+    </div><aside><Official contact={channels.toluca}/><ReadMore page={watch}/><ReadMore page={guidePages[0]} label="Cómo reportar un bache"/></aside></div>
     <section className="block"><h2>Busca tu calle en la Gaceta</h2>
       <p>Fuente original del Ayuntamiento de Toluca, <a href="https://www2.toluca.gob.mx/wp-content/uploads/2025/10/29-2025-Gaceta-18-08-2025.pdf#page=16">Gaceta Municipal Semanal 29/2025</a> del 18 de agosto de 2025, páginas 16 a 23. Cada folio enlaza a la página correspondiente.</p>
       <Pavements/>
