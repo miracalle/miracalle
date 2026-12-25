@@ -39,6 +39,7 @@
     "api": "bun run --cwd apps/api start",
     "web": "bun run --cwd apps/web dev",
     "build:web": "bun run --cwd apps/web build",
+    "build:live": "MIRACALLE_ORIGIN=https://miracalle.mx MIRACALLE_INDEX=enabled MIRACALLE_REPORTS=zones GOOGLE_SITE_VERIFICATION=V8Yrie435niVFJLZoTkUnIV_ufLNkxEy1MQHBwHlHIQ bun run build:web",
     "mobile": "bun run --cwd apps/mobile start",
     "typecheck": "bun run --cwd apps/api typecheck && bun run --cwd apps/mobile typecheck && bun run --cwd apps/web typecheck",
     "test:app": "node --experimental-strip-types --test apps/api/test/*.test.mts packages/contracts/*.test.mts apps/mobile/store/*.test.mts apps/web/worker.test.mjs"
