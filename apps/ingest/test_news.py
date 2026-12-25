@@ -19,6 +19,7 @@ B, C = "BBB200101AA1", "CCC200101AA1"
 assert rules(data(contract(1, 2e6), contract(2, 2.001e6, rfc=B))) == ["precios"]
 assert rules(data(contract(1, 2e6), contract(2, 2.003e6, rfc=B))) == []
 assert rules(data(contract(1, 2e6), contract(2, 2e6, "2025-09-12", B))) == []
+assert rules(data(contract(1, 2e6), contract(2, 2.0005e6, "2025-11-01", B), contract(3, 2.001e6, rfc=C))) == ["precios"]
 assert rules(data(contract(1, 2e6, title="POZO"), contract(2, 3e6, rfc=B, title="Pozo "))) == ["repetida"]
 assert rules(data(contract(1, 6e6), registered="2024-01-01")) == ["reciente"]
 assert rules(data(contract(1, 2e6), sat69b="Presunto")) == ["69b"]
@@ -35,6 +36,8 @@ assert "2 votaciones, 1 por mayoría" in news[0]["text"][1]
 assert "3,050" not in json.dumps(news) and "¿" not in json.dumps(news, ensure_ascii=False)
 assert "AAAA200101AA1" not in json.dumps(news)
 assert [n["id"] for n in build(flagged, [], [found["id"]]) if n["kind"] == "pregunta"] == [found["id"]]
+person = data(contract(1, 2e6, rfc="AAAA200101AA1"), sat69b="Presunto")
+assert "AAAA200101AA1" not in json.dumps(build(person, [], [audit(person)[0]["id"]]))
 try:
     build(flagged, [], ["precios-0"])
 except ValueError:

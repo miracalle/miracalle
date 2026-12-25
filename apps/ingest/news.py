@@ -62,7 +62,11 @@ def month(key, rows, portal):
 
 
 def approved(a, portal):
-    return {"id": a["id"], "date": max(c["award"] or "" for c in a["contracts"]), "kind": "pregunta", "title": a["question"],
+    title = a["question"]
+    for c in a["contracts"]:
+        if len(c["rfc"]) == 13:
+            title = title.replace(c["supplier"], "una persona física")
+    return {"id": a["id"], "date": max(c["award"] or "" for c in a["contracts"]), "kind": "pregunta", "title": title,
             "text": ["Es una pregunta a partir de registros públicos, no una acusación.", a["caveat"]],
             "chart": "Monto por contrato", "items": [item(c) for c in a["contracts"]], "links": [], "source": portal}
 

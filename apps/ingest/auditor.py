@@ -28,17 +28,16 @@ def alert(rule, question, caveat, contracts):
 
 
 def similar(rows):
-    """Montos a menos de 0.1 % entre sí, del mismo comprador y con fallos a siete días o menos."""
-    rows = sorted((c for c in rows if c["award"] and c["amount"] >= 1e6), key=lambda c: (c["buyer"], c["amount"]))
-    group = []
-    for c in rows + [None]:
-        if (c and group and c["buyer"] == group[-1]["buyer"] and c["amount"] <= group[0]["amount"] * 1.001
-                and all(abs((date.fromisoformat(c["award"]) - date.fromisoformat(g["award"])).days) <= 7 for g in group)):
-            group.append(c)
-            continue
+    """Montos a menos de 0.1 % del menor, del mismo comprador y con fallos a siete días o menos del suyo."""
+    rows = sorted((c for c in rows if c["award"] and c["amount"] >= 1e6), key=lambda c: c["amount"])
+    while rows:
+        first = rows[0]
+        when = date.fromisoformat(first["award"])
+        group = [c for c in rows if c["buyer"] == first["buyer"] and c["amount"] <= first["amount"] * 1.001
+                 and abs((date.fromisoformat(c["award"]) - when).days) <= 7]
+        rows = [c for c in rows if c not in group]
         if len(group) > 1:
             yield group
-        group = [c]
 
 
 def audit(data):
