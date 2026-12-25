@@ -15,7 +15,8 @@
   "scripts": {
     "dev": "node preview-assets.mjs && next dev",
     "build": "node preview-assets.mjs && next build && node offline-assets.mjs",
-    "start": "wrangler dev --local",
+    "start": "wrangler dev --local --var COMMUNITY:disabled",
+    "deploy": "wrangler deploy",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "devDependencies": {
