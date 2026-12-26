@@ -63,6 +63,8 @@ def test_dates():
     assert session["published"] == "2026-12-17", session
     spoken = lambda text: extract(session, [{"start": 0, "text": text}])["date"]
     assert spoken("acta del 9 de diciembre de 2026, hoy, miércoles 16 de diciembre del año 2026, a más tardar el 18 de diciembre de 2026") == "2026-12-16"
+    assert spoken("siendo las 12 horas con 44 minutos del 14 de diciembre del 2026. A más tardar el 17 de diciembre de 2026") == "2026-12-14"
+    assert spoken("acta del 9 de diciembre de 2026") == "2026-12-09"
     assert spoken("el 3 de enero de 2026 y el 7 de enero de 2027") == "2026-12-17"
 
 

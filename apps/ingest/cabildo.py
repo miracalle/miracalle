@@ -61,6 +61,7 @@ _TOPIC_WORDS = [
 ]
 
 _DATE = re.compile(rf"(\d{{1,2}})\s+de\s+({'|'.join(_MONTHS)})\s+del?\s+(?:año\s+)?(\d{{4}})")
+_TODAY = re.compile(r"\b(?:hoy|siendo\s+las)\b[^.]{0,40}?\b" + _DATE.pattern)
 _VOTE = re.compile(r"aprobad[oa]\s+por\s+(unanimidad|mayor[ií]a)|se\s+desecha|queda\s+desechad", re.I)
 _NUM = r"\d+(?:[.,]\d+)*"
 _UNIT = r"(?:mil(?:l[oó]n(?:es)?)?\b)"
@@ -134,11 +135,11 @@ def extract(session: dict, segs: list[dict]) -> dict:
     if mc:
         agenda = _ordinal([mc.group(1)])
 
-    # The session's own date is the latest full date spoken in the two weeks before it was published.
-    date = session["published"]
-    earliest = (dt.date.fromisoformat(date) - dt.timedelta(days=14)).isoformat()
-    spoken = [f"{y}-{_MONTHS[m]:02d}-{int(d):02d}" for d, m, y in _DATE.findall(low)]
-    date = max((d for d in spoken if earliest <= d <= date), default=date)
+    # The latest full date spoken in the two weeks before publication: first those said as today's, then any.
+    published = session["published"]
+    earliest = (dt.date.fromisoformat(published) - dt.timedelta(days=14)).isoformat()
+    spoken = ([f"{y}-{_MONTHS[m]:02d}-{int(d):02d}" for d, m, y in kind.findall(low)] for kind in (_TODAY, _DATE))
+    date = next((max(near) for days in spoken if (near := [d for d in days if earliest <= d <= published])), published)
 
     # Auto-captions cut phrases anywhere: match on the joined text, then map back to the second.
     starts, pos = [], 0
