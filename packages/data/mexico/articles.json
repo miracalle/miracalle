@@ -54,7 +54,8 @@
   "C-2026-00115990": "Camino a Guadalupe Victoria",
   "C-2026-00116003": "Camino a Palos Blancos",
   "C-2026-00116010": "Camino a Plan del Alazán",
-  "C-2026-00116016": "Camino a San Lorenzo"
+  "C-2026-00116016": "Camino a San Lorenzo",
+  "C-2026-00115984": "Camino a La Carreta Dos"
  },
  "articles": [
   {
@@ -215,13 +216,13 @@
    "topic": "Obra pública",
    "mark": "$499 mil",
    "title": "San Fernando: cinco obras justo bajo el tope",
-   "description": "El 22 de diciembre, San Fernando, Tamaulipas, adjudicó cinco obras sin concurso. A cada una le faltaron menos de 1,700 pesos para llegar al tope.",
-   "headline": "Cinco obras el mismo día, todas a menos de 1,700 pesos del tope para darlas sin concurso",
-   "lede": "Con 499 mil pesos como máximo, una obra se puede asignar sin concurso. El 22 de diciembre de 2026, San Fernando, Tamaulipas, repartió cinco caminos de 497 mil. Tenían cinco días para terminarse.",
+   "description": "El 22 de diciembre, San Fernando, Tamaulipas, adjudicó seis obras sin concurso. A cinco le faltaron menos de 1,700 pesos para llegar al tope.",
+   "headline": "Seis caminos el mismo día, cinco a menos de 1,700 pesos del tope para darlos sin concurso",
+   "lede": "Con 499 mil pesos como máximo, una obra se puede asignar sin concurso. El 22 de diciembre de 2026, San Fernando, Tamaulipas, repartió seis caminos; cinco costaron 497 mil. Tenían cinco días para terminarse.",
    "figures": [
     {
-     "value": "5",
-     "label": "caminos adjudicados el mismo día"
+     "value": "5 de 6",
+     "label": "caminos de ese día quedaron pegados al tope"
     },
     {
      "value": "$1,399",
@@ -234,10 +235,10 @@
    ],
    "sections": [
     {
-     "title": "Dos caminos distintos, el mismo precio al centavo",
+     "title": "Cuatro ejidos, los mismos 730 metros",
      "text": [
-      "La rehabilitación del camino al ejido La Carreta Uno costó $497,367.25. La del ejido Palos Blancos, también $497,367.25. Plan del Alazán y San Lorenzo coincidieron en otra cifra: $497,323.45. El de Guadalupe Victoria fue el más caro, con $497,600.88.",
-      "Juntos suman $2,486,982.28. Las obras debían empezar el 24 de diciembre de 2026 y terminar el 28 de diciembre de 2026, con Navidad en medio."
+      "La rehabilitación del camino al ejido La Carreta Uno costó $497,367.25. La del ejido Palos Blancos, también $497,367.25. Plan del Alazán y San Lorenzo coincidieron en otra cifra: $497,323.45. El precio se repite porque se repite la medida: los cuatro miden 730 metros. El de Guadalupe Victoria fue el más caro, con $497,600.88.",
+      "Los cinco suman $2,486,982.28. Hubo un sexto, La Carreta Dos, de 470 metros, por $320,111.36: ese quedó lejos del tope. Las obras debían empezar el 24 de diciembre de 2026 y terminar el 28 de diciembre de 2026, con Navidad en medio."
      ]
     },
     {
@@ -251,13 +252,19 @@
      "title": "La ley prohíbe partir una obra",
      "text": [
       "El artículo 43 de la ley de obras permite adjudicar directamente hasta un tope, «siempre que los contratos no se fraccionen para quedar comprendidas en los supuestos de excepción a la licitación pública».",
-      "Compras MX no dice si estas etapas eran una sola obra dividida. Sí muestra que San Fernando no registró ninguna licitación entre sus 49 contratos de 2024 a 2026."
+      "Compras MX no dice si estas etapas eran una sola obra dividida. Sí muestra que San Fernando no registró ninguna licitación pública entre sus 49 contratos de 2024 a 2026."
      ]
     },
     {
      "title": "En todo el país, las obras se amontonan bajo el tope",
      "text": [
       "Revisamos 733 obras municipales asignadas sin concurso por monto. Hay 73 que costaron entre 95% y 100% del tope. Apenas arriba, entre 100% y 105%, hay nueve."
+     ]
+    },
+    {
+     "title": "Corrección",
+     "text": [
+      "Una versión anterior de esta nota contaba cinco caminos adjudicados ese día. Fueron seis: faltaba La Carreta Dos, que costó mucho menos que el tope. Tampoco decía que los precios repetidos corresponden a caminos del mismo largo."
      ]
     }
    ],
@@ -267,6 +274,7 @@
     "C-2026-00116010",
     "C-2026-00116016",
     "C-2026-00115990",
+    "C-2026-00115984",
     "C-2025-00119915",
     "C-2025-00120251",
     "C-2025-00120697",
@@ -281,7 +289,7 @@
     "C-2024-00150243"
    ],
    "questions": [
-    "¿Por qué caminos distintos cuestan exactamente lo mismo?",
+    "¿Por qué cuatro ejidos necesitaban exactamente 730 metros?",
     "¿Las siete etapas del alumbrado rural eran un solo proyecto?",
     "¿Qué empresas recibieron invitación o pudieron cotizar?"
    ],
@@ -412,15 +420,21 @@
      ]
     },
     {
-     "title": "Un caso único entre 17,792 obras",
+     "title": "Buscamos otro caso entre 17,792 obras",
      "text": [
-      "Buscamos la misma coincidencia, importe idéntico y descripción casi igual en dos años distintos, en las 17,792 obras públicas de Compras MX de 2024 a 2026. Solo apareció aquí."
+      "Buscamos la misma coincidencia, importe idéntico y descripción casi igual en dos años distintos, en las 17,792 obras públicas de Compras MX de 2024 a 2026. Solo apareció aquí. Es una búsqueda de esos tres años, no de los anteriores."
      ]
     },
     {
      "title": "Hay una explicación posible",
      "text": [
-      "Un municipio puede dejar sin efecto un contrato y volver a adjudicar la obra con dinero del año siguiente. Si eso pasó, el drenaje se pagó una vez. El registro público no lo aclara."
+      "Un municipio puede dejar sin efecto un contrato y volver a adjudicar la obra con dinero del año siguiente. Los tramos conservan su número de obra de un año a otro, lo que apunta a un programa reprogramado. Si eso pasó, el drenaje se pagó una vez. El registro público no lo aclara."
+     ]
+    },
+    {
+     "title": "Corrección",
+     "text": [
+      "Una versión anterior de esta nota presentaba el caso como único sin aclarar que la búsqueda solo cubre de 2024 a 2026. Tampoco decía que los tramos conservan su número de obra."
      ]
     }
    ],
@@ -489,10 +503,10 @@
    ],
    "sections": [
     {
-     "title": "Las etapas 1, 2 y 3 ya se habían hecho",
+     "title": "La cuenta volvió a la etapa 1",
      "text": [
       "La primera etapa se adjudicó el 22 de septiembre de 2025 por $399,197.52. Siguieron otras cuatro, hasta la quinta, del 29 de enero de 2026, por $478,372.25.",
-      "Exactamente un año después de la primera, el 22 de septiembre de 2026, Cruillas adjudicó otra «etapa 1» del mismo camino por $415,860.40. En octubre llegó otra etapa 2 y en noviembre otra etapa 3."
+      "Exactamente un año después de la primera, el 22 de septiembre de 2026, Cruillas adjudicó otra «etapa 1» del mismo camino por $415,860.40. En octubre llegó otra etapa 2 y en noviembre otra etapa 3. Eso no prueba que se repitiera el trabajo: el camino mide unos 26 kilómetros y la etapa 4 cubrió poco más de tres, así que las ocho podrían recorrerlo una sola vez."
      ]
     },
     {
@@ -506,6 +520,12 @@
      "title": "Cinco días para cada tramo",
      "text": [
       "La ficha de la primera etapa le da cinco días naturales a la obra. La de un año después, siete. Entre 2024 y 2026, Compras MX registra 35 contratos de Cruillas: todos son obras y todos se asignaron directamente."
+     ]
+    },
+    {
+     "title": "Corrección",
+     "text": [
+      "Un subtítulo anterior decía que las etapas 1, 2 y 3 «ya se habían hecho». Que el número se repita no prueba que se repita el tramo, y no habíamos encontrado cuánto mide el camino."
      ]
     }
    ],
@@ -522,9 +542,9 @@
    "questions": [
     "¿Por qué el camino no se contrató como una sola obra?",
     "¿Las etapas de 2026 repiten los tramos de 2025 o cubren otros?",
-    "¿Cuántos kilómetros se rehabilitaron en cada etapa?"
+    "¿En qué kilómetro empieza y termina cada etapa?"
    ],
-   "caveat": "Dos etapas con el mismo número pueden cubrir tramos distintos o reparar daños de un año después. Las fichas no dan los kilómetros. El tope exacto depende del presupuesto del municipio; usamos el más bajo.",
+   "caveat": "Dos etapas con el mismo número pueden cubrir tramos distintos o reparar daños de un año después. El municipio publicó medidas de algunas etapas, pero no el punto donde empieza y termina cada una. El tope exacto depende del presupuesto del municipio; usamos el más bajo.",
    "sources": [
     {
      "label": "Ley de Obras Públicas y Servicios Relacionados con las Mismas",
@@ -537,6 +557,10 @@
     {
      "label": "Presupuesto de Egresos 2026, anexo 9: montos máximos",
      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/PEF_2026.pdf"
+    },
+    {
+     "label": "CompraNet: el mismo camino, contrato de 2020",
+     "url": "https://historico-compranet.buengobierno.gob.mx/#/detalle/2115462"
     }
    ],
    "chart": {
@@ -554,6 +578,13 @@
      "C-2026-00098290",
      "C-2026-00107030"
     ]
+   ],
+   "evidence": [
+    {
+     "text": "Rehabilitación de camino, 26 km, de la cabecera municipal al ejido El Barranco: $1,558,960.00",
+     "table": true,
+     "url": "https://historico-compranet.buengobierno.gob.mx/#/detalle/2115462"
+    }
    ]
   },
   {
@@ -961,13 +992,13 @@
     {
      "title": "Fallo el martes, obra terminada el miércoles",
      "text": [
-      "La más cara es Juan de Tolosa, en el fraccionamiento Conquistadores: $1,683,061.04. Se licitó, el fallo salió el 30 de diciembre de 2025 y la obra empezaba y terminaba al día siguiente. En la ficha, el plazo de ejecución en días naturales es «1»."
+      "La más cara es Juan de Tolosa, en el fraccionamiento Conquistadores: $1,683,061.04. Se licitó, el fallo salió el 30 de diciembre de 2025 y la obra empezaba y terminaba al día siguiente. En la ficha, el plazo de ejecución en días naturales es «1». Al cierre de 2025, el propio municipio reportó esa calle con 20% de avance físico."
      ]
     },
     {
      "title": "Una se publicó el día en que vencía",
      "text": [
-      "Las calles Nogal ($723,840.04) y Henry Hertz ($698,704.05) se adjudicaron sin concurso. La de Henry Hertz se publicó el 31 de diciembre de 2025 a las 13:14. Ese mismo día terminaba el plazo."
+      "Las calles Nogal ($723,840.04) y Henry Hertz ($698,704.05) se adjudicaron sin concurso. La de Henry Hertz se publicó el 31 de diciembre de 2025 a las 13:14. Ese mismo día terminaba el plazo. Al cierre del año iban al 10%. El municipio reporta las tres calles terminadas en el primer trimestre de 2026."
      ]
     },
     {
@@ -982,6 +1013,12 @@
      "text": [
       "Los datos abiertos muestran otras obras de un día en el país. Al abrir sus fichas, casi todas eran errores de captura: una de 13.3 millones en Tenejapa, Chiapas, tenía en realidad 180 días. En Zacatecas, la ficha confirma el plazo."
      ]
+    },
+    {
+     "title": "Corrección",
+     "text": [
+      "Una versión anterior de esta nota preguntaba si las calles quedaron pavimentadas. Faltaban los informes del municipio, que las reporta terminadas en 2026."
+     ]
     }
    ],
    "contracts": [
@@ -991,15 +1028,23 @@
     "C-2025-00106146"
    ],
    "questions": [
-    "¿Las tres calles estaban pavimentadas el 31 de diciembre?",
+    "¿Hubo un convenio para ampliar el plazo de las tres calles?",
     "¿Alguna obra había empezado antes del fallo?",
-    "¿Se pagó completo o se amplió el plazo?"
+    "¿Cuánto se había pagado cuando venció el plazo?"
    ],
-   "caveat": "Un plazo de un día puede ser un trámite para comprometer el dinero antes de que cierre el año, con la obra ejecutada después. El registro no muestra ampliaciones ni la entrega.",
+   "caveat": "Un plazo de un día puede ser un trámite para comprometer el dinero antes de que cierre el año, con la obra ejecutada después. El registro no muestra ampliaciones ni la entrega. Los avances son los que informa el municipio.",
    "sources": [
     {
      "label": "Ley de Obras Públicas y Servicios Relacionados con las Mismas",
      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LOPSRM.pdf"
+    },
+    {
+     "label": "Municipio de Zacatecas: avance de obras, cuarto trimestre de 2025",
+     "url": "https://portal.capitaldezacatecas.gob.mx/storage/app/uploads/public/6a1/a07/d62/6a1a07d629e3e557041586.pdf"
+    },
+    {
+     "label": "Municipio de Zacatecas: avance de obras, primer trimestre de 2026",
+     "url": "https://portal.capitaldezacatecas.gob.mx/storage/app/uploads/public/6a1/a08/45e/6a1a0845e0f6b097627776.pdf"
     }
    ],
    "chart": {
@@ -1012,6 +1057,20 @@
      "C-2025-00139292",
      "C-2025-00139809"
     ]
+   ],
+   "evidence": [
+    {
+     "text": "Juan de Tolosa, avance físico 20%; Henry Hertz, 10%; Nogal, 10%. En proceso",
+     "table": true,
+     "page": 11,
+     "url": "https://portal.capitaldezacatecas.gob.mx/storage/app/uploads/public/6a1/a07/d62/6a1a07d629e3e557041586.pdf"
+    },
+    {
+     "text": "Se informa el cierre físico y financiero de todos los proyectos realizados en el ejercicio fiscal 2025",
+     "table": true,
+     "page": 11,
+     "url": "https://portal.capitaldezacatecas.gob.mx/storage/app/uploads/public/6a1/a08/45e/6a1a0845e0f6b097627776.pdf"
+    }
    ]
   },
   {
@@ -1209,7 +1268,7 @@
     {
      "title": "Al año siguiente, los mismos centavos",
      "text": [
-      "En marzo de 2026, Juárez volvió a adjudicar los cuatro servicios. Tres repitieron el importe exacto: $3,017,241.38 para caminos y dos de $1,724,137.93 para alumbrado y red eléctrica.",
+      "En marzo de 2026, Juárez volvió a adjudicar los cuatro servicios. Esa vez, los caminos y la red eléctrica ya no se justificaron con la fuerza mayor y los contratos se publicaron a tiempo. Tres repitieron el importe exacto: $3,017,241.38 para caminos y dos de $1,724,137.93 para alumbrado y red eléctrica.",
       "Con 16% de IVA, esas cifras son redondas: 3.5 millones y 2 millones de pesos."
      ]
     },
@@ -1217,6 +1276,12 @@
      "title": "40 contratos, cero concursos",
      "text": [
       "Entre 2024 y 2026, Compras MX registra 40 contratos del municipio por 49.4 millones de pesos. Todos fueron adjudicaciones directas y 25 se publicaron cuando ya habían terminado."
+     ]
+    },
+    {
+     "title": "Corrección",
+     "text": [
+      "Una versión anterior de esta nota no decía que en 2026 cambió la justificación de dos de los cuatro servicios ni que los contratos ya se publicaron a tiempo."
      ]
     }
    ],
