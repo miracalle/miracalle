@@ -9,6 +9,7 @@ record against the v1 schema. No network.
 import json
 import os
 
+import cabildo
 from cabildo import extract, _ordinal
 
 HERE = os.path.dirname(__file__)
@@ -52,6 +53,17 @@ def test_split_captions_and_amounts():
     assert [(v["t"], v["outcome"]) for v in rec["votes"]] == [(5, "unanimidad")]
     assert [(m["t"], m["raw"]) for m in rec["money"]] == [
         (9, "3 mil 500 millones de pesos"), (14, "$20 millones"), (14, "$5 millones"), (14, "1,250.50 pesos")], rec["money"]
+
+
+def test_dates():
+    cabildo._get = lambda url: b"""<feed><published>2019-10-10T17:15:52+00:00</published>
+      <entry><yt:videoId>a</yt:videoId><published>2026-12-18T02:48:42+00:00</published>
+      <media:title>D\xc3\xa9cima Sesi\xc3\xb3n Extraordinaria de Cabildo</media:title></entry></feed>"""
+    session, = cabildo.list_sessions()
+    assert session["published"] == "2026-12-17", session
+    spoken = lambda text: extract(session, [{"start": 0, "text": text}])["date"]
+    assert spoken("acta del 9 de diciembre de 2026, hoy, miércoles 16 de diciembre del año 2026, a más tardar el 18 de diciembre de 2026") == "2026-12-16"
+    assert spoken("el 3 de enero de 2026 y el 7 de enero de 2027") == "2026-12-17"
 
 
 def test_schema_valid():

@@ -60,11 +60,17 @@ _TOPIC_WORDS = [
     "feria", "festival", "laboral",
 ]
 
+_DATE = re.compile(rf"(\d{{1,2}})\s+de\s+({'|'.join(_MONTHS)})\s+del?\s+(?:año\s+)?(\d{{4}})")
 _VOTE = re.compile(r"aprobad[oa]\s+por\s+(unanimidad|mayor[ií]a)|se\s+desecha|queda\s+desechad", re.I)
 _NUM = r"\d+(?:[.,]\d+)*"
 _UNIT = r"(?:mil(?:l[oó]n(?:es)?)?\b)"
 _AMOUNT = rf"{_NUM}(?:\s+(?:{_UNIT}|{_NUM}(?=\s+{_UNIT})))*"
 _MONEY = re.compile(rf"\$\s?{_AMOUNT}(?:\s+(?:de\s+)?pesos)?|\b{_AMOUNT}\s+(?:de\s+)?pesos", re.I)
+
+
+def _local(published: str) -> str:
+    """The feed is in UTC; central Mexico is UTC-6 all year."""
+    return (dt.datetime.fromisoformat(published) - dt.timedelta(hours=6)).date().isoformat()
 
 
 def _get(url: str, timeout: int = 30) -> bytes:
@@ -76,14 +82,12 @@ def _get(url: str, timeout: int = 30) -> bytes:
 def list_sessions(channel_id: str = CHANNEL_ID) -> list[dict]:
     """Recent uploads from the channel RSS feed that look like cabildo sessions."""
     xml = _get(f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}").decode("utf-8", "ignore")
-    ids = re.findall(r"<yt:videoId>([^<]+)</yt:videoId>", xml)
-    titles = re.findall(r"<media:title>([^<]+)</media:title>", xml)
-    pubs = re.findall(r"<published>([^<]+)</published>", xml)
     out = []
-    for vid, title, pub in zip(ids, titles, pubs):
-        title = html.unescape(title)
+    # Lo que va antes de la primera entrada es del canal, con su propia fecha.
+    for entry in xml.split("<entry>")[1:]:
+        vid, title, pub = (html.unescape(re.search(rf"<{tag}>([^<]+)", entry)[1]) for tag in ("yt:videoId", "media:title", "published"))
         if re.search(r"sesi[oó]n.*cabildo|cabildo (abierto|juvenil)", title, re.I):
-            out.append({"videoId": vid, "title": title, "published": pub[:10]})
+            out.append({"videoId": vid, "title": title, "published": _local(pub)})
     return out
 
 
@@ -130,11 +134,11 @@ def extract(session: dict, segs: list[dict]) -> dict:
     if mc:
         agenda = _ordinal([mc.group(1)])
 
-    # date from the clausura line, else RSS published
+    # The session's own date is the latest full date spoken in the two weeks before it was published.
     date = session["published"]
-    md = re.search(r"d[ií]a\s+de\s+hoy\s+(\d{1,2})\s+de\s+([a-záéíóú]+)\s+de\s+(\d{4})", low)
-    if md and md.group(2) in _MONTHS:
-        date = f"{int(md.group(3)):04d}-{_MONTHS[md.group(2)]:02d}-{int(md.group(1)):02d}"
+    earliest = (dt.date.fromisoformat(date) - dt.timedelta(days=14)).isoformat()
+    spoken = [f"{y}-{_MONTHS[m]:02d}-{int(d):02d}" for d, m, y in _DATE.findall(low)]
+    date = max((d for d in spoken if earliest <= d <= date), default=date)
 
     # Auto-captions cut phrases anywhere: match on the joined text, then map back to the second.
     starts, pos = [], 0
