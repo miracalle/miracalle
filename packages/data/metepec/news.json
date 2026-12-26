@@ -348,6 +348,85 @@
   "source": "https://www.youtube.com/watch?v=8i2E-S2QGWQ"
  },
  {
+  "id": "cabildo-9ZQes1o9F5M",
+  "date": "2026-11-04",
+  "kind": "cabildo",
+  "title": "Nonagésima Sesión Ordinaria de Cabildo del Ayuntamiento de Metepec",
+  "text": [
+   "La grabación oficial del 4 de noviembre de 2026 dura 20 minutos.",
+   "En los subtítulos automáticos se identifican 8 votaciones, ninguna por mayoría.",
+   "El conteo es automático y puede omitir votaciones. Consulta la grabación para confirmarlas."
+  ],
+  "chart": "Menciones por tema",
+  "items": [
+   {
+    "label": "comisión",
+    "value": 6,
+    "display": "6"
+   },
+   {
+    "label": "agua",
+    "value": 5,
+    "display": "5"
+   },
+   {
+    "label": "dictamen",
+    "value": 5,
+    "display": "5"
+   },
+   {
+    "label": "laboral",
+    "value": 3,
+    "display": "3"
+   },
+   {
+    "label": "tarifa",
+    "value": 2,
+    "display": "2"
+   },
+   {
+    "label": "transparencia",
+    "value": 1,
+    "display": "1"
+   }
+  ],
+  "links": [
+   {
+    "label": "Votación en el minuto 6",
+    "url": "https://www.youtube.com/watch?v=9ZQes1o9F5M&t=364s"
+   },
+   {
+    "label": "Votación en el minuto 7",
+    "url": "https://www.youtube.com/watch?v=9ZQes1o9F5M&t=432s"
+   },
+   {
+    "label": "Votación en el minuto 8",
+    "url": "https://www.youtube.com/watch?v=9ZQes1o9F5M&t=504s"
+   },
+   {
+    "label": "Votación en el minuto 9",
+    "url": "https://www.youtube.com/watch?v=9ZQes1o9F5M&t=575s"
+   },
+   {
+    "label": "Votación en el minuto 12",
+    "url": "https://www.youtube.com/watch?v=9ZQes1o9F5M&t=742s"
+   },
+   {
+    "label": "Votación en el minuto 16",
+    "url": "https://www.youtube.com/watch?v=9ZQes1o9F5M&t=987s"
+   },
+   {
+    "label": "Votación en el minuto 17",
+    "url": "https://www.youtube.com/watch?v=9ZQes1o9F5M&t=1071s"
+   },
+   {
+    "label": "Votación en el minuto 18",
+    "url": "https://www.youtube.com/watch?v=9ZQes1o9F5M&t=1133s"
+   }
+  ],
+  "source": "https://www.youtube.com/watch?v=9ZQes1o9F5M"
+ },
+ {
   "id": "aportaciones-ayuntamiento-2026-10",
   "date": "2026-10-09",
   "kind": "contratos",
