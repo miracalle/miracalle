@@ -17,7 +17,7 @@ import {Chalco} from "@/works";
 import {Newsroom,Watch} from "@/watch";
 import {ContractDirectory,TownContracts} from "@/contracts";
 import {detailed} from "@/towns";
-import {Report} from "@/article";
+import {Report} from "@/story";
 import {national,chalco,newsroom,watch,metepec,reportage,contracts,townPages,type PageInfo} from "@/site";
 import {MapPanel} from "@/map";
 
