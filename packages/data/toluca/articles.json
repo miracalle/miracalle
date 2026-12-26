@@ -2122,6 +2122,74 @@
    }
   },
   {
+   "slug": "cuatro-pozos-mismo-precio",
+   "date": "2026-12-25",
+   "topic": "Obra pública",
+   "mark": "$2,489",
+   "title": "Cuatro pozos de Toluca casi al mismo precio",
+   "description": "Cuatro empresas distintas ganaron cuatro pozos de 13.4 millones en dos días. Entre el contrato más alto y el más bajo hay menos de 2,500 pesos.",
+   "headline": "Cuatro empresas, cuatro pozos y casi el mismo precio: 2,489 pesos de diferencia en 13.4 millones",
+   "lede": "En dos días de septiembre de 2025, cuatro compañías ganaron cuatro licitaciones separadas del Ayuntamiento. Sus precios casi coinciden: varían 0.02%.",
+   "figures": [
+    {
+     "value": "4",
+     "label": "empresas ganadoras"
+    },
+    {
+     "value": "$13.4 M",
+     "label": "cada pozo, sin IVA"
+    },
+    {
+     "value": "0.02%",
+     "label": "entre el más caro y el más barato"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Los cuatro números",
+     "text": [
+      "Barrio Magdalena, $13,444,507.14, para Inova 52400. La Estación, $13,446,352.09, para Jumalu. San Juan de la Cruz, $13,446,386.32, para Concretos y Asfaltos Taycar. La Normal, $13,446,996.10, para Hidraxa, que en la ficha oficial aparece como Vaed.",
+      "Del primero al último hay $2,488.96. Los fallos se dieron el 4 de septiembre de 2025 y el 5 de septiembre de 2025.",
+      "Las fichas ni siquiera describen lo mismo. La Estación y La Normal hablan de perforar 300 metros; Barrio Magdalena y San Juan de la Cruz, de reparar o reemplazar partes dañadas."
+     ]
+    },
+    {
+     "title": "Otros pozos sí variaron",
+     "text": [
+      "En la misma tanda hubo otros tres: Carlos Hank, por $13,399,468.38; Lodo Prieto III, por $13,275,489.95, y Torres Chicas, por $13,061,409.49. Con ellos, la diferencia entre pozos crece hasta $385,586.61."
+     ]
+    },
+    {
+     "title": "Una semana después, otra casi coincidencia",
+     "text": [
+      "El 12 de septiembre de 2025, Josadan Construcciones ganó dos rehabilitaciones en pozos distintos: $3,190,233.00 y $3,190,178.38. Las separan $54.62."
+     ]
+    }
+   ],
+   "contracts": [
+    "C-2025-00102687",
+    "C-2025-00102696",
+    "C-2025-00102677",
+    "C-2025-00102703",
+    "C-2025-00102675",
+    "C-2025-00102709",
+    "C-2025-00102669",
+    "C-2025-00103166",
+    "C-2025-00103171"
+   ],
+   "questions": [
+    "¿Cuántas empresas compitieron en cada licitación y qué precios ofrecieron?",
+    "¿El presupuesto base era público antes de presentar las propuestas?",
+    "¿Las ganadoras de un pozo también participaron en los otros?"
+   ],
+   "caveat": "Precios parecidos no prueban un acuerdo. Si todos conocen el mismo catálogo y presupuesto, las ofertas tienden a acercarse.",
+   "sources": [],
+   "chart": {
+    "title": "Lo que costó cada pozo",
+    "type": "montos"
+   }
+  },
+  {
    "slug": "obra-en-septiembre-firma-en-noviembre",
    "date": "2026-12-25",
    "topic": "Obra pública",
@@ -2351,6 +2419,128 @@
    ],
    "chart": {
     "title": "Dieciséis plazos con el mismo final",
+    "type": "plazos"
+   }
+  },
+  {
+   "slug": "empresa-de-2024-con-37-millones",
+   "date": "2026-12-25",
+   "topic": "Empresas",
+   "mark": "37.4 M",
+   "title": "De 2024 y con 37 millones en obras de Toluca",
+   "description": "Arplex nació en abril de 2024, según su RFC. Ya ganó dos obras de drenaje en Toluca por 37.4 millones y no aparece con otro cliente en Compras MX.",
+   "headline": "Nació en abril de 2024 y ya suma 37.4 millones en drenajes de Toluca",
+   "lede": "Dos dependencias de la ciudad le dieron dos obras en menos de nueve meses. Es el segundo mayor contratista de Toluca en Compras MX. Fuera de aquí, el portal no le registra otro contrato desde 2024.",
+   "figures": [
+    {
+     "value": "$37.4 M",
+     "label": "en dos contratos"
+    },
+    {
+     "value": "20 meses",
+     "label": "de creada al ganar el primero"
+    },
+    {
+     "value": "0",
+     "label": "contratos fuera de Toluca en el portal"
+    }
+   ],
+   "sections": [
+    {
+     "title": "De cero a 9.5 millones",
+     "text": [
+      "Servicios Especializados en Construcción Arplex tiene un RFC con fecha del 5 de abril de 2024. El 11 de diciembre de 2025 ganó su primer contrato en Toluca: el colector de Paseo Vicente Guerrero, por $9,516,304.57. Tenía 17 días para hacerlo y se amplió al 31 de marzo de 2026."
+     ]
+    },
+    {
+     "title": "La segunda fue tres veces mayor",
+     "text": [
+      "El 27 de agosto de 2026 el Ayuntamiento le adjudicó el drenaje de la calle Corredores, en Cacalomacán, por $27,877,577.25. Es la segunda obra más cara de Toluca en el portal, vence el 31 de diciembre de 2026 y los datos abiertos todavía no registran cuándo se firmó.",
+      "Los dos contratos fueron por licitación pública y suman $37,393,881.82."
+     ]
+    }
+   ],
+   "contracts": [
+    "C-2025-00131975",
+    "C-2026-00084034"
+   ],
+   "dates": [
+    "2024-04-05"
+   ],
+   "questions": [
+    "¿Qué experiencia acreditó la empresa para ganar?",
+    "¿Cuántos competidores tuvo en cada licitación?",
+    "¿El colector de Paseo Vicente Guerrero se terminó antes de darle la segunda obra?"
+   ],
+   "caveat": "Una empresa joven puede ganar legalmente y su personal puede tener años de experiencia. Compras MX no reúne sus obras privadas ni las municipales sin recursos federales. No aparece en la lista 69-B del SAT.",
+   "sources": [],
+   "chart": {
+    "title": "Las dos obras de Arplex",
+    "type": "plazos"
+   }
+  },
+  {
+   "slug": "un-rfc-dos-nombres",
+   "date": "2026-12-25",
+   "topic": "Empresas",
+   "mark": "2 en 1",
+   "title": "Tres contratos de Toluca, un RFC, dos nombres",
+   "description": "Una microempresa sumó 27.3 millones en menos de cuatro meses por tres vías distintas. La ficha oficial y los datos abiertos la llaman diferente.",
+   "headline": "Un RFC, dos nombres y 27.3 millones: la microempresa que ganó tres obras de agua en Toluca",
+   "lede": "En la página oficial se llama Vaed Ingeniería. En los datos abiertos del mismo portal, Hidraxa Ingeniería. El RFC es idéntico. Entre septiembre y diciembre de 2025 ganó por licitación, por adjudicación directa y por invitación.",
+   "figures": [
+    {
+     "value": "$27.3 M",
+     "label": "en tres contratos"
+    },
+    {
+     "value": "110 días",
+     "label": "del primero al último fallo"
+    },
+    {
+     "value": "Micro",
+     "label": "tamaño que declara Compras MX"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Tres puertas de entrada",
+     "text": [
+      "Primero, una licitación pública: el pozo La Normal, por $13,446,996.10, el 4 de septiembre de 2025. Luego, una adjudicación directa: un drenaje de $494,373.50, el 17 de diciembre de 2025. Seis días después, una invitación, tras una licitación declarada desierta: el pozo Capultitlán, por $13,400,917.42.",
+      "En total, $27,342,287.02 en 110 días."
+     ]
+    },
+    {
+     "title": "Dos nombres para el mismo RFC",
+     "text": [
+      "Las tres fichas públicas muestran «Vaed Ingenieria SA de CV». El archivo de datos abiertos dice «Hidraxa Ingenieria SA de CV» para los mismos números de contrato, con el RFC VIN220930I53. Las primeras letras de ese RFC coinciden con Vaed Ingeniería, no con Hidraxa.",
+      "Un cambio de razón social lo explicaría. El portal no lo aclara."
+     ]
+    },
+    {
+     "title": "Dos pozos a la vez",
+     "text": [
+      "La fecha del RFC apunta a una empresa constituida el 30 de septiembre de 2022. Compras MX la clasifica como micro, la categoría más pequeña. En diciembre de 2025 tenía contratados dos pozos descritos como perforaciones de 300 metros: La Normal, ampliado al 31 de diciembre, y Capultitlán, con ocho días de plazo."
+     ]
+    }
+   ],
+   "contracts": [
+    "C-2025-00102687",
+    "C-2025-00134196",
+    "C-2025-00136922"
+   ],
+   "dates": [
+    "2022-09-30"
+   ],
+   "questions": [
+    "¿Por qué aparece con dos nombres?",
+    "¿Con qué equipo y personal atendió dos pozos al mismo tiempo?",
+    "¿Quiénes fueron los otros invitados en Capultitlán?"
+   ],
+   "caveat": "Cambiar de nombre es legal y una microempresa puede rentar equipo o asociarse. La empresa no aparece en la lista 69-B del SAT.",
+   "sources": [],
+   "chart": {
+    "title": "Tres contratos en cuatro meses",
     "type": "plazos"
    }
   },
