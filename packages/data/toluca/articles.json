@@ -922,7 +922,7 @@
     {
      "title": "Tres cortes, tres saltos",
      "text": [
-      "Las cifras salen de las notas que el propio organismo adjunta a sus estados financieros. Al 31 de marzo de 2026 debía $263,280,998. Al 30 de junio, $316,920,792. Al 30 de septiembre, $370,521,790.",
+      "Las cifras salen de las notas que el propio organismo adjunta a sus estados financieros. No enlazamos esos archivos porque incluyen datos personales. Al 31 de marzo de 2026 debía $263,280,998. Al 30 de junio, $316,920,792. Al 30 de septiembre, $370,521,790.",
       "El aumento equivale a unos $586 mil diarios entre abril y septiembre."
      ]
     },
@@ -949,16 +949,8 @@
    "caveat": "El saldo incluye deuda heredada y puede cambiar con convenios o descuentos. No sabemos cuánto corresponde a recargos. Las diferencias de 2022 pueden deberse a criterios contables distintos.",
    "sources": [
     {
-     "label": "Agua y Saneamiento de Toluca: notas financieras al 31 de marzo de 2026",
-     "url": "https://www.ayst.gob.mx/download.php/?id=0fc42c22-0a1a-4bfb-9684-9514d0130401"
-    },
-    {
-     "label": "Agua y Saneamiento de Toluca: notas financieras al 30 de junio de 2026",
-     "url": "https://www.ayst.gob.mx/download.php/?id=08861c0d-c4ba-4fc7-8d42-aad2cbd400b8"
-    },
-    {
-     "label": "Agua y Saneamiento de Toluca: notas financieras al 30 de septiembre de 2026",
-     "url": "https://www.ayst.gob.mx/download.php/?id=8b564f67-a7b3-422d-b595-080dae5d89cf"
+     "label": "Agua y Saneamiento de Toluca: información financiera, 2026",
+     "url": "https://www.ayst.gob.mx/transparencia-financiera/"
     },
     {
      "label": "OSFEM: informe de resultados 2022, Agua y Saneamiento de Toluca",
@@ -994,25 +986,25 @@
      "text": "Comisión Nacional del Agua, 31 de marzo de 2026: 263,280,998.00",
      "table": true,
      "page": 7,
-     "url": "https://www.ayst.gob.mx/download.php/?id=0fc42c22-0a1a-4bfb-9684-9514d0130401"
+     "url": "https://www.ayst.gob.mx/transparencia-financiera/"
     },
     {
      "text": "Comisión Nacional del Agua, 30 de junio de 2026: 316,920,792.00",
      "table": true,
      "page": 9,
-     "url": "https://www.ayst.gob.mx/download.php/?id=08861c0d-c4ba-4fc7-8d42-aad2cbd400b8"
+     "url": "https://www.ayst.gob.mx/transparencia-financiera/"
     },
     {
      "text": "Comisión Nacional del Agua, 30 de septiembre de 2026: 370,521,790.00",
      "table": true,
      "page": 9,
-     "url": "https://www.ayst.gob.mx/download.php/?id=8b564f67-a7b3-422d-b595-080dae5d89cf"
+     "url": "https://www.ayst.gob.mx/transparencia-financiera/"
     },
     {
      "text": "Adeudo con el gobierno estatal: 118,512,801.00",
      "table": true,
      "page": 9,
-     "url": "https://www.ayst.gob.mx/download.php/?id=8b564f67-a7b3-422d-b595-080dae5d89cf"
+     "url": "https://www.ayst.gob.mx/transparencia-financiera/"
     },
     {
      "text": "Deuda con la Conagua en 2022: 81,586.1 en libros y 265,868.4 según la Conagua; diferencia 184,282.3 (miles de pesos)",
