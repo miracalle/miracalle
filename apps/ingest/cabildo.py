@@ -189,16 +189,20 @@ def extract(session: dict, segs: list[dict]) -> dict:
     }
 
 
+def repeated(session: dict, saved: list[dict]) -> bool:
+    """Metepec sube a veces la misma sesión en varios videos. Un título genérico puede volver meses después."""
+    return any((s["municipio"], s["title"]) == (session["municipio"], session["title"])
+               and abs(dt.date.fromisoformat(session["published"]) - dt.date.fromisoformat(s["date"])).days <= 14 for s in saved)
+
+
 def main(limit: int = 3) -> None:
     os.makedirs(OUT_DIR, exist_ok=True)
     sessions = [s for town in CHANNELS for s in list_sessions(town)[:limit]]
     print(f"cabildo sessions found: {len(sessions)}")
     saved = [json.load(open(os.path.join(OUT_DIR, name), encoding="utf-8")) for name in os.listdir(OUT_DIR)]
-    # Metepec sube a veces la misma sesión en varios videos.
-    known = {(s["municipio"], s["title"], s["date"][:4]) for s in saved}
     for s in sessions:
         path = os.path.join(OUT_DIR, f"{s['videoId']}.json")
-        if os.path.exists(path) or (s["municipio"], s["title"], s["published"][:4]) in known:
+        if os.path.exists(path) or repeated(s, saved):
             continue
         try:
             segs = fetch_transcript(s["videoId"])
@@ -207,7 +211,7 @@ def main(limit: int = 3) -> None:
             continue
         rec = extract(s, segs)
         json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-        known.add((s["municipio"], s["title"], s["published"][:4]))
+        saved.append(rec)
         print(f"  {rec['date']} · {rec['type']} #{rec['sessionNumber']} · "
               f"{rec['durationMin']}min · {len(rec['votes'])} votos · "
               f"{len(rec['money'])} montos -> {os.path.basename(path)}")

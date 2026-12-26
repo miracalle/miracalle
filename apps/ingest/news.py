@@ -85,13 +85,13 @@ def monthly(tell, rows, town, portal):
 
 
 def build(data, transfers, sessions, ids, town):
-    alerts = {a["id"]: a for a in audit(data, town)}
+    alerts = {a["id"]: approved(a, book["source"]) for book in (transfers, data) for a in audit(book, town)}
     if set(ids) - alerts.keys():
         raise ValueError(f"Alertas aprobadas que ya no existen: {sorted(set(ids) - alerts.keys())}")
     listed = {key(c["number"]) for c in data["contracts"]}
     federal = [c for c in transfers["contracts"] if c["award"] >= "2025" and key(c["number"]) not in listed]
     news = ([session(s) for s in sessions if s["municipio"] == TOWNS[town]["name"]] + monthly(month, data["contracts"], town, data["source"])
-            + monthly(reported, federal, town, transfers["source"]) + [approved(alerts[i], data["source"]) for i in ids])
+            + monthly(reported, federal, town, transfers["source"]) + [alerts[i] for i in ids])
     return sorted(news, key=lambda n: (n["date"], n["id"]), reverse=True)
 
 

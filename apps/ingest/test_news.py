@@ -43,6 +43,8 @@ federal = {"source": "https://z", "contracts": [{**contract(n, 1e6, award, ""), 
                                                 for n, award, number in ((8, "2026-03-01", "n1"), (9, "2026-03-02", "F-9"), (10, "2024-03-02", "F-10"))]}
 assert [i["label"] for n in build(flagged, federal, [], [], "toluca") if n["id"].startswith("aportaciones") for i in n["items"]] == ["OBRA 9"]
 assert rules(federal) == ["precios"]
+reported, = audit(federal, "toluca")
+assert [n["source"] for n in build(flagged, federal, [], [reported["id"]], "toluca") if n["id"] == reported["id"]] == ["https://z"]
 try:
     build(flagged, NONE, [], ["precios-0"], "toluca")
 except ValueError:

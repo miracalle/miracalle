@@ -70,6 +70,14 @@ def test_dates():
     assert spoken("el 3 de enero de 2026 y el 7 de enero de 2027") == "2026-12-17"
 
 
+def test_repeated():
+    saved = [{"municipio": "Toluca", "title": "Sesión Solemne de Cabildo", "date": "2026-03-01"}]
+    video = {"municipio": "Toluca", "title": "Sesión Solemne de Cabildo", "published": "2026-03-02"}
+    assert cabildo.repeated(video, saved)
+    assert not cabildo.repeated({**video, "published": "2026-09-15"}, saved)
+    assert not cabildo.repeated({**video, "municipio": "Metepec"}, saved)
+
+
 def test_schema_valid():
     import jsonschema
 
