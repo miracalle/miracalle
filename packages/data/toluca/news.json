@@ -279,6 +279,57 @@
   "source": "https://www.youtube.com/watch?v=LRLKwWA-f38"
  },
  {
+  "id": "aportaciones-ayuntamiento-2026-10",
+  "date": "2026-10-24",
+  "kind": "contratos",
+  "title": "El Ayuntamiento de Toluca firmó 1 contrato en octubre de 2026 con fondos federales",
+  "text": [
+   "Suma $1,391,119.06, con IVA, según el reporte trimestral a Hacienda.",
+   "Son sobre todo aportaciones para infraestructura social, que casi nunca aparecen en Compras MX."
+  ],
+  "chart": "Monto por contrato",
+  "items": [
+   {
+    "label": "REHABILITACIÓN DE PAVIMENTACIÓN DE CARPETA ASFÁLTICA A TRAVÉS DE SLURRY EN LA CALLE FELIPE VILLANUEVA, DEL TRAMO COMPRENDIDO ENTRE AVENIDA JOSÉ MARÍA MORELOS Y PAVÓN Y AVENIDA SEBASTIÁN LERDO DE TEJADA, DELEGACIÓN CIUDAD UNIVERSITARIA, MUNICIPIO DE TOLUCA.",
+    "value": 1391119.06,
+    "display": "$1,391,119.06",
+    "detail": "SAQEB CONSTRUCTOR INMOBILIARIO, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   }
+  ],
+  "links": [],
+  "source": "https://www.transparenciapresupuestaria.gob.mx"
+ },
+ {
+  "id": "aportaciones-ayuntamiento-2026-09",
+  "date": "2026-09-19",
+  "kind": "contratos",
+  "title": "El Ayuntamiento de Toluca firmó 2 contratos en septiembre de 2026 con fondos federales",
+  "text": [
+   "Suman $9,191,251.42, con IVA, según el reporte trimestral a Hacienda.",
+   "Son sobre todo aportaciones para infraestructura social, que casi nunca aparecen en Compras MX."
+  ],
+  "chart": "Monto por contrato",
+  "items": [
+   {
+    "label": "CONSTRUCCION DE OBRA CIVIL, EQUIPAMIENTO ELÉCTRICO Y ELECTROMECÁNICO DEL POZO SAN JUAN TILAPA, EN LA DELEGACIÓN SAN JUAN TILAPA, MUNICIPIO DE TOLUCA, ESTADO DE MÉXICO. (FAISMUN)",
+    "value": 8454997.0,
+    "display": "$8,454,997.00",
+    "detail": "CONSTRUCTORA Y COMERCIALIZADORA LOMAS DE TOLUCA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CARPETA ASFÁLTICA EN LA CALLE LAGUNA DE 7 COLORES ENTRE CALLE LAGO CARATASCA Y LAGUNA DE LOS GIGANTES, DELEGACIÓN NUEVA OXTOTITLÁN, MUNICIPIO DE TOLUCA.",
+    "value": 736254.42,
+    "display": "$736,254.42",
+    "detail": "FASAL ARQUITECTOS E INGENIEROS, S.A. DE C.V.,",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   }
+  ],
+  "links": [],
+  "source": "https://www.transparenciapresupuestaria.gob.mx"
+ },
+ {
   "id": "contratos-ayuntamiento-2026-09",
   "date": "2026-09-18",
   "kind": "contratos",
@@ -299,6 +350,77 @@
   ],
   "links": [],
   "source": "https://comprasmx.buengobierno.gob.mx/datos-abiertos"
+ },
+ {
+  "id": "aportaciones-ayuntamiento-2026-08",
+  "date": "2026-08-28",
+  "kind": "contratos",
+  "title": "El Ayuntamiento de Toluca firmó 8 contratos en agosto de 2026 con fondos federales",
+  "text": [
+   "Suman $63,827,921.36, con IVA, según el reporte trimestral a Hacienda.",
+   "Son sobre todo aportaciones para infraestructura social, que casi nunca aparecen en Compras MX."
+  ],
+  "chart": "Monto por contrato",
+  "items": [
+   {
+    "label": "CONSTRUCCIÓN DE DRENAJE SANITARIO EN LA CALLE CORREDORES, EN LA DELEGACIÓN CACALOMACÁN, MUNICIPIO DE TOLUCA, ESTADO DE MÉXICO.(FAISMUN)",
+    "value": 32337989.61,
+    "display": "$32,337,989.61",
+    "detail": "SERVICIOS ESPECIALIZADOS EN CONSTRUCCION ARPLEX S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE SENDERO SEGURO EN PASEO VICENTE LOMBARDO TOLEDANO, EN EL TRAMO COMPRENDIDO DE CALLE MIGUEL HIDALGO Y CALLE REVOLUCIÓN, DELEGACIÓN SAN LORENZO TEPALTITLÁN, MUNICIPIO DE TOLUCA.",
+    "value": 16920478.59,
+    "display": "$16,920,478.59",
+    "detail": "EAPRO CONSTRUCCIONES, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "RECONSTRUCCIÓN DE PAVIMENTACIÓN CON CARPETA ASFÁLTICA EN LA CALLE SAN PABLO, EN EL TRAMO COMPRENDIDO DE CALLE SILVERIO PÉREZ Y CARRETERA A VILLA CUAUHTÉMOC, VILLAS SANTÍN, DELEGACIÓN SAUCES, MUNICIPIO DE TOLUCA.",
+    "value": 4309476.76,
+    "display": "$4,309,476.76",
+    "detail": "CONSTRUCTOR EDIT, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE RED DE DRENAJE SANITARIO EN LAS CALLES MIGUEL HIDALGO Y PLAN DE IGUALA, EN LA DELEGACIÓN SAN PABLO AUTOPAN, MUNICIPIO DE TOLUCA ESTADO DE MÉXICO. (FAISMUN MIGUEL HIDALGO)",
+    "value": 2750289.01,
+    "display": "$2,750,289.01",
+    "detail": "RACECA CONSTRUCCIONES MEXICO, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE TECHADO EN EL ÁREA DE USOS MÚLTIPLES DEL CENTRO DE ESTUDIOS TECNOLÓGICOS INDUSTRIALES Y DE SERVICIOS NO. 64 GRAL. LÁZARO CÁRDENAS DEL RÍO, C.C.T. 15DCT0006D, DELEGACIÓN SAN MATEO OXTOTITLÁN, MUNICIPIO DE TOLUCA.",
+    "value": 2479374.99,
+    "display": "$2,479,374.99",
+    "detail": "P&C FENA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE RED DE DRENAJE SANITARIO EN LAS CALLES MIGUEL HIDALGO Y PLAN DE IGUALA, EN LA DELEGACIÓN SAN PABLO AUTOPAN, MUNICIPIO DE TOLUCA ESTADO DE MÉXICO. (FAISMUN PLAN DE IGUALA)",
+    "value": 2146921.42,
+    "display": "$2,146,921.42",
+    "detail": "RACECA CONSTRUCCIONES MEXICO, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO ECOLÓGICO EN LA CALLE PARQUE ZEMPOALA, DEL TRAMO COMPRENDIDO ENTRE CALLE PARQUE EL OCOTAL Y CALLE PARQUE LA MARQUESA , DELEGACIÓN ADOLFO LOPEZ MATEOS, MUNICIPIO DE TOLUCA.",
+    "value": 1722849.35,
+    "display": "$1,722,849.35",
+    "detail": "INGENIERIA ALTERNATIVA Y PROYECTOS, SA. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO HIDRÁULICO DE LA CALLE LAGO TANGANICA, EN EL TRAMO COMPRENDIDO ENTRE CALLE GENERAL FELIPE ÁNGELES Y CALLE TORRES CHICAS, DELEGACIÓN FELIPE CHÁVEZ BECERRIL, MUNICIPIO DE TOLUCA.",
+    "value": 1160541.63,
+    "display": "$1,160,541.63",
+    "detail": "GRUPO CONSTRUCTOR ALOIGRA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   }
+  ],
+  "links": [],
+  "source": "https://www.transparenciapresupuestaria.gob.mx"
  },
  {
   "id": "contratos-ayuntamiento-2026-08",
@@ -342,6 +464,246 @@
   ],
   "links": [],
   "source": "https://comprasmx.buengobierno.gob.mx/datos-abiertos"
+ },
+ {
+  "id": "aportaciones-ayuntamiento-2026-07",
+  "date": "2026-07-28",
+  "kind": "contratos",
+  "title": "El Ayuntamiento de Toluca firmó 28 contratos en julio de 2026 con fondos federales",
+  "text": [
+   "Suman $122,840,469.46, con IVA, según el reporte trimestral a Hacienda.",
+   "Son sobre todo aportaciones para infraestructura social, que casi nunca aparecen en Compras MX."
+  ],
+  "chart": "Monto por contrato",
+  "items": [
+   {
+    "label": "REHABILITACIÓN DE PAVIMENTACIÓN CON CARPETA ASFÁLTICA EN EL CAMINO A SAN JUAN TILAPA, DEL TRAMO COMPRENDIDO ENTRE SAN FELIPE TLALMIMILOLPAN Y CALLE DE LA CRUZ, MUNICIPIO DE TOLUCA.",
+    "value": 20864443.75,
+    "display": "$20,864,443.75",
+    "detail": "J.D.J. EQUIPO Y CONSTRUCCIONES, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE PAVIMENTACIÓN CON CARPETA ASFÁLTICA EN EL CAMINO AL REFUGIO, DEL TRAMO COMPRENDIDO ENTRE CALLE JOSEFA ORTIZ DE DOMÍNGUEZ Y CALLE LOS CUERVOS, DELEGACIÓN SANTIAGO TLACOTEPEC, MUNICIPIO DE TOLUCA.",
+    "value": 17999347.67,
+    "display": "$17,999,347.67",
+    "detail": "SERVICIOS ESPECIALIZADOS EN CONSTRUCCION ARPLEX S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE PAVIMENTACIÓN CON CARPETA ASFÁLTICA DE LA CALLE IGNACIO LÓPEZ RAYÓN 2ª ETAPA, EN EL TRAMO COMPRENDIDO DESDE LA CARRETERA TOLUCA-IXTLAHUACA Y CALLE JOSÉ MARÍA ARTEAGA, DELEGACIÓN SANTIAGO MILTEPEC, MUNICIPIO DE TOLUCA.",
+    "value": 16208770.1,
+    "display": "$16,208,770.10",
+    "detail": "SISTEMAS INTEGRALES DE INFRAESTRUCTURA MUNICIPAL, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO HIDRÁULICO EN LA CALLE EL NEVADO, DEL TRAMO COMPRENDIDO ENTRE CALLE CEDRO Y CALZADA DE LOS MISTERIOS, DELEGACIÓN CACALOMACÁN, MUNICIPIO DE TOLUCA.",
+    "value": 8428755.19,
+    "display": "$8,428,755.19",
+    "detail": "DESARROLLADORA INMOBILIARIO Y CONTRUCTORA AZTLAN S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO ECOLÓGICO EN LA CALLE NAUCALLI, DEL TRAMO COMPRENDIDO ENTRE BOULEVARD SOLIDARIDAD LAS TORRES Y CALLE TORRES CHICAS, DELEGACIÓN ADOLFO LOPEZ MATEOS, MUNICIPIO DE TOLUCA.",
+    "value": 4771548.52,
+    "display": "$4,771,548.52",
+    "detail": "INGENIERIA ALTERNATIVA Y PROYECTOS, SA. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO ECOLÓGICO EN LA CALLE PARQUE DE LOS REMEDIOS , DEL TRAMO COMPRENDIDO ENTRE BOULEVARD SOLIDARIDAD LAS TORRES Y CALLE PARQUE NEVADO DE TOLUCA , DELEGACIÓN ADOLFO LOPEZ MATEOS, MUNICIPIO DE TOLUCA.",
+    "value": 4360038.2,
+    "display": "$4,360,038.20",
+    "detail": "INGENIERIA ALTERNATIVA Y PROYECTOS, SA. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE PAVIMENTACIÓN CON CARPETA ASFÁLTICA DE LA CALLE LEONA VICARIO, EN EL TRAMO COMPRENDIDO ENTRE AVENIDA MIGUEL HIDALGO Y AVENIDA SEBASTIÁN LERDO DE TEJADA, DELEGACIÓN CENTRO HISTÓRICO, MUNICIPIO DE TOLUCA.",
+    "value": 3858720.77,
+    "display": "$3,858,720.77",
+    "detail": "ORIGINA CONSTRUYE CREA OCC, S. DE R.L. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO ECOLÓGICO EN LA CALLE PARQUE MATLAZINCAS, DEL TRAMO COMPRENDIDO ENTRE BOULEVARD SOLIDARIDAD LAS TORRES Y CALLE LA MARQUESA, DELEGACIÓN ADOLFO LOPEZ MATEOS, MUNICIPIO DE TOLUCA.",
+    "value": 3758750.45,
+    "display": "$3,758,750.45",
+    "detail": "INGENIERIA ALTERNATIVA Y PROYECTOS, SA. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE PAVIMENTACIÓN CON CARPETA ASFÁLTICA EN LA CALLE AURELIO VENEGAS, DEL TRAMO COMPRENDIDO ENTRE AV. SEBASTIÁN LERDO DE TEJADA Y AV. JOSÉ MARÍA MORELOS Y PAVÓN, DELEGACIÓN CIUDAD UNIVERSITARIA, MUNICIPIO DE TOLUCA.",
+    "value": 3335985.06,
+    "display": "$3,335,985.06",
+    "detail": "J.D.J. EQUIPO CONSTRUCCIONES, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO ECOLÓGICO EN LA CALLE PARQUE VALLE ESCONDIDO, DEL TRAMO COMPRENDIDO ENTRE BOULEVARD SOLIDARIDAD LAS TORRES Y CALLE ISLA DE LAS AVES, DELEGACIÓN ADOLFO LOPEZ MATEOS, MUNICIPIO DE TOLUCA.",
+    "value": 2991993.37,
+    "display": "$2,991,993.37",
+    "detail": "INGENIERIA ALTERNATIVA Y PROYECTOS, SA. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO ECOLÓGICO EN LA CALLE PARQUE TEPOTZOTLAN, DEL TRAMO COMPRENDIDO ENTRE CALLE PARQUE DE LOS CIERVOS Y BOULEVARD SOLIDARIDAD LAS TORRES, DELEGACIÓN ADOLFO LÓPEZ MATEOS, MUNICIPIO DE TOLUCA.",
+    "value": 2623369.22,
+    "display": "$2,623,369.22",
+    "detail": "INGENIERIA ALTERNATIVA Y PROYECTOS, SA. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE TECHADO EN EL ÁREA DE USOS MÚLTIPLES DE LA SECUNDARIA IGNACIO RAMÍREZ, ES 354-12 C.C.T. 15DES0012X, COLONIA CUAUHTÉMOC, DELEGACION UNIVERSIDAD, MUNICIPIO DE TOLUCA.",
+    "value": 2480081.79,
+    "display": "$2,480,081.79",
+    "detail": "REDNI CONSTRUCTORA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE TECHADO EN EL ÁREA DE USOS MÚLTIPLES DE LA PRIMARIA JOSEFA ORTIZ DE DOMÍNGUEZ C.C.T. 15DPR03320, DELEGACIÓN SANTIAGO TLACOTEPEC, MUNICIPIO DE TOLUCA.",
+    "value": 2480074.11,
+    "display": "$2,480,074.11",
+    "detail": "IK MAMUTEE CONSTRUCCIONES, S DE R.L. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE TECHADO EN EL ÁREA DE USOS MÚLTIPLES DE LA ESCUELA PRIM. PROFR. AGRIPÍN GARCÍA ESTRADA, C.C.T. 15EPR2287E, SUBDELEGACIÓN ARROYO VISTA HERMOSA, MUNICIPIO DE TOLUCA.",
+    "value": 2480051.39,
+    "display": "$2,480,051.39",
+    "detail": "Persona física",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE TECHADO EN EL ÁREA DE USOS MÚLTIPLES DE LA PRIMARIA EMILIANO ZAPATA, C.C.T. 15EPR0690A, SUBDELEGACIÓN SAN JOSÉ GUADALUPE OTZACATIPAN, MUNICIPIO DE TOLUCA.",
+    "value": 2480012.55,
+    "display": "$2,480,012.55",
+    "detail": "SBSL COMPAÑÍA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE TECHADO EN EL ÁREA DE USOS MÚLTIPLES DE LA SECUNDARIA TÉCNICA NO. 214 FEDERALIZADA SOR JUAN INÉS DE LA CRUZ, C.C.T. 15DST0219G, SUBDELEGACIÓN SAN MIGUEL TOTOLTEPEC, MUNICIPIO DE TOLUCA.",
+    "value": 2479942.75,
+    "display": "$2,479,942.75",
+    "detail": "Persona física",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE TECHADO EN EL ÁREA DE USOS MÚLTIPLES DEL PLANTEL 32 TOLUCA III DEL COBAEM, C.C.T. 15ECB0043R DELEGACIÓN SAN CRISTÓBAL HUICHOCHITLÁN, MUNICIPIO DE TOLUCA.",
+    "value": 2479516.76,
+    "display": "$2,479,516.76",
+    "detail": "P&C FENA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE TECHADO EN EL ÁREA DE USOS MÚLTIPLES DEL CBT- NO. 1 EMILIANO ZAPATA, C.C.T. 15ECT0037, DELEGACIÓN CALIXTLAHUACA, MUNICIPIO DE TOLUCA.",
+    "value": 2479374.99,
+    "display": "$2,479,374.99",
+    "detail": "P&C FENA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE TECHADO EN EL ÁREA DE USOS MÚLTIPLES DE LA ESCUELA PREPARATORIA OFICIAL NO. 139, C.C.T.15EBH0266V, SUBDELEGACIÓN JICALTEPEC AUTOPAN, MUNICIPIO DE TOLUCA.",
+    "value": 2478964.63,
+    "display": "$2,478,964.63",
+    "detail": "SBSL COMPAÑÍA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE TECHADO EN EL ÁREA DE USOS MÚLTIPLES DEL JARDÍN DE NIÑOS \" ROSA MARÍA QUIROZ CAMACHO\", C.C.T. 15DJN1684H, DELEGACIÓN SAN BUENAVENTURA, MUNICIPIO DE TOLUCA.",
+    "value": 2477153.95,
+    "display": "$2,477,153.95",
+    "detail": "INOVA 52400 CONSTRUCCIONES, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO ECOLÓGICO EN LA CALLE IGNACIO MANUEL ALTAMIRANO, DEL TRAMO COMPRENDIDO ENTRE CALLE GENERAL ABELARDO RODRÍGUEZ Y PROLONGACIÓN GENERAL JUAN ANDREW ALMAZÁN, DELEGACIÓN DEL PARQUE, MUNICIPIO DE TOLUCA.",
+    "value": 2152066.46,
+    "display": "$2,152,066.46",
+    "detail": "TERRA PREFABRICADOS Y CONTRUCCIÓN S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE PAVIMENTACIÓN DE CARPETA ASFÁLTICA A TRAVES DE SLURRY EN LA CALLE IGNACIO LÓPEZ RAYÓN, EN EL TRAMO COMPRENDIDO ENTRE CALLE VALENTÍN GÓMEZ FARÍAS Y CALLE SANTOS DEGOLLADO, DELEGACIÓN CENTRO HISTÓRICO, MUNICIPIO DE TOLUCA.",
+    "value": 1754010.67,
+    "display": "$1,754,010.67",
+    "detail": "SERVICIOS EN CONSTRUCCIÓN Y FLETES TOVAR, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO ECOLÓGICO EN LA CALLE DESIERTO DEL CARMEN , DEL TRAMO COMPRENDIDO ENTRE BOULEVARD SOLIDARIDAD LAS TORRES Y CALLE PARQUE EL OCOTAL, DELEGACIÓN ADOLFO LOPEZ MATEOS, MUNICIPIO DE TOLUCA.",
+    "value": 1665182.23,
+    "display": "$1,665,182.23",
+    "detail": "TERRA PREFABRICADOS Y CONTRUCCIÓN S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO ECOLÓGICO EN LA CALLE PARQUE OTOMI, DEL TRAMO COMPRENDIDO ENTRE BOULEVARD SOLIDARIDAD LAS TORRES Y CALLE PARQUE NAUCALLI, DELEGACIÓN ADOLFO LOPEZ MATEOS, MUNICIPIO DE TOLUCA.",
+    "value": 1327709.9,
+    "display": "$1,327,709.90",
+    "detail": "TERRA PREFABRICADOS Y CONTRUCCIÓN S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE PAVIMENTACIÓN DE CARPETA ASFÁLTICA A TRAVES DE SLURRY EN LA CALLE SOR JUANA INÉS DE LA CRUZ, DEL TRAMO COMPRENDIDO ENTRE AVENIDA MORELOS Y CALLE SANTOS DEGOLLADO, DELEGACIÓN CENTRO HISTÓRICO, MUNICIPIO DE TOLUCA.",
+    "value": 1283360.11,
+    "display": "$1,283,360.11",
+    "detail": "URBANIZACIONES GZALEZ, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO ECOLÓGICO EN LA CALLE PARQUE MOLINO DE LAS FLORES , DEL TRAMO COMPRENDIDO ENTRE BOULEVARD SOLIDARIDAD LAS TORRES Y CALLE ISLA DE LAS AVES, DELEGACIÓN ADOLFO LOPEZ MATEOS, MUNICIPIO DE TOLUCA.",
+    "value": 1192986.48,
+    "display": "$1,192,986.48",
+    "detail": "TERRA PREFABRICADOS Y CONTRUCCIÓN S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE PAVIMENTACIÓN CON CARPETA ASFÁLTICA DE LA CALLE FELIPE PESCADOR, EN EL TRAMO COMPRENDIDO ENTRE CALLE MAXIMILIANO ÁLVAREZ Y CALLE ALBERTO GARCÍA, DELEGACIÓN INDEPENDENCIA, MUNICIPIO DE TOLUCA.",
+    "value": 1072094.42,
+    "display": "$1,072,094.42",
+    "detail": "REDNI CONSTRUCTORA S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE PAVIMENTACIÓN CON CARPETA ASFÁLTICA EN LA CALLE MELCHOR OCAMPO, EN EL TRAMO COMPRENDIDO DE AVENIDA JOSÉ MARÍA MORELOS Y PAVÓN Y CALLE PLUTARCO GONZÁLEZ, DELEGACIÓN CENTRO HISTÓRICO, MUNICIPIO DE TOLUCA.",
+    "value": 876163.97,
+    "display": "$876,163.97",
+    "detail": "INOVA 52400, CONTRUCCIONES S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   }
+  ],
+  "links": [],
+  "source": "https://www.transparenciapresupuestaria.gob.mx"
+ },
+ {
+  "id": "aportaciones-ayuntamiento-2026-05",
+  "date": "2026-05-16",
+  "kind": "contratos",
+  "title": "El Ayuntamiento de Toluca firmó 2 contratos en mayo de 2026 con fondos federales",
+  "text": [
+   "Suman $28,599,407.35, con IVA, según el reporte trimestral a Hacienda.",
+   "Son sobre todo aportaciones para infraestructura social, que casi nunca aparecen en Compras MX."
+  ],
+  "chart": "Monto por contrato",
+  "items": [
+   {
+    "label": "REHABILITACIÓN DE PAVIMENTACIÓN CON CARPETA ASFÁLTICA EN LA AVENIDA VICENTE LOMBARDO TOLEDANO, 1ª ETAPA, DEL TRAMO COMPRENDIDO ENTRE CALLE REVOLUCIÓN Y CALLE INDEPENDENCIA, DELEGACIÓN SAN MATEO OTZACATIPAN, MUNICIPIO DE TOLUCA.",
+    "value": 18999766.44,
+    "display": "$18,999,766.44",
+    "detail": "GRUPO HJ VERDE, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE PAVIMENTACIÓN CON CARPETA ASFÁLTICA EN LA CALLE GUADALUPE VICTORIA, DEL TRAMO COMPRENDIDO ENTRE CALLE TOLUCA Y CALLE IGNACIO PICHARDO PAGAZA, SUBDELEGACIÓN JICALTEPEC AUTOPAN, MUNICIPIO DE TOLUCA.",
+    "value": 9599640.91,
+    "display": "$9,599,640.91",
+    "detail": "SISTEMAS INTEGRALES DE INFRAESTRUCTURA MUNICIPAL, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   }
+  ],
+  "links": [],
+  "source": "https://www.transparenciapresupuestaria.gob.mx"
  },
  {
   "id": "contratos-agua-2025-12",
@@ -471,6 +833,428 @@
   "source": "https://comprasmx.buengobierno.gob.mx/datos-abiertos"
  },
  {
+  "id": "aportaciones-ayuntamiento-2025-10",
+  "date": "2025-10-29",
+  "kind": "contratos",
+  "title": "El Ayuntamiento de Toluca firmó 36 contratos en octubre de 2025 con fondos federales",
+  "text": [
+   "Suman $147,716,820.38, con IVA, según el reporte trimestral a Hacienda.",
+   "Son sobre todo aportaciones para infraestructura social, que casi nunca aparecen en Compras MX."
+  ],
+  "chart": "Monto por contrato",
+  "items": [
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE TOLUCA DE LERDO, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 17573145.78,
+    "display": "$17,573,145.78",
+    "detail": "TRITURADORA ROCA DURA SAN MIGUEL, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE SAN PABLO AUTOPAN, MUNICIPIO DE TOLUCA, MÉXICO",
+    "value": 15125235.59,
+    "display": "$15,125,235.59",
+    "detail": "URBANIZACIONES GZALEZ, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE CRESPA FLORESTA, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 11380573.32,
+    "display": "$11,380,573.32",
+    "detail": "COPI CONSTRUCCIONES, S.A. DE C.V",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE SAN CRISTOBAL HUICHOCHITLÁN, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 8773236.66,
+    "display": "$8,773,236.66",
+    "detail": "AREGA CONSTRUCCIONES, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE SAN DIEGO DE LOS PADRES CUEXCONTITLAN, MUNICIPIO DE TOLUCA, MÉXICO",
+    "value": 7307860.87,
+    "display": "$7,307,860.87",
+    "detail": "SAQEB CONSTRUCTOR INMOBILIARIO, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE SAN ANDRÉS CUEXCONTITLAN, MUNICIPIO DE TOLUCA, MÉXICO",
+    "value": 7238609.94,
+    "display": "$7,238,609.94",
+    "detail": "URBANIZACIONES GZALEZ, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE SAN ANTONIO BUENAVISTA, MUNICIPIO DE TOLUCA, MÉXICO",
+    "value": 6068251.72,
+    "display": "$6,068,251.72",
+    "detail": "TRITURADORA ROCA DURA SAN MIGUEL, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE SANTA ANA TLAPALTITLÁN, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 6030916.62,
+    "display": "$6,030,916.62",
+    "detail": "SERVICIOS EN CONSTRUCCIÓN Y FLETES TOVAR, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE RED DE DRENAJE SANITARIO EN LA CALLE GUADALUPE VICTORIA Y VALLE DE BRAVO, JICALTEPEC AUTOPAN, TOLUCA, MÉXICO",
+    "value": 6028015.09,
+    "display": "$6,028,015.09",
+    "detail": "SERVICIOS ESPECIALIZADOS EN CONSTRUCCION ARPLEX S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE PAVIMENTACIÓN CON CONCRETO HIDRÁULICO DE LA CALLE EL NEVADO, ENTRE CALLE JOSÉ MARÍA MORELOS Y CALLE CEDRO, DEL. CACALOMACAN, MUNICIPIO DE TOLUCA, ESTADO, MÉXICO.",
+    "value": 5362470.4,
+    "display": "$5,362,470.40",
+    "detail": "JUMALU CONSTRUCCIONES S. DE R.L. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN Y MANTENIMIENTO DE LA PLANTA DE TRATAMIENTO DEL RASTRO MUNICIPAL, EN AV. JOSÉ LÓPEZ PORTILLO, COL. EX HACIENDA LA MAGDALENA, DELEGACIÓN SANTA CRUZ ATZCAPOTZALTONGO, TOLUCA MÉXICO.",
+    "value": 4982881.46,
+    "display": "$4,982,881.46",
+    "detail": "MANTENIMIENTOS Y CONSTRUCCIONES ESPECIALES JJJ, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE SAN PEDRO TOTOLTEPEC, MUNICIPIO DE TOLUCA, MÉXICO",
+    "value": 4412192.17,
+    "display": "$4,412,192.17",
+    "detail": "SUPERVISIÓN CONSTRUCCIÓN Y EDIFICACIÓN SHAYE, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE SAN LORENZO TEPALTITLÁN, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 4072436.12,
+    "display": "$4,072,436.12",
+    "detail": "ALSAFI GRUPO CONSTRUCTOR DE INFRAESTRUCTURA CIVIL, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "ADQUISICION DE EQUIPOS DE COMPUTO PARA EL FORTALECIMIENTO INSTITUCIONAL DEL MUNICIPIO EN EL MARCO DEL PRODIM 2025",
+    "value": 3977855.37,
+    "display": "$3,977,855.37",
+    "detail": "IMTEC MONACO MX, S.A.S. DE C.V",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE PAVIMENTACIÓN CON CONCRETO HIDRÁULICO DEL CAMINO MINA MÉXICO, DEL CADENAMIENTO 0+000 AL 0+377, ENTRE LA CARRETERA TOLUCA IXTLAHUACA, MUNICIPIO DE TOLUCA, ESTADO DE MÉXICO.",
+    "value": 3792706.45,
+    "display": "$3,792,706.45",
+    "detail": "JUMALU CONSTRUCCIONES S. DE R.L. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE SAN JUAN TILAPA, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 3788747.39,
+    "display": "$3,788,747.39",
+    "detail": "CONSTRUCCIONES Y PAVIMENTOS VIGOR, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE SAN BUENAVENTURA, MUNICIPIO DE TOLUCA, MÉXICO",
+    "value": 3273741.77,
+    "display": "$3,273,741.77",
+    "detail": "JDJ EQUIPO Y CONSTRUCCIONES, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE SAN MIGUEL TOTOLTEPEC, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 2633076.6,
+    "display": "$2,633,076.60",
+    "detail": "SAQEB CONSTRUCTOR INMOBILIARIO, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE LA CONSTITUCIÓN TOTOLTEPEC MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 2296469.17,
+    "display": "$2,296,469.17",
+    "detail": "P&C FENA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE ARROYO VISTA HERMOSA, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 2277875.41,
+    "display": "$2,277,875.41",
+    "detail": "DESARROLLADORA, INMOBILIARIA Y CONSTRUCTORA AZTLÁN, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE JICALTEPEC CUEXCONTITLAN, MUNICIPIO DE TOLUCA, MÉXICO",
+    "value": 2078697.93,
+    "display": "$2,078,697.93",
+    "detail": "PERBOR, S. DE R.L. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE CALIXTLAHUACA , MUNICIPIO DE TOLUCA, MÉXICO",
+    "value": 2068200.13,
+    "display": "$2,068,200.13",
+    "detail": "PROYEP S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE EJIDO DE LA Y SECCIÓN SIETE A REVOLUCIÓN, MUNICIPIO DE TOLUCA, MÉXICO",
+    "value": 1878199.48,
+    "display": "$1,878,199.48",
+    "detail": "PERBOR, S. DE R.L. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE SAN MATEO OTZACATIPAN, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 1763988.63,
+    "display": "$1,763,988.63",
+    "detail": "MCORP CONSTRUCCIONES, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE TLACHALOYA, MUNICIPIO DE TOLUCA, MÉXICO",
+    "value": 1581932.19,
+    "display": "$1,581,932.19",
+    "detail": "P&C FENA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE SAN NICOLÁS TOLENTINO, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 1266908.43,
+    "display": "$1,266,908.43",
+    "detail": "P&C FENA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE LA MAGDALENA OTZACATIPAN, MUNICIPIO DE TOLUCA, MÉXICO",
+    "value": 1229259.86,
+    "display": "$1,229,259.86",
+    "detail": "MCORP CONSTRUCCIONES, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE SAN JOSÉ GUADALUPE OTZACATIPAN, MUNICIPIO DE TOLUCA, MÉXICO",
+    "value": 1162240.32,
+    "display": "$1,162,240.32",
+    "detail": "SUPERVISIÓN, CONSTRUCCIÓN Y EDIFICACIÓN SHAYE, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE EL CERRILO VISTA HERMOSA, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 1155696.96,
+    "display": "$1,155,696.96",
+    "detail": "ULTRA AC PARK, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE JICALTEPEC AUTOPAN, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 1142121.22,
+    "display": "$1,142,121.22",
+    "detail": "P&C FENA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE SAN CAYETANO MORELOS, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 1116500.44,
+    "display": "$1,116,500.44",
+    "detail": "ULTRA AC PARK, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE SANTA CRUZ ATZCAPOTZALTONGO, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 1111256.58,
+    "display": "$1,111,256.58",
+    "detail": "PROYEP, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE SANTIAGO TLACOTEPEC, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 1096892.73,
+    "display": "$1,096,892.73",
+    "detail": "REDNI CONSTRUCTORA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE SANTA CRUZ OTZACATIPAN, MUNICIPIO DE TOLUCA, MÉXICO",
+    "value": 1090452.22,
+    "display": "$1,090,452.22",
+    "detail": "MCORP CONSTRUCCIONES, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSAS CALLES, A TRAVÉS DE BACHEO EN LA LOCALIDAD DE SANTIAGO MILTEPEC, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 1083380.05,
+    "display": "$1,083,380.05",
+    "detail": "CONSTRUCTORA Y COMERCIALIZADORA TIERRAZOL, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "LICENCIAS DE SOFTWARE (PRODIM 2025)",
+    "value": 494795.31,
+    "display": "$494,795.31",
+    "detail": "IMTEC MONACO MX, S.A.S. DE C.V",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   }
+  ],
+  "links": [],
+  "source": "https://www.transparenciapresupuestaria.gob.mx"
+ },
+ {
+  "id": "aportaciones-ayuntamiento-2025-09",
+  "date": "2025-09-29",
+  "kind": "contratos",
+  "title": "El Ayuntamiento de Toluca firmó 20 contratos en septiembre de 2025 con fondos federales",
+  "text": [
+   "Suman $148,064,123.39, con IVA, según el reporte trimestral a Hacienda.",
+   "Son sobre todo aportaciones para infraestructura social, que casi nunca aparecen en Compras MX."
+  ],
+  "chart": "Monto por contrato",
+  "items": [
+   {
+    "label": "CONSTRUCCIÓN DE POZO PROFUNDO DE AGUA ENTUBADA LA NORMAL, EN LA COLONIA REFORMA Y FERROCARRILES NACIONALES (SAN JUAN BAUTISTA) DELEGACIÓN INDEPENDENCIA, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 15598515.51,
+    "display": "$15,598,515.51",
+    "detail": "VAED INGENIERÍA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN (REHABILITACIÓN) DE POZO PROFUNDO DE AGUA ENTUBADA EN SAN JUAN DE LA CRUZ, EN LA COLONIA CARLOS HANK GONZÁLEZ, DELEGACIÓN LA MAQUINITA, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 15597808.13,
+    "display": "$15,597,808.13",
+    "detail": "CONCRETOS Y ASFALTOS TAYCAR, S.A DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN (REHABILITACIÓN) DE POZO PROFUNDO DE AGUA ENTUBADA EN BARRIO MAGDALENA OTZACATIPAN, DELEGACIÓN SAN MATEO OTZACATIPAN, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 15595628.28,
+    "display": "$15,595,628.28",
+    "detail": "INOVA 52400 CONSTRUCCIONES, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE POZO PROFUNDO DE AGUA ENTUBADA CARLOS HANK, EN LA COLONIA CARLOS HANK, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 15543383.32,
+    "display": "$15,543,383.32",
+    "detail": "PAVIMENTOS Y CONCRETOS DE TOLUCA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN (REHABILITACIÓN) DE POZO PROFUNDO DE AGUA ENTUBADA LODO PRIETO III, COLONIA PARQUES NACIONALES I, DELEGACIÓN ADOLFO LÓPEZ MATEOS, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 15399568.34,
+    "display": "$15,399,568.34",
+    "detail": "COPEM, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE POZO PROFUNDO DE AGUA ENTUBADA TORRES CHICAS, EN LA DELEGACIÓN SAN DIEGO DE LOS PADRES CUEXCONTITLAN, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 15151235.01,
+    "display": "$15,151,235.01",
+    "detail": "ESCARPIO S.A. DE C.V",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE PAVIMENTACIÓN CON CARPETA ASFÁLTICA DE LA CALLE INDEPENDENCIA ENTRE FRAY SERVANDO TERESA DE MIER Y CALLE PREVISTA, LA CRESPA FLORESTA, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 12098875.66,
+    "display": "$12,098,875.66",
+    "detail": "CONSTRUCCIONES ICI, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "SUPERVISIÓN Y SEGUIMIENTO DE OBRAS PÚBLICAS DEL EJERCICIO FISCAL 2025 EN EL MUNICIPIO DE TOLUCA, ESTADO DE MEXICO",
+    "value": 10130923.95,
+    "display": "$10,130,923.95",
+    "detail": "MAREA, EDIFICACIONES Y PROYECTOS, S.A. DE C.V",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DEL TANQUE EL CALVARIO, EN LA LOCALIDAD TOLUCA DE LERDO, DELEGACIÓN CENTRO HISTÓRICO, MUNICIPIO DE TOLUCA (VITRIFICACIÓN CALVARIO)",
+    "value": 6451599.75,
+    "display": "$6,451,599.75",
+    "detail": "URBANIZACIONES GZALEZ, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DEL TANQUE DE SAN MIGUEL, EN LA LOCALIDAD TOLUCA DE LERDO, DELEGACIÓN BARRIOS TRADICIONALES, MUNICIPIO DE TOLUCA.",
+    "value": 5853596.55,
+    "display": "$5,853,596.55",
+    "detail": "ARQZEP ARQUITECTURA Y DISEÑO, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DEL POZO SAN DIEGO DE LOS PADRES OTZACATIPAN, EN LA SUBDELEGACIÓN SAN DIEGO DE LOS PADRES OTZACATIPAN, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 3700670.28,
+    "display": "$3,700,670.28",
+    "detail": "JOSADAN CONSTRUCCIONES Y SUMINISTROS, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DEL POZO SAN PEDRO TOTOLTEPEC CENTRO, EN LA DELEGACIÓN SAN PEDRO TOTOLTEPEC, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 3700606.92,
+    "display": "$3,700,606.92",
+    "detail": "JOSADAN CONSTRUCCIONES Y SUMINISTROS, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DEL POZO INFONAVIT LA CRESPA, EN LA SUBDELEGACIÓN CRESPA FLORESTA, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 3657836.23,
+    "display": "$3,657,836.23",
+    "detail": "DESARROLLADORA INMOBILIARIA Y CONSTRUCTORA AZTLAN, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DEL POZO HÉROES 2ª SECCIÓN, EN LA DELEGACIÓN SANTA MARÍA TOTOLTEPEC, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 3608477.44,
+    "display": "$3,608,477.44",
+    "detail": "INMOBILIARIA, INGENIERÍA Y SERVICIOS, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO ECOLÓGICO DE LA CALLE ENCINOS PRIV. JOSÉ MARÍA PINO SUÁREZ ENTRE CALLE 5 DE MAYO Y CALLE LOS CEDROS, DEL. SAN PABLO AUTOPAN, MUNICIPIO DE TOLUCA.",
+    "value": 1576933.79,
+    "display": "$1,576,933.79",
+    "detail": "FG ARQUITECTOS CONSTRUCTORES, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSOS CAMINOS EN LA LOCALIDAD DEL ARROYO VISTA HERMOSA MUNICIPIO DE TOLUCA.",
+    "value": 1458512.98,
+    "display": "$1,458,512.98",
+    "detail": "SBSL COMPAÑÍA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE RED DE AGUA POTABLE EN LA CALLE GUADALUPE VICTORIA, ENTRE CALLE I. PICHARDO PAGAZA Y VALLE DE BRAVO, JICALTEPEC AUTOPAN, MUNICIPIO DE TOLUCA MÉXICO",
+    "value": 943450.21,
+    "display": "$943,450.21",
+    "detail": "REDNI CONSTRUCTORA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE SAN PEDRO TOTOLTEPEC, MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 865367.42,
+    "display": "$865,367.42",
+    "detail": "CONSTRUCTORA DEEP SOUTH, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "DESARROLLO DE SISTEMA (PRODIM 2025)",
+    "value": 659840.67,
+    "display": "$659,840.67",
+    "detail": "SERVICIOS PROFESIONALES INFOCAS, S.A. DE C.V",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSOS CAMINOS EN LA LOCALIDAD DE SAN CRISTÓBAL HUICHOCHITLAN, MUNICIPIO DE TOLUCA.",
+    "value": 471292.95,
+    "display": "$471,292.95",
+    "detail": "SBSL COMPAÑÍA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   }
+  ],
+  "links": [],
+  "source": "https://www.transparenciapresupuestaria.gob.mx"
+ },
+ {
   "id": "contratos-ayuntamiento-2025-09",
   "date": "2025-09-12",
   "kind": "contratos",
@@ -568,5 +1352,349 @@
   ],
   "links": [],
   "source": "https://comprasmx.buengobierno.gob.mx/datos-abiertos"
+ },
+ {
+  "id": "aportaciones-ayuntamiento-2025-08",
+  "date": "2025-08-11",
+  "kind": "contratos",
+  "title": "El Ayuntamiento de Toluca firmó 47 contratos en agosto de 2025 con fondos federales",
+  "text": [
+   "Suman $94,414,494.00, con IVA, según el reporte trimestral a Hacienda.",
+   "Son sobre todo aportaciones para infraestructura social, que casi nunca aparecen en Compras MX."
+  ],
+  "chart": "Monto por contrato",
+  "items": [
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE TOLUCA DE LERDO, MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 14653543.26,
+    "display": "$14,653,543.26",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE SENDERO SEGURO EN LA CALLE FILIBERTO NAVAS, ENTRE AV. ADOLFO LÓPEZ MATEOS Y ENTRADA AL PARQUE DE LAS CIENCIAS SIERRA MORELOS, DELEGACIÓN SAN MATEO OXTOTITLÁN, MUNICIPIO DE TOLUCA, MÉXICO.",
+    "value": 13342114.94,
+    "display": "$13,342,114.94",
+    "detail": "CIVERCOM INFRAESTRUCTURA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSOS CAMINOS EN LA LOCALIDAD DE LA CONSTITUCIÓN TOTOLTEPEC, MUNICIPIO DE TOLUCA.",
+    "value": 5278753.19,
+    "display": "$5,278,753.19",
+    "detail": "SBSL COMPAÑÍA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DEL TANQUE DE ZOPILOCALCO 1 Y 2, EN LA LOCALIDAD TOLUCA DE LERDO, DELEGACIÓN ÁRBOL DE LAS MANITAS, MUNICIPIO DE TOLUCA.",
+    "value": 4718498.8,
+    "display": "$4,718,498.80",
+    "detail": "EAPRO CONSTRUCCIONES, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE SAN PABLO AUTOPAN , MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 4326837.12,
+    "display": "$4,326,837.12",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE PAVIMENTACIÓN CON CARPETA ASFÁLTICA DE LA CALLE AGUSTÍN MILLÁN ENTRE CALLE MIGUEL HIDALGO Y CALLE CENTENARIO, SAN PEDRO TOTOLTEPEC, MUNICIPIO DE TOLUCA., MÉXICO.",
+    "value": 4020314.75,
+    "display": "$4,020,314.75",
+    "detail": "ALSAFI CONSTRUCTOR DE INFRAESTRUCTURA CIVIL, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSOS CAMINOS EN LA LOCALIDAD DE SAN DIEGO DE LOS PADRES CUEXCONTITLAN, MUNICIPIO DE TOLUCA.",
+    "value": 2836547.58,
+    "display": "$2,836,547.58",
+    "detail": "INOVA 52400 CONSTRUCCIONES, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSOS CAMINOS EN LA LOCALIDAD DE SAN MIGUEL TOTOLTEPEC, MUNICIPIO DE TOLUCA.",
+    "value": 2687367.36,
+    "display": "$2,687,367.36",
+    "detail": "SBSL COMPAÑÍA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE SAN CRISTÓBAL HUICHOCHITLÁN, MUNICIPIO DE TOLUCA MÉXICO",
+    "value": 2596102.27,
+    "display": "$2,596,102.27",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE CALIXTLAHUACA, MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 2249955.3,
+    "display": "$2,249,955.30",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE JICALTEPEC AUTOPAN, MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 2163418.56,
+    "display": "$2,163,418.56",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE SAN DIEGO DE LOS PADRES CUEXCONTITLÁN, MUNICIPIO DE TOLUCA MÉXICO",
+    "value": 2163418.56,
+    "display": "$2,163,418.56",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE TLACHALOYA SEGUNDA SECCIÓN, MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 1802848.81,
+    "display": "$1,802,848.81",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO ECOLÓGICO EN LA CALLE PARQUE NEVADO DE TOLUCA ENTRE CALLE PARQUE DE LOS REMEDIOS Y CALLE PARQUE JOSÉ MARÍA VELAZCO, MUNICIPIO DE TOLUCA.",
+    "value": 1781650.88,
+    "display": "$1,781,650.88",
+    "detail": "CONSTRUCCIONES LAI-KA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO ECOLÓGICO DE LA CALLE SABINOS ENTRE CALLE DE LOS GIGANTES Y ANDADOR DE SAN LUIS OBISPO, MUNICIPIO DE TOLUCA.",
+    "value": 1764938.28,
+    "display": "$1,764,938.28",
+    "detail": "INGENIERIA ALTERNATIVA Y PROYECTOS, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO ECOLÓGICO EN LA CALLE ISLA DE LAS AVES ENTRE CALLE PARQUE POPOCATÉPETL Y CALLE PARQUE SIERRA MORELOS, MUNICIPIO DE TOLUCA.",
+    "value": 1738417.16,
+    "display": "$1,738,417.16",
+    "detail": "CONSTRUCCIONES LAI-KA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO ECOLÓGICO EN LA CALLE LOS PAJARITOS ENTRE CALLE AL REFUGIO Y CADENAMIENTO 0 MÁS 110, MUNICIPIO DE TOLUCA.",
+    "value": 1666327.54,
+    "display": "$1,666,327.54",
+    "detail": "INGENIERIA ALTERNATIVA Y PROYECTOS, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO ECOLÓGICO EN LA CALLE VICENTE GUERRERO ENTRE CALLE LEONARDO RODRÍGUEZ Y ABEL SALAZAR, MUNICIPIO DE TOLUCA.",
+    "value": 1651894.0,
+    "display": "$1,651,894.00",
+    "detail": "INGENIERIA ALTERNATIVA Y PROYECTOS, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSOS CAMINOS EN LA LOCALIDAD DE TLACHALOYA SEGUNDA SECCIÓN, MUNICIPIO DE TOLUCA.",
+    "value": 1568466.72,
+    "display": "$1,568,466.72",
+    "detail": "INOVA 52400 CONSTRUCCIONES, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO ECOLÓGICO DE LA CALLE BICENTENARIO ENTRE CALLE MIGUEL HIDALGO Y CALLE INSURGENTES, DEL. SAN CRISTÓBAL HUICHOCHITLAN, MUNICIPIO DE TOLUCA.",
+    "value": 1527359.53,
+    "display": "$1,527,359.53",
+    "detail": "INGENIERIA ALTERNATIVA Y PROYECTOS, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO ECOLÓGICO EN LA CALLE 5 DE MAYO ENTRE CALLE 12 DE MAYO Y CALLE 15 DE MAYO, MUNICIPIO DE TOLUCA.",
+    "value": 1521793.69,
+    "display": "$1,521,793.69",
+    "detail": "INGENIERIA ALTERNATIVA Y PROYECTOS, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE SANTIAGO TLACOTEPEC, MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 1442277.88,
+    "display": "$1,442,277.88",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSOS CAMINOS EN LA LOCALIDAD DE SAN PABLO AUTOPAN, MUNICIPIO DE TOLUCA.",
+    "value": 1308320.9,
+    "display": "$1,308,320.90",
+    "detail": "INOVA 52400 CONSTRUCCIONES, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSOS CAMINOS EN LA LOCALIDAD DE SAN ANDRÉS CUEXCONTITLAN, MUNICIPIO DE TOLUCA.",
+    "value": 1306502.32,
+    "display": "$1,306,502.32",
+    "detail": "INOVA 52400 CONSTRUCCIONES, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE SAN MATEO OTZACATIPAN, MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 1153823.23,
+    "display": "$1,153,823.23",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE SAN JUAN TILAPA, MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 1153822.3,
+    "display": "$1,153,822.30",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE SANTA ANA TLAPALTITLAN, MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 1153822.3,
+    "display": "$1,153,822.30",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "CONSTRUCCIÓN DE PAVIMENTACIÓN CON CONCRETO ECOLÓGICO DE LA CALLE LINDA VISTA DE CONCRETO EXISTENTE A CALLE CDA DE 5 DE MAYO, DEL. SAN FELIPE TLALMIMILOLPAN, MUNICIPIO DE TOLUCA.",
+    "value": 1099116.23,
+    "display": "$1,099,116.23",
+    "detail": "INGENIERIA ALTERNATIVA Y PROYECTOS, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE SAN NICOLÁS TOLENTINO, MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 1081709.28,
+    "display": "$1,081,709.28",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSOS CAMINOS EN LA LOCALIDAD DE EJIDO DE LA Y, SECCIÓN 7 A REVOLUCIÓN, MUNICIPIO DE TOLUCA.",
+    "value": 887258.71,
+    "display": "$887,258.71",
+    "detail": "SBSL COMPAÑÍA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE TLACHALOYA, MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 865367.43,
+    "display": "$865,367.43",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSOS CAMINOS EN LA LOCALIDAD DE SAN PEDRO TOTOLTEPEC, MUNICIPIO DE TOLUCA.",
+    "value": 829135.36,
+    "display": "$829,135.36",
+    "detail": "INOVA 52400 CONSTRUCCIONES, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE LA CONSTITUCIÓN TOTOLTEPEC, MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 721139.52,
+    "display": "$721,139.52",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE SAN BUENAVENTURA, MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 721138.94,
+    "display": "$721,138.94",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE CERRILLO VISTA HERMOSA, MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 706716.73,
+    "display": "$706,716.73",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSOS CAMINOS EN LA LOCALIDAD DE JICALTEPEC AUTOPAN, MUNICIPIO DE TOLUCA.",
+    "value": 576929.02,
+    "display": "$576,929.02",
+    "detail": "SBSL COMPAÑÍA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE SAN LORENZO TEPALTITLÁN, MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 504797.66,
+    "display": "$504,797.66",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE SAN MIGUEL TOTOLTEPEC, MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 432683.71,
+    "display": "$432,683.71",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSOS CAMINOS EN LA LOCALIDAD DEL CERRILLO VISTA HERMOSA, MUNICIPIO DE TOLUCA.",
+    "value": 411163.74,
+    "display": "$411,163.74",
+    "detail": "SBSL COMPAÑÍA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE ARROYO VISTA HERMOSA, MUNICIPIO DE TOLUCA.",
+    "value": 346146.97,
+    "display": "$346,146.97",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE SANTA CRUZ OTZACATIPAN, MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 346146.97,
+    "display": "$346,146.97",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE SAN ANTONIO BUENAVISTA, MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 317301.14,
+    "display": "$317,301.14",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "REHABILITACIÓN DE DIVERSOS CAMINOS EN LA LOCALIDAD DE SAN MATEO OTZACATIPAN, MUNICIPIO DE TOLUCA.",
+    "value": 267465.84,
+    "display": "$267,465.84",
+    "detail": "SBSL COMPAÑÍA, S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE SAN CAYETANO MORELOS, MUNICIPIO DE TOLUCA MÉXICO",
+    "value": 216341.86,
+    "display": "$216,341.86",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE SANTA CRUZ ATZCAPOTZALTONGO, MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 187496.28,
+    "display": "$187,496.28",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE SAN ANDRÉS CUEXCONTITLÁN , MUNICIPIO DE TOLUCA MÉXICO.",
+    "value": 158650.69,
+    "display": "$158,650.69",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   },
+   {
+    "label": "EQUIPAMIENTO CON CALENTADORES SOLARES EN LA LOCALIDAD DE SAN JOSÉ GUADALUPE OTZACATIPAN, MUNICIPIO DE TOLUCA MÉXICO",
+    "value": 158650.69,
+    "display": "$158,650.69",
+    "detail": "CONSTRUCTORA DEEP SOUTH S.A. DE C.V.",
+    "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+   }
+  ],
+  "links": [],
+  "source": "https://www.transparenciapresupuestaria.gob.mx"
  }
 ]

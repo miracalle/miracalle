@@ -1,0 +1,2420 @@
+{
+ "names": {
+  "C-2025-00102669": "Pozo Torres Chicas",
+  "C-2025-00102675": "Pozo Carlos Hank",
+  "C-2025-00102677": "Pozo La Estación",
+  "C-2025-00102687": "Pozo La Normal",
+  "C-2025-00102696": "Pozo San Juan de la Cruz",
+  "C-2025-00102703": "Pozo Barrio Magdalena",
+  "C-2025-00102709": "Pozo Lodo Prieto III",
+  "C-2025-00102711": "Tanque El Calvario",
+  "C-2025-00103159": "Pozo Héroes 2ª Sección",
+  "C-2025-00103162": "Pozo Infonavit La Crespa",
+  "C-2025-00103166": "Pozo San Diego de los Padres",
+  "C-2025-00103171": "Pozo San Pedro Totoltepec Centro",
+  "C-2025-00131970": "Equipos de bombeo",
+  "C-2025-00131975": "Colector Paseo Vicente Guerrero",
+  "C-2025-00134190": "Pozo Real de San Pablo, 2025",
+  "C-2025-00134192": "Línea de conducción Pablo Sidar",
+  "C-2025-00134193": "Red de drenaje sanitario",
+  "C-2025-00134194": "Línea del pozo Urawa",
+  "C-2025-00134195": "Drenaje Prolongación Tecámac",
+  "C-2025-00134196": "Drenaje Privada de Benito Juárez",
+  "C-2025-00136325": "Colector Calzada al Pacífico",
+  "C-2025-00136327": "Estudio de los colectores",
+  "C-2025-00136329": "Pozo Temascaltepec 2",
+  "C-2025-00136825": "Drenaje calle Nápoles",
+  "C-2025-00136922": "Pozo Capultitlán",
+  "C-2025-00137461": "Drenaje José María Marroqui",
+  "C-2025-00137469": "Líneas Francisco Sarabia",
+  "C-2025-00137955": "Línea del pozo Torres Chicas",
+  "C-2026-00076838": "Pozo Real de San Pablo, 2026",
+  "C-2026-00076844": "Colector Las Jaras",
+  "C-2026-00084034": "Drenaje calle Corredores",
+  "C-2026-00084037": "Red de drenaje sanitario",
+  "C-2026-00088754": "Pozo San Juan Tilapa"
+ },
+ "articles": [
+  {
+   "slug": "papeles-del-sat-alterados",
+   "date": "2026-12-25",
+   "topic": "Auditorías",
+   "mark": "18",
+   "title": "Toluca: 18 contratos con papeles «alterados»",
+   "description": "Los auditores del Estado de México hallaron constancias del SAT alteradas en 18 contratos de Toluca de 2025. El mayor es por 276 millones de pesos.",
+   "headline": "Papeles del SAT «alterados» en 18 contratos de Toluca. El mayor es de 276 millones",
+   "lede": "No es una sospecha de redes sociales: lo escribió el órgano que audita a los municipios mexiquenses. Las constancias parecían hechas antes de firmar. Según el informe, no lo estaban.",
+   "figures": [
+    {
+     "value": "18",
+     "label": "contratos con constancias alteradas"
+    },
+    {
+     "value": "$276.3 M",
+     "label": "el mayor de ellos"
+    },
+    {
+     "value": "15",
+     "label": "recomendaciones y 3 pliegos"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Qué encontraron",
+     "text": [
+      "Para contratar con el gobierno, una empresa debe demostrar que está al corriente con sus impuestos. Lo hace con una constancia del SAT. En 18 contratos de 2025, los auditores encontraron que ese papel «en su contenido fue alterada».",
+      "La alteración tenía un propósito, según el informe: «hacer constar que su emisión ocurrió con anterioridad a la celebración del contrato». Es decir, que el requisito parecía cumplido a tiempo."
+     ]
+    },
+    {
+     "title": "En licitaciones, invitaciones y contratos directos",
+     "text": [
+      "Son dos licitaciones, cinco invitaciones y 11 adjudicaciones directas. En tres de las invitaciones, además, la constancia del SAT venía en sentido negativo: la empresa no estaba al corriente.",
+      "El contrato más grande, el LPNP-AT-13-2025, es por $276,250,000. En ese expediente, otro documento fiscal «corresponde a otra persona moral»: sólo coincidía el registro de contribuyente."
+     ]
+    },
+    {
+     "title": "Todo en un día",
+     "text": [
+      "En nueve licitaciones, el dictamen, el fallo y el contrato se firmaron el mismo día. Dos contratos directos se firmaron antes de que existieran el dictamen y el fallo. Otros dos, antes de pedirle los documentos al proveedor.",
+      "En cinco compras directas, el área que pidió el servicio también pidió por escrito al proveedor que terminó ganando."
+     ]
+    },
+    {
+     "title": "Qué respondió el Ayuntamiento",
+     "text": [
+      "El municipio entregó documentos y aclaraciones. El órgano de fiscalización concluyó que «no solventó los resultados preliminares» y que Toluca «no cumplió con las obligaciones» de la contratación pública."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Quién alteró las constancias: las empresas o alguien dentro del Ayuntamiento?",
+    "¿Qué se compró con el contrato de 276 millones?",
+    "¿Se denunció el hecho ante la fiscalía o el SAT?"
+   ],
+   "caveat": "El informe no dice quién alteró los documentos ni publica los nombres de las empresas. Los 276 millones son lo contratado: los auditores no recibieron pruebas de cuánto se pagó.",
+   "sources": [
+    {
+     "label": "OSFEM: auditoría de legalidad 2025, Toluca",
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_toluca_al.pdf"
+    }
+   ],
+   "chart": {
+    "title": "Dónde aparecieron las constancias alteradas",
+    "items": [
+     {
+      "label": "Adjudicación directa",
+      "value": 11,
+      "display": "11 contratos"
+     },
+     {
+      "label": "Invitación restringida",
+      "value": 5,
+      "display": "5 contratos",
+      "detail": "De siete revisados"
+     },
+     {
+      "label": "Licitación pública",
+      "value": 2,
+      "display": "2 contratos",
+      "detail": "Entre ellos, el de 276 millones"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "En 2 procedimientos con números de contrato LPNP-AT-23-2025 y LPNP-AT-13-2025, cada uno de los proveedores, contó con una Constancia de Cumplimiento de Obligaciones Fiscales emitida por el Servicio de Administración Tributaria (SAT), que en su contenido fue alterada, orientada a hacer constar que su emisión ocurrió con anterioridad a la celebración del contrato respectivo.",
+     "page": 10,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_toluca_al.pdf"
+    },
+    {
+     "text": "la Constancia emitida por el SAT se encontraba en sentido Negativo",
+     "page": 11,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_toluca_al.pdf"
+    },
+    {
+     "text": "En 11 procedimientos con números de contrato",
+     "page": 13,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_toluca_al.pdf"
+    },
+    {
+     "text": "LPNP-AT-13-2025: contratado 276,250,000.00; ejercido, sin información",
+     "table": true,
+     "page": 7,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_toluca_al.pdf"
+    },
+    {
+     "text": "corresponde a otra persona moral, siendo coincidente únicamente el Registro Federal de Contribuyentes con el proveedor adjudicado",
+     "page": 10,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_toluca_al.pdf"
+    },
+    {
+     "text": "fueron celebrados y suscritos el mismo día, sin observar las temporalidades establecidas",
+     "page": 10,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_toluca_al.pdf"
+    },
+    {
+     "text": "el área requirente solicitó expresamente la contratación del proveedor que posteriormente resultó adjudicado",
+     "page": 12,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_toluca_al.pdf"
+    },
+    {
+     "text": "no solventó los resultados preliminares",
+     "page": 16,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_toluca_al.pdf"
+    },
+    {
+     "text": "no cumplió con las obligaciones establecidas en los ordenamientos jurídicos y administrativos del proceso de contratación pública",
+     "page": 16,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_toluca_al.pdf"
+    }
+   ],
+   "estimates": [
+    "$276.3 M",
+    "276 millones"
+   ]
+  },
+  {
+   "slug": "287-millones-sin-aclarar",
+   "date": "2026-12-25",
+   "topic": "Auditorías",
+   "mark": "287 M",
+   "title": "Toluca: 287 de 319 millones sin aclarar",
+   "description": "La auditoría federal revisó 319 millones que Toluca gastó en 2024. Quedaron 287 sin aclarar: agua, obras y hasta uniformes de bomberos.",
+   "headline": "De cada 100 pesos revisados en Toluca, 90 quedaron sin aclarar",
+   "lede": "La Auditoría Superior de la Federación pidió cuentas de $319.2 millones de 2024. Al cerrar el informe, faltaban papeles para justificar $287.4 millones.",
+   "figures": [
+    {
+     "value": "$287.4 M",
+     "label": "pendientes de aclarar"
+    },
+    {
+     "value": "90%",
+     "label": "de lo revisado"
+    },
+    {
+     "value": "5 de 6",
+     "label": "resultados «no atendidos»"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Casi 200 millones de agua y ni un comprobante",
+     "text": [
+      "La partida mayor son $198,626,399 que el municipio registró como «Derechos CONAGUA» y pagó a la comisión estatal del agua. La auditoría no recibió los documentos que justificaran ni comprobaran los pagos de los 12 meses.",
+      "Mientras tanto, la deuda del organismo municipal de agua con la Conagua no se ha terminado. En 2026 volvió a crecer."
+     ]
+    },
+    {
+     "title": "Obras en terrenos sin prueba de propiedad",
+     "text": [
+      "Otros $62.7 millones son obras con expedientes incompletos. En varias faltó el documento que acredite que el terreno donde se construyó es del municipio."
+     ]
+    },
+    {
+     "title": "Uniformes sin entrada al almacén",
+     "text": [
+      "El municipio pagó $18.9 millones por uniformes de Protección Civil y Bomberos. Durante la auditoría entregó comprobantes de pago, pero no la evidencia de que los uniformes entraran al almacén. También faltaron las cartas responsivas de los vehículos rentados."
+     ]
+    },
+    {
+     "title": "Una empresa y su rival, vinculadas",
+     "text": [
+      "En cinco contratos por $18.2 millones, la ganadora y otra participante estaban «vinculadas entre sí». Para la ASF, sus acciones pudieron darles «un beneficio o ventaja indebida»."
+     ]
+    },
+    {
+     "title": "Qué respondió la ciudad",
+     "text": [
+      "El Ayuntamiento sí acreditó los registros contables de $226.6 millones. Respondió al resto con dos oficios de enero de 2026. La ASF los consideró insuficientes. Su base pública marca los pliegos «en seguimiento» y cero pesos recuperados."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Dónde están los comprobantes de los 198.6 millones?",
+    "¿De quién son los terrenos donde se construyó?",
+    "¿Por qué la deuda de agua sigue creciendo si se pagaron esos derechos?"
+   ],
+   "caveat": "Pendiente de aclarar no significa robado: significa que faltan pruebas. El seguimiento sigue abierto y la ciudad todavía puede entregarlas. El gasto es de la administración 2022–2024.",
+   "sources": [
+    {
+     "label": "ASF: auditoría 975 a Toluca, Cuenta Pública 2024",
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2024c/Documentos/Auditorias/2024_0975_a.pdf"
+    },
+    {
+     "label": "ASF: sistema público de consulta de auditorías",
+     "url": "https://www.asfdatos.gob.mx/"
+    }
+   ],
+   "chart": {
+    "title": "Los 287 millones sin aclarar",
+    "items": [
+     {
+      "label": "Pagos por agua",
+      "value": 198.626399,
+      "display": "$198.6 M",
+      "detail": "«Derechos CONAGUA», enero a diciembre"
+     },
+     {
+      "label": "Obras",
+      "value": 62.694745,
+      "display": "$62.7 M",
+      "detail": "Expedientes incompletos"
+     },
+     {
+      "label": "Uniformes, vehículos y plan urbano",
+      "value": 26.111688,
+      "display": "$26.1 M",
+      "detail": "Sin entrada al almacén, responsivas o entregables"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "Muestra auditada: 319,217.8 miles de pesos, 100.0% de lo seleccionado",
+     "table": true,
+     "page": 2,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2024c/Documentos/Auditorias/2024_0975_a.pdf"
+    },
+    {
+     "text": "Se determinaron 287,432,831.42 pesos pendientes por aclarar.",
+     "page": 14,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2024c/Documentos/Auditorias/2024_0975_a.pdf"
+    },
+    {
+     "text": "un probable daño a la Hacienda Pública Federal por un importe de 287,432.8 miles de pesos, que representó el 90.0% de la muestra auditada",
+     "page": 15,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2024c/Documentos/Auditorias/2024_0975_a.pdf"
+    },
+    {
+     "text": "no se contó con la documentación justificativa y comprobatoria de los pagos a la Comisión del Agua del Estado de México",
+     "page": 8,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2024c/Documentos/Auditorias/2024_0975_a.pdf"
+    },
+    {
+     "text": "Derechos CONAGUA, enero a diciembre de 2024: 198,626,399.00 pesos",
+     "table": true,
+     "page": 8,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2024c/Documentos/Auditorias/2024_0975_a.pdf"
+    },
+    {
+     "text": "Obras observadas: 62,694,744.61 pesos",
+     "table": true,
+     "page": 13,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2024c/Documentos/Auditorias/2024_0975_a.pdf"
+    },
+    {
+     "text": "Gastos por aclarar: 26,111.7 miles de pesos; uniformes: 18,895.3 miles de pesos",
+     "table": true,
+     "page": 7,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2024c/Documentos/Auditorias/2024_0975_a.pdf"
+    },
+    {
+     "text": "obtener un beneficio o ventaja indebida, toda vez que se encuentran vinculadas entre sí",
+     "page": 10,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2024c/Documentos/Auditorias/2024_0975_a.pdf"
+    },
+    {
+     "text": "Registros acreditados por el municipio: 226,641,303.70 pesos",
+     "table": true,
+     "page": 6,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2024c/Documentos/Auditorias/2024_0975_a.pdf"
+    },
+    {
+     "text": "los resultados 2, 3, 4, 5 y 6 se consideran como no atendidos",
+     "page": 16,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2024c/Documentos/Auditorias/2024_0975_a.pdf"
+    }
+   ],
+   "estimates": [
+    "$18.2 millones",
+    "$198,626,399",
+    "319 millones",
+    "287 millones"
+   ]
+  },
+  {
+   "slug": "camaras-de-42-millones",
+   "date": "2026-12-25",
+   "topic": "Auditorías",
+   "mark": "42.5 M",
+   "title": "Toluca: las cámaras de 42.5 millones",
+   "description": "Toluca pagó 42.5 millones por cámaras de vigilancia. Al proveedor le costaron 19. Meses después, los auditores encontraron equipos que no operaban bien.",
+   "headline": "Toluca pagó 42.5 millones por cámaras que al proveedor le costaron 19",
+   "lede": "El almacén las recibió el último día de 2023. Cuando los auditores fueron a verlas, siete meses después, no estaban todas instaladas y había botones de pánico con fallas.",
+   "figures": [
+    {
+     "value": "$42.5 M",
+     "label": "pagó el municipio"
+    },
+    {
+     "value": "$19.0 M",
+     "label": "gastó el proveedor"
+    },
+    {
+     "value": "$23.5 M",
+     "label": "de posible sobreprecio"
+    }
+   ],
+   "sections": [
+    {
+     "title": "La cuenta de los auditores",
+     "text": [
+      "La Auditoría Superior de la Federación pidió al proveedor las facturas de todo lo que gastó para cumplir el contrato. Sumaron $18,981.8 miles de pesos. La ciudad le había pagado $42,500.0 miles.",
+      "La diferencia, $23.5 millones, es lo que la ASF llama «un posible sobreprecio estimado». El contrato, el AT-AD-021-2023, se dio por adjudicación directa y se pagó con el fondo federal para los municipios."
+     ]
+    },
+    {
+     "title": "Lo que vieron en la calle",
+     "text": [
+      "El 15 y el 16 de julio de 2024, los auditores recorrieron los puntos de monitoreo con personal del municipio. El acta dice que no estaban instaladas todas las cámaras fijas y que las instaladas no operaban en condiciones adecuadas.",
+      "Anotaron inconsistencias en los botones de pánico, su software y el almacenamiento. Tampoco encontraron las licencias para llamadas de emergencia ni la póliza de mantenimiento."
+     ]
+    },
+    {
+     "title": "La defensa del municipio",
+     "text": [
+      "La ciudad entregó fotos, la entrada de almacén y una fe de hechos: un notario certificó «la existencia física e instalación de diversos equipos». La ASF respondió que el documento no explica cómo se comprobó que funcionaran."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Funcionan hoy todas las cámaras y los botones de pánico?",
+    "¿Por qué no se licitó la compra?",
+    "¿Alguien devolvió dinero?"
+   ],
+   "caveat": "Los costos que comprobó el proveedor pueden no incluir su utilidad ni todos sus gastos indirectos. «Posible sobreprecio» es una estimación de la auditoría, no una sentencia. El informe no publica el nombre de la empresa.",
+   "sources": [
+    {
+     "label": "ASF: auditoría forense 990 a Toluca, Cuenta Pública 2023",
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    },
+    {
+     "label": "ASF: sistema público de consulta de auditorías",
+     "url": "https://www.asfdatos.gob.mx/"
+    }
+   ],
+   "chart": {
+    "title": "Lo que se pagó y lo que costó",
+    "items": [
+     {
+      "label": "Pagó Toluca",
+      "value": 42.5,
+      "display": "$42.5 M"
+     },
+     {
+      "label": "Gastos que comprobó el proveedor",
+      "value": 18.9818,
+      "display": "$19.0 M"
+     },
+     {
+      "label": "Diferencia",
+      "value": 23.5182,
+      "display": "$23.5 M"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "fue de 42,500.0 miles de pesos, y los importes de los gastos incurridos por 18,981.8 miles de pesos, lo que generó un posible sobreprecio estimado por 23,518.2 miles de pesos",
+     "page": 105,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    },
+    {
+     "text": "no se encontraron instaladas en su totalidad las cámaras fijas contratadas, y que de las instaladas no se encontraron en condiciones adecuadas de operación, esto es, inconsistencias con los botones de pánico y su software",
+     "page": 24,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    },
+    {
+     "text": "ambos documentos de fecha 31 de diciembre de 2023",
+     "page": 24,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    },
+    {
+     "text": "la existencia física e instalación de diversos equipos",
+     "page": 25,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    },
+    {
+     "text": "ni tampoco describió que medio, método, formas, o cualquier medio de cercioramiento, realizó con la finalidad de verificar el correcto funcionamiento",
+     "page": 25,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    }
+   ],
+   "dates": [
+    "2024-07-15",
+    "2024-07-16"
+   ]
+  },
+  {
+   "slug": "isidro-fabela-obra-sin-contrato",
+   "date": "2026-12-25",
+   "topic": "Obra pública",
+   "mark": "126 días",
+   "title": "Isidro Fabela: la obra antes del contrato",
+   "description": "La obra del bulevar Isidro Fabela arrancó el 3 de abril de 2023, según la auditoría federal. El procedimiento para asignarla empezó el 7 de agosto.",
+   "headline": "Primero la obra, luego el contrato: Isidro Fabela arrancó cuatro meses antes de adjudicarse",
+   "lede": "La obra quedó registrada ante el Seguro Social con inicio el 3 de abril de 2023. El trámite para decidir quién la haría empezó el 7 de agosto.",
+   "figures": [
+    {
+     "value": "126 días",
+     "label": "entre el arranque y el trámite"
+    },
+    {
+     "value": "3 abr",
+     "label": "inicio de obra ante el IMSS"
+    },
+    {
+     "value": "11 ago",
+     "label": "firma del contrato"
+    }
+   ],
+   "sections": [
+    {
+     "title": "El dato que la delató",
+     "text": [
+      "Toda obra se registra ante el Seguro Social. La Auditoría Superior de la Federación comparó ese registro con el expediente de la rehabilitación del bulevar, de Diego Rivera a Solidaridad las Torres.",
+      "La conclusión: la obra «inició su proceso constructivo sin contar con un procedimiento de adjudicación»."
+     ]
+    },
+    {
+     "title": "Otro contrato para la misma calle, sin firmas",
+     "text": [
+      "Para demostrar experiencia, la empresa entregó un contrato por el mismo bulevar y con el mismo número que apenas se iba a asignar. Valía $71,875.7 miles de pesos y sus fechas iban del 3 de abril al 1 de julio de 2023. No tenía firmas."
+     ]
+    },
+    {
+     "title": "La auditoría pidió investigar",
+     "text": [
+      "La ASF turnó el caso a su área de investigación por conductas «para ocultar actos que pudieran constituir faltas administrativas». La obra forma parte de una revisión de 20 contratos en la que $182.9 millones quedaron sin aclarar.",
+      "Entre lo observado en las obras hay $70.1 millones por trabajos no ejecutados, deficientes o fuera de especificación, y $29.7 millones de posible sobreprecio."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Quién ordenó empezar sin contrato?",
+    "¿Para qué servía el contrato sin firmas por 71.9 millones?",
+    "¿En qué acabó la investigación?"
+   ],
+   "caveat": "La ASF escribe «presuntamente»: la fecha viene de lo que la empresa y el IMSS informaron. El municipio respondió con un oficio el 15 de enero de 2025 y la ASF lo consideró insuficiente. No publicó el nombre de la empresa.",
+   "sources": [
+    {
+     "label": "ASF: auditoría forense 990 a Toluca, Cuenta Pública 2023",
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    },
+    {
+     "label": "ASF: sistema público de consulta de auditorías",
+     "url": "https://www.asfdatos.gob.mx/"
+    }
+   ],
+   "chart": {
+    "title": "El orden de los hechos, en días desde el arranque",
+    "items": [
+     {
+      "label": "Inicio registrado de la obra, 3 de abril",
+      "value": 0,
+      "display": "Día 0"
+     },
+     {
+      "label": "Empieza el procedimiento, 7 de agosto",
+      "value": 126,
+      "display": "Día 126"
+     },
+     {
+      "label": "Firma del contrato, 11 de agosto",
+      "value": 130,
+      "display": "Día 130"
+     },
+     {
+      "label": "Fin de la obra, 12 de octubre",
+      "value": 192,
+      "display": "Día 192"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "presuntamente dieron inicio el 03 de abril de 2023, en tanto que el inicio del procedimiento de adjudicación y formalización del contrato",
+     "page": 46,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    },
+    {
+     "text": "la obra pública referida inició su proceso constructivo sin contar con un procedimiento de adjudicación",
+     "page": 46,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    },
+    {
+     "text": "realizaron deliberadamente conductas para ocultar actos que pudieran constituir faltas administrativas",
+     "page": 46,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    },
+    {
+     "text": "Contrato presentado sin firmas: 71,875.7 miles de pesos, del 3 de abril al 1 de julio de 2023",
+     "table": true,
+     "page": 31,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    },
+    {
+     "text": "correspondió al 03 de abril de 2023 y la fecha de término fue del 12 de octubre de 2023",
+     "page": 38,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    },
+    {
+     "text": "Trabajos no ejecutados o deficientes: 70,084,030.44; posible sobreprecio: 29,673,838.88 pesos",
+     "table": true,
+     "page": 104,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    },
+    {
+     "text": "Se determinaron 182,951,605.50 pesos pendientes por aclarar.",
+     "page": 110,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    }
+   ],
+   "dates": [
+    "2023-04-03",
+    "2023-08-07",
+    "2023-08-11",
+    "2023-07-01",
+    "2023-10-12",
+    "2025-01-15"
+   ],
+   "estimates": [
+    "$182.9 millones",
+    "71.9 millones"
+   ]
+  },
+  {
+   "slug": "asesores-con-depositos-de-contratistas",
+   "date": "2026-12-25",
+   "topic": "Auditorías",
+   "mark": "3",
+   "title": "Toluca: asesores con depósitos de contratistas",
+   "description": "Tres personas que trabajaban para la Presidencia Municipal recibieron transferencias de empresas con contratos de la ciudad, según la auditoría federal.",
+   "headline": "Trabajaban para la Presidencia de Toluca. Las contratistas les hicieron transferencias",
+   "lede": "La auditoría forense de 2023 siguió el dinero en los bancos. Encontró depósitos de dos empresas constructoras a tres personas de la oficina de asesores.",
+   "figures": [
+    {
+     "value": "3",
+     "label": "personas con transferencias"
+    },
+    {
+     "value": "2",
+     "label": "empresas que las hicieron"
+    },
+    {
+     "value": "20",
+     "label": "contratos revisados"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Lo que muestran los estados de cuenta",
+     "text": [
+      "La Auditoría Superior de la Federación pidió los movimientos a la autoridad bancaria. Una de las empresas hizo tres transferencias el mismo día, el 18 de julio de 2023, a una persona que trabajaba en la Coordinación de Asesores.",
+      "En total fueron tres personas. Las tres ocupaban cargos en áreas que dependían de la Presidencia Municipal."
+     ]
+    },
+    {
+     "title": "Y un parentesco",
+     "text": [
+      "Una de ellas es familiar directa de la persona que representaba legalmente a otra contratista. La auditoría también encontró vínculos entre esa empresa y otras dos que recibieron obras."
+     ]
+    },
+    {
+     "title": "Empresas que no debían contratar",
+     "text": [
+      "Por la falta de información y las inconsistencias, la ASF consideró que las empresas de siete contratos de obra «se encontraban impedidas para celebrar contratos con el municipio». Entre las tres registraban 25 trabajadores ante el IMSS, todos administrativos."
+     ]
+    },
+    {
+     "title": "Qué dijeron",
+     "text": [
+      "En entrevista con los auditores, la persona con el parentesco lo reconoció. Negó tener relación con la empresa que le transfirió dinero y haber obtenido beneficios. La ASF señaló que eso contradice lo que halló.",
+      "El municipio no acreditó tener reglas para que su personal declare ese tipo de lazos."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Para qué eran las transferencias?",
+    "¿El área de investigación de la ASF encontró responsables?",
+    "¿Qué control existe hoy para detectar estos lazos?"
+   ],
+   "caveat": "Una transferencia no prueba un soborno: puede tener otra explicación. La ASF habla de «presuntas actuaciones bajo conflicto de interés» y usa claves en vez de nombres. No intentamos identificar a las personas ni a las empresas.",
+   "sources": [
+    {
+     "label": "ASF: auditoría forense 990 a Toluca, Cuenta Pública 2023",
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    },
+    {
+     "label": "ASF: sistema público de consulta de auditorías",
+     "url": "https://www.asfdatos.gob.mx/"
+    }
+   ],
+   "chart": {
+    "title": "Personal registrado ante el IMSS por las tres empresas",
+    "items": [
+     {
+      "label": "Empresa «5»",
+      "value": 14,
+      "display": "14 personas"
+     },
+     {
+      "label": "Empresa «4»",
+      "value": 7,
+      "display": "7 personas"
+     },
+     {
+      "label": "Empresa «3»",
+      "value": 4,
+      "display": "4 personas"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "incurrieron en presuntas actuaciones bajo conflicto de interés, toda vez que las Personas Físicas 2, 3 y 11 recibieron transferencias electrónicas de las Personas Morales 3 y 10",
+     "page": 46,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    },
+    {
+     "text": "todas áreas que dependieron del Titular de la Presidencia Municipal de Toluca",
+     "page": 46,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    },
+    {
+     "text": "realizó 3 transferencias electrónicas el día 18 de julio de 2023",
+     "page": 49,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    },
+    {
+     "text": "se encontraban impedidas para celebrar contratos con el municipio de Toluca",
+     "page": 43,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    },
+    {
+     "text": "únicamente contaron con 4, 14 y 7 trabajadores afiliados a dicho Instituto, respectivamente, que correspondieron a personal administrativo",
+     "page": 43,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    },
+    {
+     "text": "la vinculación familiar directa constituye un riesgo potencial de conflicto de interés",
+     "page": 109,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    },
+    {
+     "text": "no acreditó contar con procesos que regulen las responsabilidades de los servidores públicos a declarar vínculos personales o familiares",
+     "page": 109,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0990_a.pdf"
+    }
+   ],
+   "dates": [
+    "2023-07-18"
+   ]
+  },
+  {
+   "slug": "309-unidades-que-no-eran-de-la-ciudad",
+   "date": "2026-12-25",
+   "topic": "Auditorías",
+   "mark": "309",
+   "title": "Toluca reparó 309 vehículos que no eran suyos",
+   "description": "En 2022 Toluca pagó 101 millones para rehabilitar y asegurar 309 unidades de seguridad pública. Los auditores dicen que no eran propiedad del municipio.",
+   "headline": "Toluca gastó 101 millones en arreglar 309 unidades policiacas que no eran suyas",
+   "lede": "Rehabilitación, equipamiento y seguro para toda una flota. El órgano de fiscalización del Estado de México no encontró con qué justificar el pago.",
+   "figures": [
+    {
+     "value": "309",
+     "label": "unidades de seguridad"
+    },
+    {
+     "value": "$101.2 M",
+     "label": "en rehabilitarlas y asegurarlas"
+    },
+    {
+     "value": "$8.8 M",
+     "label": "en gasolina observada"
+    }
+   ],
+   "sections": [
+    {
+     "title": "La flota ajena",
+     "text": [
+      "El contrato cubría «309 unidades automotoras» asignadas a la policía municipal. Los auditores observaron $101.2 millones, porque el servicio se dio a unidades «que no son propiedad de la entidad».",
+      "El informe no aclara de quién son. Pudieron ser rentadas o prestadas por otro gobierno."
+     ]
+    },
+    {
+     "title": "También la gasolina",
+     "text": [
+      "En otro resultado, los auditores observaron $8.8 millones de combustible para 308 unidades que no estaban en el padrón vehicular ni en el inventario del municipio."
+     ]
+    },
+    {
+     "title": "El mismo informe, más dudas",
+     "text": [
+      "La revisión de 2022 observó $45.2 millones en trabajos en calles. Los auditores hablan de «probables simulaciones», porque no se acreditó la personalidad de los representantes o el domicilio de las empresas.",
+      "Y contó $432.0 millones en adjudicaciones directas sin la evidencia que justificara saltarse el concurso."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿A quién pertenecían las 309 unidades?",
+    "Si eran rentadas, ¿por qué las reparó y aseguró la ciudad?",
+    "¿Dónde están hoy?"
+   ],
+   "caveat": "Los montos del informe pueden traslaparse: no hay que sumarlos. El órgano estatal escribe «se presume» y sus observaciones admiten aclaraciones posteriores que no encontramos publicadas. El gasto es de la administración 2022–2024.",
+   "sources": [
+    {
+     "label": "OSFEM: informe de resultados 2022, Toluca",
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/auditorias/municipales/pdf/au_esp_toluca.pdf"
+    }
+   ],
+   "chart": {
+    "title": "Lo observado en el gasto de 2022",
+    "items": [
+     {
+      "label": "Adjudicaciones directas sin justificar",
+      "value": 432.0458,
+      "display": "$432.0 M"
+     },
+     {
+      "label": "Unidades de seguridad",
+      "value": 101.1943,
+      "display": "$101.2 M"
+     },
+     {
+      "label": "Asesorías y servicios profesionales",
+      "value": 53.8359,
+      "display": "$53.8 M"
+     },
+     {
+      "label": "Trabajos en calles",
+      "value": 45.2325,
+      "display": "$45.2 M"
+     },
+     {
+      "label": "Combustible",
+      "value": 8.8238,
+      "display": "$8.8 M"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "309 unidades automotoras adscritas a la Dirección General de Seguridad Pública y Protección",
+     "page": 17,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/auditorias/municipales/pdf/au_esp_toluca.pdf"
+    },
+    {
+     "text": "unidades vehiculares que no son propiedad de […] la entidad",
+     "page": 17,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/auditorias/municipales/pdf/au_esp_toluca.pdf"
+    },
+    {
+     "text": "Rehabilitación, mantenimiento, equipamiento y aseguramiento: 101,194.3 miles de pesos",
+     "table": true,
+     "page": 17,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/auditorias/municipales/pdf/au_esp_toluca.pdf"
+    },
+    {
+     "text": "Combustible a 308 unidades fuera del padrón: 8,823.8 miles de pesos",
+     "table": true,
+     "page": 17,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/auditorias/municipales/pdf/au_esp_toluca.pdf"
+    },
+    {
+     "text": "Rastreos y revestimientos de calles: 45,232.5 miles de pesos",
+     "table": true,
+     "page": 30,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/auditorias/municipales/pdf/au_esp_toluca.pdf"
+    },
+    {
+     "text": "de probables simulaciones creadas como un",
+     "page": 30,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/auditorias/municipales/pdf/au_esp_toluca.pdf"
+    },
+    {
+     "text": "Adjudicaciones directas: 432,045.8; servicios profesionales: 53,835.9 (miles de pesos)",
+     "table": true,
+     "page": 16,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/auditorias/municipales/pdf/au_esp_toluca.pdf"
+    }
+   ],
+   "estimates": [
+    "101 millones",
+    "$432.0 millones"
+   ]
+  },
+  {
+   "slug": "deuda-del-agua-371-millones",
+   "date": "2026-12-25",
+   "topic": "Agua",
+   "mark": "371 M",
+   "title": "Toluca ya debe 371 millones por el agua",
+   "description": "La deuda del organismo de agua de Toluca con la Conagua pasó de 263 a 371 millones de pesos entre marzo y septiembre de 2026.",
+   "headline": "La deuda del agua en Toluca crece 586 mil pesos al día",
+   "lede": "En marzo el organismo municipal de agua debía $263.3 millones a la Conagua. En septiembre ya eran $370.5 millones: 107 millones más en seis meses.",
+   "figures": [
+    {
+     "value": "$370.5 M",
+     "label": "debe a la Conagua"
+    },
+    {
+     "value": "+$107.2 M",
+     "label": "en seis meses"
+    },
+    {
+     "value": "$118.5 M",
+     "label": "debe además al estado"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Tres cortes, tres saltos",
+     "text": [
+      "Las cifras salen de las notas que el propio organismo adjunta a sus estados financieros. Al 31 de marzo de 2026 debía $263,280,998. Al 30 de junio, $316,920,792. Al 30 de septiembre, $370,521,790.",
+      "El aumento equivale a unos $586 mil diarios entre abril y septiembre."
+     ]
+    },
+    {
+     "title": "Una deuda que no cuadraba",
+     "text": [
+      "En 2022, el organismo tenía anotados $81.6 millones de deuda con la Conagua. La Conagua reportaba $265.9 millones. Los auditores estatales encontraron la diferencia: $184.3 millones.",
+      "Al cierre de 2023 sus pasivos superaban a todo lo que tenía. El patrimonio era negativo por $504.4 millones."
+     ]
+    },
+    {
+     "title": "De quién es la deuda",
+     "text": [
+      "Parte del saldo viene de la administración anterior, según las notas. Son derechos por extraer agua y por descargarla, y el organismo se sostiene con lo que cobra a los usuarios de Toluca."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Hay un convenio para pagar la deuda?",
+    "¿Qué pasó con los 198.6 millones que la ciudad pagó en 2024 por «Derechos CONAGUA»?",
+    "¿Subirán las tarifas para cubrirla?"
+   ],
+   "caveat": "El saldo incluye deuda heredada y puede cambiar con convenios o descuentos. No sabemos cuánto corresponde a recargos. Las diferencias de 2022 pueden deberse a criterios contables distintos.",
+   "sources": [
+    {
+     "label": "Agua y Saneamiento de Toluca: notas financieras al 31 de marzo de 2026",
+     "url": "https://www.ayst.gob.mx/download.php/?id=0fc42c22-0a1a-4bfb-9684-9514d0130401"
+    },
+    {
+     "label": "Agua y Saneamiento de Toluca: notas financieras al 30 de junio de 2026",
+     "url": "https://www.ayst.gob.mx/download.php/?id=08861c0d-c4ba-4fc7-8d42-aad2cbd400b8"
+    },
+    {
+     "label": "Agua y Saneamiento de Toluca: notas financieras al 30 de septiembre de 2026",
+     "url": "https://www.ayst.gob.mx/download.php/?id=8b564f67-a7b3-422d-b595-080dae5d89cf"
+    },
+    {
+     "label": "OSFEM: informe de resultados 2022, Agua y Saneamiento de Toluca",
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/odas/pdf/odas_toluca.pdf"
+    },
+    {
+     "label": "OSFEM: revisión de la cuenta pública 2023, Agua y Saneamiento de Toluca",
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2023/rcp/municipios/odas/pdf/odas_toluca.pdf"
+    }
+   ],
+   "chart": {
+    "title": "Lo que el organismo reconoce deber a la Conagua",
+    "items": [
+     {
+      "label": "31 de marzo de 2026",
+      "value": 263.280998,
+      "display": "$263.3 M"
+     },
+     {
+      "label": "30 de junio de 2026",
+      "value": 316.920792,
+      "display": "$316.9 M"
+     },
+     {
+      "label": "30 de septiembre de 2026",
+      "value": 370.52179,
+      "display": "$370.5 M"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "Comisión Nacional del Agua, 31 de marzo de 2026: 263,280,998.00",
+     "table": true,
+     "page": 7,
+     "url": "https://www.ayst.gob.mx/download.php/?id=0fc42c22-0a1a-4bfb-9684-9514d0130401"
+    },
+    {
+     "text": "Comisión Nacional del Agua, 30 de junio de 2026: 316,920,792.00",
+     "table": true,
+     "page": 9,
+     "url": "https://www.ayst.gob.mx/download.php/?id=08861c0d-c4ba-4fc7-8d42-aad2cbd400b8"
+    },
+    {
+     "text": "Comisión Nacional del Agua, 30 de septiembre de 2026: 370,521,790.00",
+     "table": true,
+     "page": 9,
+     "url": "https://www.ayst.gob.mx/download.php/?id=8b564f67-a7b3-422d-b595-080dae5d89cf"
+    },
+    {
+     "text": "Adeudo con el gobierno estatal: 118,512,801.00",
+     "table": true,
+     "page": 9,
+     "url": "https://www.ayst.gob.mx/download.php/?id=8b564f67-a7b3-422d-b595-080dae5d89cf"
+    },
+    {
+     "text": "Deuda con la Conagua en 2022: 81,586.1 en libros y 265,868.4 según la Conagua; diferencia 184,282.3 (miles de pesos)",
+     "table": true,
+     "page": 29,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/odas/pdf/odas_toluca.pdf"
+    },
+    {
+     "text": "Patrimonio al cierre de 2023: -504,391.0 (miles de pesos)",
+     "table": true,
+     "page": 21,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2023/rcp/municipios/odas/pdf/odas_toluca.pdf"
+    }
+   ],
+   "estimates": [
+    "$107.2 M",
+    "$586 mil",
+    "198.6 millones",
+    "371 millones",
+    "107 millones"
+   ]
+  },
+  {
+   "slug": "agua-servicios-sin-pruebas",
+   "date": "2026-12-25",
+   "topic": "Agua",
+   "mark": "46",
+   "title": "Agua de Toluca: pagos sin prueba del trabajo",
+   "description": "Una auditoría de 2024 al organismo de agua de Toluca dejó 46 resultados. En cinco servicios no hubo «ningún elemento» que probara que se hicieron.",
+   "headline": "Pagó por cuidar pozos y analizar el agua. No pudo probar que alguien lo hizo",
+   "lede": "Cinco servicios de 2024, entre ellos el análisis de la calidad del agua que llega a las casas. Para ninguno hubo evidencia de que el trabajo se realizara.",
+   "figures": [
+    {
+     "value": "46",
+     "label": "resultados de la auditoría"
+    },
+    {
+     "value": "5",
+     "label": "servicios sin prueba de ejecución"
+    },
+    {
+     "value": "15",
+     "label": "compras sin estudio de mercado"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Los cinco servicios",
+     "text": [
+      "Análisis de la calidad del agua potable y residual, durante todo el año. Análisis de las descargas de las plantas Galaxia y Santín IV. Mantenimiento de los pozos La Maquinita, La Chacra, Barrio de Guadalupe y García Lovera. Reparación de cárcamos y pozos. Reparaciones a la red.",
+      "En los cinco, el informe usa la misma frase: el organismo «no contó con ningún elemento de convicción legal que acredite y/o pruebe la ejecución de los trabajos»."
+     ]
+    },
+    {
+     "title": "Sin concurso y por encima del tope",
+     "text": [
+      "Tres de esos contratos, los de pozos, cárcamos y red, también rebasaron el monto máximo para asignarse directamente. En otras 15 compras no se acreditó el estudio de mercado."
+     ]
+    },
+    {
+     "title": "Por qué importa",
+     "text": [
+      "Los pozos y los análisis no son un trámite. De ellos depende que haya agua y que se pueda beber. Si el servicio se hizo, el organismo debería tener bitácoras, muestras y resultados."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Dónde están los resultados de los análisis de agua de 2024?",
+    "¿Cuánto costó cada uno de los cinco servicios?",
+    "¿Se entregaron las pruebas después de la auditoría?"
+   ],
+   "caveat": "Que falte la evidencia no demuestra que el trabajo no se hiciera ni que el agua sea insegura. El informe habla en presuntivo y no publica el importe de cada servicio.",
+   "sources": [
+    {
+     "label": "OSFEM: auditoría 2024 a Agua y Saneamiento de Toluca",
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2024/auditorias/odas/odas_toluca.pdf"
+    }
+   ],
+   "chart": {
+    "title": "Lo que revisó la auditoría de 2024",
+    "items": [
+     {
+      "label": "Resultados con observaciones",
+      "value": 46,
+      "display": "46"
+     },
+     {
+      "label": "Compras sin estudio de mercado",
+      "value": 15,
+      "display": "15"
+     },
+     {
+      "label": "Servicios sin prueba de ejecución",
+      "value": 5,
+      "display": "5"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "se determinaron 46 resultados",
+     "page": 9,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2024/auditorias/odas/odas_toluca.pdf"
+    },
+    {
+     "text": "no contó con ningún elemento de convicción legal que acredite y/o pruebe la ejecución de los trabajos objeto de dicha inversión",
+     "page": 10,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2024/auditorias/odas/odas_toluca.pdf"
+    },
+    {
+     "text": "análisis de descarga de aguas residuales en las plantas tratadoras Galaxia y Santín IV",
+     "page": 12,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2024/auditorias/odas/odas_toluca.pdf"
+    },
+    {
+     "text": "Servicio de mantenimiento preventivo a los pozos: La Maquinita, La Chacra, Barrio de Guadalupe y García Lovera",
+     "page": 40,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2024/auditorias/odas/odas_toluca.pdf"
+    },
+    {
+     "text": "superando el monto máximo permitido que podía adjudicarse en dicha modalidad",
+     "page": 40,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2024/auditorias/odas/odas_toluca.pdf"
+    },
+    {
+     "text": "Prestación de servicio de reparación y mantenimiento hidráulica para cárcamos y pozos",
+     "page": 52,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2024/auditorias/odas/odas_toluca.pdf"
+    },
+    {
+     "text": "mantenimiento y reparaciones a la infraestructura hidráulica del Organismo de Agua y Saneamiento de Toluca",
+     "page": 53,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2024/auditorias/odas/odas_toluca.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "baches-dos-veces-96-millones",
+   "date": "2026-12-25",
+   "topic": "Obra pública",
+   "mark": "192 M",
+   "title": "Toluca: los mismos baches, dos veces",
+   "description": "Toluca aprobó 96 millones para tapar baches en 48 zonas. En noviembre aprobó otros 96 millones para 48 obras con casi los mismos nombres.",
+   "headline": "Los mismos 48 baches, dos veces: 96 millones en febrero y otros 96 en noviembre",
+   "lede": "El programa de obra 2026 de Toluca trae la misma lista de bacheo repetida: mismas delegaciones, casi los mismos nombres y el mismo total. Juntas suman 192 millones.",
+   "figures": [
+    {
+     "value": "48 + 48",
+     "label": "obras de bacheo"
+    },
+    {
+     "value": "$96.0 M",
+     "label": "cada ronda"
+    },
+    {
+     "value": "4",
+     "label": "precios para 48 zonas en la segunda"
+    }
+   ],
+   "sections": [
+    {
+     "title": "La primera ronda",
+     "text": [
+      "En febrero de 2026, el Cabildo aprobó el programa anual de obra. Las primeras 48 obras eran de bacheo, una por zona, de unos $2 millones cada una. El calendario las ponía todas en febrero y por licitación pública."
+     ]
+    },
+    {
+     "title": "La segunda, a dos meses del fin de año",
+     "text": [
+      "La Gaceta Municipal del 3 de noviembre publicó otra lista de 48 obras de «rehabilitación de diversas calles a través de bacheo». Se aprobó por mayoría de votos. El total: $96,000,000 exactos.",
+      "No sustituye a la primera. El programa actualizado conserva las 48 originales, con el mismo importe al centavo, y agrega las 48 nuevas."
+     ]
+    },
+    {
+     "title": "Cuatro precios para toda la ciudad",
+     "text": [
+      "Las obras de la primera ronda tenían importes distintos. Las de la segunda no: 25 cuestan $2,133,344.91, siete $2,133,344.93, 14 cuestan $1,599,993.30 y dos, $2,666,528.27.",
+      "Un bache no mide lo mismo en el Centro que en San Pablo Autopan. Los precios repetidos parecen el reparto de una bolsa, no el resultado de contar baches."
+     ]
+    },
+    {
+     "title": "Y otros 30 bacheos con dinero federal",
+     "text": [
+      "No era la primera vez. En octubre de 2025, la ciudad firmó otros 30 contratos de bacheo por $123.1 millones, con recursos federales y por licitación.",
+      "De 2026 no encontramos ninguno. Las 96 obras se pagan con ingresos propios, y esos contratos no aparecen en los portales federales que revisamos."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Se hicieron los baches de la primera ronda y quién los tapó?",
+    "¿Cómo se calculó cuánto necesita cada zona?",
+    "¿Quién ganó los contratos?"
+   ],
+   "caveat": "Dos rondas de bacheo en un año pueden ser razonables: los baches vuelven, sobre todo tras las lluvias. Un importe programado tampoco es un pago. El problema es que los documentos públicos no permiten saber qué se hizo.",
+   "sources": [
+    {
+     "label": "Gaceta Municipal de Toluca 07/2026, 23 de febrero de 2026",
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2026/02/07-2026-Gaceta-23-02-2026.pdf"
+    },
+    {
+     "label": "Gaceta Municipal de Toluca 40/2026, 3 de noviembre de 2026",
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2026/11/40-2026-Gaceta-03-11-2026.pdf"
+    },
+    {
+     "label": "Secretaría de Hacienda: recursos federales transferidos",
+     "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+    }
+   ],
+   "chart": {
+    "title": "Obras de la segunda ronda, por importe",
+    "items": [
+     {
+      "label": "$2,133,344.91",
+      "value": 25,
+      "display": "25 zonas"
+     },
+     {
+      "label": "$1,599,993.30",
+      "value": 14,
+      "display": "14 zonas"
+     },
+     {
+      "label": "$2,133,344.93",
+      "value": 7,
+      "display": "7 zonas"
+     },
+     {
+      "label": "$2,666,528.27",
+      "value": 2,
+      "display": "2 zonas"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "Bacheo en la delegación Centro Histórico: 2,017,111.79, programado en febrero, licitación pública",
+     "table": true,
+     "page": 90,
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2026/02/07-2026-Gaceta-23-02-2026.pdf"
+    },
+    {
+     "text": "Total del programa de febrero: 528,776,869.53; programado en febrero: 96,000,000.12",
+     "table": true,
+     "page": 96,
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2026/02/07-2026-Gaceta-23-02-2026.pdf"
+    },
+    {
+     "text": "Se aprueba la modificación y actualización del Programa Anual de Obra Pública del Ejercicio Fiscal 2026",
+     "page": 7,
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2026/11/40-2026-Gaceta-03-11-2026.pdf"
+    },
+    {
+     "text": "Obras con ingresos propios, segunda lista: 96,000,000.00",
+     "table": true,
+     "page": 7,
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2026/11/40-2026-Gaceta-03-11-2026.pdf"
+    },
+    {
+     "text": "Total del programa actualizado: 684,882,080.33; Centro Histórico, primera ronda: 2,017,111.79",
+     "table": true,
+     "page": 10,
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2026/11/40-2026-Gaceta-03-11-2026.pdf"
+    },
+    {
+     "text": "Centro Histórico, segunda ronda: 2,666,528.27",
+     "table": true,
+     "page": 13,
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2026/11/40-2026-Gaceta-03-11-2026.pdf"
+    }
+   ],
+   "dates": [
+    "2026-11-03"
+   ],
+   "estimates": [
+    "$123.1 millones",
+    "$96,000,000",
+    "$2 millones",
+    "192 millones",
+    "96 millones",
+    "$96.0 M",
+    "$2,133,344.91",
+    "$2,133,344.93",
+    "$1,599,993.30"
+   ]
+  },
+  {
+   "slug": "medio-ano-sin-pagar-obra",
+   "date": "2026-12-25",
+   "topic": "Presupuesto",
+   "mark": "$0",
+   "title": "Toluca: medio año sin pagar una obra",
+   "description": "Toluca tenía 529 millones para obra pública en 2026. Al 30 de junio no había pagado nada. En eventos y publicidad, las partidas crecieron.",
+   "headline": "529 millones para obras y cero pesos pagados en medio año",
+   "lede": "Al 30 de junio de 2026, la columna de obra pública de Toluca decía $0.00. En septiembre ya se habían pagado $63.6 millones: uno de cada nueve pesos.",
+   "figures": [
+    {
+     "value": "$0",
+     "label": "pagados en obra al 30 de junio"
+    },
+    {
+     "value": "$63.6 M",
+     "label": "pagados al 30 de septiembre"
+    },
+    {
+     "value": "$87.6 M",
+     "label": "pagados en eventos oficiales"
+    }
+   ],
+   "sections": [
+    {
+     "title": "El semestre vacío",
+     "text": [
+      "El presupuesto aprobó $528.8 millones para inversión pública. Al cerrar junio no había ni un peso pagado, y tampoco obra terminada pendiente de pago.",
+      "De 43 contratos de obra con dinero federal firmados en 2026, sólo dos son anteriores a julio."
+     ]
+    },
+    {
+     "title": "Lo que sí avanzó",
+     "text": [
+      "La partida de servicios oficiales, donde entran ferias y espectáculos, pasó de $136.8 millones aprobados a $251.8 millones. A septiembre se habían pagado $87.6 millones, el doble que un año antes.",
+      "Comunicación social subió de $52.6 millones a $73.0 millones, con $34.6 millones pagados."
+     ]
+    },
+    {
+     "title": "No es la primera vez",
+     "text": [
+      "En los primeros nueve meses de 2025 el pago en obra fue de $11.3 millones, de $600 millones aprobados. En 2026 mejoró, pero la obra sigue llegando al final del año."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Por qué las obras no empiezan en el primer semestre?",
+    "¿Qué eventos costaron 87.6 millones?",
+    "¿Cuánto del dinero de obra se quedará sin usar?"
+   ],
+   "caveat": "Una obra se paga por avances, así que siempre va detrás de lo contratado. Parte del dinero federal llega durante el año. Las obras de años anteriores se pagan en otra cuenta.",
+   "sources": [
+    {
+     "label": "Toluca: presupuesto de egresos al 30 de junio de 2026",
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2026/08/ESTADO-ANALITICO-DEL-EJERCICIO-DEL-PRESUPUESTO-DE-EGRESOS-CON-BASE-EN-LA-CLASIFICACION-POR-OBJETO-DEL-GASTO-2-TRIM.pdf"
+    },
+    {
+     "label": "Toluca: presupuesto de egresos al 30 de septiembre de 2026",
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2026/11/4_CLASIFICACION-POR-OBJETO-DEL-GASTO.pdf"
+    },
+    {
+     "label": "Toluca: presupuesto de egresos al 30 de septiembre de 2025",
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2025/11/ESTADO-ANALITICO-DEL-EJERCICIO-DEL-PRESUPUESTO-DE-EGRESOS-CON-BASE-EN-LA-CLASIFICACION-POR-OBJETO-DEL-GASTO-AL-30-DE-SEPTIEMBRE-2025.pdf"
+    },
+    {
+     "label": "Secretaría de Hacienda: recursos federales transferidos",
+     "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+    }
+   ],
+   "chart": {
+    "title": "Pagado de enero a septiembre de 2026",
+    "items": [
+     {
+      "label": "Eventos oficiales",
+      "value": 87.621049,
+      "display": "$87.6 M"
+     },
+     {
+      "label": "Obra pública",
+      "value": 63.643512,
+      "display": "$63.6 M"
+     },
+     {
+      "label": "Comunicación social",
+      "value": 34.608564,
+      "display": "$34.6 M"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "Inversión pública al 30 de junio de 2026: aprobado 528,776,869.53; modificado 547,746,585.79; devengado 0.00; pagado 0.00",
+     "table": true,
+     "page": 2,
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2026/08/ESTADO-ANALITICO-DEL-EJERCICIO-DEL-PRESUPUESTO-DE-EGRESOS-CON-BASE-EN-LA-CLASIFICACION-POR-OBJETO-DEL-GASTO-2-TRIM.pdf"
+    },
+    {
+     "text": "Inversión pública al 30 de septiembre de 2026: modificado 586,540,265.97; pagado 63,643,511.68",
+     "table": true,
+     "page": 2,
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2026/11/4_CLASIFICACION-POR-OBJETO-DEL-GASTO.pdf"
+    },
+    {
+     "text": "Servicios oficiales: aprobado 136,800,000.00; modificado 251,787,496.00; pagado 87,621,048.55",
+     "table": true,
+     "page": 1,
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2026/11/4_CLASIFICACION-POR-OBJETO-DEL-GASTO.pdf"
+    },
+    {
+     "text": "Comunicación social: aprobado 52,611,000.00; modificado 72,965,710.08; pagado 34,608,563.84",
+     "table": true,
+     "page": 1,
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2026/11/4_CLASIFICACION-POR-OBJETO-DEL-GASTO.pdf"
+    },
+    {
+     "text": "Servicios oficiales al 30 de septiembre de 2025: pagado 42,404,970.36",
+     "table": true,
+     "page": 1,
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2025/11/ESTADO-ANALITICO-DEL-EJERCICIO-DEL-PRESUPUESTO-DE-EGRESOS-CON-BASE-EN-LA-CLASIFICACION-POR-OBJETO-DEL-GASTO-AL-30-DE-SEPTIEMBRE-2025.pdf"
+    },
+    {
+     "text": "Inversión pública al 30 de septiembre de 2025: aprobado 600,000,000.00; pagado 11,346,935.94",
+     "table": true,
+     "page": 2,
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2025/11/ESTADO-ANALITICO-DEL-EJERCICIO-DEL-PRESUPUESTO-DE-EGRESOS-CON-BASE-EN-LA-CLASIFICACION-POR-OBJETO-DEL-GASTO-AL-30-DE-SEPTIEMBRE-2025.pdf"
+    }
+   ],
+   "dates": [
+    "2026-06-30",
+    "2026-09-30"
+   ],
+   "estimates": [
+    "529 millones"
+   ]
+  },
+  {
+   "slug": "espectaculos-138-millones",
+   "date": "2026-12-25",
+   "topic": "Presupuesto",
+   "mark": "138 M",
+   "title": "Toluca: de 48 a 190 millones para espectáculos",
+   "description": "Toluca aprobó 48 millones para espectáculos en 2025. El presupuesto acabó en 190 y pagó 138, más de cuatro veces lo gastado en 2024.",
+   "headline": "El presupuesto para espectáculos empezó en 48 millones y acabó en 190",
+   "lede": "Toluca pagó $138.4 millones en espectáculos cívicos y culturales durante 2025. Un año antes habían sido $31.1 millones.",
+   "figures": [
+    {
+     "value": "$48.2 M",
+     "label": "aprobados para 2025"
+    },
+    {
+     "value": "$189.9 M",
+     "label": "tras las ampliaciones"
+    },
+    {
+     "value": "$138.4 M",
+     "label": "pagados"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Casi cuatro veces el plan",
+     "text": [
+      "El Cabildo aprobó $48,175,000 para la partida de espectáculos. Durante el año subió a $189.9 millones. Se pagaron $138.4 millones."
+     ]
+    },
+    {
+     "title": "No es el récord",
+     "text": [
+      "En 2023, la administración anterior pagó $162.1 millones en la misma partida y dejó $80.0 millones por pagar. En 2024 el gasto cayó a $31.1 millones."
+     ]
+    },
+    {
+     "title": "También creció la publicidad",
+     "text": [
+      "La cuenta de comunicación social de 2025 pasó de $36.1 millones aprobados a $78.5 millones. Pagó $33.4 millones."
+     ]
+    },
+    {
+     "title": "El Alfeñique, dentro de la cuenta",
+     "text": [
+      "La ciudad presume que su feria dejó una derrama de miles de millones. Miracalle revisó esa cuenta en otra nota: los supuestos no están publicados."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Cuánto costó cada concierto y cada feria?",
+    "¿Quién autorizó las ampliaciones y de dónde salió el dinero?",
+    "¿Por qué se presupuestan 48 millones si se gastan 138?"
+   ],
+   "caveat": "Un evento puede traer visitantes y ventas. El presupuesto por partidas no dice qué artistas, escenarios o ferias se pagaron. Son pesos de cada año, sin ajustar por inflación.",
+   "sources": [
+    {
+     "label": "Toluca: presupuesto de egresos, Cuenta Pública 2025",
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2026/04/Estado-Analitico-del-Ejercicio-de-Presupuesto-Egresos-Clas-Obj-Gasto.pdf"
+    },
+    {
+     "label": "Toluca: presupuesto de egresos, Cuenta Pública 2024",
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2025/04/11-POR-OBJETO-DEL-GASTO_CAPITULO-Y-CONCEPTO.pdf"
+    },
+    {
+     "label": "Toluca: presupuesto de egresos, Cuenta Pública 2023",
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2024/04/Estado-Analitico-del-Ejercicio-del-Presupuesto-de-Egresos-Clasificacio%CC%81n-por-Objeto-del-Gasto.pdf"
+    }
+   ],
+   "chart": {
+    "title": "Pagado en espectáculos cívicos y culturales",
+    "items": [
+     {
+      "label": "2023",
+      "value": 162.137305,
+      "display": "$162.1 M"
+     },
+     {
+      "label": "2024",
+      "value": 31.123473,
+      "display": "$31.1 M"
+     },
+     {
+      "label": "2025",
+      "value": 138.40306,
+      "display": "$138.4 M"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "Espectáculos cívicos y culturales 2025: aprobado 48,175,000.00; modificado 189,852,160.29; pagado 138,403,060.23",
+     "table": true,
+     "page": 7,
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2026/04/Estado-Analitico-del-Ejercicio-de-Presupuesto-Egresos-Clas-Obj-Gasto.pdf"
+    },
+    {
+     "text": "Espectáculos cívicos y culturales 2024: aprobado 82,529,775.00; pagado 31,123,472.70",
+     "table": true,
+     "page": 7,
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2025/04/11-POR-OBJETO-DEL-GASTO_CAPITULO-Y-CONCEPTO.pdf"
+    },
+    {
+     "text": "Espectáculos cívicos y culturales 2023: pagado 162,137,304.61; devengado sin pagar 79,958,961.78",
+     "table": true,
+     "page": 6,
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2024/04/Estado-Analitico-del-Ejercicio-del-Presupuesto-de-Egresos-Clasificacio%CC%81n-por-Objeto-del-Gasto.pdf"
+    },
+    {
+     "text": "Comunicación social 2025: aprobado 36,120,000.00; modificado 78,499,152.14; pagado 33,443,762.94",
+     "table": true,
+     "page": 6,
+     "url": "https://www2.toluca.gob.mx/wp-content/uploads/2026/04/Estado-Analitico-del-Ejercicio-de-Presupuesto-Egresos-Clas-Obj-Gasto.pdf"
+    }
+   ],
+   "estimates": [
+    "$48,175,000",
+    "48 millones",
+    "190",
+    "138"
+   ]
+  },
+  {
+   "slug": "274-compras-sin-contrato-publicado",
+   "date": "2026-12-25",
+   "topic": "Transparencia",
+   "mark": "274 / 0",
+   "title": "Toluca: 274 compras, cero contratos",
+   "description": "Entre 2013 y 2018, el área de compras de Toluca publicó 274 procedimientos en CompraNet. No dejó registrado ni un contrato. Metepec registró 137.",
+   "headline": "Toluca publicó 274 compras en seis años y ni un solo contrato",
+   "lede": "El concurso se anunciaba en el portal nacional. Quién ganó y por cuánto, no quedó en los archivos. Al otro lado de la carretera, Metepec sí lo registraba.",
+   "figures": [
+    {
+     "value": "274",
+     "label": "procedimientos de compra, 2013–2018"
+    },
+    {
+     "value": "0",
+     "label": "contratos registrados"
+    },
+    {
+     "value": "137",
+     "label": "contratos registrados por Metepec"
+    }
+   ],
+   "sections": [
+    {
+     "title": "El final que falta",
+     "text": [
+      "Miracalle cruzó los archivos históricos de CompraNet: los expedientes publicados y los contratos. El área de compras de Toluca abrió 274 procedimientos entre 2013 y 2018. En la lista de contratos no aparece ninguno.",
+      "Las reglas del sistema, vigentes desde 2011, pedían capturar los datos del contrato después del fallo."
+     ]
+    },
+    {
+     "title": "Obras: mejor, pero no mucho",
+     "text": [
+      "El área de obras publicó 132 procedimientos y registró 50 contratos. Sumando las dos áreas, Toluca dejó 406 expedientes y 50 contratos."
+     ]
+    },
+    {
+     "title": "En Metepec fue distinto",
+     "text": [
+      "Con el mismo portal y en los mismos años, el área de compras de Metepec publicó 161 procedimientos y registró 137 contratos."
+     ]
+    },
+    {
+     "title": "La consecuencia",
+     "text": [
+      "Seis años de compras de la capital del estado con más habitantes no se pueden revisar en los datos nacionales: ni precios, ni ganadores, ni repeticiones."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Conserva la ciudad esos contratos en papel?",
+    "¿Por qué nadie completó los registros?",
+    "¿Se pueden publicar ahora?"
+   ],
+   "caveat": "Un concurso puede declararse desierto o cancelarse, y entonces no hay contrato. Eso explica algunos casos, difícilmente los 274. También puede haber contratos publicados en portales estatales que no revisamos.",
+   "sources": [
+    {
+     "label": "CompraNet: expedientes y contratos 2010–2022",
+     "url": "https://comprasmx.buengobierno.gob.mx/datos-abiertos"
+    },
+    {
+     "label": "Reglas de operación de CompraNet, 2011, numeral 25",
+     "url": "https://sidof.segob.gob.mx/notas/docFuente/5198192"
+    }
+   ],
+   "chart": {
+    "title": "Procedimientos y contratos de compras en CompraNet",
+    "items": [
+     {
+      "label": "Toluca: procedimientos",
+      "value": 274,
+      "display": "274"
+     },
+     {
+      "label": "Toluca: contratos",
+      "value": 0,
+      "display": "0"
+     },
+     {
+      "label": "Metepec: procedimientos",
+      "value": 161,
+      "display": "161"
+     },
+     {
+      "label": "Metepec: contratos",
+      "value": 137,
+      "display": "137"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "de-una-a-103-licitaciones",
+   "date": "2026-12-25",
+   "topic": "Transparencia",
+   "mark": "103",
+   "title": "Toluca: de una licitación a 103",
+   "description": "En 2023, Toluca licitó una de 79 obras con dinero federal. En 2025 licitó 103 de 104. Es el cambio más claro que encontramos en sus contratos.",
+   "headline": "La buena noticia: Toluca pasó de licitar una obra a licitar 103",
+   "lede": "No todo son alertas. En dos años, casi todas las obras municipales pagadas con fondos federales dejaron de darse de forma directa o por invitación.",
+   "figures": [
+    {
+     "value": "1 de 79",
+     "label": "obras licitadas en 2023"
+    },
+    {
+     "value": "103 de 104",
+     "label": "en 2025"
+    },
+    {
+     "value": "43 de 43",
+     "label": "en 2026"
+    }
+   ],
+   "sections": [
+    {
+     "title": "El antes",
+     "text": [
+      "En 2022, los 80 contratos que Toluca reportó a Hacienda se dieron directamente o por invitación. En 2023 hubo una licitación entre 79. Los contratos de esos dos años sumaron $630 millones."
+     ]
+    },
+    {
+     "title": "El después",
+     "text": [
+      "En 2025, la ciudad reportó 104 contratos por $405.8 millones: 103 fueron licitaciones públicas. En 2026 van 43, todos licitados, por $279.5 millones."
+     ]
+    },
+    {
+     "title": "Por qué importa",
+     "text": [
+      "En una licitación puede competir cualquiera. En una invitación, la autoridad elige a quién llamar. Metepec, con el mismo tipo de fondos, asignó por invitación nueve de 12 contratos en 2025."
+     ]
+    },
+    {
+     "title": "Lo que falta ver",
+     "text": [
+      "Licitar no garantiza competencia. Los datos de Hacienda no dicen cuántas empresas participaron ni cuántas fueron descartadas. Y otra auditoría encontró documentos fiscales alterados en compras de 2025, incluso en dos licitaciones."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Cuántas empresas compitieron en cada licitación?",
+    "¿Se licitan igual las obras pagadas con dinero propio?",
+    "¿Bajaron los precios?"
+   ],
+   "caveat": "Son los contratos que la ciudad reportó a la Secretaría de Hacienda, con IVA. El tipo de procedimiento es el que capturó el propio municipio. Los de 2026 llegan hasta octubre.",
+   "sources": [
+    {
+     "label": "Secretaría de Hacienda: recursos federales transferidos",
+     "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+    }
+   ],
+   "chart": {
+    "title": "Contratos licitados con fondos federales",
+    "items": [
+     {
+      "label": "2022",
+      "value": 0,
+      "display": "0 de 80"
+     },
+     {
+      "label": "2023",
+      "value": 1,
+      "display": "1 de 79"
+     },
+     {
+      "label": "2024",
+      "value": 15,
+      "display": "15 de 116"
+     },
+     {
+      "label": "2025",
+      "value": 103,
+      "display": "103 de 104"
+     },
+     {
+      "label": "2026",
+      "value": 43,
+      "display": "43 de 43"
+     }
+    ]
+   },
+   "estimates": [
+    "$630 millones"
+   ]
+  },
+  {
+   "slug": "pozo-capultitlan-ocho-dias",
+   "date": "2026-12-25",
+   "topic": "Agua",
+   "mark": "8 días",
+   "title": "Un pozo de 300 metros en ocho días en Toluca",
+   "description": "El contrato del pozo Capultitlán pedía perforar 300 metros, equipar y construir la caseta entre Nochebuena y Año Nuevo. Costó 13.4 millones sin IVA.",
+   "headline": "300 metros en ocho días: el pozo de 13.4 millones que debía hacerse entre Nochebuena y Año Nuevo",
+   "lede": "Perforar 300 metros, instalar bomba y transformador, levantar caseta y barda. Todo entre el 24 y el 31 de diciembre de 2025. El plazo no alcanzó: el mismo día que vencía, el contrato se alargó tres meses.",
+   "figures": [
+    {
+     "value": "$13.4 M",
+     "label": "importe sin IVA"
+    },
+    {
+     "value": "8 días",
+     "label": "plazo original"
+    },
+    {
+     "value": "+90 días",
+     "label": "ampliación firmada el último día"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Una obra completa entre Navidad y Año Nuevo",
+     "text": [
+      "Agua y Saneamiento de Toluca adjudicó el pozo Capultitlán el 23 de diciembre de 2025 por $13,400,917.42. La ficha oficial fija el inicio de la obra al día siguiente, 24 de diciembre, y un «plazo de ejecución en días naturales» de ocho.",
+      "La lista de trabajos no es corta: 300 metros de perforación, ademe y contraademe, equipo de bombeo, transformador, cloración, automatización, videovigilancia, caseta y barda perimetral."
+     ]
+    },
+    {
+     "title": "A otros pozos les dieron 82 días",
+     "text": [
+      "Ese mismo año, el Ayuntamiento contrató cuatro pozos también descritos como perforaciones de 300 metros: Torres Chicas, Carlos Hank, La Estación y La Normal. Compras MX les registra 82 días de plazo y luego una ampliación al 31 de diciembre de 2025. Capultitlán tuvo ocho, por un precio parecido."
+     ]
+    },
+    {
+     "title": "La firma, cinco días después del inicio",
+     "text": [
+      "Según Compras MX, el contrato se firmó el 29 de diciembre de 2025: cinco días después de la fecha de inicio y dos antes de la entrega. El 31 de diciembre se firmó un convenio que movió el final al 31 de marzo de 2026.",
+      "La obra llegó por invitación a cuando menos tres personas, después de que una licitación pública se declarara desierta. El anticipo previsto era de 30%."
+     ]
+    },
+    {
+     "title": "Ya se contaba entre los pozos nuevos",
+     "text": [
+      "El 30 de octubre de 2025, Milenio enlistó a Capultitlán entre los 21 pozos nuevos del plan hídrico de Toluca y lo describió como uno de los que «se realizan» con recursos federales y propios. La invitación para construirlo se publicó seis semanas después, el 12 de diciembre."
+     ]
+    }
+   ],
+   "contracts": [
+    "C-2025-00136922",
+    "C-2025-00102669",
+    "C-2025-00102675",
+    "C-2025-00102677",
+    "C-2025-00102687"
+   ],
+   "dates": [
+    "2025-10-30"
+   ],
+   "questions": [
+    "¿Quién calculó que un pozo de 300 metros podía terminarse en ocho días?",
+    "¿Cuántas empresas presentaron propuesta y por cuánto? La respuesta está en el acta de apertura del expediente.",
+    "¿El pozo ya da agua? No encontramos un anuncio de su entrega."
+   ],
+   "caveat": "La ampliación cambió la fecha, no el precio. Un plazo corto al cierre del año puede responder a las reglas para ejercer recursos federales y no prueba una irregularidad.",
+   "sources": [
+    {
+     "label": "Milenio: los 21 pozos nuevos de Toluca, 30 de octubre de 2025",
+     "url": "https://amp.milenio.com/estados/edomex-piperos-lucran-con-escasez-agua-suben-precios-en-toluca"
+    }
+   ],
+   "chart": {
+    "title": "Ocho días contra 82",
+    "type": "plazos"
+   }
+  },
+  {
+   "slug": "alfenique-la-cuenta-no-sale",
+   "date": "2026-12-25",
+   "topic": "Alfeñique",
+   "mark": "¿3,005 M?",
+   "title": "Alfeñique: la cuenta de los 3,005 millones",
+   "description": "Toluca reporta una derrama de 3,005 millones por el Alfeñique. Con el gasto promedio que publicó su encuesta sale la mitad. Falta conocer el método.",
+   "headline": "La cuenta del Alfeñique no sale: con el gasto de su propia encuesta, los 3,005 millones quedan en la mitad",
+   "lede": "El Ayuntamiento de Toluca presume más de cuatro millones de visitantes y una derrama de 3,005 millones de pesos. Pero el gasto promedio que publicó para el Centro Histórico es de 388 pesos. Multiplicado por cuatro millones de visitantes, da 1,552.",
+   "figures": [
+    {
+     "value": "$3,005 M",
+     "label": "derrama que reportó el Ayuntamiento"
+    },
+    {
+     "value": "$1,552 M",
+     "label": "388 pesos por cuatro millones de visitantes"
+    },
+    {
+     "value": "1,776",
+     "label": "encuestas para calcularla"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Haz la cuenta",
+     "text": [
+      "La derrama se calculó con 1,776 encuestas a alfeñiqueros, restaurantes, comercios, visitantes, mercados y hoteles. El resultado que publicó Milenio llega hasta el último peso: 3,005,013,120.",
+      "AD Noticias reportó el gasto por zona. En el Centro Histórico se contaron más de 3.5 millones de visitantes, con un gasto promedio de 388 pesos. Eso da unos 1,358 millones. Para completar los 3,005 solo con los conciertos, cada uno de sus 649 mil asistentes tendría que haber gastado alrededor de 2,500 pesos, cerca del máximo que registró la encuesta: 2,750."
+     ]
+    },
+    {
+     "title": "El alcalde mencionó otra cifra",
+     "text": [
+      "Al defender el gasto de la feria, el alcalde Ricardo Moreno habló de más de mil millones de pesos de beneficio, según AD Noticias. La cifra oficial es unas tres veces mayor."
+     ]
+    },
+    {
+     "title": "Visitas no son personas",
+     "text": [
+      "Cuatro millones es más de cuatro veces la población de Toluca, que tenía 910,608 habitantes en el Censo de 2020. Quien trabaja en el centro o fue tres fines de semana pudo contarse varias veces.",
+      "En la sesión de Cabildo del 5 de noviembre de 2026, una regidora lo preguntó directamente: cómo calculan esos cuatro millones."
+     ]
+    },
+    {
+     "title": "Cuánto costó la fiesta",
+     "text": [
+      "El alcalde habló de 69 millones en conciertos y arreglos del primer cuadro, y de un total de hasta 73 o 74 millones con Paseo Colón. Faltaba sumar policías y casas de cultura. Ofreció dar la cifra final después de revisarla con Finanzas."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Con qué método se pasó de 1,776 encuestas a 3,005 millones de pesos?",
+    "¿Cuántas personas distintas fueron al Alfeñique?",
+    "¿Cuánto costó la feria con policías y casas de cultura incluidos?"
+   ],
+   "caveat": "El promedio de 388 pesos es solo del Centro Histórico; no encontramos el de los conciertos. La cifra oficial puede incluir hoteles, ventas de los comercios o efectos indirectos. Sin el método publicado no se puede comprobar ni descartar.",
+   "sources": [
+    {
+     "label": "Milenio: derrama y encuestas del Alfeñique 2026",
+     "url": "https://www.milenio.com/comunidad/alfenique-2026-deja-derrama-economica-de-3-mil-mdp-en-toluca"
+    },
+    {
+     "label": "AD Noticias: el costo de la feria",
+     "url": "https://adnoticias.mx/costo-feria-alfenique-2026-toluca/"
+    },
+    {
+     "label": "Sesión de Cabildo del 5 de noviembre: cómo se contaron los visitantes",
+     "url": "https://www.youtube.com/watch?v=LRLKwWA-f38&t=4412s"
+    },
+    {
+     "label": "DataMéxico: población de Toluca en el Censo 2020",
+     "url": "https://www.economia.gob.mx/datamexico/es/profile/geo/toluca"
+    }
+   ],
+   "chart": {
+    "title": "La derrama, según con qué se calcule",
+    "items": [
+     {
+      "label": "Lo que reportó el Ayuntamiento",
+      "value": 3005,
+      "display": "3,005 millones"
+     },
+     {
+      "label": "388 pesos por cuatro millones de visitantes",
+      "value": 1552,
+      "display": "1,552 millones"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "pozos-nuevos-o-reparados",
+   "date": "2026-12-25",
+   "topic": "Agua",
+   "mark": "40.2 M",
+   "title": "¿Pozos nuevos o reparados en Toluca?",
+   "description": "Tres pozos contados como nuevos costaron 40.2 millones. Sus fichas oficiales describen bombas, cables y casetas, no perforaciones de 300 metros.",
+   "headline": "¿Nuevos o reparados? Los tres pozos de 40 millones cuya ficha oficial no menciona perforar",
+   "lede": "San Juan de la Cruz, Barrio Magdalena y Lodo Prieto III figuran entre los pozos nuevos de Toluca. Sus fichas en Compras MX hablan de reparar o reemplazar partes dañadas. Costaron casi lo mismo que otros donde sí había que perforar 300 metros.",
+   "figures": [
+    {
+     "value": "$40.2 M",
+     "label": "por los tres pozos"
+    },
+    {
+     "value": "$34.23",
+     "label": "separan a uno de un pozo de 300 metros"
+    },
+    {
+     "value": "4 veces",
+     "label": "el precio de una rehabilitación con el mismo texto"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Qué dice la ficha",
+     "text": [
+      "Las tres fichas repiten el mismo párrafo: «se reparan o reemplazan partes dañadas del sistema», como la bomba, el cable y el medidor, y se instalan transformador, caseta, cloración y automatización. Ninguna menciona perforar.",
+      "Dos de los títulos traen la contradicción a la vista: «construcción (rehabilitación) de pozo profundo». La partida presupuestal también cambia: los tres están en «mantenimiento y rehabilitación», mientras que los cuatro pozos que sí describen una perforación están en «construcción»."
+     ]
+    },
+    {
+     "title": "El mismo texto, a la cuarta parte",
+     "text": [
+      "Ese párrafo aparece idéntico en la rehabilitación de los pozos Héroes 2ª Sección, por $3,110,756.41, e Infonavit La Crespa, por $3,153,307.09. San Juan de la Cruz costó $13,446,386.32."
+     ]
+    },
+    {
+     "title": "Al precio de uno nuevo",
+     "text": [
+      "El pozo La Estación sí describe una perforación de 300 metros, tubería, bomba, caseta y barda. Costó $13,446,352.09: apenas $34.23 menos que San Juan de la Cruz.",
+      "En octubre de 2025, Milenio enlistó los tres pozos entre los 21 nuevos del plan hídrico de la ciudad."
+     ]
+    }
+   ],
+   "contracts": [
+    "C-2025-00102696",
+    "C-2025-00102703",
+    "C-2025-00102709",
+    "C-2025-00102677",
+    "C-2025-00103159",
+    "C-2025-00103162"
+   ],
+   "groups": [
+    [
+     "C-2025-00102696",
+     "C-2025-00102703",
+     "C-2025-00102709"
+    ]
+   ],
+   "questions": [
+    "¿Se perforaron tres pozos nuevos o se repararon tres que ya existían?",
+    "Si hubo perforación, ¿por qué no aparece en la ficha?",
+    "Si no la hubo, ¿por qué costaron lo mismo que un pozo de 300 metros?"
+   ],
+   "caveat": "La descripción y la partida pudieron capturarse mal. El catálogo de conceptos y los planos, que no revisamos, dirían qué se contrató en realidad.",
+   "sources": [
+    {
+     "label": "Milenio: los 21 pozos nuevos de Toluca, 30 de octubre de 2025",
+     "url": "https://amp.milenio.com/estados/edomex-piperos-lucran-con-escasez-agua-suben-precios-en-toluca"
+    }
+   ],
+   "chart": {
+    "title": "Cuánto costó cada pozo",
+    "type": "montos"
+   }
+  },
+  {
+   "slug": "obras-2026-sin-firma",
+   "date": "2026-12-25",
+   "topic": "Obra pública",
+   "mark": "82.5 M",
+   "title": "82 millones sin firma registrada en Toluca",
+   "description": "Cuatro de las cinco obras que Toluca adjudicó en Compras MX en 2026 no tienen fecha de firma. El plazo de la más cara venció el 20 de diciembre.",
+   "headline": "Venció el plazo de la obra de 43 millones y su firma no aparece en Compras MX",
+   "lede": "El colector Las Jaras cuesta 43.1 millones y debía terminar el 20 de diciembre de 2026. Cinco días después, el portal federal no registra cuándo se firmó el contrato ni una ampliación. Otras tres obras tampoco tienen firma registrada y vencen el 31 de diciembre.",
+   "figures": [
+    {
+     "value": "$82.5 M",
+     "label": "en cuatro obras sin fecha de firma"
+    },
+    {
+     "value": "4 de 5",
+     "label": "contratos de 2026 en esa situación"
+    },
+    {
+     "value": "20 dic",
+     "label": "venció la más cara"
+    }
+   ],
+   "sections": [
+    {
+     "title": "La obra más grande del archivo",
+     "text": [
+      "Las Jaras es un colector de aguas residuales en Barranca Grande. Se adjudicó el 6 de agosto de 2026 a Construcciones Pereira por $43,077,504.52, el mayor de los 33 contratos de Toluca que hemos encontrado en Compras MX.",
+      "La convocatoria estimaba la firma para el 7 de agosto de 2026 y daba 133 días para construir. En los datos abiertos descargados el 25 de diciembre de 2026, el espacio de la fecha de firma sigue vacío."
+     ]
+    },
+    {
+     "title": "Tres más vencen con el año",
+     "text": [
+      "El drenaje de la calle Corredores, en Cacalomacán, cuesta $27,877,577.25. El equipamiento del pozo San Juan Tilapa, $7,288,790.52. Otra red de drenaje, $4,221,733.13. Las tres terminan el 31 de diciembre de 2026 y ninguna tiene firma registrada.",
+      "La única obra de 2026 con ese dato es el pozo Real de San Pablo: empezó el 10 de agosto de 2026 y la firma aparece con fecha del 1 de octubre de 2026."
+     ]
+    },
+    {
+     "title": "Ya había pasado",
+     "text": [
+      "Las doce obras que el Ayuntamiento adjudicó en septiembre de 2025 aparecieron firmadas más de dos meses después de su fecha de inicio. El registro puede llegar tarde también esta vez."
+     ]
+    }
+   ],
+   "contracts": [
+    "C-2026-00076844",
+    "C-2026-00084034",
+    "C-2026-00088754",
+    "C-2026-00084037"
+   ],
+   "dates": [
+    "2026-08-07",
+    "2026-12-25",
+    "2026-10-01"
+   ],
+   "questions": [
+    "¿Los cuatro contratos ya están firmados?",
+    "¿Terminó el colector Las Jaras? Si no, ¿hasta cuándo se amplió?",
+    "¿Se entregaron anticipos o pagos antes de publicar la firma?"
+   ],
+   "caveat": "Que la fecha no aparezca no prueba que falte el contrato. En todo el país, solo 564 de los 1,112 contratos de obra adjudicados en agosto y septiembre de 2026 tienen fecha de firma en el mismo archivo.",
+   "sources": [],
+   "pending": [
+    "C-2026-00076844",
+    "C-2026-00084034",
+    "C-2026-00088754",
+    "C-2026-00084037"
+   ],
+   "chart": {
+    "title": "Plazos de 2026 y firmas registradas",
+    "type": "plazos"
+   }
+  },
+  {
+   "slug": "cempasuchil-cuatro-millones",
+   "date": "2026-12-25",
+   "topic": "Alfeñique",
+   "mark": "768 mil",
+   "title": "Cempasúchil en Toluca: 4 millones y 768 mil",
+   "description": "Una regidora calculó 222 pesos por maceta. El alcalde mostró una factura de 30.72 pesos por planta. La factura no explica en qué se fue el resto.",
+   "headline": "El cempasúchil de los cuatro millones: el alcalde mostró una factura de 768 mil y falta desglosar el resto",
+   "lede": "Una regidora sacó la cuenta en plena sesión: 222 pesos por maceta. El alcalde Ricardo Moreno respondió con una factura de 25 mil plantas a 30.72 pesos. La flor costó menos, pero no encontramos el desglose de más de tres millones.",
+   "figures": [
+    {
+     "value": "$222",
+     "label": "por maceta, según la regidora"
+    },
+    {
+     "value": "$30.72",
+     "label": "por planta, según la factura"
+    },
+    {
+     "value": "$3.2 M",
+     "label": "de diferencia; no vimos el desglose"
+    }
+   ],
+   "sections": [
+    {
+     "title": "De dónde salen los 222 pesos",
+     "text": [
+      "En la sesión de Cabildo del 5 de noviembre de 2026, la regidora Shantall Zepeda, del PRI, le reclamó al alcalde haber dicho un día antes que se gastaron cuatro millones en 18 mil macetas. La división da 222 pesos por pieza. Después pidió desglosar cuánto fue para plantas y cuánto para otros trabajos, según Diario Evolución."
+     ]
+    },
+    {
+     "title": "La respuesta del alcalde",
+     "text": [
+      "Moreno contestó que no dijo eso. Según los subtítulos de la grabación, habló de entre cuatro y cinco millones para todo lo que se hizo fuera del primer cuadro: el arreglo de Paseo Colón, conciertos y actividades en la Alameda.",
+      "Días después publicó dos facturas, que reporta Edoméx Ahora. La del 15 de octubre de 2026 ampara 25 mil plantas a 30.72 pesos: 768 mil en total. La de 2023, del gobierno anterior, ampara 20 mil plantas a 38.40 pesos, también 768 mil."
+     ]
+    },
+    {
+     "title": "Lo que la factura no aclara",
+     "text": [
+      "Entre los 768 mil de la factura y los cuatro millones hay 3.2 millones de los que no encontramos comprobante. Tampoco cuadran las piezas: se habló de 18 mil macetas y la factura dice 25 mil plantas.",
+      "Sobre el precio, el alcalde dijo en la sesión que la flor anda entre 8 y 10 pesos al final de la temporada y que al principio cuesta más. La factura es de mediados de octubre y marca 30.72. La cobertura que revisamos no dice de qué tamaño eran las plantas ni si el precio incluía la entrega."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿En qué se gastaron los otros 3.2 millones y a quién se pagaron?",
+    "¿Fueron 18 mil macetas o 25 mil plantas?",
+    "¿Qué incluía el precio de 30.72 pesos?"
+   ],
+   "caveat": "Los cuatro millones son una cifra dicha en sesión, no un contrato que hayamos visto. No consultamos las facturas originales, solo lo que publicó la prensa.",
+   "sources": [
+    {
+     "label": "Sesión de Cabildo del 5 de noviembre: el reclamo",
+     "url": "https://www.youtube.com/watch?v=LRLKwWA-f38&t=4347s"
+    },
+    {
+     "label": "Sesión de Cabildo del 5 de noviembre: la respuesta del alcalde",
+     "url": "https://www.youtube.com/watch?v=LRLKwWA-f38&t=4532s"
+    },
+    {
+     "label": "Edoméx Ahora: las facturas que mostró Ricardo Moreno",
+     "url": "https://edomexahora.com/2026/11/14/ricardo-moreno-facturas-cempasuchil-toluca-precio/"
+    },
+    {
+     "label": "Diario Evolución: la regidora pide el desglose",
+     "url": "https://www.diarioevolucion.com.mx/exigen-desglose-a-ricardo-moreno-por-pago-de-222-pesos-por-cada-maceta-de-cempasuchi-gasto-4-mdp/"
+    }
+   ],
+   "chart": {
+    "title": "Cuánto cuesta una flor de cempasúchil",
+    "items": [
+     {
+      "label": "Cálculo de la regidora",
+      "value": 222,
+      "display": "222 pesos"
+     },
+     {
+      "label": "Factura de 2023",
+      "value": 38.4,
+      "display": "38.40 pesos"
+     },
+     {
+      "label": "Factura de 2026",
+      "value": 30.72,
+      "display": "30.72 pesos"
+     },
+     {
+      "label": "Mercado al final de la temporada, según el alcalde",
+      "value": 10,
+      "display": "8 a 10 pesos"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "obra-en-septiembre-firma-en-noviembre",
+   "date": "2026-12-25",
+   "topic": "Obra pública",
+   "mark": "77 días",
+   "title": "Toluca: obra en septiembre, firma en noviembre",
+   "description": "Doce contratos por 111.7 millones aparecen firmados más de dos meses después de iniciar. Las ampliaciones se firmaron ya vencidas, según Compras MX.",
+   "headline": "Obra en septiembre, firma en noviembre: el papeleo tardío de 111.7 millones en Toluca",
+   "lede": "Doce obras debían arrancar en septiembre de 2025. Sus contratos aparecen firmados a finales de noviembre, cuando a casi todas les quedaba menos de una semana de plazo. Una ya había vencido.",
+   "figures": [
+    {
+     "value": "$111.7 M",
+     "label": "en doce contratos"
+    },
+    {
+     "value": "68 a 77",
+     "label": "días entre el inicio y la firma"
+    },
+    {
+     "value": "11",
+     "label": "ampliaciones firmadas ya vencidas"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Casi todo el plazo sin firma",
+     "text": [
+      "Los contratos fijan el inicio el 8 de septiembre de 2025 o el 15 de septiembre de 2025. Las convocatorias estimaban la firma para esos mismos días. Compras MX registra otra cosa: 22 de noviembre de 2025 y 24 de noviembre de 2025.",
+      "Once de las obras terminaban el 28 de noviembre de 2025. El tanque El Calvario debía estar listo el 7 de octubre de 2025: su contrato, por $5,561,723.92, aparece firmado 46 días después de vencer."
+     ]
+    },
+    {
+     "title": "Una prórroga para un plazo que ya no existía",
+     "text": [
+      "Once contratos se ampliaron al 31 de diciembre de 2025. Los convenios que autorizan esa fecha aparecen firmados el 23 de febrero de 2026 y el 24 de febrero de 2026, casi ocho semanas después del nuevo vencimiento."
+     ]
+    },
+    {
+     "title": "También en el organismo de agua",
+     "text": [
+      "La línea de conducción del pozo Torres Chicas, de $1,050,388.49, debía hacerse del 29 al 31 de diciembre de 2025. La firma registrada es del 16 de enero de 2026 y no aparece una ampliación."
+     ]
+    }
+   ],
+   "contracts": [
+    "C-2025-00102711",
+    "C-2025-00137955",
+    "C-2025-00102669",
+    "C-2025-00102675",
+    "C-2025-00102677",
+    "C-2025-00102687",
+    "C-2025-00102696",
+    "C-2025-00102703",
+    "C-2025-00102709",
+    "C-2025-00103159",
+    "C-2025-00103162",
+    "C-2025-00103166",
+    "C-2025-00103171"
+   ],
+   "groups": [
+    [
+     "C-2025-00102711",
+     "C-2025-00102669",
+     "C-2025-00102675",
+     "C-2025-00102677",
+     "C-2025-00102687",
+     "C-2025-00102696",
+     "C-2025-00102703",
+     "C-2025-00102709",
+     "C-2025-00103159",
+     "C-2025-00103162",
+     "C-2025-00103166",
+     "C-2025-00103171"
+    ]
+   ],
+   "questions": [
+    "¿Las obras empezaron en septiembre sin contrato firmado?",
+    "¿Se pagó algo antes de noviembre? ¿Con qué documento?",
+    "¿Qué amparó los trabajos entre el 1 de enero y la firma de los convenios?"
+   ],
+   "caveat": "Las fechas son las que registra Compras MX. Varias firmas aparecen con minutos de diferencia y en sábado, así que pueden indicar cuándo se capturó el documento y no cuándo se firmó en papel.",
+   "sources": [],
+   "chart": {
+    "title": "Cuándo empezó cada obra y cuándo aparece la firma",
+    "type": "plazos"
+   }
+  },
+  {
+   "slug": "real-de-san-pablo-dos-contratos",
+   "date": "2026-12-25",
+   "topic": "Agua",
+   "mark": "x2",
+   "title": "Un pozo de Toluca con dos contratos",
+   "description": "La rehabilitación del pozo Real de San Pablo se contrató en diciembre de 2025 y otra vez en agosto de 2026. Entre las dos suman 6.1 millones.",
+   "headline": "Un pozo, dos contratos en ocho meses: rehabilitar Real de San Pablo ya suma 6.1 millones",
+   "lede": "Mismo pozo, mismo título de contrato, dos dependencias y dos empresas. El segundo contrato se licitó menos de cuatro meses después de la fecha en que debía terminar el primero.",
+   "figures": [
+    {
+     "value": "2",
+     "label": "contratos con el mismo título"
+    },
+    {
+     "value": "$6.1 M",
+     "label": "entre los dos, sin IVA"
+    },
+    {
+     "value": "4 meses",
+     "label": "del final de uno a la convocatoria del otro"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Primera vuelta: diciembre",
+     "text": [
+      "Agua y Saneamiento de Toluca adjudicó la «Rehabilitación del pozo Real de San Pablo» el 17 de diciembre de 2025 a la constructora Aztlan, por $2,977,473.87. Tenía 13 días. El plazo se amplió al 31 de marzo de 2026."
+     ]
+    },
+    {
+     "title": "Segunda vuelta: agosto",
+     "text": [
+      "El 21 de julio de 2026 el Ayuntamiento publicó otra licitación con el mismo título. La ganó Hidráulica Moderna el 6 de agosto de 2026, por $3,167,683.04, con entrega el 20 de diciembre de 2026.",
+      "Esta vez la ficha detalla los trabajos: desmontar el equipo existente, videograbar el pozo, encamisar hasta 250 metros, limpiar y colocar una bomba nueva. Juntos, los contratos suman $6,145,156.91."
+     ]
+    },
+    {
+     "title": "La ficha que no explica",
+     "text": [
+      "El primer contrato no dice qué se iba a hacer: su descripción solo repite el nombre del pozo. Sin ese detalle no se puede saber si la segunda obra completa la primera o la repite."
+     ]
+    }
+   ],
+   "contracts": [
+    "C-2025-00134190",
+    "C-2026-00076838"
+   ],
+   "questions": [
+    "¿Qué se le hizo al pozo con el primer contrato?",
+    "¿Se instaló una bomba en 2025 y otra en 2026?",
+    "¿El pozo dio agua entre una obra y la otra?"
+   ],
+   "caveat": "Pueden ser dos etapas distintas de un mismo proyecto. El título es igual, pero el alcance del primero no está publicado en la ficha.",
+   "sources": [],
+   "chart": {
+    "title": "Dos contratos para el mismo pozo",
+    "type": "plazos"
+   }
+  },
+  {
+   "slug": "carrera-de-diciembre",
+   "date": "2026-12-25",
+   "topic": "Agua",
+   "mark": "58.4 M",
+   "title": "La carrera de diciembre: 58 millones en agua",
+   "description": "El organismo de agua de Toluca adjudicó 16 contratos entre el 11 y el 27 de diciembre de 2025. Todos vencían el 31. A una obra le dieron tres días.",
+   "headline": "16 contratos, 58 millones y un solo vencimiento: la carrera de fin de año en el agua de Toluca",
+   "lede": "En 17 días, Agua y Saneamiento de Toluca adjudicó 16 contratos. Todos debían terminar el 31 de diciembre de 2025. A la última obra le dieron tres días.",
+   "figures": [
+    {
+     "value": "16",
+     "label": "contratos en 17 días"
+    },
+    {
+     "value": "$58.4 M",
+     "label": "en total, sin IVA"
+    },
+    {
+     "value": "3 días",
+     "label": "el plazo más corto"
+    }
+   ],
+   "sections": [
+    {
+     "title": "El reloj corría para todos",
+     "text": [
+      "Entre el 11 y el 27 de diciembre de 2025 se adjudicaron pozos, colectores, redes de drenaje, equipos de bombeo y un estudio técnico. Suman $58,373,578.87.",
+      "Los plazos se fueron encogiendo: 17 días para los dos primeros contratos, 13 para los del 17 de diciembre, 9 para los del 22, luego 8 y 6. El último, una línea de conducción para el pozo Torres Chicas adjudicada el 27 de diciembre, tuvo tres."
+     ]
+    },
+    {
+     "title": "Siete se ampliaron",
+     "text": [
+      "Siete contratos tienen un convenio que llevó la entrega al 31 de marzo de 2026. Los otros nueve no registran ampliación, así que en papel debieron terminar antes de Año Nuevo."
+     ]
+    },
+    {
+     "title": "La mitad fue adjudicación directa",
+     "text": [
+      "Ocho contratos se dieron por adjudicación directa, cuatro por invitación a cuando menos tres personas y cuatro por licitación pública. Quince de las 16 fichas prevén un anticipo de 30%."
+     ]
+    },
+    {
+     "title": "Una pista: la ley que apura el gasto",
+     "text": [
+      "La Ley de Disciplina Financiera ordena devolver a la Federación las transferencias etiquetadas que no se hayan devengado al 31 de diciembre. Las que ya están comprometidas se pueden pagar durante el primer trimestre. Las ampliaciones vencen justo el último día de ese trimestre.",
+      "Los contratos citan dos programas federales, el de devolución de derechos y el de saneamiento. Que esa regla explique la prisa es una hipótesis nuestra; el expediente no lo dice."
+     ]
+    }
+   ],
+   "contracts": [
+    "C-2025-00131975",
+    "C-2025-00131970",
+    "C-2025-00134190",
+    "C-2025-00134192",
+    "C-2025-00134194",
+    "C-2025-00134196",
+    "C-2025-00134193",
+    "C-2025-00134195",
+    "C-2025-00136327",
+    "C-2025-00136325",
+    "C-2025-00136329",
+    "C-2025-00136922",
+    "C-2025-00136825",
+    "C-2025-00137469",
+    "C-2025-00137461",
+    "C-2025-00137955"
+   ],
+   "questions": [
+    "¿Las nueve obras sin ampliación se terminaron de verdad el 31 de diciembre?",
+    "¿Por qué se contrató en diciembre lo que se pudo licitar meses antes?",
+    "¿Qué contratos se habrían perdido sin ejercer el dinero a tiempo?"
+   ],
+   "caveat": "Compras MX puede no mostrar todas las ampliaciones. Contratar al cierre del año es legal y común en programas federales.",
+   "sources": [
+    {
+     "label": "Ley de Disciplina Financiera, artículo 17",
+     "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LDFEFM.pdf"
+    }
+   ],
+   "chart": {
+    "title": "Dieciséis plazos con el mismo final",
+    "type": "plazos"
+   }
+  },
+  {
+   "slug": "estudio-de-drenaje-nueve-dias",
+   "date": "2026-12-25",
+   "topic": "Agua",
+   "mark": "9 días",
+   "title": "6.4 millones por un estudio de nueve días",
+   "description": "Toluca contrató un estudio de sus colectores principales con entrega entre el 23 y el 31 de diciembre de 2025. No registra ampliación ni resultados.",
+   "headline": "6.4 millones por estudiar el drenaje de Toluca en nueve días, con Navidad en medio",
+   "lede": "Medir caudales, ubicar zonas de inundación, revisar el estado de los colectores y diseñar soluciones. El plazo: del 23 al 31 de diciembre de 2025.",
+   "figures": [
+    {
+     "value": "$6.4 M",
+     "label": "importe sin IVA"
+    },
+    {
+     "value": "9 días",
+     "label": "plazo, con Navidad incluida"
+    },
+    {
+     "value": "$711 mil",
+     "label": "por día de plazo"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Qué se compró",
+     "text": [
+      "El contrato pide evaluar el comportamiento hidráulico y el estado estructural de los colectores principales de la zona urbana. Incluye análisis de caudales, velocidad de flujo, riesgo de inundación y diseño de soluciones.",
+      "Se adjudicó por licitación pública el 22 de diciembre de 2025 a Desarrolladora de Infraestructura Amilco, por $6,399,261.66."
+     ]
+    },
+    {
+     "title": "Cinco días después de firmar",
+     "text": [
+      "La obra intelectual empezaba el 23 de diciembre de 2025. La firma aparece el 26 de diciembre de 2025 y la entrega era el 31 de diciembre de 2025. A diferencia de otros siete contratos de ese mes, no tiene una ampliación registrada."
+     ]
+    },
+    {
+     "title": "El documento que debería existir",
+     "text": [
+      "Si se entregó, Toluca tiene desde hace un año un diagnóstico de su drenaje. No lo encontramos publicado. Serviría para saber qué colonias corren más riesgo y si las obras contratadas en 2026 responden a esa lista."
+     ]
+    }
+   ],
+   "contracts": [
+    "C-2025-00136327"
+   ],
+   "questions": [
+    "¿Dónde está el estudio?",
+    "¿Cuántas mediciones se hicieron y en qué fechas?",
+    "¿El colector Las Jaras y el drenaje de Cacalomacán salieron de ese diagnóstico?"
+   ],
+   "caveat": "El trabajo de campo pudo aprovechar mediciones previas y la ampliación pudo no publicarse. El plazo por sí solo no demuestra que el estudio esté mal hecho.",
+   "sources": [],
+   "estimates": [
+    "$711 mil"
+   ],
+   "chart": {
+    "title": "El plazo del estudio",
+    "type": "plazos"
+   }
+  }
+ ]
+}

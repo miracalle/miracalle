@@ -1,0 +1,66 @@
+{
+  "schema": "cabildo-session.v1",
+  "videoId": "N5MoZSme-lc",
+  "sourceUrl": "https://www.youtube.com/watch?v=N5MoZSme-lc",
+  "municipio": "Metepec",
+  "title": "Nonagésima Cuarta Sesión Ordinaria de Cabildo del Ayuntamiento de Metepec",
+  "type": "ordinaria",
+  "sessionNumber": 94,
+  "date": "2026-12-03",
+  "durationMin": 14.2,
+  "agendaPoints": null,
+  "votes": [
+    {
+      "t": 301,
+      "outcome": "unanimidad",
+      "context": "presidencia. Elio Campirán a favor. El encargado de despacho de presidencia el orden del día ha sido aprobado por unanimidad de votos sustanciando de este modo el tercer punto del mismo. Para atender el cuarto punto del"
+    },
+    {
+      "t": 361,
+      "outcome": "unanimidad",
+      "context": "Campirán a favor. Encargado de despacho de presidencia la omisión de la lectura del acta referida ha sido aprobada por unanimidad de de Le pido al primer regidor y secretario esta sesión someta a consideración el contenido del"
+    },
+    {
+      "t": 418,
+      "outcome": "unanimidad",
+      "context": "de presidencia. Elio Campirán a favor. Traigo a despacho de presidencia el contenido del acta ha sido aprobado por unanimidad de votos sustanciando así el cuarto punto del orden del día. Para desahogar el quinto punto del"
+    },
+    {
+      "t": 479,
+      "outcome": "unanimidad",
+      "context": "a despacho de presidencia. Elio Campirán a favor. Señor encargado de despacho de presidencia ha sido aprobada por unanimidad de votos la omisión de lectura del informe relativo a los asuntos laborales del Ayuntamiento de"
+    },
+    {
+      "t": 597,
+      "outcome": "unanimidad",
+      "context": "despacho de presidencia. Elio Campirán, a favor. Señor encargado de despacho de presidencia, ha sido aprobada por unanimidad de votos las ocho licencias excluyendo las la quinta y la séptima. Ahora le solicito emitir su"
+    },
+    {
+      "t": 644,
+      "outcome": "mayoria",
+      "context": "despacho de presidencia. Elio Campirán, a favor. Secretario encargado de despacho de presidencia. Ha sido aprobada por mayoría de votos la licencia número cinco quedan eh y ahora pongo a consideración de ustedes a votación la"
+    },
+    {
+      "t": 684,
+      "outcome": "mayoria",
+      "context": "despacho de presidencia. Elio Campirán, a favor. Secretario encargado de despacho de presidencia. Ha sido aprobada por mayoría de votos la licencia siete, quedando sustanciado el sexto punto del orden del día. Para desahogar"
+    },
+    {
+      "t": 743,
+      "outcome": "unanimidad",
+      "context": "de despacho de presidencia. Elio Campirán, a favor. El encargado de despacho de presidencia ha sido aprobada por unanimidad de votos la omisión de lectura del informe que nos ocupa, quedando sustanciado así el séptimo"
+    },
+    {
+      "t": 801,
+      "outcome": "unanimidad",
+      "context": "de despacho de presidencia. Elio Campirán, a favor. El encargado de despacho de presidencia ha sido aprobada por unanimidad de votos la omisión de lectura del informe en comento, quedando sustanciado así el octavo punto"
+    }
+  ],
+  "money": [],
+  "topics": {
+    "laboral": 3
+  },
+  "transcriptChars": 14537,
+  "fetchedAt": "2026-12-26T00:18:07+00:00",
+  "provenance": "youtube auto-caption (es), fetched via youtube-transcript-api"
+}

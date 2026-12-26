@@ -1,0 +1,1196 @@
+{
+ "names": {
+  "C-2024-00044101": "Operación, licitación de 2024",
+  "C-2024-00112570": "Seguro 2024–2025",
+  "C-2024-00150204": "Alumbrado, etapa 1 (2024)",
+  "C-2024-00150209": "Alumbrado, etapa 2 (2024)",
+  "C-2024-00150224": "Alumbrado, etapa 3 (2024)",
+  "C-2024-00150236": "Alumbrado, etapa 4 (2024)",
+  "C-2024-00150243": "Alumbrado, etapa 5 (2024)",
+  "C-2025-00006673": "Transporte de la Secretaría de Bienestar",
+  "C-2025-00066369": "Uniformes de la Marina",
+  "C-2025-00101414": "Etapa 1 (2025)",
+  "C-2025-00106146": "Calle Tecnológico (2024)",
+  "C-2025-00107800": "Basura (2025)",
+  "C-2025-00107873": "Caminos rurales (2025)",
+  "C-2025-00107924": "Alumbrado (2025)",
+  "C-2025-00107959": "Red eléctrica (2025)",
+  "C-2025-00113111": "Etapa 2 (2025)",
+  "C-2025-00116689": "Seguro 2025–2026",
+  "C-2025-00119915": "Alumbrado rural, etapa 1 (2025)",
+  "C-2025-00120251": "Alumbrado rural, etapa 2 (2025)",
+  "C-2025-00120697": "Alumbrado rural, etapa 3 (2025)",
+  "C-2025-00120728": "Alumbrado rural, etapa 4 (2025)",
+  "C-2025-00120751": "Alumbrado rural, etapa 5 (2025)",
+  "C-2025-00120790": "Alumbrado rural, etapa 6 (2025)",
+  "C-2025-00120817": "Alumbrado rural, etapa 7 (2025)",
+  "C-2025-00126336": "Etapa 3 (2025)",
+  "C-2025-00137963": "Manuel Acuña, 94.25 m (2025)",
+  "C-2025-00137965": "Manuel Acuña, 97.70 m (2025)",
+  "C-2025-00138222": "Vicente Suárez, 114.60 m (2025)",
+  "C-2025-00138251": "Etapa 4",
+  "C-2025-00138927": "Calle Juan de Tolosa",
+  "C-2025-00139292": "Calle Nogal",
+  "C-2025-00139809": "Calle Henry Hertz",
+  "C-2026-00005834": "Servicios de salud de Puebla",
+  "C-2026-00006813": "Etapa 5",
+  "C-2026-00008660": "Operación, sin concurso",
+  "C-2026-00017658": "Alumbrado (2026)",
+  "C-2026-00017659": "Basura (2026)",
+  "C-2026-00023421": "Caminos rurales (2026)",
+  "C-2026-00023422": "Red eléctrica (2026)",
+  "C-2026-00046753": "Operación, licitación de 2026",
+  "C-2026-00088374": "Etapa 1 (2026)",
+  "C-2026-00097807": "Abarrotes de Alimentación para el Bienestar",
+  "C-2026-00098290": "Etapa 2 (2026)",
+  "C-2026-00100714": "Seguro 2026–2027",
+  "C-2026-00107030": "Etapa 3 (2026)",
+  "C-2026-00107127": "Difusión del sistema portuario",
+  "C-2026-00107373": "Manuel Acuña, 94.25 m (2026)",
+  "C-2026-00107376": "Manuel Acuña, 97.70 m (2026)",
+  "C-2026-00107388": "Vicente Suárez, 114.60 m (2026)",
+  "C-2026-00111800": "Mantenimiento de 20 trenes",
+  "C-2026-00115981": "Camino a La Carreta Uno",
+  "C-2026-00115990": "Camino a Guadalupe Victoria",
+  "C-2026-00116003": "Camino a Palos Blancos",
+  "C-2026-00116010": "Camino a Plan del Alazán",
+  "C-2026-00116016": "Camino a San Lorenzo"
+ },
+ "articles": [
+  {
+   "slug": "57-mil-contratos-publicados-tarde",
+   "date": "2026-12-25",
+   "topic": "Transparencia",
+   "mark": "57 mil",
+   "title": "57 mil contratos publicados cuando ya acabaron",
+   "description": "Uno de cada seis contratos en Compras MX se publicó después de su última fecha: víveres, medicinas, uniformes y obras por 38 mil millones de pesos.",
+   "headline": "57 mil contratos públicos salieron a la luz cuando ya habían terminado",
+   "lede": "Víveres, medicinas, uniformes, publicidad. Entre 2024 y 2026, uno de cada seis contratos de Compras MX se publicó después de su última fecha. Quien quisiera vigilarlos llegó tarde.",
+   "figures": [
+    {
+     "value": "57,185",
+     "label": "contratos publicados después de terminar"
+    },
+    {
+     "value": "$38,375 M",
+     "label": "importe registrado, sin IVA"
+    },
+    {
+     "value": "47 días",
+     "label": "retraso típico tras la fecha final"
+    }
+   ],
+   "sections": [
+    {
+     "title": "El contrato de mil millones que tardó 434 días",
+     "text": [
+      "Alimentación para el Bienestar compró abarrotes por $1,104,652,390.70. El contrato corrió del 28 de julio de 2025 al 7 de agosto de 2025. En Compras MX apareció el 15 de octubre de 2026, con 434 días de retraso.",
+      "Los servicios de salud de Puebla contrataron $175,085,731.35 con vigencia del 31 de diciembre de 2024 al 8 de enero de 2025. La publicación llegó el 22 de enero de 2026."
+     ]
+    },
+    {
+     "title": "Quién publica tarde",
+     "text": [
+      "Alimentación para el Bienestar concentra más de la mitad: 31,637 de sus 45,633 contratos se publicaron cuando ya habían terminado. En el IMSS fueron 7,880 de 75,563. En el INDAABIN, 5,489 de 6,527.",
+      "La lista incluye uniformes de la Marina por $316,357,913.00, publicados diez días después de vencer el plazo, y una campaña de difusión de los puertos por $258,620,069.00, publicada casi dos meses después de su último día."
+     ]
+    },
+    {
+     "title": "Casi todos se dieron sin concurso",
+     "text": [
+      "De los 57,185 contratos, 57,076 fueron adjudicaciones directas. Una licitación se anuncia antes de escoger al ganador. En una adjudicación directa, la publicación puede ser la primera noticia que recibe el público.",
+      "El retraso va de unos días a más de un año: 33,536 contratos tardaron más de 30 días, 8,422 más de 180 y 1,494 más de 365."
+     ]
+    },
+    {
+     "title": "La regla pedía cinco días",
+     "text": [
+      "El acuerdo de 2011 que fijó las reglas de CompraNet dice que los contratos «deberán reportarse, a más tardar dentro de los 5 días hábiles posteriores al fallo». CompraNet es la antecesora de Compras MX.",
+      "La ley de adquisiciones cambió en abril de 2025 y su reglamento en diciembre. En esos textos no encontramos un plazo equivalente para publicar adjudicaciones directas."
+     ]
+    },
+    {
+     "title": "El más grande puede ser un tope, no un gasto",
+     "text": [
+      "El mayor importe de la lista es de la Secretaría de Bienestar: $3,641,577,670.08 por arrendar transporte durante 2024. Vencía el 31 de diciembre de 2024 y se publicó en enero de 2025. Se adjudicó «por montos máximos», así que el importe podría no ser lo que se pagó. Sin ese contrato, el total baja a 34,734 millones."
+     ]
+    }
+   ],
+   "contracts": [
+    "C-2026-00097807",
+    "C-2026-00005834",
+    "C-2025-00066369",
+    "C-2026-00107127",
+    "C-2025-00006673"
+   ],
+   "questions": [
+    "¿Por qué un contrato de mil millones de pesos tardó más de un año en publicarse?",
+    "¿Quién revisa que cada institución publique a tiempo y qué pasa cuando no lo hace?",
+    "¿Qué plazo rige hoy para publicar una adjudicación directa?"
+   ],
+   "caveat": "Comparamos la fecha de publicación con la última fecha del contrato, ampliaciones incluidas, y solo contamos diferencias de más de un día. Muchas son compras cortas: 51,091 duraron 30 días o menos. Publicar tarde no prueba que la compra fuera indebida. Revisamos 60 fichas oficiales, entre ellas las 24 más grandes, y en todas coincidieron las fechas y el importe.",
+   "sources": [
+    {
+     "label": "Acuerdo de CompraNet de 2011, numeral 25",
+     "url": "https://sidof.segob.gob.mx/notas/docFuente/5198192"
+    },
+    {
+     "label": "Ley de Adquisiciones, 16 de abril de 2025",
+     "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAASSP.pdf"
+    },
+    {
+     "label": "Reglamento de la Ley de Adquisiciones, 18 de diciembre de 2025",
+     "url": "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LAASSP_orig_18dic25.doc"
+    }
+   ],
+   "chart": {
+    "title": "Contratos publicados después de terminar",
+    "items": [
+     {
+      "label": "Alimentación para el Bienestar",
+      "value": 31637,
+      "display": "31,637",
+      "detail": "69% de los 45,633 que publicó"
+     },
+     {
+      "label": "IMSS",
+      "value": 7880,
+      "display": "7,880",
+      "detail": "10% de los 75,563 que publicó"
+     },
+     {
+      "label": "Instituto de Administración y Avalúos (INDAABIN)",
+      "value": 5489,
+      "display": "5,489",
+      "detail": "84% de los 6,527 que publicó"
+     },
+     {
+      "label": "ISSSTE",
+      "value": 3125,
+      "display": "3,125",
+      "detail": "18% de los 17,152 que publicó"
+     },
+     {
+      "label": "Impresora y Encuadernadora Progreso",
+      "value": 1286,
+      "display": "1,286",
+      "detail": "61% de los 2,123 que publicó"
+     },
+     {
+      "label": "Talleres Gráficos de México",
+      "value": 617,
+      "display": "617",
+      "detail": "74% de los 830 que publicó"
+     },
+     {
+      "label": "Secretaría de Marina",
+      "value": 390,
+      "display": "390",
+      "detail": "12% de los 3,205 que publicó"
+     },
+     {
+      "label": "Secretaría de Bienestar",
+      "value": 209,
+      "display": "209",
+      "detail": "7% de los 3,073 que publicó"
+     }
+    ]
+   },
+   "estimates": [
+    "34,734 millones"
+   ]
+  },
+  {
+   "slug": "san-fernando-justo-bajo-el-tope",
+   "date": "2026-12-25",
+   "topic": "Obra pública",
+   "mark": "$499 mil",
+   "title": "San Fernando: cinco obras justo bajo el tope",
+   "description": "El 22 de diciembre, San Fernando, Tamaulipas, adjudicó cinco obras sin concurso. A cada una le faltaron menos de 1,700 pesos para llegar al tope.",
+   "headline": "Cinco obras el mismo día, todas a menos de 1,700 pesos del tope para darlas sin concurso",
+   "lede": "Con 499 mil pesos como máximo, una obra se puede asignar sin concurso. El 22 de diciembre de 2026, San Fernando, Tamaulipas, repartió cinco caminos de 497 mil. Tenían cinco días para terminarse.",
+   "figures": [
+    {
+     "value": "5",
+     "label": "caminos adjudicados el mismo día"
+    },
+    {
+     "value": "$1,399",
+     "label": "le faltó al más caro para llegar al tope"
+    },
+    {
+     "value": "24 de 73",
+     "label": "obras del país pegadas al tope son de San Fernando"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Dos caminos distintos, el mismo precio al centavo",
+     "text": [
+      "La rehabilitación del camino al ejido La Carreta Uno costó $497,367.25. La del ejido Palos Blancos, también $497,367.25. Plan del Alazán y San Lorenzo coincidieron en otra cifra: $497,323.45. El de Guadalupe Victoria fue el más caro, con $497,600.88.",
+      "Juntos suman $2,486,982.28. Las obras debían empezar el 24 de diciembre de 2026 y terminar el 28 de diciembre de 2026, con Navidad en medio."
+     ]
+    },
+    {
+     "title": "El alumbrado rural llegó en siete etapas",
+     "text": [
+      "No era la primera vez. Entre el 29 de octubre de 2025 y el 31 de octubre de 2025, el municipio adjudicó siete etapas de «rehabilitación de alumbrado público en zona rural». Todas costaron $477,868.30 o $477,854.70. El tope de ese año era de 479 mil pesos.",
+      "Las siete suman $3,345,037.30, siete veces lo que podía asignarse sin concurso en un solo contrato. En diciembre de 2024 hubo otras cinco etapas de alumbrado, todas del mismo día."
+     ]
+    },
+    {
+     "title": "La ley prohíbe partir una obra",
+     "text": [
+      "El artículo 43 de la ley de obras permite adjudicar directamente hasta un tope, «siempre que los contratos no se fraccionen para quedar comprendidas en los supuestos de excepción a la licitación pública».",
+      "Compras MX no dice si estas etapas eran una sola obra dividida. Sí muestra que San Fernando no registró ninguna licitación entre sus 49 contratos de 2024 a 2026."
+     ]
+    },
+    {
+     "title": "En todo el país, las obras se amontonan bajo el tope",
+     "text": [
+      "Revisamos 733 obras municipales asignadas sin concurso por monto. Hay 73 que costaron entre 95% y 100% del tope. Apenas arriba, entre 100% y 105%, hay nueve."
+     ]
+    }
+   ],
+   "contracts": [
+    "C-2026-00115981",
+    "C-2026-00116003",
+    "C-2026-00116010",
+    "C-2026-00116016",
+    "C-2026-00115990",
+    "C-2025-00119915",
+    "C-2025-00120251",
+    "C-2025-00120697",
+    "C-2025-00120728",
+    "C-2025-00120751",
+    "C-2025-00120790",
+    "C-2025-00120817",
+    "C-2024-00150204",
+    "C-2024-00150209",
+    "C-2024-00150224",
+    "C-2024-00150236",
+    "C-2024-00150243"
+   ],
+   "questions": [
+    "¿Por qué caminos distintos cuestan exactamente lo mismo?",
+    "¿Las siete etapas del alumbrado rural eran un solo proyecto?",
+    "¿Qué empresas recibieron invitación o pudieron cotizar?"
+   ],
+   "caveat": "El tope depende del presupuesto de obra de cada municipio y no lo conocemos: usamos el más bajo, sin IVA. Por eso algunas obras aparecen por encima. Costar casi el tope es legal; dividir una obra para evitar el concurso no lo es, y el registro no permite saber si ocurrió.",
+   "sources": [
+    {
+     "label": "Ley de Obras Públicas y Servicios Relacionados con las Mismas",
+     "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LOPSRM.pdf"
+    },
+    {
+     "label": "Presupuesto de Egresos 2026, anexo 9: montos máximos",
+     "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/PEF_2026.pdf"
+    },
+    {
+     "label": "Presupuesto de Egresos 2025, anexo 9: montos máximos",
+     "url": "https://www.diputados.gob.mx/LeyesBiblio/abro/pef_2025/PEF_2025_abro.doc"
+    },
+    {
+     "label": "Presupuesto de Egresos 2024, anexo 9: montos máximos",
+     "url": "https://dof.gob.mx/2023/SHCP/PEF_2024.html"
+    }
+   ],
+   "chart": {
+    "title": "Obras municipales sin concurso, según su precio frente al tope",
+    "items": [
+     {
+      "label": "80 a 85% del tope",
+      "value": 39,
+      "display": "39 obras"
+     },
+     {
+      "label": "85 a 90%",
+      "value": 30,
+      "display": "30 obras"
+     },
+     {
+      "label": "90 a 95%",
+      "value": 30,
+      "display": "30 obras"
+     },
+     {
+      "label": "95 a 100%",
+      "value": 73,
+      "display": "73 obras"
+     },
+     {
+      "label": "100 a 105%",
+      "value": 9,
+      "display": "9 obras"
+     },
+     {
+      "label": "105 a 110%",
+      "value": 16,
+      "display": "16 obras"
+     },
+     {
+      "label": "110 a 115%",
+      "value": 13,
+      "display": "13 obras"
+     }
+    ]
+   },
+   "groups": [
+    [
+     "C-2026-00115981",
+     "C-2026-00116003",
+     "C-2026-00116010",
+     "C-2026-00116016",
+     "C-2026-00115990"
+    ],
+    [
+     "C-2025-00119915",
+     "C-2025-00120251",
+     "C-2025-00120697",
+     "C-2025-00120728",
+     "C-2025-00120751",
+     "C-2025-00120790",
+     "C-2025-00120817"
+    ],
+    [
+     "C-2024-00150204",
+     "C-2024-00150209",
+     "C-2024-00150224",
+     "C-2024-00150236",
+     "C-2024-00150243"
+    ]
+   ],
+   "estimates": [
+    "$1,399"
+   ]
+  },
+  {
+   "slug": "soto-la-marina-mismo-drenaje-dos-veces",
+   "date": "2026-12-25",
+   "topic": "Obra pública",
+   "mark": "2 veces",
+   "title": "Soto la Marina: el mismo drenaje, dos veces",
+   "description": "Soto la Marina, Tamaulipas, contrató en 2025 y en 2026 los mismos tres tramos de drenaje, con los mismos metros y el mismo precio al centavo.",
+   "headline": "Mismas calles, mismos metros, mismo precio al centavo: el drenaje que se contrató dos veces",
+   "lede": "Tres tramos de drenaje en Soto la Marina, Tamaulipas, se adjudicaron a finales de 2025. Once meses después, los mismos tres volvieron a adjudicarse. Ni los metros ni los centavos cambiaron.",
+   "figures": [
+    {
+     "value": "3",
+     "label": "tramos contratados dos veces"
+    },
+    {
+     "value": "$1.09 M",
+     "label": "cada vez, sin IVA"
+    },
+    {
+     "value": "0",
+     "label": "licitaciones"
+    }
+   ],
+   "sections": [
+    {
+     "title": "97.70 metros que valen siempre lo mismo",
+     "text": [
+      "El tramo de Manuel Acuña entre Justo Sierra y Francisco I. Madero mide 97.70 metros. Se adjudicó por $377,466.75 el 27 de diciembre de 2025. El 27 de noviembre de 2026 se adjudicó otra vez, por $377,466.75.",
+      "Lo mismo pasó con 94.25 metros de la misma calle ($361,433.71) y con 114.60 metros de Vicente Suárez ($354,033.74)."
+     ]
+    },
+    {
+     "title": "Las primeras obras ya debían estar listas",
+     "text": [
+      "Los contratos de 2025 vencían el 19 de marzo de 2026 y el 20 de marzo de 2026. Los de 2026 empezaron el 30 de noviembre de 2026 y vencen el 31 de diciembre de 2026.",
+      "Las fichas de los seis contratos aparecen como adjudicadas. Ninguna menciona que la primera obra se cancelara."
+     ]
+    },
+    {
+     "title": "Un caso único entre 17,792 obras",
+     "text": [
+      "Buscamos la misma coincidencia, importe idéntico y descripción casi igual en dos años distintos, en las 17,792 obras públicas de Compras MX de 2024 a 2026. Solo apareció aquí."
+     ]
+    },
+    {
+     "title": "Hay una explicación posible",
+     "text": [
+      "Un municipio puede dejar sin efecto un contrato y volver a adjudicar la obra con dinero del año siguiente. Si eso pasó, el drenaje se pagó una vez. El registro público no lo aclara."
+     ]
+    }
+   ],
+   "contracts": [
+    "C-2025-00137965",
+    "C-2025-00137963",
+    "C-2025-00138222",
+    "C-2026-00107376",
+    "C-2026-00107373",
+    "C-2026-00107388"
+   ],
+   "questions": [
+    "¿Se construyeron los tres tramos contratados en 2025?",
+    "¿Se pagó dos veces, o los primeros contratos se cancelaron?",
+    "¿Por qué el precio no cambió ni un centavo en once meses?"
+   ],
+   "caveat": "El registro muestra contratos adjudicados, no pagos ni obras terminadas. No fuimos a las calles. La repetición puede deberse a una cancelación que Compras MX no publica.",
+   "sources": [
+    {
+     "label": "Ley de Obras Públicas y Servicios Relacionados con las Mismas",
+     "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LOPSRM.pdf"
+    }
+   ],
+   "chart": {
+    "title": "Seis contratos para tres tramos",
+    "type": "plazos"
+   },
+   "groups": [
+    [
+     "C-2025-00137965",
+     "C-2025-00137963",
+     "C-2025-00138222"
+    ],
+    [
+     "C-2026-00107376",
+     "C-2026-00107373",
+     "C-2026-00107388"
+    ]
+   ],
+   "estimates": [
+    "17,792"
+   ]
+  },
+  {
+   "slug": "cruillas-un-camino-ocho-contratos",
+   "date": "2026-12-25",
+   "topic": "Obra pública",
+   "mark": "8 en 1",
+   "title": "Cruillas: un camino, ocho contratos",
+   "description": "Cruillas, Tamaulipas, repartió la rehabilitación del camino a El Barranco en ocho contratos sin concurso que suman 3.3 millones de pesos.",
+   "headline": "Un solo camino, ocho contratos y ningún concurso",
+   "lede": "El camino de Cruillas al ejido El Barranco se rehabilita por etapas. Cada una se asignó directamente. Cuando llegó a la quinta, la cuenta volvió a empezar en la primera.",
+   "figures": [
+    {
+     "value": "8",
+     "label": "contratos para el mismo camino"
+    },
+    {
+     "value": "$3.3 M",
+     "label": "en total, sin IVA"
+    },
+    {
+     "value": "35 de 35",
+     "label": "contratos de Cruillas, sin concurso"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Las etapas 1, 2 y 3 ya se habían hecho",
+     "text": [
+      "La primera etapa se adjudicó el 22 de septiembre de 2025 por $399,197.52. Siguieron otras cuatro, hasta la quinta, del 29 de enero de 2026, por $478,372.25.",
+      "Exactamente un año después de la primera, el 22 de septiembre de 2026, Cruillas adjudicó otra «etapa 1» del mismo camino por $415,860.40. En octubre llegó otra etapa 2 y en noviembre otra etapa 3."
+     ]
+    },
+    {
+     "title": "Por separado caben; juntos, no",
+     "text": [
+      "El tope más bajo para adjudicar una obra sin concurso fue de 479 mil pesos en 2025 y de 499 mil en 2026. Cada contrato queda por debajo. Los ocho suman $3,336,205.68.",
+      "La ley permite adjudicar bajo ese tope «siempre que los contratos no se fraccionen» para evitar la licitación."
+     ]
+    },
+    {
+     "title": "Cinco días para cada tramo",
+     "text": [
+      "La ficha de la primera etapa le da cinco días naturales a la obra. La de un año después, siete. Entre 2024 y 2026, Compras MX registra 35 contratos de Cruillas: todos son obras y todos se asignaron directamente."
+     ]
+    }
+   ],
+   "contracts": [
+    "C-2025-00101414",
+    "C-2025-00113111",
+    "C-2025-00126336",
+    "C-2025-00138251",
+    "C-2026-00006813",
+    "C-2026-00088374",
+    "C-2026-00098290",
+    "C-2026-00107030"
+   ],
+   "questions": [
+    "¿Por qué el camino no se contrató como una sola obra?",
+    "¿Las etapas de 2026 repiten los tramos de 2025 o cubren otros?",
+    "¿Cuántos kilómetros se rehabilitaron en cada etapa?"
+   ],
+   "caveat": "Dos etapas con el mismo número pueden cubrir tramos distintos o reparar daños de un año después. Las fichas no dan los kilómetros. El tope exacto depende del presupuesto del municipio; usamos el más bajo.",
+   "sources": [
+    {
+     "label": "Ley de Obras Públicas y Servicios Relacionados con las Mismas",
+     "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LOPSRM.pdf"
+    },
+    {
+     "label": "Presupuesto de Egresos 2025, anexo 9: montos máximos",
+     "url": "https://www.diputados.gob.mx/LeyesBiblio/abro/pef_2025/PEF_2025_abro.doc"
+    },
+    {
+     "label": "Presupuesto de Egresos 2026, anexo 9: montos máximos",
+     "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/PEF_2026.pdf"
+    }
+   ],
+   "chart": {
+    "title": "Lo que costó cada etapa",
+    "type": "montos"
+   },
+   "groups": [
+    [
+     "C-2025-00101414",
+     "C-2025-00113111",
+     "C-2025-00126336",
+     "C-2025-00138251",
+     "C-2026-00006813",
+     "C-2026-00088374",
+     "C-2026-00098290",
+     "C-2026-00107030"
+    ]
+   ]
+  },
+  {
+   "slug": "el-insurgente-mil-millones-sin-concurso",
+   "date": "2026-12-25",
+   "topic": "Trenes",
+   "mark": "1,070 M",
+   "title": "El Insurgente: 1,070 millones sin concurso",
+   "description": "El tren México–Toluca asignó su mantenimiento por siete años sin licitación. Y su operación se dio sin concurso por «fuerza mayor»: 125.8 millones.",
+   "headline": "1,070 millones de pesos sin concurso para cuidar 20 trenes hasta 2033",
+   "lede": "El mantenimiento del tren México–Toluca se asignó directamente el 2 de diciembre de 2026. Meses antes, hasta la operación de los trenes se había dado sin concurso por «fuerza mayor».",
+   "figures": [
+    {
+     "value": "$1,070 M",
+     "label": "mantenimiento por siete años, sin IVA"
+    },
+    {
+     "value": "$125.8 M",
+     "label": "operarlo por «fuerza mayor» en 2026"
+    },
+    {
+     "value": "x2.2",
+     "label": "subió el seguro en dos años"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Un solo proveedor posible, según el fundamento",
+     "text": [
+      "Banobras, fiduciario del proyecto, adjudicó $1,070,460,017.00 para mantener 20 trenes del 3 de diciembre de 2026 al 2 de diciembre de 2033. Son 7.6 millones de pesos por tren al año.",
+      "El fundamento es la fracción I del artículo 54 de la ley de adquisiciones: no hay alternativas o el proveedor tiene derechos exclusivos. Es legal, y deja al comprador sin otra oferta con la cual comparar."
+     ]
+    },
+    {
+     "title": "El contrato de un año que duró casi dos",
+     "text": [
+      "La operación de los trenes se licitó en 2024 por $448,523,831.76. El contrato iba del 16 de abril de 2024 al 15 de abril de 2025. Se amplió hasta el 31 de enero de 2026."
+     ]
+    },
+    {
+     "title": "Y al terminar, «fuerza mayor»",
+     "text": [
+      "Dos días antes de que venciera la ampliación, el 29 de enero de 2026, Banobras asignó la operación sin concurso por $125,825,177.94. Invocó una «eventualidad» por «caso fortuito o de fuerza mayor». Era por tres meses y también se amplió, al 31 de mayo de 2026.",
+      "La nueva licitación se adjudicó el 28 de mayo de 2026 por $511,735,728.19. Para entonces habían pasado más de 13 meses desde la fecha en que debía terminar el primer contrato."
+     ]
+    },
+    {
+     "title": "El seguro costó más del doble",
+     "text": [
+      "Asegurar el tren costó $78,907,635.21 en el contrato de 2024, $105,489,649.93 en el de 2025 y $175,328,517.00 en el de 2026."
+     ]
+    }
+   ],
+   "contracts": [
+    "C-2026-00111800",
+    "C-2024-00044101",
+    "C-2026-00008660",
+    "C-2026-00046753",
+    "C-2024-00112570",
+    "C-2025-00116689",
+    "C-2026-00100714"
+   ],
+   "questions": [
+    "¿Qué hecho imprevisible impidió licitar la operación a tiempo?",
+    "¿Cuánto costaron las dos ampliaciones?",
+    "¿Por qué el seguro pasó de 78.9 a 175.3 millones?"
+   ],
+   "caveat": "Los importes son los del contrato en Compras MX y pueden no incluir las ampliaciones. El seguro puede haber subido porque creció la línea o el valor asegurado. Contratar sin licitación es legal cuando se cumple la causal.",
+   "sources": [
+    {
+     "label": "Ley de Adquisiciones, artículo 54",
+     "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAASSP.pdf"
+    }
+   ],
+   "chart": {
+    "title": "Los contratos para operar el tren",
+    "type": "plazos",
+    "contracts": [
+     "C-2024-00044101",
+     "C-2026-00008660",
+     "C-2026-00046753"
+    ]
+   },
+   "estimates": [
+    "7.6 millones"
+   ]
+  },
+  {
+   "slug": "toluca-firma-tarde-otros-no",
+   "date": "2026-12-25",
+   "topic": "Obra pública",
+   "mark": "12 de 12",
+   "title": "Toluca firmó tarde sus 12 obras; Centro, ninguna",
+   "description": "Comparamos la fecha de firma de 424 obras municipales. Toluca firmó todas más de un mes después de empezar. Centro, Tabasco, no lo hizo en 51.",
+   "headline": "Toluca firmó tarde sus 12 obras. Centro, Tabasco, no lo hizo ni una vez en 51",
+   "lede": "Empezar una obra y firmar el contrato dos meses después parece normal si solo se mira Toluca. Comparada con el resto del país, es la excepción.",
+   "figures": [
+    {
+     "value": "12 de 12",
+     "label": "obras de Toluca firmadas más de un mes tarde"
+    },
+    {
+     "value": "0 de 51",
+     "label": "en Centro, Tabasco"
+    },
+    {
+     "value": "60 de 424",
+     "label": "en todos los municipios con fecha de firma"
+    }
+   ],
+   "sections": [
+    {
+     "title": "En la mayoría, la firma llega antes que las máquinas",
+     "text": [
+      "Centro, donde está Villahermosa, suele firmar tres días antes de que empiece la obra. Altamira y Reynosa, en Tamaulipas, también suelen firmar antes. Entre los tres suman 108 obras con fecha de firma y ninguna pasó de un mes de retraso.",
+      "En Toluca, el retraso típico es de 75 días."
+     ]
+    },
+    {
+     "title": "Culiacán y Tamuín se acercan a Toluca",
+     "text": [
+      "En Culiacán, 10 de 16 obras tienen una firma posterior por más de un mes. En Tamuín, San Luis Potosí, son 6 de 13. En Tampico, 4 de 5. Toluca es el único municipio con al menos cinco obras firmadas en el que todas llegaron tarde."
+     ]
+    },
+    {
+     "title": "La ley da 15 días",
+     "text": [
+      "El artículo 47 de la ley de obras ordena firmar en la fecha prevista en el fallo o en la convocatoria. Si no se fijó, dentro de los 15 días naturales siguientes a la notificación."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Qué cubre a los trabajadores y al dinero público mientras no hay contrato firmado?",
+    "¿Qué hace Toluca distinto de Centro o Altamira?",
+    "¿Las obras empezaron de verdad en la fecha registrada?"
+   ],
+   "caveat": "La mayoría de los municipios no registra la fecha de firma y queda fuera de la comparación. Una firma tardía puede ser un registro tardío o un error de captura, sobre todo en retrasos de muchos meses como los de Culiacán.",
+   "sources": [
+    {
+     "label": "Ley de Obras Públicas y Servicios Relacionados con las Mismas",
+     "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LOPSRM.pdf"
+    }
+   ],
+   "chart": {
+    "title": "Obras firmadas más de un mes después de empezar",
+    "items": [
+     {
+      "label": "Toluca, Estado de México",
+      "value": 100.0,
+      "display": "12 de 12"
+     },
+     {
+      "label": "Tampico, Tamaulipas",
+      "value": 80.0,
+      "display": "4 de 5"
+     },
+     {
+      "label": "Culiacán, Sinaloa",
+      "value": 62.5,
+      "display": "10 de 16"
+     },
+     {
+      "label": "Tamuín, San Luis Potosí",
+      "value": 46.2,
+      "display": "6 de 13"
+     },
+     {
+      "label": "Ebano, San Luis Potosí",
+      "value": 42.9,
+      "display": "3 de 7"
+     },
+     {
+      "label": "Otzolotepec, Estado de México",
+      "value": 23.1,
+      "display": "3 de 13"
+     },
+     {
+      "label": "San Andrés Tuxtla, Veracruz",
+      "value": 16.7,
+      "display": "2 de 12"
+     },
+     {
+      "label": "Aldama, Tamaulipas",
+      "value": 15.4,
+      "display": "2 de 13"
+     },
+     {
+      "label": "Centro, Tabasco",
+      "value": 0.0,
+      "display": "0 de 51"
+     },
+     {
+      "label": "Altamira, Tamaulipas",
+      "value": 0.0,
+      "display": "0 de 30"
+     },
+     {
+      "label": "Reynosa, Tamaulipas",
+      "value": 0.0,
+      "display": "0 de 27"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "diciembre-el-mes-de-la-obra",
+   "date": "2026-12-25",
+   "topic": "Obra pública",
+   "mark": "409",
+   "title": "Diciembre, el mes en que México contrata obra",
+   "description": "Los municipios adjudican en diciembre el triple de obras que en un mes normal. A 125 les dieron semanas para terminar antes de fin de año.",
+   "headline": "En diciembre los municipios reparten el triple de obras, y muchas deben terminar antes de Año Nuevo",
+   "lede": "Enero casi no existe. Diciembre lo es todo. De las obras municipales que se adjudicaron en 2024 y 2025 en Compras MX, 409 llegaron en el último mes del año.",
+   "figures": [
+    {
+     "value": "409",
+     "label": "obras adjudicadas en diciembre de 2024 y 2025"
+    },
+    {
+     "value": "x3",
+     "label": "frente a un mes promedio"
+    },
+    {
+     "value": "15 días",
+     "label": "plazo típico de las que debían acabar ese año"
+    }
+   ],
+   "sections": [
+    {
+     "title": "125 obras contra el calendario",
+     "text": [
+      "De las 409, 125 tenían que terminar el mismo año. Suman 130.3 millones de pesos en 55 municipios. A la mitad le dieron 15 días o menos. A 55 les pusieron como fecha final el 31 de diciembre."
+     ]
+    },
+    {
+     "title": "Los que más esperan",
+     "text": [
+      "Tamuín, San Luis Potosí, adjudicó en diciembre 10 de sus 12 obras de esos dos años. Zacatecas, 8 de 11. Huimanguillo, Tabasco, 14 de 24. Nuevo Laredo, 17 de 31. Tijuana, 15 de 41."
+     ]
+    },
+    {
+     "title": "Este diciembre va igual",
+     "text": [
+      "Hasta el 24 de diciembre de 2026, los municipios habían adjudicado 77 obras en el mes, por 89.9 millones de pesos. De esas, 58 deben terminar antes de que acabe el año."
+     ]
+    },
+    {
+     "title": "El reloj del dinero federal",
+     "text": [
+      "Una explicación probable está en la Ley de Disciplina Financiera. Los recursos federales etiquetados que no se hayan devengado al 31 de diciembre se devuelven a la Tesorería a más tardar el 15 de enero. Si ya están comprometidos en un contrato, hay hasta marzo para pagarlos."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Cuántas de esas 125 obras terminaron de verdad antes de Año Nuevo?",
+    "¿Cuántas se ampliaron después de firmar un plazo imposible?",
+    "¿Por qué el dinero llega a los municipios tan tarde, o por qué tardan tanto en contratar?"
+   ],
+   "caveat": "Contamos la fecha del fallo en Compras MX. Los plazos salen de los datos abiertos y algunos tienen errores de captura: al comparar 401 con su ficha oficial, 30 tenían un plazo real más largo. Que el dinero federal explique la prisa es nuestra hipótesis.",
+   "sources": [
+    {
+     "label": "Ley de Disciplina Financiera, artículo 17",
+     "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LDFEFM.pdf"
+    }
+   ],
+   "chart": {
+    "title": "Obras municipales adjudicadas en 2024 y 2025, por mes",
+    "items": [
+     {
+      "label": "Enero",
+      "value": 60,
+      "display": "60"
+     },
+     {
+      "label": "Febrero",
+      "value": 39,
+      "display": "39"
+     },
+     {
+      "label": "Marzo",
+      "value": 120,
+      "display": "120"
+     },
+     {
+      "label": "Abril",
+      "value": 198,
+      "display": "198"
+     },
+     {
+      "label": "Mayo",
+      "value": 95,
+      "display": "95"
+     },
+     {
+      "label": "Junio",
+      "value": 167,
+      "display": "167"
+     },
+     {
+      "label": "Julio",
+      "value": 169,
+      "display": "169"
+     },
+     {
+      "label": "Agosto",
+      "value": 165,
+      "display": "165"
+     },
+     {
+      "label": "Septiembre",
+      "value": 169,
+      "display": "169"
+     },
+     {
+      "label": "Octubre",
+      "value": 118,
+      "display": "118"
+     },
+     {
+      "label": "Noviembre",
+      "value": 127,
+      "display": "127"
+     },
+     {
+      "label": "Diciembre",
+      "value": 409,
+      "display": "409"
+     }
+    ]
+   },
+   "dates": [
+    "2026-12-24"
+   ],
+   "estimates": [
+    "130.3 millones",
+    "89.9 millones"
+   ]
+  },
+  {
+   "slug": "zacatecas-tres-calles-en-un-dia",
+   "date": "2026-12-25",
+   "topic": "Obra pública",
+   "mark": "1 día",
+   "title": "Zacatecas: un día para pavimentar una calle",
+   "description": "Zacatecas adjudicó el 30 de diciembre tres calles que debían quedar pavimentadas el 31. La ficha oficial da un día natural de plazo a cada una.",
+   "headline": "Pavimentar una calle en un día: el plazo con el que Zacatecas despidió 2025",
+   "lede": "El 30 de diciembre de 2025, el municipio de Zacatecas adjudicó tres pavimentaciones por 3.1 millones de pesos. Las tres debían terminar el 31 de diciembre de 2025.",
+   "figures": [
+    {
+     "value": "1 día",
+     "label": "plazo oficial de cada obra"
+    },
+    {
+     "value": "3",
+     "label": "calles adjudicadas el 30 de diciembre"
+    },
+    {
+     "value": "$3.1 M",
+     "label": "en total, sin IVA"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Fallo el martes, obra terminada el miércoles",
+     "text": [
+      "La más cara es Juan de Tolosa, en el fraccionamiento Conquistadores: $1,683,061.04. Se licitó, el fallo salió el 30 de diciembre de 2025 y la obra empezaba y terminaba al día siguiente. En la ficha, el plazo de ejecución en días naturales es «1»."
+     ]
+    },
+    {
+     "title": "Una se publicó el día en que vencía",
+     "text": [
+      "Las calles Nogal ($723,840.04) y Henry Hertz ($698,704.05) se adjudicaron sin concurso. La de Henry Hertz se publicó el 31 de diciembre de 2025 a las 13:14. Ese mismo día terminaba el plazo."
+     ]
+    },
+    {
+     "title": "El año anterior fueron cinco días",
+     "text": [
+      "El 27 de diciembre de 2024, Zacatecas adjudicó por invitación la calle Tecnológico, en La Escondida, por $3,108,470.65. Tenía hasta el 31 de diciembre de 2024.",
+      "De las 11 obras municipales que Zacatecas adjudicó en 2024 y 2025 en Compras MX, ocho fueron en diciembre."
+     ]
+    },
+    {
+     "title": "No todos los plazos de un día son reales",
+     "text": [
+      "Los datos abiertos muestran otras obras de un día en el país. Al abrir sus fichas, casi todas eran errores de captura: una de 13.3 millones en Tenejapa, Chiapas, tenía en realidad 180 días. En Zacatecas, la ficha confirma el plazo."
+     ]
+    }
+   ],
+   "contracts": [
+    "C-2025-00138927",
+    "C-2025-00139292",
+    "C-2025-00139809",
+    "C-2025-00106146"
+   ],
+   "questions": [
+    "¿Las tres calles estaban pavimentadas el 31 de diciembre?",
+    "¿Alguna obra había empezado antes del fallo?",
+    "¿Se pagó completo o se amplió el plazo?"
+   ],
+   "caveat": "Un plazo de un día puede ser un trámite para comprometer el dinero antes de que cierre el año, con la obra ejecutada después. El registro no muestra ampliaciones ni la entrega.",
+   "sources": [
+    {
+     "label": "Ley de Obras Públicas y Servicios Relacionados con las Mismas",
+     "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LOPSRM.pdf"
+    }
+   ],
+   "chart": {
+    "title": "Lo que costó cada calle",
+    "type": "montos"
+   },
+   "groups": [
+    [
+     "C-2025-00138927",
+     "C-2025-00139292",
+     "C-2025-00139809"
+    ]
+   ]
+  },
+  {
+   "slug": "36-municipios-sin-licitacion",
+   "date": "2026-12-25",
+   "topic": "Transparencia",
+   "mark": "0 de 872",
+   "title": "36 municipios que no abrieron una licitación",
+   "description": "Suman 872 contratos y 783 millones de pesos en Compras MX desde 2024. Todos se dieron por invitación o por adjudicación directa.",
+   "headline": "872 contratos, 783 millones de pesos y ninguna licitación pública",
+   "lede": "Una licitación deja entrar a cualquiera. En 36 municipios de México, nadie tuvo esa oportunidad en Compras MX entre 2024 y 2026: cada contrato fue por invitación o directo.",
+   "figures": [
+    {
+     "value": "36",
+     "label": "municipios sin una sola licitación"
+    },
+    {
+     "value": "872",
+     "label": "contratos"
+    },
+    {
+     "value": "$783 M",
+     "label": "en total, sin IVA"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Papantla encabeza la lista",
+     "text": [
+      "Papantla, Veracruz, registró 55 contratos por 87.2 millones de pesos: 23 por invitación y 32 directos. Le sigue Cunduacán, Tabasco, con 45 contratos y 67.9 millones.",
+      "Monclova, Coahuila, contrató 53 obras por 61.1 millones, todas por invitación. Cada procedimiento eligió de antemano a quién llamar."
+     ]
+    },
+    {
+     "title": "Cinco no invitaron a nadie",
+     "text": [
+      "En Juárez (Chiapas), Soto la Marina (Tamaulipas), Pichucalco (Chiapas), Cruillas (Tamaulipas) y Chiautempan (Tlaxcala), todos los contratos fueron adjudicaciones directas."
+     ]
+    },
+    {
+     "title": "La licitación es la regla en la ley",
+     "text": [
+      "La ley de obras y la de adquisiciones ponen la licitación pública como regla. Permiten invitar a tres o adjudicar directamente cuando el monto es bajo o hay una causa específica. Muchos contratos pequeños pueden caber en esas excepciones."
+     ]
+    },
+    {
+     "title": "Los 36 municipios",
+     "text": [
+      "Papantla (Veracruz), Cunduacán (Tabasco), Monclova (Coahuila), Juárez (Chiapas), Victoria (Tamaulipas), Huehuetoca (Estado de México), Valle Hermoso (Tamaulipas), Miguel Alemán (Tamaulipas), Ebano (San Luis Potosí), Durango (Durango), Jerez (Zacatecas), San Fernando (Tamaulipas), Otzolotepec (Estado de México), Gutiérrez Zamora (Veracruz), Centla (Tabasco), Río Bravo (Tamaulipas), Méndez (Tamaulipas), Mier (Tamaulipas), Balancán (Tabasco), Soto la Marina (Tamaulipas), Pichucalco (Chiapas), Cruillas (Tamaulipas), Nogales (Sonora), Saltillo (Coahuila), Pánuco (Zacatecas), Aldama (Tamaulipas), Tamuín (San Luis Potosí), Abasolo (Tamaulipas), Emiliano Zapata (Tabasco), Río Grande (Zacatecas), Tapachula (Chiapas), Santiago Papasquiaro (Durango), Tizimín (Yucatán), Tepoztlán (Morelos), Chiautempan (Tlaxcala), Tlalnepantla de Baz (Estado de México)."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Alguna de estas obras pudo juntarse con otras y licitarse?",
+    "¿Cómo se eligió a las empresas invitadas?",
+    "¿Licitaron con dinero propio fuera de Compras MX?"
+   ],
+   "caveat": "Solo contamos municipios con diez contratos o más. Compras MX reúne sobre todo compras con dinero federal: las licitaciones con recursos propios o estatales están en otros portales y no aparecen aquí.",
+   "sources": [
+    {
+     "label": "Ley de Obras Públicas y Servicios Relacionados con las Mismas",
+     "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LOPSRM.pdf"
+    },
+    {
+     "label": "Ley de Adquisiciones, 16 de abril de 2025",
+     "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAASSP.pdf"
+    }
+   ],
+   "chart": {
+    "title": "Importe sin licitación, los diez municipios más altos",
+    "items": [
+     {
+      "label": "Papantla, Veracruz",
+      "value": 87163844.04,
+      "display": "$87.2 M",
+      "detail": "55 contratos"
+     },
+     {
+      "label": "Cunduacán, Tabasco",
+      "value": 67919740.5,
+      "display": "$67.9 M",
+      "detail": "45 contratos"
+     },
+     {
+      "label": "Monclova, Coahuila",
+      "value": 61124119.94,
+      "display": "$61.1 M",
+      "detail": "53 contratos"
+     },
+     {
+      "label": "Juárez, Chiapas",
+      "value": 49377164.12,
+      "display": "$49.4 M",
+      "detail": "40 contratos"
+     },
+     {
+      "label": "Victoria, Tamaulipas",
+      "value": 35003641.47,
+      "display": "$35.0 M",
+      "detail": "25 contratos"
+     },
+     {
+      "label": "Huehuetoca, Estado de México",
+      "value": 32712767.3,
+      "display": "$32.7 M",
+      "detail": "14 contratos"
+     },
+     {
+      "label": "Valle Hermoso, Tamaulipas",
+      "value": 32542786.86,
+      "display": "$32.5 M",
+      "detail": "32 contratos"
+     },
+     {
+      "label": "Miguel Alemán, Tamaulipas",
+      "value": 31011734.74,
+      "display": "$31.0 M",
+      "detail": "42 contratos"
+     },
+     {
+      "label": "Ebano, San Luis Potosí",
+      "value": 29839092.53,
+      "display": "$29.8 M",
+      "detail": "50 contratos"
+     },
+     {
+      "label": "Durango, Durango",
+      "value": 29337393.74,
+      "display": "$29.3 M",
+      "detail": "12 contratos"
+     }
+    ]
+   },
+   "estimates": [
+    "783 millones",
+    "$783 M"
+   ]
+  },
+  {
+   "slug": "juarez-chiapas-un-ano-de-fuerza-mayor",
+   "date": "2026-12-25",
+   "topic": "Servicios",
+   "mark": "357 días",
+   "title": "Juárez, Chiapas: basura por «fuerza mayor»",
+   "description": "Juárez, Chiapas, contrató basura, caminos, focos y transformadores sin concurso para todo 2025 por «fuerza mayor». Lo publicó en octubre.",
+   "headline": "La emergencia que duró 357 días: basura, caminos y focos por «fuerza mayor»",
+   "lede": "Recoger la basura es el servicio más previsible de un municipio. Juárez, Chiapas, lo contrató sin concurso con la causal de «caso fortuito o de fuerza mayor». La vigencia: del 9 de enero al 31 de diciembre de 2025.",
+   "figures": [
+    {
+     "value": "$10.9 M",
+     "label": "en cuatro contratos de 2025, sin IVA"
+    },
+    {
+     "value": "357 días",
+     "label": "duró la «fuerza mayor»"
+    },
+    {
+     "value": "9 meses",
+     "label": "tardaron en publicarse"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Cuatro servicios, una misma causa",
+     "text": [
+      "El 9 de enero de 2025 el municipio adjudicó directamente la renta de camiones para la basura ($4,386,894.16), los caminos rurales ($3,017,241.38), las lámparas del alumbrado ($1,724,137.93) y los transformadores de la red eléctrica ($1,724,137.93).",
+      "Las cuatro fichas citan el mismo fundamento: peligro o alteración de los servicios públicos, la salubridad o la seguridad «por caso fortuito o de fuerza mayor». En las mismas fichas, la casilla «Caso fortuito o fuerza mayor» dice «NO»."
+     ]
+    },
+    {
+     "title": "El público se enteró en octubre",
+     "text": [
+      "Los cuatro contratos aparecieron en Compras MX el 9 de octubre de 2025, nueve meses después de empezar."
+     ]
+    },
+    {
+     "title": "Al año siguiente, los mismos centavos",
+     "text": [
+      "En marzo de 2026, Juárez volvió a adjudicar los cuatro servicios. Tres repitieron el importe exacto: $3,017,241.38 para caminos y dos de $1,724,137.93 para alumbrado y red eléctrica.",
+      "Con 16% de IVA, esas cifras son redondas: 3.5 millones y 2 millones de pesos."
+     ]
+    },
+    {
+     "title": "40 contratos, cero concursos",
+     "text": [
+      "Entre 2024 y 2026, Compras MX registra 40 contratos del municipio por 49.4 millones de pesos. Todos fueron adjudicaciones directas y 25 se publicaron cuando ya habían terminado."
+     ]
+    }
+   ],
+   "contracts": [
+    "C-2025-00107800",
+    "C-2025-00107873",
+    "C-2025-00107924",
+    "C-2025-00107959",
+    "C-2026-00017659",
+    "C-2026-00017658",
+    "C-2026-00023421",
+    "C-2026-00023422"
+   ],
+   "questions": [
+    "¿Qué hecho imprevisible impidió licitar la basura de todo un año?",
+    "¿Cómo se calculó un importe que da justo 2 millones con IVA?",
+    "¿Cuántos camiones, caminos y lámparas se entregaron?"
+   ],
+   "caveat": "El fundamento lo captura el municipio en un menú y pudo elegirse mal. Un importe redondo puede ser un presupuesto fijo que se gasta conforme se necesita. No revisamos facturas ni entregas.",
+   "sources": [
+    {
+     "label": "Ley de Adquisiciones, artículo 54",
+     "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAASSP.pdf"
+    }
+   ],
+   "chart": {
+    "title": "Dos años, los mismos servicios",
+    "type": "montos"
+   },
+   "groups": [
+    [
+     "C-2025-00107800",
+     "C-2025-00107873",
+     "C-2025-00107924",
+     "C-2025-00107959"
+    ]
+   ],
+   "estimates": [
+    "3.5 millones",
+    "2 millones"
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
-"""Scout · ingesta de sesiones de Cabildo de Toluca.
+"""Scout · ingesta de sesiones de Cabildo de Toluca y Metepec.
 
-Lee el canal oficial de YouTube, baja la transcripción (auto-subtítulos en
+Lee los canales oficiales de YouTube, baja la transcripción (auto-subtítulos en
 español) de cada sesión y extrae métricas deterministas: duración, puntos del
 orden del día, votaciones, montos citados y temas. Emite un registro por sesión
 que cumple contracts/cabildo-session.v1.schema.json.
@@ -11,7 +11,7 @@ auditadas. Scout no afirma incumplimiento: expone la grabación con recibos
 
 Uso:
     uv run --no-project --with youtube-transcript-api apps/ingest/cabildo.py [N]
-    # N = cuántas sesiones recientes revisar (default 3); omite las ya guardadas
+    # N = cuántas sesiones recientes revisar por municipio (default 3); omite las ya guardadas
 
 Depende solo de la librería stdlib + youtube-transcript-api.
 """
@@ -26,8 +26,11 @@ import re
 import sys
 import urllib.request
 
-CHANNEL_ID = "UCzpoUXBn-xYxlvXAg_Tc2Xw"  # @ayuntamientodetolucamx
-MUNICIPIO = "Toluca"
+# El canal de Metepec es solo del Cabildo y sus títulos no lo dicen.
+CHANNELS = {
+    "Toluca": ("UCzpoUXBn-xYxlvXAg_Tc2Xw", r"sesi[oó]n.*cabildo|cabildo (abierto|juvenil)"),  # @ayuntamientodetolucamx
+    "Metepec": ("UCh0EMHbQzWjo7Y83WpNxR_g", r"sesi[oó]n|cabildo"),  # @cabildometepec8408
+}
 OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "packages", "data", "cabildo")
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/140.0 Safari/537.36"
 
@@ -47,6 +50,8 @@ _ORD_TENS = {
     "quincuagésimo": 50, "quincuagesimo": 50, "quincuagésima": 50, "quincuagesima": 50,
     "sexagésimo": 60, "sexagesimo": 60, "sexagésima": 60, "sexagesima": 60,
     "septuagésimo": 70, "septuagesimo": 70, "septuagésima": 70, "septuagesima": 70,
+    "octogésimo": 80, "octogesimo": 80, "octogésima": 80, "octogesima": 80,
+    "nonagésimo": 90, "nonagesimo": 90, "nonagésima": 90, "nonagesima": 90,
 }
 _MONTHS = {
     "enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6,
@@ -80,15 +85,16 @@ def _get(url: str, timeout: int = 30) -> bytes:
         return r.read()
 
 
-def list_sessions(channel_id: str = CHANNEL_ID) -> list[dict]:
-    """Recent uploads from the channel RSS feed that look like cabildo sessions."""
+def list_sessions(town: str) -> list[dict]:
+    """Recent uploads from the town's channel RSS feed that look like cabildo sessions."""
+    channel_id, wanted = CHANNELS[town]
     xml = _get(f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}").decode("utf-8", "ignore")
     out = []
     # Lo que va antes de la primera entrada es del canal, con su propia fecha.
     for entry in xml.split("<entry>")[1:]:
         vid, title, pub = (html.unescape(re.search(rf"<{tag}>([^<]+)", entry)[1]) for tag in ("yt:videoId", "media:title", "published"))
-        if re.search(r"sesi[oó]n.*cabildo|cabildo (abierto|juvenil)", title, re.I):
-            out.append({"videoId": vid, "title": title, "published": _local(pub)})
+        if re.search(wanted, title, re.I):
+            out.append({"videoId": vid, "municipio": town, "title": title, "published": _local(pub)})
     return out
 
 
@@ -167,7 +173,7 @@ def extract(session: dict, segs: list[dict]) -> dict:
         "schema": "cabildo-session.v1",
         "videoId": session["videoId"],
         "sourceUrl": f"https://www.youtube.com/watch?v={session['videoId']}",
-        "municipio": MUNICIPIO,
+        "municipio": session["municipio"],
         "title": session["title"],
         "type": stype,
         "sessionNumber": snum,
@@ -185,11 +191,14 @@ def extract(session: dict, segs: list[dict]) -> dict:
 
 def main(limit: int = 3) -> None:
     os.makedirs(OUT_DIR, exist_ok=True)
-    sessions = list_sessions()[:limit]
+    sessions = [s for town in CHANNELS for s in list_sessions(town)[:limit]]
     print(f"cabildo sessions found: {len(sessions)}")
+    saved = [json.load(open(os.path.join(OUT_DIR, name), encoding="utf-8")) for name in os.listdir(OUT_DIR)]
+    # Metepec sube a veces la misma sesión en varios videos.
+    known = {(s["municipio"], s["title"], s["date"][:4]) for s in saved}
     for s in sessions:
         path = os.path.join(OUT_DIR, f"{s['videoId']}.json")
-        if os.path.exists(path):
+        if os.path.exists(path) or (s["municipio"], s["title"], s["published"][:4]) in known:
             continue
         try:
             segs = fetch_transcript(s["videoId"])
@@ -198,6 +207,7 @@ def main(limit: int = 3) -> None:
             continue
         rec = extract(s, segs)
         json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        known.add((s["municipio"], s["title"], s["published"][:4]))
         print(f"  {rec['date']} · {rec['type']} #{rec['sessionNumber']} · "
               f"{rec['durationMin']}min · {len(rec['votes'])} votos · "
               f"{len(rec['money'])} montos -> {os.path.basename(path)}")

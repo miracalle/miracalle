@@ -17,6 +17,7 @@ export function Structured({page,parents=[],items=[]}:{page:PageInfo;parents?:Pa
     {"@type":"WebSite","@id":url("/#sitio"),url:url("/"),name:"Miracalle",inLanguage:"es-MX",publisher:{"@id":url("/#editor")}},
     {"@type":"Organization","@id":url("/#editor"),url:url("/"),name:"Miracalle",logo:url("/apple-touch-icon.png"),sameAs:[organization],contactPoint:{"@type":"ContactPoint",contactType:"customer support",email,availableLanguage:"es-MX",url:url("/ayuda")}},
     {"@type":page.kind||"WebPage","@id":link+"#pagina",url:link,name:page.title,description:page.description,
+      ...(page.published?{headline:page.headline,datePublished:page.published,author:{"@id":url("/#editor")},publisher:{"@id":url("/#editor")}}:{}),
       inLanguage:"es-MX",...(citations.length?{citation:citations}:{}),isPartOf:{"@id":url("/#sitio")},image:url(preview(page).path),...(page.path==="/"?{}:{breadcrumb:{"@id":link+"#ruta"}}),
       ...(dataset?{mainEntity:dataset}:{}),
       ...(page===app?{significantLink:[appStoreUrl,googlePlayUrl]}:{}),

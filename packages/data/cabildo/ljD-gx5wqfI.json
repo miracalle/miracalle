@@ -1,0 +1,36 @@
+{
+  "schema": "cabildo-session.v1",
+  "videoId": "ljD-gx5wqfI",
+  "sourceUrl": "https://www.youtube.com/watch?v=ljD-gx5wqfI",
+  "municipio": "Metepec",
+  "title": "Nonagésima Quinta Sesión Ordinaria de Cabildo del Ayuntamiento de Metepec",
+  "type": "ordinaria",
+  "sessionNumber": 95,
+  "date": "2026-12-09",
+  "durationMin": 17.5,
+  "agendaPoints": null,
+  "votes": [
+    {
+      "t": 406,
+      "outcome": "unanimidad",
+      "context": "favor. Encargado de despacho de presidencia, la omisión de la lectura de las actas que nos ocupan ha sido aprobada por unanimidad de votos. Le pido al primer regidor y secretario de esta sesión someta a consideración el"
+    },
+    {
+      "t": 493,
+      "outcome": "unanimidad",
+      "context": "presidencia. El contenido del acta de la sesión ordinaria de cabildo de fecha 3 de diciembre del 2026 ha sido aprobado por unanimidad de votos. Integrantes del cuerpo edilicio, les solicito emitir su voto a efecto de aprobar el"
+    },
+    {
+      "t": 549,
+      "outcome": "unanimidad",
+      "context": "presidencia, el contenido del acta de la sesión solemne de cabildo de fecha 4 de diciembre del 2026 ha sido aprobado por unanimidad de votos, sustanciando de esta forma el cuarto punto del orden del día. Solicito al primer regidor"
+    }
+  ],
+  "money": [],
+  "topics": {
+    "agua": 4
+  },
+  "transcriptChars": 16186,
+  "fetchedAt": "2026-12-26T00:18:07+00:00",
+  "provenance": "youtube auto-caption (es), fetched via youtube-transcript-api"
+}

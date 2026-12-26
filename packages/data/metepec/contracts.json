@@ -1,0 +1,42 @@
+{
+ "schema": "metepec-contracts.v1",
+ "source": "https://comprasmx.buengobierno.gob.mx/datos-abiertos",
+ "years": [
+  2024,
+  2025,
+  2026
+ ],
+ "contracts": [
+  {
+   "id": "C-2025-00000902",
+   "number": "OPDAPAS/DO/LP/OBRA/PROSANEAR/RF/001/2024",
+   "buyer": "agua",
+   "title": "CONSTRUCCIÓN DE COLECTOR SANITARIO, EN AV. BENITO JUÁREZ",
+   "procedure": "LICITACIÓN PÚBLICA",
+   "award": "2024-12-30",
+   "amount": 11138578.79,
+   "currency": "MXN",
+   "status": "PUBLICADO",
+   "published": "2024-12-18",
+   "start": "2024-12-30",
+   "end": "2025-03-29",
+   "signed": null,
+   "extended": null,
+   "amended": null,
+   "size": "GRANDE",
+   "rfc": "PIY111006DZ7",
+   "supplier": "PROYECTA INGENIERIA Y ASFALTOS SA DE CV",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/086a7aa09cfb4a298e4461c91698a45f/procedimiento"
+  }
+ ],
+ "suppliers": {
+  "PIY111006DZ7": {
+   "name": "PROYECTA INGENIERIA Y ASFALTOS SA DE CV",
+   "registered": "2011-10-06",
+   "sat69b": null,
+   "others": {},
+   "total": 11138578.79,
+   "contracts": 1
+  }
+ }
+}

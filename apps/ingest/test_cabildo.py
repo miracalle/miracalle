@@ -21,6 +21,7 @@ def test_ordinal():
     assert _ordinal("sexagésima segunda".split()) == 62
     assert _ordinal(["noveno"]) == 9
     assert _ordinal("décima cuarta".split()) == 14
+    assert _ordinal("nonagesima sexta".split()) == 96
     assert _ordinal(["hola"]) is None
 
 
@@ -30,6 +31,7 @@ def test_extract_session_62():
         "videoId": "LRLKwWA-f38",
         "title": "Sexagésima Segunda Sesión de Cabildo Ordinario",
         "published": "2026-11-05",
+        "municipio": "Toluca",
     }
     rec = extract(session, segs)
     assert rec["type"] == "ordinaria", rec["type"]
@@ -48,7 +50,7 @@ def test_split_captions_and_amounts():
     segs = [{"start": 5.0, "text": "se aprueba el acta de la sesión extraordinaria aprobado por"},
             {"start": 9.0, "text": "unanimidad se gastaron 3 mil 500 millones"},
             {"start": 14.0, "text": "de pesos otros $20 millones y $5 millones más 1,250.50 pesos en 2026"}]
-    rec = extract({"videoId": "x", "title": "Décima Sesión de Cabildo Ordinario", "published": "2026-01-01"}, segs)
+    rec = extract({"videoId": "x", "title": "Décima Sesión de Cabildo Ordinario", "published": "2026-01-01", "municipio": "Toluca"}, segs)
     assert rec["type"] == "ordinaria"
     assert [(v["t"], v["outcome"]) for v in rec["votes"]] == [(5, "unanimidad")]
     assert [(m["t"], m["raw"]) for m in rec["money"]] == [
@@ -59,7 +61,7 @@ def test_dates():
     cabildo._get = lambda url: b"""<feed><published>2019-10-10T17:15:52+00:00</published>
       <entry><yt:videoId>a</yt:videoId><published>2026-12-18T02:48:42+00:00</published>
       <media:title>D\xc3\xa9cima Sesi\xc3\xb3n Extraordinaria de Cabildo</media:title></entry></feed>"""
-    session, = cabildo.list_sessions()
+    session, = cabildo.list_sessions("Toluca")
     assert session["published"] == "2026-12-17", session
     spoken = lambda text: extract(session, [{"start": 0, "text": text}])["date"]
     assert spoken("acta del 9 de diciembre de 2026, hoy, miércoles 16 de diciembre del año 2026, a más tardar el 18 de diciembre de 2026") == "2026-12-16"

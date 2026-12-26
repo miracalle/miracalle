@@ -14,7 +14,9 @@ import {UrbanPreview} from "./urban-preview";
 import {regions,regionPath,urbanCountry,measure,urbanPercent} from "@miracalle/contracts/urban.ts";
 import {icons,type IconName} from "@miracalle/contracts/icons.ts";
 import {home,heat,environment,chalco,series,serviceGrid,national,guidePages,compare,compareTowns,updates,mx,guides,app,
-  catalog,methods,help,privacyPage,termsPage,archive,toluca,rain,suac,type PageInfo} from "./site";
+  catalog,methods,help,privacyPage,termsPage,archive,toluca,newsroom,watch,metepec,reportage,contracts,townPages,rain,suac,type PageInfo} from "./site";
+import {articles,deskNames,tones} from "./articles";
+import {detailed,millions,stateOf} from "./towns";
 
 const ink="#141d30",blue="#1646dc",paper="#f4f6fa";
 const read=(path:string)=>readFile(join(process.cwd(),"../../node_modules/@expo-google-fonts/dm-sans",path));
@@ -24,10 +26,8 @@ type Feature={
   heading:string;
   subtitle:string;
   credit:string;
-  icon:IconName;
-  offset:number;
   color:string;
-};
+}&({icon:IconName;offset:number}|{mark:string});
 const pink="#ffd8b6",mint="#a7ebd3",lilac="#d8c6ff",sun="#ffce57";
 const features=new Map<PageInfo,Feature>([
   [updates,{heading:"Novedades",subtitle:"Mapas, datos y guías",credit:"Publicaciones de Miracalle",icon:"activity",offset:344,color:lilac}],
@@ -43,6 +43,12 @@ const features=new Map<PageInfo,Feature>([
   [termsPage,{heading:"Términos de uso",subtitle:"Usar Miracalle",credit:"Cifras históricas y reportes",icon:"check",offset:348,color:lilac}],
   [archive,{heading:"Locatel en CDMX",subtitle:"675,613 solicitudes · 8 temas",credit:"ADIP · Junio de 2019 a diciembre de 2022 · CC BY 4.0",icon:"activity",offset:138,color:sun}],
   [toluca,{heading:"Baches en Toluca",subtitle:"66 obras de pavimentación",credit:"Ayuntamiento de Toluca · Obras de 2024",icon:"report",offset:342,color:pink}],
+  [watch,{heading:"El dinero de Toluca",subtitle:"Investigaciones",credit:"Contratos, obras y sesiones de Cabildo",icon:"search",offset:270,color:sun}],
+  [metepec,{heading:"El dinero de Metepec",subtitle:"Investigaciones",credit:"Auditorías, contratos y sesiones de Cabildo",icon:"search",offset:120,color:mint}],
+  [newsroom,{heading:"A dónde va el dinero",subtitle:"Investigaciones",credit:"México, Toluca y Metepec",icon:"search",offset:44,color:pink}],
+  [contracts,{heading:"Contratos por municipio",subtitle:"Compras MX · 2024 a 2026",credit:"Montos, fechas y enlace a cada expediente",icon:"search",offset:200,color:lilac}],
+  ...detailed.map((t,i):[PageInfo,Feature]=>[townPages[i],{heading:t.name,subtitle:"Contratos públicos · "+stateOf(t).name,credit:"Compras MX · 2024 a 2026",mark:millions(t.total),color:[mint,sun,lilac,pink][i%4]}]),
+  ...articles.map((a,i):[PageInfo,Feature]=>[reportage[i],{heading:a.title,subtitle:deskNames[a.desk]+" · "+a.topic,credit:"Investigación con registros públicos",mark:a.mark,color:tones[a.topic]}]),
   [rain,{heading:"Lluvia y baches",subtitle:"Monterrey · 2019",credit:"Civix y ECMWF · Open-Meteo",icon:"water",offset:194,color:lilac}],
   [suac,{heading:"Consulta tu folio SUAC",subtitle:"Ciudad de México",credit:"Guía del portal de Locatel",icon:"search",offset:35,color:sun}],
   [guidePages[0],{heading:"Cómo reportar un bache",subtitle:"Guía de atención ciudadana",credit:"CDMX, Toluca, Guadalajara y Monterrey",icon:"report",offset:350,color:sun}],
@@ -51,6 +57,8 @@ const features=new Map<PageInfo,Feature>([
 ]);
 
 function Illustration({feature,src}:{feature:Feature;src:string}){
+  if("mark" in feature)return <div style={{display:"flex",alignItems:"center",justifyContent:"center",width:470,height:448,borderRadius:62,
+    backgroundColor:feature.color,fontSize:feature.mark.length>7?84:116,fontWeight:900,letterSpacing:-5}}>{feature.mark}</div>;
   return <div style={{display:"flex",width:486,height:448}}>
     <div style={{display:"flex",width:486,height:448,borderRadius:62,overflow:"hidden"}}>
       <img alt="" width={854} height={448} src={src} style={{position:"absolute",left:-feature.offset,top:0}}/>
@@ -137,7 +145,7 @@ export async function renderPreview(page:PageInfo){
   const census=region??(page===environment?urbanCountry:undefined);
   const heading=feature?.heading??service?.name??census?.name??area?.name??(page===series?"Servicios por trimestre":page===serviceGrid?"Bacheo por zona en CDMX":page===national?"Servicios en México":page===chalco?"Alumbrado en Chalco":page===home?"Reportes de tu calle":"Mapa de calor de CDMX");
   const longest=Math.max(...heading.split(/[ -]/).map(word=>word.length));
-  const headingSize=feature?(longest>=11||heading.length>=20?73:82):longest>=14?66:longest>=12||heading.length>19?70:85;
+  const headingSize=feature?(heading.length>=30?62:longest>=11||heading.length>=20?73:82):longest>=14?66:longest>=12||heading.length>19?70:85;
   const subtitle=service?serviceValue(service.values[0],0)+" de luminarias fuera de servicio en inventarios completos":feature?feature.subtitle:census?urbanPercent(measure(census,0,0).value)+" de manzanas con banqueta en todas sus vialidades":area?.state??(page===series?"México · 91 áreas urbanas":page===serviceGrid?format(grid.summary.bacheo.shown)+" solicitudes en el mapa":page===national?"91 áreas urbanas":page===chalco?"40 zonas · 1,001 solicitudes":page===home?"Baches, fugas y alumbrado":"Solicitudes por colonia");
   const credit=mapPage?"ADIP · Locatel 2022 · INEGI · © OpenStreetMap":service?"INEGI · Año 2024 · CNGMD 2025 · Cálculos de Miracalle":feature?feature.credit:census?"INEGI · Censo 2020 · Cálculos de Miracalle":page===series?"INEGI · ENSU · Septiembre de 2025 a septiembre de 2026":page===serviceGrid?"ADIP · Locatel 2019–2022 · CC BY 4.0 · Límites de INEGI":page===chalco?"Servicios Públicos de Chalco · Junio de 2026 · INEGI":"INEGI · ENSU · Septiembre de 2026";
   return new ImageResponse(
