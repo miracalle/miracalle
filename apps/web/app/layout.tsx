@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./style.css";
 import "./city.css";
 import "./menu.css";
+import "./story.css";
 import {notice} from "@miracalle/contracts/places.ts";
 import {zoneVersion} from "@miracalle/contracts/integrity.ts";
 import {appStoreId,origin,repository} from "@/site";
