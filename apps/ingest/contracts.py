@@ -1,9 +1,9 @@
-"""Contratos de Toluca en Compras MX, con proveedor y RFC, cruzados con la lista 69-B del SAT.
+"""Contratos de Toluca y Metepec en Compras MX, con proveedor y RFC, cruzados con la lista 69-B del SAT.
 
   python3 apps/ingest/contracts.py --fetch   descarga los archivos oficiales a .tmp/contracts
-  python3 apps/ingest/contracts.py           genera packages/data/toluca/contracts.json
+  python3 apps/ingest/contracts.py           genera packages/data/<municipio>/contracts.json
 
-Compras MX publica sobre todo lo contratado con recursos federales. IPOMEX, donde está lo municipal,
+Compras MX publica sobre todo lo contratado con recursos federales. Lo pagado con aportaciones está en transfers.py. IPOMEX, donde está lo municipal,
 exige reCAPTCHA en cada consulta y no se automatiza.
 """
 import csv
@@ -18,11 +18,22 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / ".tmp/contracts"
-OUT = ROOT / "packages/data/toluca/contracts.json"
+DATA = ROOT / "packages/data"
 PORTAL = "https://comprasmx.buengobierno.gob.mx/datos-abiertos"
 SAT = "http://omawww.sat.gob.mx/cifras_sat/Documents/Listado_Completo_69-B.csv"
 FILES = {2024: "CompraNet 2024", 2025: "Compras MX 2025", 2026: "Compras MX 2026"}
-BUYERS = {"TOLUCA": "ayuntamiento", "AGUA Y SANEAMIENTO DE TOLUCA": "agua"}
+# La clave del INEGI distingue a Metepec, Estado de México, del de Hidalgo.
+TOWNS = {
+    "toluca": {"name": "Toluca", "code": "15106", "tax": ("MTO2001014Y6", "MTO2001014T6"),
+               "buyers": {"TOLUCA": "ayuntamiento", "AGUA Y SANEAMIENTO DE TOLUCA": "agua"},
+               "called": {"ayuntamiento": "el Ayuntamiento de Toluca", "agua": "Agua y Saneamiento de Toluca"}},
+    "metepec": {"name": "Metepec", "code": "15054", "tax": ("MME850101CZ7",),
+                "buyers": {"METEPEC": "ayuntamiento", "ORGANISMO PÚBLICO DESCENTRALIZADO, PARA LA PRESTACIÓN DE LOS SERVICIOS DE AGUA POTABLE, "
+                           "ALCANTARILLADO Y SANEAMIENTO DEL MUNICIPIO DE METEPEC": "agua"},
+                "called": {"ayuntamiento": "el Ayuntamiento de Metepec", "agua": "el organismo de agua de Metepec"}},
+}
+DATES = {"published": "Fecha de publicación", "start": "Fecha de inicio del contrato", "end": "Fecha de fin del contrato",
+         "signed": "Fecha de firma del contrato", "extended": "Fecha fin último conv", "amended": "Fecha firma último conv"}
 csv.field_size_limit(10**9)
 
 
@@ -94,21 +105,21 @@ def blacklist(path):
     return {r[rfc].strip(): r[status].strip() for r in rows[start + 1:] if len(r) > status}
 
 
-def build(paths, listed):
+def build(rows, listed, town):
     contracts, elsewhere = [], {}
-    for path in paths:
-        for r in read(path):
-            buyer = BUYERS.get(r["Institución"].upper())
-            if not buyer:
-                if r["rfc"]:
-                    seen = elsewhere.setdefault(r["rfc"], {})
-                    seen[r["Institución"]] = seen.get(r["Institución"], 0) + 1
-                continue
-            contracts.append({
-                "id": r["Código del contrato"], "number": r["Núm. del contrato"], "buyer": buyer,
-                "title": r["Título del contrato"], "procedure": r["Tipo Procedimiento"], "award": day(r["Fecha de fallo"]),
-                "amount": float(r["Importe DRC"]), "currency": r["Moneda"], "status": r["Estatus Contrato"] or r["Estatus DRC"],
-                "rfc": r["rfc"], "supplier": r["Proveedor o contratista"], "url": r["Dirección del anuncio"]})
+    for r in rows:
+        buyer = TOWNS[town]["buyers"].get(r["Institución"].upper()) if r["Clave de la UC"][1:6] == TOWNS[town]["code"] else None
+        if not buyer:
+            if r["rfc"]:
+                seen = elsewhere.setdefault(r["rfc"], {})
+                seen[r["Institución"]] = seen.get(r["Institución"], 0) + 1
+            continue
+        contracts.append({
+            "id": r["Código del contrato"], "number": r["Núm. del contrato"], "buyer": buyer,
+            "title": r["Título del contrato"], "procedure": r["Tipo Procedimiento"], "award": day(r["Fecha de fallo"]),
+            "amount": float(r["Importe DRC"]), "currency": r["Moneda"], "status": r["Estatus Contrato"] or r["Estatus DRC"],
+            **{k: day(r[name]) for k, name in DATES.items()}, "size": r["Estratificación"],
+            "rfc": r["rfc"], "supplier": r["Proveedor o contratista"], "url": r["Dirección del anuncio"]})
     foreign = [c["number"] for c in contracts if c["currency"] != "MXN"]
     if foreign:
         raise ValueError(f"Contratos en otra moneda, no se pueden sumar: {foreign}")
@@ -119,15 +130,20 @@ def build(paths, listed):
                                             "sat69b": listed.get(c["rfc"]), "others": elsewhere.get(c["rfc"], {})})
         s["total"] = round(s.get("total", 0) + c["amount"], 2)
         s["contracts"] = s.get("contracts", 0) + 1
-    return {"schema": "toluca-contracts.v1", "source": PORTAL, "years": sorted(FILES), "contracts": contracts, "suppliers": suppliers}
+    return {"schema": f"{town}-contracts.v1", "source": PORTAL, "years": sorted(FILES), "contracts": contracts, "suppliers": suppliers}
 
 
 if __name__ == "__main__":
     if "--fetch" in sys.argv:
         fetch()
-    data = build([RAW / f"{y}.csv" for y in FILES], blacklist(RAW / "69b.csv"))
-    if not data["contracts"]:
+    rows = [r for y in FILES for r in read(RAW / f"{y}.csv")]
+    listed = blacklist(RAW / "69b.csv")
+    found = {town: build(rows, listed, town) for town in TOWNS}
+    if not found["toluca"]["contracts"]:
         raise SystemExit("Sin contratos de Toluca: revisar el formato antes de publicar")
-    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(len(data["contracts"]), "contratos,", len(data["suppliers"]), "proveedores,",
-          sum(1 for s in data["suppliers"].values() if s["sat69b"]), "en la lista 69-B")
+    for town, data in found.items():
+        out = DATA / town / "contracts.json"
+        out.parent.mkdir(exist_ok=True)
+        out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(TOWNS[town]["name"] + ":", len(data["contracts"]), "contratos,", len(data["suppliers"]), "proveedores,",
+              sum(1 for s in data["suppliers"].values() if s["sat69b"]), "en la lista 69-B")

@@ -1,0 +1,1531 @@
+{
+ "names": {
+  "T-788739": "25 calentadores solares (15)",
+  "T-788744": "30 calentadores solares (16)",
+  "T-788747": "18 calentadores solares (17)",
+  "T-788759": "18 calentadores solares (18)",
+  "T-788760": "25 calentadores solares (19)",
+  "T-788777": "25 calentadores solares (20)",
+  "T-788780": "25 calentadores solares (21)",
+  "T-788781": "30 calentadores solares (22)",
+  "T-788782": "20 calentadores solares (23)",
+  "T-789172": "25 calentadores solares (24)"
+ },
+ "articles": [
+  {
+   "slug": "48-millones-sin-aclarar",
+   "date": "2026-12-25",
+   "topic": "Auditorías",
+   "mark": "48 M",
+   "title": "Metepec: 48 millones pagados sin aclarar",
+   "description": "La auditoría federal pidió a Metepec aclarar basura, camionetas, radios, drones, despensas y hasta la rosca de Reyes: tres cuartas partes de lo revisado.",
+   "headline": "Radios, drones y hasta la rosca de Reyes: la auditoría pidió aclarar 48 millones a Metepec",
+   "lede": "La Auditoría Superior de la Federación revisó $63.8 millones que Metepec gastó en 2023. Al terminar, tres de cada cuatro pesos seguían sin una explicación completa.",
+   "figures": [
+    {
+     "value": "$48.1 M",
+     "label": "pendientes de aclarar"
+    },
+    {
+     "value": "75.5%",
+     "label": "del dinero revisado"
+    },
+    {
+     "value": "$0",
+     "label": "recuperados, según la propia ASF"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Ocho gastos y la misma falta: pruebas",
+     "text": [
+      "El mayor es la recolección de basura: $23.6 millones. La auditoría no encontró evidencia de las toneladas por camión que decían las bitácoras. Sigue el arrendamiento de vehículos, por $9.4 millones, sin el acta de entrega ni los resguardos de cada unidad.",
+      "También faltaron los resguardos de los radios y los de tres drones «de inteligencia», las bitácoras de sus vuelos, y los certificados de calidad de la pintura. En las fiestas patrias, que costaron $6 millones, no se acreditó que los servicios se recibieran."
+     ]
+    },
+    {
+     "title": "Una rosca de 475 mil pesos y despensas sin lista",
+     "text": [
+      "La rosca y el atole del Día de Reyes costaron $475,423.47. La auditoría no recibió contrato, factura, lista de asistencia ni reporte fotográfico.",
+      "En abril de 2023 se pagaron $2.5 millones en despensas. No aparecieron la póliza, el comprobante de la transferencia ni el padrón de quienes las recibieron."
+     ]
+    },
+    {
+     "title": "Competidores con los mismos socios",
+     "text": [
+      "En el contrato de la basura, la empresa ganadora y otra participante estaban vinculadas «por socios o accionistas». En la compra de la rosca, dos de las empresas consultadas para comparar precios también estaban vinculadas entre sí. El informe no publica sus nombres."
+     ]
+    },
+    {
+     "title": "Qué respondió Metepec y cómo acabó",
+     "text": [
+      "El municipio contestó con un oficio del 20 de diciembre de 2024. Para la ASF, la información no fue suficiente y cinco resultados quedaron «como no atendidos».",
+      "La base pública de la ASF marca hoy la auditoría con «seguimiento concluido» y $0 recuperados. No explica por qué. No equivale a decir que el municipio quedó absuelto, ni que devolvió el dinero."
+     ]
+    },
+    {
+     "title": "Lo que sí cumplió",
+     "text": [
+      "Un festival de $3 millones pasó la revisión sin observaciones. También se resolvió la duda sobre una repavimentación de $12.6 millones."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Por qué la ASF cerró el seguimiento con cero pesos recuperados?",
+    "¿Dónde están hoy los radios, los drones y los vehículos arrendados?",
+    "¿Quién recibió las despensas de abril de 2023?"
+   ],
+   "caveat": "Que falten documentos no prueba que el dinero se haya desviado. La ASF habla de un probable daño, y el municipio pudo entregar pruebas después sin que el detalle se publicara.",
+   "sources": [
+    {
+     "label": "ASF: auditoría 965 a Metepec, Cuenta Pública 2023",
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0965_a.pdf"
+    },
+    {
+     "label": "ASF: sistema público de consulta de auditorías",
+     "url": "https://www.asfdatos.gob.mx/"
+    }
+   ],
+   "chart": {
+    "title": "Los 48 millones, gasto por gasto",
+    "items": [
+     {
+      "label": "Recolección de basura",
+      "value": 23593.1,
+      "display": "$23.6 M",
+      "detail": "Sin evidencia de las toneladas por camión"
+     },
+     {
+      "label": "Arrendamiento de vehículos",
+      "value": 9417.2,
+      "display": "$9.4 M",
+      "detail": "Sin acta de entrega ni resguardos"
+     },
+     {
+      "label": "Fiestas patrias",
+      "value": 6000.0,
+      "display": "$6.0 M",
+      "detail": "Sin prueba de que se recibieran los servicios"
+     },
+     {
+      "label": "Pintura",
+      "value": 3891.1,
+      "display": "$3.9 M",
+      "detail": "Sin certificados de calidad por lote"
+     },
+     {
+      "label": "Despensas",
+      "value": 2500.0,
+      "display": "$2.5 M",
+      "detail": "Sin padrón ni evidencia de entrega"
+     },
+     {
+      "label": "Radios",
+      "value": 1632.4,
+      "display": "$1.6 M",
+      "detail": "Sin resguardos ni acreditación de entrega"
+     },
+     {
+      "label": "Tres drones",
+      "value": 632.6,
+      "display": "$633 mil",
+      "detail": "Sin resguardo ni bitácoras"
+     },
+     {
+      "label": "Rosca y atole de Reyes",
+      "value": 475.4,
+      "display": "$475 mil",
+      "detail": "Sin contrato, factura ni fotos"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "Muestra auditada: 63,787.0 miles de pesos, 100.0% de lo seleccionado",
+     "table": true,
+     "page": 2,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0965_a.pdf"
+    },
+    {
+     "text": "Se determinaron 48,141,845.85 pesos pendientes por aclarar.",
+     "page": 9,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0965_a.pdf"
+    },
+    {
+     "text": "no se justificó ni se acreditó que se recibieran los servicios contratados",
+     "page": 7,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0965_a.pdf"
+    },
+    {
+     "text": "Basura 23,593.1; vehículos 9,417.2; fiestas patrias 6,000.0; pintura 3,891.1; radios 1,632.4; drones 632.6 (miles de pesos)",
+     "table": true,
+     "page": 7,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0965_a.pdf"
+    },
+    {
+     "text": "la empresa ganadora y una participante se encontraron vinculadas entre sí por socios o accionistas",
+     "page": 6,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0965_a.pdf"
+    },
+    {
+     "text": "Rosca y atole del Día de Reyes: 475,423.47 pesos",
+     "table": true,
+     "page": 4,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0965_a.pdf"
+    },
+    {
+     "text": "Despensas de abril de 2023: 2,500,000.00 pesos",
+     "table": true,
+     "page": 8,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0965_a.pdf"
+    },
+    {
+     "text": "los resultados 3, 4, 5, 7 y 8 se consideran como no atendidos",
+     "page": 11,
+     "url": "https://www.asf.gob.mx/Trans/Informes/IR2023c/Documentos/Auditorias/2023_0965_a.pdf"
+    }
+   ],
+   "dates": [
+    "2024-12-20"
+   ],
+   "estimates": [
+    "$3 millones",
+    "$12.6 millones",
+    "$0"
+   ]
+  },
+  {
+   "slug": "deudas-viejas-293-millones",
+   "date": "2026-12-25",
+   "topic": "Presupuesto",
+   "mark": "293 M",
+   "title": "Metepec planeó 54 millones y pagó 293 de deuda",
+   "description": "El presupuesto 2026 apartó 54 millones para deudas de años anteriores. En nueve meses pagó 293. En Cabildo preguntaron quién explica la diferencia.",
+   "headline": "Metepec apartó 54 millones para deudas viejas. En nueve meses pagó 293",
+   "lede": "Más de cinco veces lo previsto. Mientras el presupuesto 2026 se llenaba de facturas atrasadas, el municipio todavía debía 387 millones a proveedores y contratistas.",
+   "figures": [
+    {
+     "value": "$54.1 M",
+     "label": "aprobados para deuda en 2026"
+    },
+    {
+     "value": "$293.4 M",
+     "label": "pagados hasta septiembre"
+    },
+    {
+     "value": "$444.4 M",
+     "label": "de pasivos al 30 de septiembre"
+    }
+   ],
+   "sections": [
+    {
+     "title": "La pregunta que se hizo en Cabildo",
+     "text": [
+      "El 16 de diciembre de 2026, en la sesión que revisó el presupuesto 2027, una intervención lo puso en números: «los 54 millones de pesos originalmente autorizados en el capítulo de deuda pública a septiembre, ya se habían ejercido más de 293 millones de pesos. ¿Quién explica esos casi 240 millones de pesos de diferencia?».",
+      "El estado financiero oficial coincide: $54,067,059.54 aprobados, $293,446,804.99 pagados."
+     ]
+    },
+    {
+     "title": "De qué son esas deudas",
+     "text": [
+      "Casi todo, $232.9 millones, son «adeudos de ejercicios fiscales anteriores»: facturas de años pasados que se pagan con dinero de este año. Otros $60 millones liquidaron un préstamo que el presupuesto original no tenía previsto pagar."
+     ]
+    },
+    {
+     "title": "Cómo creció la bola",
+     "text": [
+      "Al cierre de 2021 Metepec debía $145.1 millones. Un año después, $346.2 millones. En 2024 ya eran $609.8 millones y en 2025, $651.0 millones.",
+      "En 2026 bajó: el 30 de septiembre eran $444.4 millones. De ellos, $386.6 millones se deben a proveedores y contratistas. El mismo estado financiero registra $277.8 millones en bancos."
+     ]
+    },
+    {
+     "title": "La auditoría ya lo había advertido",
+     "text": [
+      "Al revisar 2023, el órgano estatal de fiscalización observó $153.7 millones pagados por adeudos anteriores, por encima del tope legal de 2.5% de los ingresos. Al revisar 2024 volvió a señalar que se excedió el monto permitido por la Ley de Disciplina Financiera."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿A quién se le deben los 387 millones y desde cuándo?",
+    "¿Por qué el presupuesto apartó 54 millones si la deuda conocida era de 651?",
+    "¿Qué programas se recortaron para pagar facturas atrasadas?"
+   ],
+   "caveat": "Pagar deudas es una obligación y la de Metepec bajó en 2026. Las cifras hasta 2024 vienen de los auditores y las de 2025 y 2026, del municipio, que para 2024 reporta $649.1 millones. La cita sale de los subtítulos automáticos del video.",
+   "sources": [
+    {
+     "label": "Metepec: presupuesto de egresos al 30 de septiembre de 2026",
+     "url": "https://metepec.gob.mx/pagina/documentos/transparencia_financiera/2026/3trim/3T/I.%20TITULO%20CUARTO/2.%20Informaci%C3%B3n%20Presupuestaria/d%29%20Estado%20Anal%C3%ADtico%20del%20ejercicio%20del%20Presupuesto%20de%20Egresos%20con%20base%20en%20la%20Clasificaci%C3%B3n%20por%20Objeto%20del%20Gasto..pdf"
+    },
+    {
+     "label": "Metepec: situación financiera al 30 de septiembre de 2026",
+     "url": "https://metepec.gob.mx/pagina/documentos/transparencia_financiera/2026/3trim/3T/I.%20TITULO%20CUARTO/1.%20Informaci%C3%B3n%20Contable/b%29%20Estado%20de%20Situaci%C3%B3n%20Financiera.pdf"
+    },
+    {
+     "label": "Metepec: situación financiera al 31 de diciembre de 2025",
+     "url": "https://metepec.gob.mx/pagina/documentos/transparencia_financiera/2026/1trim/Titulo%20V%20de%20la%20LGCG/Anual/Anexos%20Cuenta%20P%C3%BAblica%202025/Cuenta%20P%C3%BAblica%20Ejercicio%20Inmediato%20Anterior%20Financiera%20b%29%20Estado%20de%20Situaci%C3%B3n%20Financiera.pdf"
+    },
+    {
+     "label": "OSFEM: informe de resultados 2022, Metepec",
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "label": "OSFEM: auditoría financiera 2023, Metepec",
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2023/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "label": "OSFEM: auditoría financiera 2024, Metepec",
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2024/auditorias/municipios/aytto_metepec.pdf"
+    },
+    {
+     "label": "Cabildo de Metepec: sesión 96, 16 de diciembre de 2026",
+     "url": "https://www.youtube.com/watch?v=q3PBm7v4yQc&t=936s"
+    }
+   ],
+   "chart": {
+    "title": "Lo que debía Metepec al cierre de cada año",
+    "items": [
+     {
+      "label": "2021",
+      "value": 145.1236,
+      "display": "$145.1 M"
+     },
+     {
+      "label": "2022",
+      "value": 346.1721,
+      "display": "$346.2 M"
+     },
+     {
+      "label": "2023",
+      "value": 447.9483,
+      "display": "$447.9 M"
+     },
+     {
+      "label": "2024",
+      "value": 609.8347,
+      "display": "$609.8 M"
+     },
+     {
+      "label": "2025",
+      "value": 651.045964,
+      "display": "$651.0 M"
+     },
+     {
+      "label": "Septiembre de 2026",
+      "value": 444.380171,
+      "display": "$444.4 M"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "Deuda pública: aprobado 54,067,059.54; modificado 293,628,127.66; pagado 293,446,804.99",
+     "table": true,
+     "page": 3,
+     "url": "https://metepec.gob.mx/pagina/documentos/transparencia_financiera/2026/3trim/3T/I.%20TITULO%20CUARTO/2.%20Informaci%C3%B3n%20Presupuestaria/d%29%20Estado%20Anal%C3%ADtico%20del%20ejercicio%20del%20Presupuesto%20de%20Egresos%20con%20base%20en%20la%20Clasificaci%C3%B3n%20por%20Objeto%20del%20Gasto..pdf"
+    },
+    {
+     "text": "Adeudos de ejercicios fiscales anteriores: aprobado 54,067,059.54; pagado 232,933,840.64",
+     "table": true,
+     "page": 3,
+     "url": "https://metepec.gob.mx/pagina/documentos/transparencia_financiera/2026/3trim/3T/I.%20TITULO%20CUARTO/2.%20Informaci%C3%B3n%20Presupuestaria/d%29%20Estado%20Anal%C3%ADtico%20del%20ejercicio%20del%20Presupuesto%20de%20Egresos%20con%20base%20en%20la%20Clasificaci%C3%B3n%20por%20Objeto%20del%20Gasto..pdf"
+    },
+    {
+     "text": "Amortización de la deuda pública: aprobado 0.00; pagado 60,000,000.02",
+     "table": true,
+     "page": 3,
+     "url": "https://metepec.gob.mx/pagina/documentos/transparencia_financiera/2026/3trim/3T/I.%20TITULO%20CUARTO/2.%20Informaci%C3%B3n%20Presupuestaria/d%29%20Estado%20Anal%C3%ADtico%20del%20ejercicio%20del%20Presupuesto%20de%20Egresos%20con%20base%20en%20la%20Clasificaci%C3%B3n%20por%20Objeto%20del%20Gasto..pdf"
+    },
+    {
+     "text": "Total del pasivo: 444,380,170.70. Proveedores 330,828,079.58; contratistas 55,750,144.73. Bancos: 277,795,191.95",
+     "table": true,
+     "page": 1,
+     "url": "https://metepec.gob.mx/pagina/documentos/transparencia_financiera/2026/3trim/3T/I.%20TITULO%20CUARTO/1.%20Informaci%C3%B3n%20Contable/b%29%20Estado%20de%20Situaci%C3%B3n%20Financiera.pdf"
+    },
+    {
+     "text": "Total del pasivo al 31 de diciembre de 2025: 651,045,963.69",
+     "table": true,
+     "page": 1,
+     "url": "https://metepec.gob.mx/pagina/documentos/transparencia_financiera/2026/1trim/Titulo%20V%20de%20la%20LGCG/Anual/Anexos%20Cuenta%20P%C3%BAblica%202025/Cuenta%20P%C3%BAblica%20Ejercicio%20Inmediato%20Anterior%20Financiera%20b%29%20Estado%20de%20Situaci%C3%B3n%20Financiera.pdf"
+    },
+    {
+     "text": "Total del pasivo: 145,123.6 en 2021 y 346,172.1 en 2022 (miles de pesos)",
+     "table": true,
+     "page": 25,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "Total del pasivo en 2023: 447,948.3 (miles de pesos)",
+     "table": true,
+     "page": 11,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2023/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "Total del pasivo en 2024: 609,834.7 (miles de pesos)",
+     "table": true,
+     "page": 11,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2024/auditorias/municipios/aytto_metepec.pdf"
+    },
+    {
+     "text": "Adeudos de ejercicios anteriores observados: 153,746.9 (miles de pesos)",
+     "table": true,
+     "page": 25,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2023/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "superando el monto máximo permitido del 2.5 por ciento de los ingresos totales de la entidad",
+     "page": 25,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2023/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "excediendo el monto total permitido por la Ley de Disciplina Financiera",
+     "page": 23,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2024/auditorias/municipios/aytto_metepec.pdf"
+    }
+   ],
+   "dates": [
+    "2026-12-16",
+    "2026-09-30"
+   ],
+   "estimates": [
+    "$386.6 millones",
+    "$649.1 millones",
+    "54 millones",
+    "240 millones",
+    "293 millones",
+    "387 millones"
+   ]
+  },
+  {
+   "slug": "cero-pesos-en-obra",
+   "date": "2026-12-25",
+   "topic": "Obra pública",
+   "mark": "$0",
+   "title": "Metepec: cero pesos pagados en obra en 2026",
+   "description": "A septiembre, Metepec no había pagado un peso de las obras de su presupuesto 2026. En publicidad ya llevaba 24.7 millones y en eventos, 29.7.",
+   "headline": "Obra pública: cero. Publicidad: 24.7 millones. Las cuentas de Metepec a septiembre",
+   "lede": "Nueve meses, 101 millones aprobados para obra pública y ni un peso pagado. En el mismo periodo sí salió dinero para espectáculos, anuncios y renta de equipo.",
+   "figures": [
+    {
+     "value": "$0",
+     "label": "pagados en obra del presupuesto 2026"
+    },
+    {
+     "value": "$24.7 M",
+     "label": "pagados en comunicación social"
+    },
+    {
+     "value": "−$216 M",
+     "label": "recortados a ayudas y subsidios"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Las obras existen, el pago no",
+     "text": [
+      "El municipio reconoce $95.4 millones en obra ya recibida o facturada. En la columna de lo pagado aparece $0.00.",
+      "El reporte de la Secretaría de Hacienda cuenta lo mismo sobre siete proyectos con dinero federal, por $37.4 millones: empezaron entre el 28 de agosto y el 7 de septiembre de 2026 y su avance de pago seguía en cero."
+     ]
+    },
+    {
+     "title": "El dinero que sí se movió",
+     "text": [
+      "Comunicación social pasó de $16.6 millones aprobados a $37.6 millones, más del doble. Hasta septiembre se habían pagado $24.7 millones. Los eventos oficiales sumaban $29.7 millones y los arrendamientos, $110.0 millones."
+     ]
+    },
+    {
+     "title": "El recorte cayó en los apoyos",
+     "text": [
+      "Transferencias, subsidios y ayudas bajaron de $457.1 millones a $241.1 millones. Las ayudas sociales pasaron de $55.4 millones a $35.1 millones; pagadas, $17.5 millones.",
+      "En seguridad, la partida de materiales pasó de $1.5 millones a cero y la de uniformes, de $13.6 millones a $373,234.50."
+     ]
+    },
+    {
+     "title": "Para 2027, más presupuesto y menos obra",
+     "text": [
+      "En la sesión de Cabildo del 16 de diciembre de 2026 se dijo que el presupuesto 2027 «aumenta un 23%, pero la inversión pública directa disminuye prácticamente un 20%»."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Cuándo cobrarán las empresas que ya entregaron obra?",
+    "¿Qué se anunció con los 37.6 millones de comunicación social?",
+    "¿Qué apoyos dejaron de entregarse?"
+   ],
+   "caveat": "El cero corresponde al presupuesto 2026. Las obras de años anteriores se pagaron como adeudos, en otra cuenta, y las de 2026 pudieron liquidarse después de septiembre. La cita sale de los subtítulos automáticos del video.",
+   "sources": [
+    {
+     "label": "Metepec: presupuesto de egresos al 30 de septiembre de 2026",
+     "url": "https://metepec.gob.mx/pagina/documentos/transparencia_financiera/2026/3trim/3T/I.%20TITULO%20CUARTO/2.%20Informaci%C3%B3n%20Presupuestaria/d%29%20Estado%20Anal%C3%ADtico%20del%20ejercicio%20del%20Presupuesto%20de%20Egresos%20con%20base%20en%20la%20Clasificaci%C3%B3n%20por%20Objeto%20del%20Gasto..pdf"
+    },
+    {
+     "label": "Secretaría de Hacienda: recursos federales transferidos",
+     "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+    },
+    {
+     "label": "Cabildo de Metepec: sesión 96, 16 de diciembre de 2026",
+     "url": "https://www.youtube.com/watch?v=q3PBm7v4yQc&t=936s"
+    }
+   ],
+   "chart": {
+    "title": "Pagado de enero a septiembre de 2026",
+    "items": [
+     {
+      "label": "Arrendamientos",
+      "value": 109.970534,
+      "display": "$110.0 M"
+     },
+     {
+      "label": "Eventos oficiales",
+      "value": 29.703533,
+      "display": "$29.7 M"
+     },
+     {
+      "label": "Comunicación social",
+      "value": 24.721605,
+      "display": "$24.7 M"
+     },
+     {
+      "label": "Ayudas sociales",
+      "value": 17.546605,
+      "display": "$17.5 M"
+     },
+     {
+      "label": "Obra pública",
+      "value": 0,
+      "display": "$0"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "Inversión pública: aprobado 101,280,638.07; modificado 102,220,019.93; devengado 95,386,082.33; pagado 0.00",
+     "table": true,
+     "page": 2,
+     "url": "https://metepec.gob.mx/pagina/documentos/transparencia_financiera/2026/3trim/3T/I.%20TITULO%20CUARTO/2.%20Informaci%C3%B3n%20Presupuestaria/d%29%20Estado%20Anal%C3%ADtico%20del%20ejercicio%20del%20Presupuesto%20de%20Egresos%20con%20base%20en%20la%20Clasificaci%C3%B3n%20por%20Objeto%20del%20Gasto..pdf"
+    },
+    {
+     "text": "Comunicación social: aprobado 16,571,448.52; modificado 37,640,535.85; pagado 24,721,605.13",
+     "table": true,
+     "page": 2,
+     "url": "https://metepec.gob.mx/pagina/documentos/transparencia_financiera/2026/3trim/3T/I.%20TITULO%20CUARTO/2.%20Informaci%C3%B3n%20Presupuestaria/d%29%20Estado%20Anal%C3%ADtico%20del%20ejercicio%20del%20Presupuesto%20de%20Egresos%20con%20base%20en%20la%20Clasificaci%C3%B3n%20por%20Objeto%20del%20Gasto..pdf"
+    },
+    {
+     "text": "Servicios oficiales: aprobado 62,013,861.94; pagado 29,703,533.08",
+     "table": true,
+     "page": 2,
+     "url": "https://metepec.gob.mx/pagina/documentos/transparencia_financiera/2026/3trim/3T/I.%20TITULO%20CUARTO/2.%20Informaci%C3%B3n%20Presupuestaria/d%29%20Estado%20Anal%C3%ADtico%20del%20ejercicio%20del%20Presupuesto%20de%20Egresos%20con%20base%20en%20la%20Clasificaci%C3%B3n%20por%20Objeto%20del%20Gasto..pdf"
+    },
+    {
+     "text": "Arrendamientos: aprobado 198,696,764.96; pagado 109,970,534.13",
+     "table": true,
+     "page": 1,
+     "url": "https://metepec.gob.mx/pagina/documentos/transparencia_financiera/2026/3trim/3T/I.%20TITULO%20CUARTO/2.%20Informaci%C3%B3n%20Presupuestaria/d%29%20Estado%20Anal%C3%ADtico%20del%20ejercicio%20del%20Presupuesto%20de%20Egresos%20con%20base%20en%20la%20Clasificaci%C3%B3n%20por%20Objeto%20del%20Gasto..pdf"
+    },
+    {
+     "text": "Transferencias, asignaciones y subsidios: aprobado 457,128,398.91; modificado 241,143,621.20",
+     "table": true,
+     "page": 2,
+     "url": "https://metepec.gob.mx/pagina/documentos/transparencia_financiera/2026/3trim/3T/I.%20TITULO%20CUARTO/2.%20Informaci%C3%B3n%20Presupuestaria/d%29%20Estado%20Anal%C3%ADtico%20del%20ejercicio%20del%20Presupuesto%20de%20Egresos%20con%20base%20en%20la%20Clasificaci%C3%B3n%20por%20Objeto%20del%20Gasto..pdf"
+    },
+    {
+     "text": "Ayudas sociales: aprobado 55,429,020.00; modificado 35,075,101.34; pagado 17,546,605.12",
+     "table": true,
+     "page": 2,
+     "url": "https://metepec.gob.mx/pagina/documentos/transparencia_financiera/2026/3trim/3T/I.%20TITULO%20CUARTO/2.%20Informaci%C3%B3n%20Presupuestaria/d%29%20Estado%20Anal%C3%ADtico%20del%20ejercicio%20del%20Presupuesto%20de%20Egresos%20con%20base%20en%20la%20Clasificaci%C3%B3n%20por%20Objeto%20del%20Gasto..pdf"
+    },
+    {
+     "text": "Materiales de seguridad: 1,513,613.20 a 0.00. Vestuario y uniformes: 13,562,412.50 a 373,234.50",
+     "table": true,
+     "page": 1,
+     "url": "https://metepec.gob.mx/pagina/documentos/transparencia_financiera/2026/3trim/3T/I.%20TITULO%20CUARTO/2.%20Informaci%C3%B3n%20Presupuestaria/d%29%20Estado%20Anal%C3%ADtico%20del%20ejercicio%20del%20Presupuesto%20de%20Egresos%20con%20base%20en%20la%20Clasificaci%C3%B3n%20por%20Objeto%20del%20Gasto..pdf"
+    }
+   ],
+   "dates": [
+    "2026-12-16",
+    "2026-09-07"
+   ],
+   "estimates": [
+    "$37.4 millones",
+    "$0",
+    "101 millones",
+    "$216 M"
+   ]
+  },
+  {
+   "slug": "217-millones-de-mas",
+   "date": "2026-12-25",
+   "topic": "Auditorías",
+   "mark": "217 M",
+   "title": "Metepec gastó 217 millones de más en 2023",
+   "description": "La auditoría estatal no halló la autorización legal para gastar 217 millones por encima del presupuesto. Tampoco quién recibió 35 millones en despensas.",
+   "headline": "Metepec gastó 217 millones más de lo autorizado y la auditoría no halló con qué permiso",
+   "lede": "También repartió despensas por 35 millones sin demostrar a quién, y pagó asesorías sin probar que se entregaran. En total, 16 resultados de una sola auditoría.",
+   "figures": [
+    {
+     "value": "$217.5 M",
+     "label": "gastados por encima del presupuesto"
+    },
+    {
+     "value": "$35.3 M",
+     "label": "en despensas sin población objetivo acreditada"
+    },
+    {
+     "value": "16",
+     "label": "resultados en la auditoría de 2023"
+    }
+   ],
+   "sections": [
+    {
+     "title": "El gasto sin permiso",
+     "text": [
+      "El Órgano Superior de Fiscalización del Estado de México buscó el fundamento que permitió rebasar el presupuesto de 2023. Su conclusión: el municipio «no contó con ningún elemento de convicción legal» que lo probara. Son $217.5 millones."
+     ]
+    },
+    {
+     "title": "Despensas para nadie en particular",
+     "text": [
+      "Por las despensas se observaron $35.3 millones. El informe dice que no se demostró «la existencia de la población objetivo», ni cuándo se entregaron, ni cómo se distribuyeron.",
+      "Es la segunda auditoría del mismo año que tropieza con despensas en Metepec: la federal pidió aclarar $2.5 millones pagados por ese concepto."
+     ]
+    },
+    {
+     "title": "Asesorías, limpieza y espectáculos",
+     "text": [
+      "Los servicios profesionales sumaron $60.1 millones observados: se dieron por adjudicación directa, sin estudio de mercado y sin prueba de lo entregado. En limpieza se observaron $29.2 millones y en espectáculos cívicos, $13.2 millones."
+     ]
+    },
+    {
+     "title": "Por qué no son 672 millones perdidos",
+     "text": [
+      "La auditoría suma $672.7 millones observados, más que los $476.0 millones de la muestra. Se explica porque un mismo peso puede aparecer en varias observaciones. Es la medida de los problemas, no la del dinero faltante."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Quién autorizó gastar por encima del presupuesto?",
+    "¿Existe un padrón de quienes recibieron las despensas?",
+    "¿Qué entregaron las asesorías de 60 millones?"
+   ],
+   "caveat": "El informe dice que las observaciones estaban en etapa de aclaración y usa la fórmula «se presume». No encontramos publicado cómo terminaron.",
+   "sources": [
+    {
+     "label": "OSFEM: auditoría financiera 2023, Metepec",
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2023/municipios/pdf/aytto_metepec.pdf"
+    }
+   ],
+   "chart": {
+    "title": "Lo más observado de 2023",
+    "items": [
+     {
+      "label": "Gasto por encima del presupuesto",
+      "value": 217.5261,
+      "display": "$217.5 M"
+     },
+     {
+      "label": "Adeudos anteriores sobre el tope legal",
+      "value": 153.7469,
+      "display": "$153.7 M"
+     },
+     {
+      "label": "Cuentas con saldo negativo",
+      "value": 102.6226,
+      "display": "$102.6 M"
+     },
+     {
+      "label": "Servicios profesionales",
+      "value": 60.0875,
+      "display": "$60.1 M"
+     },
+     {
+      "label": "Deudores diversos",
+      "value": 40.3073,
+      "display": "$40.3 M"
+     },
+     {
+      "label": "Despensas",
+      "value": 35.2721,
+      "display": "$35.3 M"
+     },
+     {
+      "label": "Limpieza",
+      "value": 29.2429,
+      "display": "$29.2 M"
+     },
+     {
+      "label": "Espectáculos cívicos",
+      "value": 13.2,
+      "display": "$13.2 M"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "se determinaron 16 resultados por un importe de 672,748.0 miles de pesos",
+     "page": 14,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2023/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "Las observaciones se encuentran en etapa de aclaración",
+     "page": 14,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2023/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "no contó con ningún elemento de convicción legal que acredite y/o pruebe, la aplicación del supuesto normativo que le permitió llevar acabo el sobreejercicio",
+     "page": 28,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2023/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "Sobreejercicio observado: 217,526.1 (miles de pesos)",
+     "table": true,
+     "page": 28,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2023/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "sin haber presentado la evidencia documental comprobatoria y justificativa que demuestre, la existencia de la población objetivo",
+     "page": 24,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2023/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "Despensas: 35,272.1 (miles de pesos)",
+     "table": true,
+     "page": 24,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2023/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "Servicios profesionales: 60,087.5 (miles de pesos)",
+     "table": true,
+     "page": 19,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2023/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "Limpieza: 29,242.9 (miles de pesos)",
+     "table": true,
+     "page": 20,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2023/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "Espectáculos cívicos: 13,200.0 (miles de pesos)",
+     "table": true,
+     "page": 21,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2023/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "Adeudos anteriores: 153,746.9 (miles de pesos)",
+     "table": true,
+     "page": 25,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2023/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "Saldos negativos: 102,622.6 (miles de pesos)",
+     "table": true,
+     "page": 26,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2023/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "Deudores diversos: 40,307.3 (miles de pesos)",
+     "table": true,
+     "page": 27,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2023/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "Muestra auditada: 476,047.7 (miles de pesos)",
+     "table": true,
+     "page": 12,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2023/municipios/pdf/aytto_metepec.pdf"
+    }
+   ],
+   "estimates": [
+    "$2.5 millones",
+    "217 millones",
+    "35 millones",
+    "672 millones",
+    "60 millones"
+   ]
+  },
+  {
+   "slug": "simulacion-de-actos-2025",
+   "date": "2026-12-25",
+   "topic": "Auditorías",
+   "mark": "50",
+   "title": "Metepec: la auditoría sugiere simulación",
+   "description": "Dos contratos para lo mismo, obra pagada que no se hizo y licitaciones que no concuerdan. La auditoría 2025 a las obras de Metepec dejó 50 resultados.",
+   "headline": "Dos contratos para lo mismo: la auditoría habla de «simulación de actos» en Metepec",
+   "lede": "Luminarias, semáforos y material de construcción. En los tres casos aparecieron dos contratos distintos con el mismo objeto, el mismo periodo y el mismo importe.",
+   "figures": [
+    {
+     "value": "50",
+     "label": "resultados en la auditoría de obra 2025"
+    },
+    {
+     "value": "3",
+     "label": "compras con posible simulación"
+    },
+    {
+     "value": "2",
+     "label": "obras con trabajos pagados y no ejecutados"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Papeles que no concuerdan",
+     "text": [
+      "El Órgano Superior de Fiscalización revisó $246.8 millones ejercidos en 2025. En la compra consolidada de material de construcción y en la de material para semáforos encontró que los documentos de la licitación no corresponden con lo que se firmó.",
+      "Lo mismo vio en el servicio de luminarias LED contratado para 2025–2027, esta vez con una invitación restringida. Su frase se repite en los tres: «sugiere una simulación de actos para aparentar una adjudicación lícita»."
+     ]
+    },
+    {
+     "title": "Pagaron obra que no estaba",
+     "text": [
+      "En la Unidad Deportiva de San Salvador Tizatlalli y en el reencarpetado de la avenida Adolfo López Mateos, el municipio pagó «cantidades de obra no ejecutadas». La auditoría lo determinó con actas de verificación física."
+     ]
+    },
+    {
+     "title": "El mismo bache, otro contrato",
+     "text": [
+      "En la reparación de vialidades, el informe señala que se dividió indebidamente la inversión y que los trabajos pagados «coinciden en naturaleza, calles y localidades» con otros contratos vigentes."
+     ]
+    },
+    {
+     "title": "Material sin rastro para el Teatro Quimera",
+     "text": [
+      "Se compraron materiales para el Teatro Quimera, el acceso principal y la librería del Fondo de Cultura Económica. El municipio no acreditó con documentos que se usaran ahí."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Por qué existen dos contratos por la misma compra?",
+    "¿Se cobró dos veces alguno de esos trabajos?",
+    "¿Cuántos metros se pagaron y no se hicieron?"
+   ],
+   "caveat": "El informe no pone monto a estos resultados y todos empiezan con «se presume». Aún falta que el municipio los aclare y que la autoridad decida si hubo faltas.",
+   "sources": [
+    {
+     "label": "OSFEM: auditoría de inversión física 2025, Metepec",
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf"
+    }
+   ],
+   "chart": {
+    "title": "Dónde se detuvo la auditoría",
+    "items": [
+     {
+      "label": "Luminarias LED 2025–2027",
+      "value": 7,
+      "display": "7 observaciones",
+      "detail": "Posible simulación y doble contrato",
+      "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf#page=31"
+     },
+     {
+      "label": "Material para semáforos",
+      "value": 3,
+      "display": "3 observaciones",
+      "detail": "Posible simulación y doble contrato",
+      "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf#page=58"
+     },
+     {
+      "label": "Material de construcción",
+      "value": 4,
+      "display": "4 observaciones",
+      "detail": "Posible simulación y doble contrato",
+      "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf#page=17"
+     },
+     {
+      "label": "Avenida Adolfo López Mateos",
+      "value": 4,
+      "display": "4 observaciones",
+      "detail": "Obra pagada y no ejecutada",
+      "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf#page=52"
+     },
+     {
+      "label": "Unidad Deportiva Tizatlalli",
+      "value": 3,
+      "display": "3 observaciones",
+      "detail": "Obra pagada y no ejecutada",
+      "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf#page=40"
+     },
+     {
+      "label": "Bacheo por inyección",
+      "value": 3,
+      "display": "3 observaciones",
+      "detail": "Trabajos que coinciden con otros contratos",
+      "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf#page=34"
+     },
+     {
+      "label": "Materiales para el Teatro Quimera",
+      "value": 3,
+      "display": "3 observaciones",
+      "detail": "Sin prueba de su uso",
+      "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf#page=16"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "se determinaron 50 resultados",
+     "page": 7,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf"
+    },
+    {
+     "text": "Muestra auditada: 246,784.1 (miles de pesos)",
+     "table": true,
+     "page": 6,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf"
+    },
+    {
+     "text": "la documentación del procedimiento de Licitación Pública no concuerda con la figura utilizada, lo que sugiere una simulación de actos para aparentar una adjudicación lícita",
+     "page": 17,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf"
+    },
+    {
+     "text": "la documentación del procedimiento de invitación restringida no concuerda con la figura contractual utilizada, lo que sugiere una simulación de actos",
+     "page": 31,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf"
+    },
+    {
+     "text": "se emitieron dos instrumentos jurídicos distintos para un mismo objeto, periodo e importe",
+     "page": 31,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf"
+    },
+    {
+     "text": "se emitieron dos instrumentos jurídicos distintos para un mismo objeto, periodo e importe",
+     "page": 58,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf"
+    },
+    {
+     "text": "pagó indebidamente recursos públicos al no justificar el pago de cantidades de obra no ejecutadas",
+     "page": 40,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf"
+    },
+    {
+     "text": "pagó indebidamente recursos públicos al no justificar el pago de […] cantidades de obra no ejecutadas",
+     "page": 52,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf"
+    },
+    {
+     "text": "coinciden en naturaleza, calles y localidades con las obligaciones vigentes de otros contratos previos",
+     "page": 34,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf"
+    },
+    {
+     "text": "al no acreditar mediante el soporte documental correspondiente, la aplicación de los materiales adquiridos",
+     "page": 16,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "nomina-fuera-del-tabulador",
+   "date": "2026-12-25",
+   "topic": "Presupuesto",
+   "mark": "947",
+   "title": "Metepec: 947 plazas fuera de su tabulador",
+   "description": "Más de la mitad de las plazas que Metepec pagó en junio de 2025 no estaba en su lista aprobada de puestos y sueldos, según la auditoría estatal.",
+   "headline": "Más de la mitad de las plazas que pagó Metepec está fuera de su propio tabulador",
+   "lede": "En junio de 2025 el municipio pagó 1,822 plazas. De ellas, 947 no estaban autorizadas: 810 tenían un puesto que no existe en la lista y 137 rebasaban el número permitido.",
+   "figures": [
+    {
+     "value": "947",
+     "label": "plazas sin autorización en el tabulador"
+    },
+    {
+     "value": "52%",
+     "label": "de las plazas pagadas"
+    },
+    {
+     "value": "268",
+     "label": "categorías que no están en la lista"
+    }
+   ],
+   "sections": [
+    {
+     "title": "El tabulador dice una cosa, la nómina otra",
+     "text": [
+      "El tabulador es la lista de puestos y sueldos que aprueba el Ayuntamiento cada año. El de Metepec para 2025 autoriza 1,843 plazas, repartidas en 75 categorías.",
+      "El total cabe en ese límite. Lo que no coincide son los puestos: la nómina de la segunda quincena de junio usó 268 categorías que no están en la lista."
+     ]
+    },
+    {
+     "title": "Subió en tres meses",
+     "text": [
+      "Al cierre de 2024, la misma revisión contó 874 plazas fuera del tabulador. En marzo de 2025 bajaron a 712. En junio ya eran 947."
+     ]
+    },
+    {
+     "title": "265 juicios laborales y cero en el informe",
+     "text": [
+      "Metepec reportó 265 juicios laborales en proceso y nueve en ejecución. En el formato de deuda contingente, donde se anota lo que podría costar perderlos, puso «sin movimientos». El órgano fiscalizador concluyó que «no existió congruencia» entre los dos documentos."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Quién decide el sueldo de un puesto que no está en el tabulador?",
+    "¿Son puestos nuevos o los mismos con otro nombre?",
+    "¿Cuánto cuestan al mes esas 947 plazas?"
+   ],
+   "caveat": "Una categoría fuera de la lista puede ser un cambio de nombre sin actualizar. El informe no dice que las personas no trabajen ni calcula cuánto cobraron.",
+   "sources": [
+    {
+     "label": "OSFEM: segundo informe trimestral 2025, Metepec",
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/trimestrales/2025/municipio/segundotrimestre/2t25_mpio_metepec.pdf"
+    },
+    {
+     "label": "OSFEM: cuarto informe trimestral 2024, Metepec",
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/trimestrales/2024/municipio/cuartotrimestre/Metepec%20Municipio.pdf"
+    }
+   ],
+   "chart": {
+    "title": "Plazas pagadas fuera del tabulador",
+    "items": [
+     {
+      "label": "Diciembre de 2024",
+      "value": 874,
+      "display": "874"
+     },
+     {
+      "label": "Marzo de 2025",
+      "value": 712,
+      "display": "712"
+     },
+     {
+      "label": "Junio de 2025",
+      "value": 947,
+      "display": "947"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "la Entidad pagó un total de 1,822 plazas, de las cuales 137 excedieron las autorizadas y 810 corresponden a 268 categorías no autorizadas en el Tabulador de Sueldos",
+     "page": 15,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/trimestrales/2025/municipio/segundotrimestre/2t25_mpio_metepec.pdf"
+    },
+    {
+     "text": "Plazas aprobadas: 1,843. Pagadas sin estar aprobadas: 712 en marzo y 947 en junio",
+     "table": true,
+     "page": 15,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/trimestrales/2025/municipio/segundotrimestre/2t25_mpio_metepec.pdf"
+    },
+    {
+     "text": "realizó el pago de 874 plazas en la Conciliación de Nómina las cuales no están",
+     "page": 10,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/trimestrales/2024/municipio/cuartotrimestre/Metepec%20Municipio.pdf"
+    },
+    {
+     "text": "presentó 265 juicios laborales en proceso y 9 en ejecución, por lo que no existió congruencia ni coincidencia entre la información presentada",
+     "page": 8,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/trimestrales/2025/municipio/segundotrimestre/2t25_mpio_metepec.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "metepec-fuera-del-portal",
+   "date": "2026-12-25",
+   "topic": "Transparencia",
+   "mark": "0",
+   "title": "Metepec y los 64 contratos que no están",
+   "description": "Metepec reporta a Hacienda 64 contratos con dinero federal desde 2023. En Compras MX, el portal público de contratos, su Ayuntamiento no tiene ninguno.",
+   "headline": "64 contratos con dinero federal y ninguno del Ayuntamiento de Metepec en Compras MX",
+   "lede": "Quien busque en el portal nacional qué contrató Metepec desde 2024 encontrará un solo registro, del organismo de agua. El Ayuntamiento, que publicó cientos de procedimientos hasta 2021, desapareció.",
+   "figures": [
+    {
+     "value": "64",
+     "label": "contratos reportados a Hacienda, 2023–2026"
+    },
+    {
+     "value": "$160.4 M",
+     "label": "suman, con IVA"
+    },
+    {
+     "value": "0",
+     "label": "del Ayuntamiento en Compras MX"
+    }
+   ],
+   "sections": [
+    {
+     "title": "De 78 obras en un año a ninguna",
+     "text": [
+      "En 2014, el área de obras de Metepec publicó 78 procedimientos en CompraNet, el antecesor de Compras MX. En 2018 fueron 12. Desde 2022, el Ayuntamiento no aparece."
+     ]
+    },
+    {
+     "title": "El dinero federal siguió llegando",
+     "text": [
+      "Los reportes a la Secretaría de Hacienda registran contratos firmados cada año: 30 en 2023, 20 en 2024, 12 en 2025 y 2 en 2026. Con ese archivo armamos la lista que ahora publica Miracalle."
+     ]
+    },
+    {
+     "title": "La explicación legal",
+     "text": [
+      "La ley federal de compras deja fuera a los fondos de aportaciones, que llegan etiquetados a los municipios. Metepec puede contratar esas obras con reglas estatales y no está obligado a subirlas a Compras MX.",
+      "Toluca recibe los mismos fondos y sí tiene otros contratos en el portal."
+     ]
+    },
+    {
+     "title": "Casi siempre por invitación",
+     "text": [
+      "En 2025, nueve de los 12 contratos se asignaron por invitación a tres empresas; dos fueron licitaciones. En Toluca, 103 de 104 contratos con esos fondos salieron a licitación ese año."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Dónde puede consultarse el expediente completo de cada contrato?",
+    "¿Qué contrató Metepec con dinero propio, que no aparece en ninguno de los dos registros?",
+    "¿Por qué dejó de aparecer en el portal que usaba hasta 2021?"
+   ],
+   "caveat": "No publicar en Compras MX no es, por sí solo, una falta. Lo que Metepec reporta a Hacienda es declaración propia y contiene errores de captura en algunas fechas.",
+   "sources": [
+    {
+     "label": "Secretaría de Hacienda: recursos federales transferidos",
+     "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+    },
+    {
+     "label": "CompraNet: expedientes y contratos 2010–2022",
+     "url": "https://comprasmx.buengobierno.gob.mx/datos-abiertos"
+    },
+    {
+     "label": "Ley de Adquisiciones, artículo 1, fracción V",
+     "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAASSP.pdf"
+    }
+   ],
+   "chart": {
+    "title": "Contratos de Metepec con dinero federal",
+    "items": [
+     {
+      "label": "2023",
+      "value": 30,
+      "display": "30",
+      "detail": "17 directos, 11 por invitación, 2 licitaciones"
+     },
+     {
+      "label": "2024",
+      "value": 20,
+      "display": "20",
+      "detail": "2 directos, 16 por invitación, 2 licitaciones"
+     },
+     {
+      "label": "2025",
+      "value": 12,
+      "display": "12",
+      "detail": "1 directo, 9 por invitación, 2 licitaciones"
+     },
+     {
+      "label": "2026",
+      "value": 2,
+      "display": "2",
+      "detail": "1 por invitación, 1 licitación"
+     }
+    ]
+   },
+   "estimates": [
+    "$160.4 M"
+   ]
+  },
+  {
+   "slug": "teatro-quimera-138-millones",
+   "date": "2026-12-25",
+   "topic": "Obra pública",
+   "mark": "138 M",
+   "title": "Teatro Quimera: nueve contratos, 138 millones",
+   "description": "El teatro al aire libre de Metepec empezó con un concurso de 20.7 millones. La segunda etapa costó el doble y se adjudicó sin concurso.",
+   "headline": "El Teatro Quimera empezó en 20.7 millones y acabó en 138",
+   "lede": "Nueve contratos en cuatro años. La etapa más cara, de 42.5 millones, se adjudicó directamente. Y en 2025 los auditores seguían preguntando por materiales comprados para el teatro.",
+   "figures": [
+    {
+     "value": "$137.9 M",
+     "label": "en nueve contratos, sin IVA"
+    },
+    {
+     "value": "$42.5 M",
+     "label": "el más caro, sin concurso"
+    },
+    {
+     "value": "4 años",
+     "label": "entre el primero y el último"
+    }
+   ],
+   "sections": [
+    {
+     "title": "El concurso fue por la parte chica",
+     "text": [
+      "El 6 de noviembre de 2013 empezó la primera etapa del teatro en el Cerro de los Magueyes, licitada por $20,697,318.55. Ocho meses después llegó la segunda: $42,456,896.53, por adjudicación directa y con la misma empresa."
+     ]
+    },
+    {
+     "title": "Y siguió sumando",
+     "text": [
+      "En 2016 y 2017 se contrataron dos obras más, por $8.5 millones y $29.8 millones. Luego tres compras de equipo de iluminación, sonido y mecánica teatral, por $35.1 millones en total. Dos de esas compras empezaron en las últimas semanas de 2017."
+     ]
+    },
+    {
+     "title": "El teatro vuelve a las auditorías",
+     "text": [
+      "Al revisar 2025, el órgano estatal de fiscalización observó una compra de materiales para el Teatro Quimera y otros dos sitios. El municipio no acreditó con documentos que se hubieran usado ahí."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿Cuál era el costo total previsto en 2013?",
+    "¿Qué razón se dio para no licitar la segunda etapa?",
+    "¿Cuánto cuesta mantener el teatro cada año?"
+   ],
+   "caveat": "Son importes contratados: no sabemos si todo se pagó o si hubo convenios que los cambiaron. Una segunda etapa puede adjudicarse a la misma empresa si la ley lo permite; el expediente público no muestra la justificación.",
+   "sources": [
+    {
+     "label": "OSFEM: auditoría de inversión física 2025, Metepec",
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf"
+    },
+    {
+     "label": "CompraNet: expedientes y contratos 2010–2022",
+     "url": "https://comprasmx.buengobierno.gob.mx/datos-abiertos"
+    }
+   ],
+   "chart": {
+    "title": "Los nueve contratos",
+    "items": [
+     {
+      "label": "Primera etapa",
+      "value": 20697318.55,
+      "display": "$20,697,318.55",
+      "detail": "Licitación, noviembre de 2013",
+      "url": "https://historico-compranet.buengobierno.gob.mx/#/detalle/473748"
+     },
+     {
+      "label": "Segunda etapa",
+      "value": 42456896.53,
+      "display": "$42,456,896.53",
+      "detail": "Adjudicación directa, julio de 2014",
+      "url": "https://historico-compranet.buengobierno.gob.mx/#/detalle/637693"
+     },
+     {
+      "label": "Obra 2016",
+      "value": 8534487.96,
+      "display": "$8,534,487.96",
+      "detail": "Licitación, julio de 2016",
+      "url": "https://historico-compranet.buengobierno.gob.mx/#/detalle/1085222"
+     },
+     {
+      "label": "Obra 2017",
+      "value": 29838172.41,
+      "display": "$29,838,172.41",
+      "detail": "Licitación, febrero de 2017",
+      "url": "https://historico-compranet.buengobierno.gob.mx/#/detalle/1241605"
+     },
+     {
+      "label": "Iluminación y mecánica teatral",
+      "value": 21581367.24,
+      "display": "$21,581,367.24",
+      "detail": "Licitación, diciembre de 2017",
+      "url": "https://historico-compranet.buengobierno.gob.mx/#/detalle/1567518"
+     },
+     {
+      "label": "Más equipo",
+      "value": 7833969.0,
+      "display": "$7,833,969.00",
+      "detail": "Licitación, diciembre de 2017",
+      "url": "https://historico-compranet.buengobierno.gob.mx/#/detalle/1576247"
+     },
+     {
+      "label": "Maquinaria y equipo",
+      "value": 5689910.0,
+      "display": "$5,689,910.00",
+      "detail": "Licitación, febrero de 2017",
+      "url": "https://historico-compranet.buengobierno.gob.mx/#/detalle/1272798"
+     },
+     {
+      "label": "Supervisión, segunda etapa",
+      "value": 646551.72,
+      "display": "$646,551.72",
+      "detail": "Adjudicación directa, julio de 2014",
+      "url": "https://historico-compranet.buengobierno.gob.mx/#/detalle/637698"
+     },
+     {
+      "label": "Supervisión, primera etapa",
+      "value": 642157.93,
+      "display": "$642,157.93",
+      "detail": "Invitación, noviembre de 2013",
+      "url": "https://historico-compranet.buengobierno.gob.mx/#/detalle/493075"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "Teatro Quimera, Acceso principal y Librería del Fondo de Cultura Económica",
+     "page": 16,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf"
+    },
+    {
+     "text": "al no acreditar mediante el soporte documental correspondiente, la aplicación de los materiales adquiridos",
+     "page": 16,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf"
+    }
+   ],
+   "dates": [
+    "2013-11-06"
+   ],
+   "estimates": [
+    "$8,534,487.96",
+    "$29,838,172.41",
+    "$21,581,367.24",
+    "$7,833,969.00",
+    "$5,689,910.00",
+    "$646,551.72",
+    "$642,157.93",
+    "$137.9 M",
+    "$42.5 M",
+    "$20,697,318.55",
+    "$42,456,896.53",
+    "$8.5 millones",
+    "$29.8 millones",
+    "$35.1 millones",
+    "20.7 millones",
+    "42.5 millones",
+    "138 millones"
+   ]
+  },
+  {
+   "slug": "diez-contratos-en-un-dia",
+   "date": "2026-12-25",
+   "topic": "Obra pública",
+   "mark": "10 en 1",
+   "title": "Metepec: diez contratos iguales en un día",
+   "description": "El 31 de julio de 2023, Metepec firmó diez contratos directos para comprar lo mismo: calentadores solares. Juntos suman 3.1 millones de pesos.",
+   "headline": "241 calentadores solares, diez contratos y un solo día: así compró Metepec",
+   "lede": "Todos se firmaron el 31 de julio de 2023. Todos por adjudicación directa. Todos para lo mismo. Ninguno pasó de 391 mil pesos; juntos suman 3.1 millones.",
+   "figures": [
+    {
+     "value": "10",
+     "label": "contratos firmados el mismo día"
+    },
+    {
+     "value": "241",
+     "label": "calentadores solares"
+    },
+    {
+     "value": "$3.1 M",
+     "label": "en total, con IVA"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Numerados del 15 al 24",
+     "text": [
+      "Los contratos tienen números consecutivos y casi el mismo nombre: «Equipamiento de calentadores solares». Solo cambian la zona y la cantidad, de 18 a 30 piezas. El más grande fue de $390,691.60."
+     ]
+    },
+    {
+     "title": "En 2021 bastó un contrato",
+     "text": [
+      "Dos años antes, Metepec había comprado calentadores con un solo contrato de $2,683,989.18, por invitación a varias empresas. En 2019 lo hizo con uno de $1,998,371.97."
+     ]
+    },
+    {
+     "title": "Por qué importa partir una compra",
+     "text": [
+      "La ley fija montos a partir de los cuales hay que invitar a competir, y prohíbe partir una compra para quedar por debajo. Que haya zonas distintas puede justificar contratos separados, pero esa explicación debe estar en el expediente.",
+      "No es una duda teórica: en 2025, la auditoría estatal señaló que Metepec «fraccionó indebidamente» una obra de bacheo que tenía el mismo fin y el mismo sitio que otra.",
+      "El costo promedio fue de unos $13 mil por calentador instalado, con IVA."
+     ]
+    }
+   ],
+   "contracts": [
+    "T-788739",
+    "T-788744",
+    "T-788747",
+    "T-788759",
+    "T-788760",
+    "T-788777",
+    "T-788780",
+    "T-788781",
+    "T-788782",
+    "T-789172"
+   ],
+   "questions": [
+    "¿Por qué no se hizo una sola compra para las diez zonas?",
+    "¿Se pidieron otras cotizaciones?",
+    "¿Quién verificó que los 241 calentadores quedaran instalados?"
+   ],
+   "caveat": "No tenemos el dictamen que justificó cada adjudicación. Cada contrato corresponde a zonas censales distintas, y eso puede explicar parte de la división.",
+   "sources": [
+    {
+     "label": "OSFEM: auditoría de inversión física 2025, Metepec",
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf"
+    },
+    {
+     "label": "Secretaría de Hacienda: recursos federales transferidos",
+     "url": "https://www.transparenciapresupuestaria.gob.mx/Entidades-Federativas"
+    },
+    {
+     "label": "Ley de Obras Públicas, artículo 43",
+     "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LOPSRM.pdf"
+    }
+   ],
+   "chart": {
+    "title": "Diez contratos del 31 de julio de 2023",
+    "type": "montos"
+   },
+   "evidence": [
+    {
+     "text": "Se presume que la entidad fiscalizada fraccionó indebidamente la inversión física, debido a que la documentación reveló que ambas tienen el mismo fin u objeto y se ubican en el mismo sitio",
+     "page": 34,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2025/auditorias/municipios/mun_metepec_aif.pdf"
+    }
+   ],
+   "dates": [
+    "2023-07-31"
+   ],
+   "estimates": [
+    "$2,683,989.18",
+    "$1,998,371.97",
+    "$13 mil"
+   ]
+  },
+  {
+   "slug": "91-resultados-y-una-barda",
+   "date": "2026-12-25",
+   "topic": "Auditorías",
+   "mark": "91",
+   "title": "Metepec 2022: obra a crédito y barda de iglesia",
+   "description": "La auditoría de 2022 a las obras de Metepec dejó 91 resultados: contratos a plazos que la ley no contempla, asfalto sin rastro y la barda de una parroquia.",
+   "headline": "Metepec pagó con dinero público la barda de una parroquia y contrató obra para pagar después",
+   "lede": "La auditoría estatal de 2022 observó 183.7 millones en obras. Entre ellas hay seis centros de atención contratados con pago diferido y 13 millones en asfalto sin prueba de dónde se usó.",
+   "figures": [
+    {
+     "value": "91",
+     "label": "resultados preliminares"
+    },
+    {
+     "value": "$183.7 M",
+     "label": "observados en obra"
+    },
+    {
+     "value": "$1.6 M",
+     "label": "en la barda atrial de una parroquia"
+    }
+   ],
+   "sections": [
+    {
+     "title": "La barda de la parroquia",
+     "text": [
+      "El municipio pagó $1.6 millones de recursos propios por restaurar la barda atrial de la parroquia de San Juan Bautista y Santa María de Guadalupe. La auditoría lo clasificó como una inversión «con fines religiosos»."
+     ]
+    },
+    {
+     "title": "Obra para pagar después",
+     "text": [
+      "Seis Centros de Atención Inmediata y la reconstrucción de la Casa de La Tlanchana se contrataron por $29.6 millones con un «contrato de obra pública financiada» y «diferimiento de pagos». El informe no encontró una ley que permita esa figura."
+     ]
+    },
+    {
+     "title": "Trece millones de asfalto",
+     "text": [
+      "Se compraron mezcla y emulsión asfáltica por $13.1 millones. El municipio no presentó evidencia que acreditara dónde se aplicaron."
+     ]
+    },
+    {
+     "title": "Lo que más pesó: cómo se adjudicó",
+     "text": [
+      "De todo lo observado, $78.6 millones corresponden a la etapa de adjudicación. La mitad, $37.4 millones, es por rebasar los montos máximos del Presupuesto de Egresos estatal para contratar sin licitación."
+     ]
+    }
+   ],
+   "contracts": [],
+   "questions": [
+    "¿La barda está catalogada como monumento histórico?",
+    "¿Cuánto se pagó de más por diferir los pagos?",
+    "¿En qué calles se usó el asfalto?"
+   ],
+   "caveat": "Son resultados preliminares. Lo observado supera los $132.3 millones revisados porque un contrato puede acumular varias observaciones. Muchos templos son propiedad de la nación y algunos están protegidos como monumentos; eso podría explicar la restauración de la barda.",
+   "sources": [
+    {
+     "label": "OSFEM: informe de resultados 2022, Metepec",
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/municipios/pdf/aytto_metepec.pdf"
+    }
+   ],
+   "chart": {
+    "title": "Lo observado en obras de 2022",
+    "items": [
+     {
+      "label": "Adjudicación",
+      "value": 78.6494,
+      "display": "$78.6 M"
+     },
+     {
+      "label": "Ejecución",
+      "value": 44.6164,
+      "display": "$44.6 M"
+     },
+     {
+      "label": "Contratación",
+      "value": 29.5786,
+      "display": "$29.6 M"
+     },
+     {
+      "label": "Análisis financiero",
+      "value": 14.6471,
+      "display": "$14.6 M"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "se determinaron 91 resultados preliminares por un importe de 183,732.8 miles de pesos",
+     "page": 65,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "Muestra auditada: 132,306.1 (miles de pesos)",
+     "table": true,
+     "page": 64,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "Por rebasar montos máximos: 37,387.1 (miles de pesos)",
+     "table": true,
+     "page": 65,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "Adjudicación 78,649.4; ejecución 44,616.4; contratación 29,578.6; análisis financiero 14,647.1 (miles de pesos)",
+     "table": true,
+     "page": 65,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "Trabajos de mantenimiento y restauración de la Barda Atrial de la Parroquia de San Juan Bautista y Santa María de Guadalupe",
+     "page": 69,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "Importe observado: 1,563.2 (miles de pesos)",
+     "table": true,
+     "page": 69,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "sin que ésta se encuentre establecida en",
+     "page": 67,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "Obra con pago diferido: 29,578.6 (miles de pesos)",
+     "table": true,
+     "page": 67,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/municipios/pdf/aytto_metepec.pdf"
+    },
+    {
+     "text": "Mezcla y emulsión asfáltica: 13,094.9 (miles de pesos)",
+     "table": true,
+     "page": 68,
+     "url": "https://osfem.gob.mx/assets/fiscalizacion/informes/resultados/2022/municipios/pdf/aytto_metepec.pdf"
+    }
+   ]
+  }
+ ]
+}

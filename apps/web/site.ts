@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import {appPackage} from "@miracalle/contracts/integrity.ts";
 import {servicePath} from "@miracalle/contracts/services.ts";
 import {regions,regionPath,environmentPath,measure,urbanPercent,inRegion,describeRegion,type Region} from "@miracalle/contracts/urban.ts";
+import {articles,type Article,type Desk} from "./articles";
+import {detailed,townInfo} from "./towns";
 import { areas, labels, orderedMetrics, percent, type Area } from "@miracalle/contracts/places.ts";
 
 const base = new URL(process.env.MIRACALLE_ORIGIN || "http://localhost:3214");
@@ -17,7 +19,7 @@ export const correctionForm=repository+"/issues/new?template=corregir-datos.yml"
 export const production=base.protocol==="https:" && process.env.MIRACALLE_INDEX==="enabled";
 export const url=(path:string)=>new URL(path,origin).href;
 export const defaultImage="/tarjetas/inicio.png";
-export type PageInfo={path:string;title:string;description:string;kind?:"CollectionPage"|"AboutPage"|"ContactPage";noindex?:boolean};
+export type PageInfo={path:string;title:string;description:string;kind?:"CollectionPage"|"AboutPage"|"ContactPage"|"NewsArticle";noindex?:boolean;headline?:string;published?:string};
 export const updates:PageInfo={path:"/novedades",title:"Novedades de los mapas y datos de Miracalle",description:"Sigue las nuevas guías, mapas y series de servicios urbanos en México. Revisa qué cambió, cuándo lo publicó Miracalle y de dónde provienen los datos.",kind:"CollectionPage"};
 export const feed="/novedades.xml";
 export const home:PageInfo={path:"/",title:"Miracalle · Reportes y servicios públicos en México",description:"Prepara un reporte de tu calle. Busca solicitudes de baches, fugas y alumbrado por colonia en el mapa de calor de CDMX y Chalco."};
@@ -52,7 +54,14 @@ export const app:PageInfo={path:"/app",title:"Descarga la app para iPhone y Andr
 export const catalog:PageInfo={path:"/datos",title:"Datos abiertos de servicios públicos en México",description:"Descarga en CSV los datos de alumbrado y agua de 2024, el entorno urbano del Censo 2020, cinco trimestres de la ENSU y las solicitudes de Locatel en CDMX.",kind:"CollectionPage"};
 export const archive:PageInfo={path:"/datos/locatel-cdmx",title:"Reportes a Locatel en CDMX de 2019 a 2022",description:"Consulta las 675,613 solicitudes de servicios urbanos de ocho temas. Explora la serie mensual de bacheo, agua, alumbrado y otros servicios de CDMX."};
 export const toluca:PageInfo={path:"/mx/estado-de-mexico/toluca/baches",title:"Baches en Toluca y 66 obras de pavimentación",description:"Busca tu calle en 66 obras de pavimentación de Toluca de 2024. Consulta cuánto se pagó, qué percibieron los vecinos en 2026 y cómo reportar un bache."};
-export const watch:PageInfo={path:"/investigaciones/toluca",title:"Contratos y sesiones de Cabildo en Toluca",description:"Consulta los contratos que Toluca adjudicó según Compras MX y las votaciones de cada sesión de Cabildo, con enlaces a los registros y las grabaciones.",kind:"CollectionPage"};
+export const watch:PageInfo={path:"/investigaciones/toluca",title:"Toluca: a dónde va el dinero público",description:"Investigaciones sobre pozos, obras, contratos y fiestas que Toluca paga con dinero público, con montos, fechas y enlaces a cada expediente.",kind:"CollectionPage"};
+export const metepec:PageInfo={path:"/investigaciones/metepec",title:"Metepec: a dónde va el dinero público",description:"Auditorías, deudas, nómina y obras de Metepec, con montos, citas de cada documento, contratos con fondos federales y sesiones de Cabildo.",kind:"CollectionPage"};
+export const newsroom:PageInfo={path:"/investigaciones",title:"Investigaciones sobre el dinero público",description:"Obras sin concurso, contratos publicados tarde y gastos sin comprobar según las auditorías. Notas de México, Toluca y Metepec con enlace a cada expediente.",kind:"CollectionPage"};
+export const contracts:PageInfo={path:"/contratos",title:"Contratos públicos por municipio en México",description:"Busca tu municipio y consulta los contratos que registró en Compras MX de 2024 a 2026: cuánto costaron, si hubo concurso y cuándo se firmaron.",kind:"CollectionPage"};
+export const desks:Record<Desk,PageInfo>={mexico:newsroom,toluca:watch,metepec};
+export const articlePath=(article:Article)=>`/investigaciones/${article.desk}/${article.slug}`;
+export const townPages=detailed.map(townInfo);
+export const reportage=articles.map((a):PageInfo=>({path:articlePath(a),title:a.title,description:a.description,kind:"NewsArticle",headline:a.headline,published:a.date}));
 export const rain:PageInfo={path:"/investigaciones/lluvia-y-baches-en-monterrey",title:"Lluvia y baches en Monterrey durante 2019",description:"Compara nueve meses de avisos de baches de Civix con dos estimaciones de lluvia en Monterrey. Cambia el desfase y revisa cómo varía la relación."};
 export const suac:PageInfo={path:"/guias/suac-cdmx",title:"SUAC CDMX · Cómo reportar y consultar tu folio",description:"Consulta tu folio SUAC en el portal de Locatel o inicia una solicitud en CDMX. Prepara el cruce, identifica el servicio y guarda la respuesta."};
 export const guidePages:PageInfo[]=[
@@ -66,7 +75,7 @@ export const cityInfo=(area:Area):PageInfo=>{
     description:`En ${area.name}, el ${percent(first.value)} mencionó ${labels[first.index].toLowerCase()} y el ${percent(second.value)} señaló ${labels[second.index].toLowerCase()}. Compara diez temas con la ENSU de septiembre de 2026.`};
 };
 export const cities=areas.map(cityInfo);
-export const general=[home,national,series,updates,heat,serviceGrid,chalco,mx,compare,guides,app,catalog,methods,help,privacyPage,termsPage,archive,toluca,watch,rain,suac,...guidePages];
+export const general=[home,national,series,updates,heat,serviceGrid,chalco,mx,compare,guides,app,catalog,methods,help,privacyPage,termsPage,archive,toluca,newsroom,watch,metepec,...reportage,contracts,...townPages,rain,suac,...guidePages];
 export function preview(page:PageInfo) {
   const local=regions.find(r=>servicePath(r)===page.path);
   if(page.path===services.path||local)return {path:"/tarjetas/servicios-"+(local?.slug??"mexico")+".png",alt:"Luminarias fuera de servicio en "+(local?.name??"México")+" para inventarios completos de 2024, con datos del INEGI"};
@@ -87,6 +96,6 @@ export function metadata(page:PageInfo):Metadata{
   const {description}=page;
   const image=preview(page);
   return {title,description,alternates:{canonical:url(page.path),types:{"application/atom+xml":[{url:url(feed),title:"Miracalle · Novedades"}]}},robots:{index:production&&!page.noindex,follow:true,"max-image-preview":"large"},
-    openGraph:{type:"website",locale:"es_MX",url:url(page.path),title,description,siteName:"Miracalle",images:[{url:url(image.path),width:1200,height:630,alt:image.alt}]},
+    openGraph:{...(page.published?{type:"article",publishedTime:page.published}:{type:"website"}),locale:"es_MX",url:url(page.path),title,description,siteName:"Miracalle",images:[{url:url(image.path),width:1200,height:630,alt:image.alt}]},
     twitter:{card:"summary_large_image",title,description,images:[{url:url(image.path),alt:image.alt}]}};
 }

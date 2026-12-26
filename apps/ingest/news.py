@@ -1,14 +1,14 @@
-"""Notas de Toluca a partir de contratos y sesiones de Cabildo. Genera packages/data/toluca/news.json.
+"""Notas de Toluca y Metepec a partir de contratos y sesiones de Cabildo. Genera packages/data/<municipio>/news.json.
 
 Solo repite registros: no cita frases ni montos de los subtítulos automáticos, que suelen traer errores.
 Las alertas del auditor entran únicamente si su id está en approved.json.
 """
 import json
-from pathlib import Path
 
-from auditor import BUYERS, CONTRACTS, ROOT, audit, pesos
+from auditor import audit, pesos
+from contracts import DATA, TOWNS
+from transfers import PERSON, key
 
-DATA = ROOT / "packages/data"
 MONTHS = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 
 
@@ -24,7 +24,7 @@ def day(iso):
 def item(c):
     # El RFC de una persona física tiene 13 caracteres.
     return {"label": c["title"], "value": c["amount"], "display": pesos(c["amount"]),
-            "detail": "Persona física" if len(c["rfc"]) == 13 else c["supplier"], "url": c["url"]}
+            "detail": PERSON if len(c["rfc"]) == 13 else c["supplier"], "url": c["url"]}
 
 
 def session(s):
@@ -48,17 +48,22 @@ def session(s):
             "source": s["sourceUrl"]}
 
 
-def month(key, rows, portal):
-    buyer, ym = key
+def month(name, buyer, ym, rows, portal):
     total = sum(c["amount"] for c in rows)
     direct = sum(c["procedure"].upper().startswith("ADJUDICACIÓN DIRECTA") for c in rows)
-    name = BUYERS[buyer]
     return {"id": f"contratos-{buyer}-{ym}", "date": max(c["award"] for c in rows), "kind": "contratos",
             "title": f"{name[0].upper() + name[1:]} adjudicó {count(len(rows), 'contrato', 'contratos')} "
                      f"en {MONTHS[int(ym[5:]) - 1]} de {ym[:4]}",
             "text": [f"{'Suma' if len(rows) == 1 else 'Suman'} {pesos(total)}, según Compras MX." + (f" {count(direct, 'fue adjudicación directa', 'fueron adjudicaciones directas')}." if direct else ""),
                      "El portal reúne sobre todo contratos con recursos federales y no incluye todo el gasto municipal."],
             "chart": "Monto por contrato", "items": [item(c) for c in sorted(rows, key=lambda c: -c["amount"])], "links": [], "source": portal}
+
+
+def reported(name, buyer, ym, rows, portal):
+    note = month(name, buyer, ym, rows, portal)
+    return {**note, "id": f"aportaciones-{buyer}-{ym}", "title": note["title"].replace(" adjudicó ", " firmó ") + " con fondos federales",
+            "text": [note["text"][0].replace("según Compras MX", "con IVA, según el reporte trimestral a Hacienda"),
+                     "Son sobre todo aportaciones para infraestructura social, que casi nunca aparecen en Compras MX."]}
 
 
 def approved(a, portal):
@@ -71,20 +76,30 @@ def approved(a, portal):
             "chart": "Monto por contrato", "items": [item(c) for c in a["contracts"]], "links": [], "source": portal}
 
 
-def build(data, sessions, ids):
+def monthly(tell, rows, town, portal):
     months = {}
-    for c in data["contracts"]:
+    for c in rows:
         if c["award"]:
             months.setdefault((c["buyer"], c["award"][:7]), []).append(c)
-    alerts = {a["id"]: a for a in audit(data)}
+    return [tell(TOWNS[town]["called"][buyer], buyer, ym, g, portal) for (buyer, ym), g in months.items()]
+
+
+def build(data, transfers, sessions, ids, town):
+    alerts = {a["id"]: approved(a, book["source"]) for book in (transfers, data) for a in audit(book, town)}
     if set(ids) - alerts.keys():
         raise ValueError(f"Alertas aprobadas que ya no existen: {sorted(set(ids) - alerts.keys())}")
-    news = [session(s) for s in sessions] + [month(k, g, data["source"]) for k, g in months.items()] + [approved(alerts[i], data["source"]) for i in ids]
+    listed = {key(c["number"]) for c in data["contracts"]}
+    federal = [c for c in transfers["contracts"] if c["award"] >= "2025" and key(c["number"]) not in listed]
+    news = ([session(s) for s in sessions if s["municipio"] == TOWNS[town]["name"]] + monthly(month, data["contracts"], town, data["source"])
+            + monthly(reported, federal, town, transfers["source"]) + [alerts[i] for i in ids])
     return sorted(news, key=lambda n: (n["date"], n["id"]), reverse=True)
 
 
 if __name__ == "__main__":
-    load = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
-    news = build(load(ROOT / CONTRACTS), [load(p) for p in sorted((DATA / "cabildo").glob("*.json"))], load(DATA / "toluca/approved.json"))
-    (DATA / "toluca/news.json").write_text(json.dumps(news, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(len(news), "notas")
+    load = lambda p: json.loads(p.read_text(encoding="utf-8"))
+    sessions = [load(p) for p in sorted((DATA / "cabildo").glob("*.json"))]
+    for town in TOWNS:
+        book = DATA / town
+        news = build(load(book / "contracts.json"), load(book / "transfers.json"), sessions, load(book / "approved.json"), town)
+        (book / "news.json").write_text(json.dumps(news, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(TOWNS[town]["name"] + ":", len(news), "notas")

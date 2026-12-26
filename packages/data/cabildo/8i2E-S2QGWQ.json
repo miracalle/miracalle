@@ -1,0 +1,60 @@
+{
+  "schema": "cabildo-session.v1",
+  "videoId": "8i2E-S2QGWQ",
+  "sourceUrl": "https://www.youtube.com/watch?v=8i2E-S2QGWQ",
+  "municipio": "Metepec",
+  "title": "Nonagésima Segunda Sesión Ordinaria de Cabildo del Ayuntamiento de Metepec",
+  "type": "ordinaria",
+  "sessionNumber": 92,
+  "date": "2026-11-19",
+  "durationMin": 23.0,
+  "agendaPoints": null,
+  "votes": [
+    {
+      "t": 378,
+      "outcome": "unanimidad",
+      "context": "presidencia municipal. Elio Campirán, a favor. Encargado despacho de presidencia, el orden del día ha sido aprobado por unanimidad de votos, sustanciando de este modo el tercer punto del mismo. Para atender el cuarto punto del"
+    },
+    {
+      "t": 439,
+      "outcome": "unanimidad",
+      "context": "Campirán, a favor. Encargado despacho de presidencia, la omisión de la lectura del acta referida ha sido aprobada por unanimidad de votos. Le solicito al primer regidor y secretario de esta sesión someta a consideración el"
+    },
+    {
+      "t": 510,
+      "outcome": "unanimidad",
+      "context": "municipal. Elio Campirán, a favor. Señor encargado despacho de presidencia, el contenido del acta ha sido aprobada por unanimidad de votos, sustanciando así el cuarto punto del orden del día. Solicito al primer regidor y"
+    },
+    {
+      "t": 581,
+      "outcome": "unanimidad",
+      "context": "despacho de presidencia municipal. Elio Campirán, a favor. Señor encargado despacho de presidencia, ha sido aprobada por unanimidad de votos la propuesta y por ende la convocatoria para la décima segunda sesión de cabildo abierto"
+    },
+    {
+      "t": 743,
+      "outcome": "unanimidad",
+      "context": "de presidencia municipal. Elio Campirán, a favor. Señor encargado de despacho de presidencia, ha sido aprobada por unanimidad de votos la convocatoria del Premio Municipal de la Juventud 2026, quedando sustanciado así el"
+    },
+    {
+      "t": 835,
+      "outcome": "unanimidad",
+      "context": "de presidencia municipal. Elio Campirán, a favor. Señor encargado de despacho de presidencia, ha sido aprobada por unanimidad de votos el uso de la explanada de la Iglesia de San Juan en los términos del oficio en comento,"
+    },
+    {
+      "t": 1074,
+      "outcome": "unanimidad",
+      "context": "despacho de presidencia municipal. Campirán, a favor. El encargado de despacho de presidencia ha sido aprobada por unanimidad de votos la propuesta de la ciudadana Yuritsi Castañeda Ulloa, novena regidora, en los términos"
+    }
+  ],
+  "money": [],
+  "topics": {
+    "presupuesto": 1,
+    "ingresos": 1,
+    "predial": 2,
+    "comisión": 1,
+    "agua": 3
+  },
+  "transcriptChars": 21359,
+  "fetchedAt": "2026-12-26T00:18:08+00:00",
+  "provenance": "youtube auto-caption (es), fetched via youtube-transcript-api"
+}

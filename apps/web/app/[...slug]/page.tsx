@@ -14,8 +14,11 @@ import {Locatel,Toluca,Monterrey} from "@/data";
 import {CountryMap} from "@/national";
 import {Sources} from "@/references";
 import {Chalco} from "@/works";
-import {Watch} from "@/watch";
-import {national,chalco,watch,type PageInfo} from "@/site";
+import {Newsroom,Watch} from "@/watch";
+import {ContractDirectory,TownContracts} from "@/contracts";
+import {detailed} from "@/towns";
+import {Report} from "@/article";
+import {national,chalco,newsroom,watch,metepec,reportage,contracts,townPages,type PageInfo} from "@/site";
 import {MapPanel} from "@/map";
 
 export const dynamicParams=false;
@@ -53,7 +56,12 @@ function Content({page}:{page:PageInfo}){
   if(guidePages.includes(page))return <Guide page={page}/>;
   if(page===archive)return <Locatel/>;
   if(page===toluca)return <Toluca/>;
-  if(page===watch)return <Watch/>;
+  if(page===newsroom)return <Newsroom/>;
+  if(page===watch)return <Watch desk="toluca"/>;
+  if(page===metepec)return <Watch desk="metepec"/>;
+  if(page===contracts)return <ContractDirectory/>;
+  if(townPages.includes(page))return <TownContracts town={detailed[townPages.indexOf(page)]} page={page}/>;
+  if(reportage.includes(page))return <Report page={page}/>;
   if(page===rain)return <Monterrey/>;
   if(page===reports)return <><Structured page={reports}/><MapExplorer defaultMode="pins" title="Reportes por colonia"/></>;
   return <Info page={page}/>;

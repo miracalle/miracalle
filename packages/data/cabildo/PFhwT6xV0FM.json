@@ -1,0 +1,28 @@
+{
+  "schema": "cabildo-session.v1",
+  "videoId": "PFhwT6xV0FM",
+  "sourceUrl": "https://www.youtube.com/watch?v=PFhwT6xV0FM",
+  "municipio": "Metepec",
+  "title": "Cuarta Sesión Solemne de Cabildo del Ayuntamiento de Metepec",
+  "type": "solemne",
+  "sessionNumber": 4,
+  "date": "2026-12-04",
+  "durationMin": 24.9,
+  "agendaPoints": null,
+  "votes": [
+    {
+      "t": 442,
+      "outcome": "unanimidad",
+      "context": "Solicito al señor secretario del Ayuntamiento dé a conocer el orden del día de la cuarta sesión solemne aprobado por unanimidad de votos con el acuerdo 287 diagonal 2026 emitido en la nonagésima tercera sesión ordinaria de"
+    }
+  ],
+  "money": [],
+  "topics": {
+    "licitación": 1,
+    "seguridad": 1,
+    "transparencia": 1
+  },
+  "transcriptChars": 14666,
+  "fetchedAt": "2026-12-26T00:18:07+00:00",
+  "provenance": "youtube auto-caption (es), fetched via youtube-transcript-api"
+}

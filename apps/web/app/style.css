@@ -193,6 +193,54 @@ tbody tr:hover{background:var(--soft)}
 .publication-list h2 a:hover{color:var(--blue);text-decoration:underline}
 .publication-list li{margin-bottom:12px}
 .publication-list summary{color:var(--blue);padding:8px 0;font-weight:680}
+.front{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(20px,4vw,52px);background:var(--ink);color:#fff;border-radius:var(--round);padding:clamp(24px,4.4vw,56px);text-decoration:none}
+.front-mark{color:#ffce57;font-size:clamp(4rem,10.5vw,8.6rem);font-weight:900;line-height:.86;letter-spacing:-.06em}
+.front .eyebrow{color:#ffce57}
+.front h2{margin:12px 0 16px;line-height:1.05;font-weight:850}
+.front p{color:#d9e0ec;margin:0}
+.front:hover h2,.teaser:hover h3{text-decoration:underline;text-decoration-thickness:2px}
+.front-grid{gap:40px 24px;margin-bottom:64px}
+.teaser{display:flex;flex-direction:column;align-items:flex-start;gap:12px;color:var(--ink);text-decoration:none}
+.teaser-mark{display:flex;align-items:flex-end;width:100%;min-height:158px;padding:18px 20px;border-radius:var(--round);font-size:clamp(2.7rem,4.6vw,3.7rem);font-weight:900;line-height:.95;letter-spacing:-.06em}
+.teaser .eyebrow{color:var(--muted);font-size:.74rem}
+.teaser h3{font-size:1.32rem;line-height:1.2;letter-spacing:-.03em}
+.byline{margin:0 0 4px}
+.update{background:#ffce57;color:var(--ink);border-radius:var(--round);padding:14px 20px;margin-top:18px}
+.figures{grid-template-columns:repeat(3,minmax(0,1fr))}
+.figures b{font-size:clamp(1.5rem,3.6vw,2.7rem);line-height:1.1;font-weight:850;color:var(--ink)}
+.prose figure{margin:34px 0;line-height:1.5}
+figcaption{font-weight:760;font-size:1.18rem;letter-spacing:-.02em;margin-bottom:16px}
+.case-files{margin-top:32px}
+.case-files summary{font-weight:720;font-size:1.18rem;color:var(--blue)}
+.case-files summary::after,.states summary::after,.publication-list summary::after{content:"\00a0+"}
+.case-files[open] summary::after,.states [open] summary::after,.publication-list [open] summary::after{content:"\00a0−"}
+.case-files ul,.case-list,.states ul,.story-side ul{list-style:none;padding:0;margin:0}
+.case-files li,.case-list li,.states li{padding:0}
+.states{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px 24px}
+.states details[open]{grid-column:1/-1;margin-bottom:20px}
+.states summary{padding:8px 0;font-weight:680;color:var(--blue)}
+.states ul{columns:3 220px;column-gap:24px}
+.states li{break-inside:avoid;margin-bottom:12px}
+.evidence li{margin-bottom:18px}
+.evidence p,.evidence blockquote{margin:0 0 4px}
+.story-side li{margin-bottom:12px;line-height:1.45}
+.story-side p{font-size:1rem}
+.questions{background:#ffce57;border-radius:var(--round);padding:22px 24px 12px}
+.questions li{font-weight:650}
+.columns>.story-side{gap:30px}
+.timeline>div+div+div{margin-top:16px}
+.timeline-key,.timeline-key span{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
+.timeline-key span{gap:7px}
+.timeline-key i{width:18px;height:9px;border-radius:4px}
+.plan{background:var(--blue)}
+.extra{background:#a9bcf3}
+.timeline-key .sign,.track .sign{width:13px;height:13px;border-radius:50%;background:var(--orange);border:2px solid #fff;box-sizing:content-box}
+.timeline-axis{position:relative;height:22px;margin-top:14px}
+.timeline-axis span{position:absolute}
+.track{position:relative;height:11px;margin-top:9px;background:#17204c0d;border-radius:4px}
+.track span{position:absolute;top:0;height:11px;border-radius:4px;min-width:4px}
+.track .extra{margin-left:2px}
+.track .sign{top:-3px;margin-left:-8px}
 .feed-address{overflow-wrap:anywhere;font-size:.95rem;font-weight:670}
 .periods{margin:14px 0}
 .periods>span{display:block;font-size:.92rem;font-weight:650;color:var(--text);margin-bottom:7px}
@@ -341,6 +389,9 @@ tbody tr:hover{background:var(--soft)}
  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
  .facts>div{font-size:.85rem;padding:14px}
  .facts b{font-size:1.47rem}
+ .front{grid-template-columns:minmax(0,1fr)}
+ .figures{grid-template-columns:minmax(0,1fr)}
+ .teaser-mark{min-height:112px}
  .pair-grid{gap:16px}
  .directory{gap:24px;margin:34px 0}
  .selectors label,.map-side label,label{max-width:none}

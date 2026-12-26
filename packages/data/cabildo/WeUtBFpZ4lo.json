@@ -1,0 +1,52 @@
+{
+  "schema": "cabildo-session.v1",
+  "videoId": "WeUtBFpZ4lo",
+  "sourceUrl": "https://www.youtube.com/watch?v=WeUtBFpZ4lo",
+  "municipio": "Metepec",
+  "title": "Nonagésima Tercera Sesión Ordinaria de Cabildo del Ayuntamiento de Metepec",
+  "type": "ordinaria",
+  "sessionNumber": 93,
+  "date": "2026-11-25",
+  "durationMin": 27.0,
+  "agendaPoints": null,
+  "votes": [
+    {
+      "t": 317,
+      "outcome": "unanimidad",
+      "context": "presidencia municipal. Chio Campirán a favor. Encargado de despacho de presidencia el orden del día ha sido aprobada por unanimidad de voto sustanciando de este modo el tercer punto del mismo. Para atender el cuarto punto del"
+    },
+    {
+      "t": 380,
+      "outcome": "unanimidad",
+      "context": "favor. Señor encargado de despacho de presidencia, la omisión de la lectura del acta referida ha sido aprobada por unanimidad de votos. Le pido al primer regidor y secretario de esta sesión someta a consideración el"
+    },
+    {
+      "t": 447,
+      "outcome": "unanimidad",
+      "context": "presidencia. Elio Campirán, a favor. Señor encargado de despacho de presidencia, el contenido del acta ha sido aprobado por unanimidad de votos, sustanciando así el cuarto punto del orden del día. Solicito al primer regidor y"
+    },
+    {
+      "t": 518,
+      "outcome": "unanimidad",
+      "context": "de despacho de presidencia. Elio Campirán, a favor. Yo encargado de despacho de presidencia, ha sido aprobado por unanimidad de votos la propuesta y por ende el orden del día para llevar a cabo la celebración de la cuarta"
+    },
+    {
+      "t": 762,
+      "outcome": "unanimidad",
+      "context": "favor. Encargado de despacho de presidencia. Elio Campirán, a favor. Señor encargado de despacho, ha sido aprobada por unanimidad de votos el dictamen con su modificación respectivo emitido en la Comisión de Revisión y"
+    },
+    {
+      "t": 829,
+      "outcome": "unanimidad",
+      "context": "despacho de presidencia. Elio Campirán, a favor. Señor encargado de despacho de presidencia, ha sido aprobado por unanimidad de votos el segundo resolutivo del dictamen en comento referente a la improcedencia de la"
+    }
+  ],
+  "money": [],
+  "topics": {
+    "dictamen": 7,
+    "comisión": 3
+  },
+  "transcriptChars": 23514,
+  "fetchedAt": "2026-12-26T00:18:07+00:00",
+  "provenance": "youtube auto-caption (es), fetched via youtube-transcript-api"
+}
