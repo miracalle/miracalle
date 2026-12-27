@@ -13,7 +13,7 @@ Los mapas distinguen las observaciones del censo, las percepciones de la poblaci
 
 ## Desarrollo local
 
-Usa Git, Node.js 26, Bun 1.4.4, Python 3.13 y [uv](https://docs.astral.sh/uv/). Para ejecutar las pruebas con los agregados incluidos puedes trabajar sin credenciales de producción.
+Usa Git, Node.js 26, Bun 1.5.0, Python 3.13 y [uv](https://docs.astral.sh/uv/). Para ejecutar las pruebas con los agregados incluidos puedes trabajar sin credenciales de producción.
 
 ```sh
 git clone https://github.com/miracalle/miracalle.git
