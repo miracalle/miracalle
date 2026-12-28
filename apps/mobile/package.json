@@ -41,7 +41,7 @@
     "typecheck": "bun check --no-script"
   },
   "devDependencies": {
-    "typescript": "~6.0.3",
+    "typescript": "~7.1.2",
     "@types/react": "~19.3.0"
   }
 }
