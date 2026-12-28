@@ -1,2 +1,7 @@
 [install]
 linker = "hoisted"
+
+[fmt]
+printWidth = 120
+# Data, documents and config are written by the ingest scripts and by hand; format code only.
+ignorePatterns = ["**/*.json", "**/*.md", "**/*.yml", "**/*.yaml", "**/*.html", "packages/data/**"]
