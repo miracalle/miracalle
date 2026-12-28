@@ -13,10 +13,10 @@
     "react-native-web": "~0.21.4"
   },
   "scripts": {
-    "dev": "node preview-assets.mjs && next dev",
-    "build": "node preview-assets.mjs && next build && node offline-assets.mjs",
+    "dev": "bun preview-assets.mjs && next dev",
+    "build": "bun preview-assets.mjs && next build && bun offline-assets.mjs",
     "start": "wrangler dev --local",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && bun check --no-script"
   },
   "devDependencies": {
     "@expo-google-fonts/dm-sans": "^0.4.2",

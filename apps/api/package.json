@@ -12,13 +12,12 @@
   "type": "module",
   "scripts": {
     "start": "node --experimental-strip-types src/server.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "bun check --no-script"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261208.1",
     "@types/node": "24",
     "cbor2": "2.4.2",
-    "typescript": "~6.0.3",
     "miniflare": "5.20261208.1",
     "wrangler": "4.173.1"
   }
