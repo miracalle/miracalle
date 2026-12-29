@@ -348,6 +348,44 @@
   "source": "https://www.youtube.com/watch?v=8i2E-S2QGWQ"
  },
  {
+  "id": "cabildo-bfr49jND94M",
+  "date": "2026-11-12",
+  "kind": "cabildo",
+  "title": "Nonagésima Primera Sesión Ordinaria de Cabildo del Ayuntamiento de Metepec",
+  "text": [
+   "La grabación oficial del 12 de noviembre de 2026 dura 16 minutos.",
+   "En los subtítulos automáticos se identifican 4 votaciones, ninguna por mayoría.",
+   "El conteo es automático y puede omitir votaciones. Consulta la grabación para confirmarlas."
+  ],
+  "chart": "Menciones por tema",
+  "items": [
+   {
+    "label": "contrato",
+    "value": 1,
+    "display": "1"
+   }
+  ],
+  "links": [
+   {
+    "label": "Votación en el minuto 4",
+    "url": "https://www.youtube.com/watch?v=bfr49jND94M&t=243s"
+   },
+   {
+    "label": "Votación en el minuto 5",
+    "url": "https://www.youtube.com/watch?v=bfr49jND94M&t=311s"
+   },
+   {
+    "label": "Votación en el minuto 6",
+    "url": "https://www.youtube.com/watch?v=bfr49jND94M&t=393s"
+   },
+   {
+    "label": "Votación en el minuto 8",
+    "url": "https://www.youtube.com/watch?v=bfr49jND94M&t=510s"
+   }
+  ],
+  "source": "https://www.youtube.com/watch?v=bfr49jND94M"
+ },
+ {
   "id": "cabildo-9ZQes1o9F5M",
   "date": "2026-11-04",
   "kind": "cabildo",
@@ -425,6 +463,26 @@
    }
   ],
   "source": "https://www.youtube.com/watch?v=9ZQes1o9F5M"
+ },
+ {
+  "id": "cabildo-OAX3oYmEwSk",
+  "date": "2026-10-15",
+  "kind": "cabildo",
+  "title": "Tercera Sesión Solemne de Cabildo del Ayuntamiento de Metepec",
+  "text": [
+   "La grabación oficial del 15 de octubre de 2026 dura 20 minutos.",
+   "El conteo es automático y puede omitir votaciones. Consulta la grabación para confirmarlas."
+  ],
+  "chart": "Menciones por tema",
+  "items": [
+   {
+    "label": "obra",
+    "value": 2,
+    "display": "2"
+   }
+  ],
+  "links": [],
+  "source": "https://www.youtube.com/watch?v=OAX3oYmEwSk"
  },
  {
   "id": "aportaciones-ayuntamiento-2026-10",

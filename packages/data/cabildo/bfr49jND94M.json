@@ -1,0 +1,41 @@
+{
+  "schema": "cabildo-session.v1",
+  "videoId": "bfr49jND94M",
+  "sourceUrl": "https://www.youtube.com/watch?v=bfr49jND94M",
+  "municipio": "Metepec",
+  "title": "Nonagésima Primera Sesión Ordinaria de Cabildo del Ayuntamiento de Metepec",
+  "type": "ordinaria",
+  "sessionNumber": 91,
+  "date": "2026-11-12",
+  "durationMin": 15.9,
+  "agendaPoints": null,
+  "votes": [
+    {
+      "t": 243,
+      "outcome": "unanimidad",
+      "context": "Presidente municipal. Fernando Flores, a favor. Señor presidente municipal, el órgano del día ha sido aprobada por unanimidad de votos, sustanciando de este modo el tercer punto del mismo. Para atender el cuarto punto al"
+    },
+    {
+      "t": 311,
+      "outcome": "unanimidad",
+      "context": "Fernando Flores a favor. Señor presidente municipal, la omisión de la lectura de la acta referida ha sido aprobada por unanimidad de votos. Solicito al señor secretario del Ayuntamiento someta a consideración el contenido del"
+    },
+    {
+      "t": 393,
+      "outcome": "unanimidad",
+      "context": "Presidente municipal. Fernando Flores, a favor. Señor presidente municipal, el contenido del acta ha sido aprobada por unanimidad de votos, sustanciando así el cuarto punto del orden del día. Solicito al señor secretario del"
+    },
+    {
+      "t": 510,
+      "outcome": "unanimidad",
+      "context": "Alba Ibarra a favor. Presidente municipal. Fernando Flores a favor. Señor presidente municipal, ha sido aprobada por unanimidad de votos su propuesta y, por ende, la designación de la ciudadana Marcela Edith Eslava Patiño como"
+    }
+  ],
+  "money": [],
+  "topics": {
+    "contrato": 1
+  },
+  "transcriptChars": 13275,
+  "fetchedAt": "2026-12-29T13:11:06+00:00",
+  "provenance": "youtube auto-caption (es), fetched via youtube-transcript-api"
+}
