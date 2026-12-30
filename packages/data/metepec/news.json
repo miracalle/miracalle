@@ -465,6 +465,53 @@
   "source": "https://www.youtube.com/watch?v=9ZQes1o9F5M"
  },
  {
+  "id": "cabildo-stjPmw5Ft_o",
+  "date": "2026-10-22",
+  "kind": "cabildo",
+  "title": "Octogésima Octava Sesión Ordinaria de Cabildo del Ayuntamiento de Metepec",
+  "text": [
+   "La grabación oficial del 22 de octubre de 2026 dura 13 minutos.",
+   "En los subtítulos automáticos se identifican 5 votaciones, ninguna por mayoría.",
+   "El conteo es automático y puede omitir votaciones. Consulta la grabación para confirmarlas."
+  ],
+  "chart": "Menciones por tema",
+  "items": [
+   {
+    "label": "comisión",
+    "value": 1,
+    "display": "1"
+   },
+   {
+    "label": "obra",
+    "value": 1,
+    "display": "1"
+   }
+  ],
+  "links": [
+   {
+    "label": "Votación en el minuto 5",
+    "url": "https://www.youtube.com/watch?v=stjPmw5Ft_o&t=340s"
+   },
+   {
+    "label": "Votación en el minuto 7",
+    "url": "https://www.youtube.com/watch?v=stjPmw5Ft_o&t=431s"
+   },
+   {
+    "label": "Votación en el minuto 8",
+    "url": "https://www.youtube.com/watch?v=stjPmw5Ft_o&t=536s"
+   },
+   {
+    "label": "Votación en el minuto 9",
+    "url": "https://www.youtube.com/watch?v=stjPmw5Ft_o&t=591s"
+   },
+   {
+    "label": "Votación en el minuto 11",
+    "url": "https://www.youtube.com/watch?v=stjPmw5Ft_o&t=696s"
+   }
+  ],
+  "source": "https://www.youtube.com/watch?v=stjPmw5Ft_o"
+ },
+ {
   "id": "cabildo-OAX3oYmEwSk",
   "date": "2026-10-15",
   "kind": "cabildo",
