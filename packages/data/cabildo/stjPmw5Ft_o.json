@@ -1,0 +1,47 @@
+{
+  "schema": "cabildo-session.v1",
+  "videoId": "stjPmw5Ft_o",
+  "sourceUrl": "https://www.youtube.com/watch?v=stjPmw5Ft_o",
+  "municipio": "Metepec",
+  "title": "Octogésima Octava Sesión Ordinaria de Cabildo del Ayuntamiento de Metepec",
+  "type": "ordinaria",
+  "sessionNumber": 88,
+  "date": "2026-10-22",
+  "durationMin": 13.1,
+  "agendaPoints": null,
+  "votes": [
+    {
+      "t": 340,
+      "outcome": "unanimidad",
+      "context": "Campirán, a favor. Señor secretario del ayuntamiento y encargado del despacho de presidencia, ha sido aprobado por unanimidad de votos sustanciando el de este modo el tercer punto del orden del día. Atender el cuarto punto"
+    },
+    {
+      "t": 431,
+      "outcome": "unanimidad",
+      "context": "ayuntamiento y encargado del despacho de presidencia, la omisión de la lectura de las actas referidas ha sido aprobada por unanimidad de votos. Solicito a la a la segunda regidora y secretaria de esta sesión someta a consideración"
+    },
+    {
+      "t": 536,
+      "outcome": "unanimidad",
+      "context": "encargado del despacho de presidencia el contenido del acta de la octagésima sesión. Ordinaria ha sido aprobada por unanimidad de votos. Señoras y señores integrantes del cuerpo edilicio solicito respetuosamente emitir su"
+    },
+    {
+      "t": 591,
+      "outcome": "unanimidad",
+      "context": "del ayuntamiento y encargado del despacho, el contenido del acta de la tercera sesión solemne ha sido aprobada por unanimidad de votos, sustanciando casi así el cuarto punto del orden del día. Solicito a la segunda regidora"
+    },
+    {
+      "t": 696,
+      "outcome": "unanimidad",
+      "context": "favor. Señor secretario del ayuntamiento y encargado del despacho de presidente presidencia ha sido aprobada por unanimidad de votos la propuesta quedando sustanciado el quinto punto del orden del día. Para desahogar el"
+    }
+  ],
+  "money": [],
+  "topics": {
+    "obra": 1,
+    "comisión": 1
+  },
+  "transcriptChars": 10675,
+  "fetchedAt": "2026-12-30T13:10:38+00:00",
+  "provenance": "youtube auto-caption (es), fetched via youtube-transcript-api"
+}
