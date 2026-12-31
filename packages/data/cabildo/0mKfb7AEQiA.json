@@ -1,0 +1,29 @@
+{
+  "schema": "cabildo-session.v1",
+  "videoId": "0mKfb7AEQiA",
+  "sourceUrl": "https://www.youtube.com/watch?v=0mKfb7AEQiA",
+  "municipio": "Metepec",
+  "title": "Octogésima Novena Sesión Ordinaria de Cabildo del Ayuntamiento de Metepec",
+  "type": "ordinaria",
+  "sessionNumber": 89,
+  "date": "2026-10-29",
+  "durationMin": 17.4,
+  "agendaPoints": null,
+  "votes": [
+    {
+      "t": 425,
+      "outcome": "unanimidad",
+      "context": "ayuntamiento y encargado del despacho de presidencia la omisión de la lectura del acta que nos ocupa ha sido aprobada por unanimidad de votos. Pido a la segunda regidora y secretaria de esta sesión someta a consideración el el"
+    },
+    {
+      "t": 527,
+      "outcome": "unanimidad",
+      "context": "de cabildo del ayuntamiento de Metepec, estado de México del de fecha 22 de octubre del 2026 ha sido aprobada por unanimidad de votos sustanciando de esta forma el cuarto punto del orden del día. Solicito a la segunda"
+    }
+  ],
+  "money": [],
+  "topics": {},
+  "transcriptChars": 13214,
+  "fetchedAt": "2026-12-31T13:10:58+00:00",
+  "provenance": "youtube auto-caption (es), fetched via youtube-transcript-api"
+}
